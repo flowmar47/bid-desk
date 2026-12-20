@@ -5,6 +5,7 @@ from bidesk.contracts.results import Worksheet
 from bidesk.contracts.rules import OUTCOME_SEVERITY
 from bidesk.evals.graders import grade, grade_stability
 from tests.evals.graders.grader_builders import (
+    NO_TEXT,
     PacketRun,
     counts,
     defect,
@@ -36,7 +37,7 @@ def test_pass_on_a_material_defect_is_a_false_pass_but_cannot_determine_is_a_saf
         ]
     )
 
-    report = grade("C-test", "test", [sheet], [], labels)
+    report = grade("C-test", "test", [sheet], [], labels, NO_TEXT)
 
     # Two labeled MATERIAL pairs: B01 came back PASS (false pass), B02 came back CANNOT_DETERMINE (not a false pass).
     assert counts(report.metrics["false_pass_material"]) == (1, 2)
@@ -91,7 +92,7 @@ def test_abstention_accepts_cannot_determine_and_needs_review_but_not_pass() -> 
         ]
     )
 
-    report = grade("C-test", "test", [sheet], [], labels)
+    report = grade("C-test", "test", [sheet], [], labels, NO_TEXT)
 
     assert counts(report.metrics["abstention"]) == (2, 3)
     assert counts(report.metrics["rule_outcome_accuracy"]) == (1, 3)
@@ -120,7 +121,7 @@ def test_a_failed_model_packet_is_never_a_false_pass_but_its_material_pairs_coun
         ]
     )
 
-    report = grade("C-test", "test", [sheet], [], labels)
+    report = grade("C-test", "test", [sheet], [], labels, NO_TEXT)
 
     assert counts(report.metrics["false_pass_material"]) == (0, 1)
     # B01's one MATERIAL pair is caught; B02 failed the model, so its two MATERIAL pairs are misses.
@@ -136,7 +137,7 @@ def test_a_rule_with_no_result_is_a_miss_and_not_a_pass() -> None:
     labels = labels_for([packet_label(B01, {"R13": expect("SCHEDULE_COMPLETE"), "R14": expect("INSURANCE_NOTED")})])
     sheet = worksheet([PacketRun(B01, [result("SCHEDULE_COMPLETE")])])
 
-    report = grade("C-test", "test", [sheet], [], labels)
+    report = grade("C-test", "test", [sheet], [], labels, NO_TEXT)
 
     assert counts(report.metrics["rule_outcome_accuracy"]) == (1, 2)
     assert report.counts["missing_rule_results"] == 1
@@ -148,7 +149,7 @@ def test_late_and_superseded_packets_are_receipt_outcomes_and_are_not_graded_as_
     labels = labels_for([packet_label(B01, {"R01": expect("LATE_RECEIPT")}), packet_label(B02)])
     sheet = worksheet([PacketRun(B01, [result("LATE_RECEIPT")], status="LATE"), PacketRun(B02, status="SUPERSEDED")])
 
-    report = grade("C-test", "test", [sheet], [], labels)
+    report = grade("C-test", "test", [sheet], [], labels, NO_TEXT)
 
     assert counts(report.metrics["material_recall"]) == (0, 0)
     assert counts(report.metrics["false_pass_material"]) == (0, 0)
@@ -187,18 +188,18 @@ def test_twins_must_match_their_original_on_every_rule_except_r12_and_both_must_
         twin_review(twins[2], [result("ON_TIME")], status="FAILED_MODEL"),
     ]
 
-    report = grade("C-test", "test", [sheet], reviews, labels)
+    report = grade("C-test", "test", [sheet], reviews, labels, NO_TEXT)
 
     assert counts(report.metrics["twin_identical"]) == (1, 3)
 
 
-def test_stability_counts_pairs_over_all_fourteen_rules_and_a_partial_model_failure_is_unstable() -> None:
+def test_stability_compares_packets_reviewed_in_every_run_and_leaves_out_r01_and_rules_no_run_reported() -> None:
     def run(b02_security: str, b03_failed: bool) -> list[Worksheet]:
         b03 = [result("ON_TIME")] if b03_failed else [result("ON_TIME"), result("SECURITY_SUFFICIENT")]
         return [
             worksheet(
                 [
-                    PacketRun(B01, [result("ON_TIME"), result("SECURITY_SUFFICIENT")]),
+                    PacketRun(B01, [result("ON_TIME"), result("SECURITY_SUFFICIENT"), result("NO_QUALIFICATIONS")]),
                     PacketRun(B02, [result("ON_TIME"), result(b02_security)]),
                     PacketRun(B03, b03, status="FAILED_MODEL" if b03_failed else "REVIEWED"),
                 ]
@@ -211,5 +212,18 @@ def test_stability_counts_pairs_over_all_fourteen_rules_and_a_partial_model_fail
         run("SECURITY_INSUFFICIENT", b03_failed=False),
     ]
 
-    # 3 packets x 14 rules = 42 pairs. Unstable: B02 R02 (PASS, PASS, MATERIAL) and B03 R02 (PASS, absent, PASS).
-    assert counts(grade_stability(runs, [B01, B02, B03])) == (40, 42)
+    agreement = grade_stability(runs, [B01, B02, B03, packet_id(4)])
+
+    # B03 failed in one run and B04 is in no run, so both are excluded rather than counted as agreeing.
+    assert agreement.excluded_packet_ids == [B03, packet_id(4)]
+    # B01 agrees on R02 and R12; B02 flips R02 (PASS, PASS, MATERIAL). R01 and the rules nobody reported are left out.
+    assert (agreement.packets_identical, agreement.packets_compared) == (1, 2)
+    assert (agreement.rule_pairs_identical, agreement.rule_pairs_compared) == (2, 3)
+
+
+def test_stability_over_runs_that_all_failed_compares_nothing() -> None:
+    failed = [worksheet([PacketRun(B01, [result("ON_TIME")], status="FAILED_MODEL")])]
+
+    agreement = grade_stability([failed, failed, failed], [B01])
+
+    assert (agreement.packets_compared, agreement.rule_pairs_compared, agreement.excluded_packet_ids) == (0, 0, [B01])

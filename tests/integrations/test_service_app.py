@@ -1,10 +1,13 @@
 import random
+import sqlite3
+import time
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import httpx
-import pytest
+from fastapi.testclient import TestClient
 
 from bidesk.contracts.results import Decision, GuardResult, Worksheet
 from bidesk.service.app import ServiceDependencies, create_app
@@ -17,11 +20,12 @@ from tests.integrations.factories import (
     OFFICER,
     SOLICITATION_ID,
     RecordingDecisionLog,
+    build_wired_service,
     latest_decisions,
     make_review_worksheet,
-    make_rulebook,
     stale_error,
     undecided_guard,
+    wired_dependencies,
 )
 
 OFFICER_HEADERS = {"X-Bidesk-Officer": OFFICER}
@@ -83,7 +87,7 @@ def test_healthz(tmp_path: Path) -> None:
 def test_review_persists_the_worksheet(tmp_path: Path) -> None:
     service = build(tmp_path)
     assert service.client.get(f"/solicitations/{SOLICITATION_ID}/worksheet").status_code == 404
-    summary = service.client.post(f"/solicitations/{SOLICITATION_ID}/review").json()
+    summary = service.client.post(f"/solicitations/{SOLICITATION_ID}/review", headers=OFFICER_HEADERS).json()
     assert summary["worksheet_hash"] == service.worksheet.worksheet_hash
     assert summary["previous_worksheet_hash"] is None
     assert summary["finding_count"] == 3
@@ -93,20 +97,20 @@ def test_review_persists_the_worksheet(tmp_path: Path) -> None:
 
 def test_worksheet_html_needs_a_renderer_and_an_html_accept(tmp_path: Path) -> None:
     service = build(tmp_path)
-    service.client.post(f"/solicitations/{SOLICITATION_ID}/review")
+    service.client.post(f"/solicitations/{SOLICITATION_ID}/review", headers=OFFICER_HEADERS)
     html = service.client.get(f"/solicitations/{SOLICITATION_ID}/worksheet", headers={"Accept": "text/html"})
     assert html.headers["content-type"].startswith("text/html")
     assert "blocked: 3 undecided" in html.text
     (tmp_path / "bare").mkdir()
     bare = build(tmp_path / "bare", with_renderer=False)
-    bare.client.post(f"/solicitations/{SOLICITATION_ID}/review")
+    bare.client.post(f"/solicitations/{SOLICITATION_ID}/review", headers=OFFICER_HEADERS)
     fallback = bare.client.get(f"/solicitations/{SOLICITATION_ID}/worksheet", headers={"Accept": "text/html"})
     assert fallback.headers["content-type"] == "application/json"
 
 
 def test_decision_identity_comes_only_from_the_header(tmp_path: Path) -> None:
     service = build(tmp_path)
-    service.client.post(f"/solicitations/{SOLICITATION_ID}/review")
+    service.client.post(f"/solicitations/{SOLICITATION_ID}/review", headers=OFFICER_HEADERS)
     finding_id = service.worksheet.findings[2].finding_id
     url = f"/solicitations/{SOLICITATION_ID}/decisions"
     body = {"worksheet_hash": service.worksheet.worksheet_hash, "finding_id": finding_id, "action": "confirm"}
@@ -123,7 +127,7 @@ def test_decision_identity_comes_only_from_the_header(tmp_path: Path) -> None:
 
 def test_decision_errors_map_to_status_codes(tmp_path: Path) -> None:
     service = build(tmp_path)
-    service.client.post(f"/solicitations/{SOLICITATION_ID}/review")
+    service.client.post(f"/solicitations/{SOLICITATION_ID}/review", headers=OFFICER_HEADERS)
     url = f"/solicitations/{SOLICITATION_ID}/decisions"
     body = {
         "worksheet_hash": service.worksheet.worksheet_hash,
@@ -141,7 +145,7 @@ def test_decision_errors_map_to_status_codes(tmp_path: Path) -> None:
 
 def test_award_is_refused_while_the_guard_is_open(tmp_path: Path) -> None:
     service = build(tmp_path)
-    service.client.post(f"/solicitations/{SOLICITATION_ID}/review")
+    service.client.post(f"/solicitations/{SOLICITATION_ID}/review", headers=OFFICER_HEADERS)
     response = service.client.post(f"/solicitations/{SOLICITATION_ID}/award", headers=OFFICER_HEADERS)
     assert response.status_code == 409
     assert response.json()["detail"]["guard"]["clear"] is False
@@ -151,7 +155,7 @@ def test_award_is_refused_while_the_guard_is_open(tmp_path: Path) -> None:
 
 def test_award_is_refused_when_the_decision_chain_does_not_verify(tmp_path: Path) -> None:
     service = build(tmp_path)
-    service.client.post(f"/solicitations/{SOLICITATION_ID}/review")
+    service.client.post(f"/solicitations/{SOLICITATION_ID}/review", headers=OFFICER_HEADERS)
     decide_everything(service)
     service.logs[SOLICITATION_ID].chain_verifies = False
     response = service.client.post(f"/solicitations/{SOLICITATION_ID}/award", headers=OFFICER_HEADERS)
@@ -163,7 +167,7 @@ def test_award_is_refused_when_the_decision_chain_does_not_verify(tmp_path: Path
 def test_award_pushes_once_through_rate_limit_and_commit_then_timeout(tmp_path: Path) -> None:
     faults = FaultPlan({ERP_AWARD: [Fault(kind="rate_limited"), Fault(kind="commit_then_timeout")]})
     service = build(tmp_path, faults)
-    service.client.post(f"/solicitations/{SOLICITATION_ID}/review")
+    service.client.post(f"/solicitations/{SOLICITATION_ID}/review", headers=OFFICER_HEADERS)
     decide_everything(service)
     first = service.client.post(f"/solicitations/{SOLICITATION_ID}/award", headers=OFFICER_HEADERS)
     assert first.status_code == 200, first.text
@@ -173,16 +177,17 @@ def test_award_pushes_once_through_rate_limit_and_commit_then_timeout(tmp_path: 
     assert len(service.erp_store.records) == 1
     record = service.erp_store.records[0]
     head = service.logs[SOLICITATION_ID].entries()[-1].hash
-    assert record.idempotency_key == idempotency_key(SOLICITATION_ID, head)
+    assert record.idempotency_key == idempotency_key(SOLICITATION_ID, service.worksheet.worksheet_hash, head)
     assert record.received["decision_log_head"] == head
     assert record.received["signoff_officer_id"] == OFFICER
 
 
 def test_award_conflict_at_the_erp_goes_to_a_human(tmp_path: Path) -> None:
     service = build(tmp_path)
-    service.client.post(f"/solicitations/{SOLICITATION_ID}/review")
+    service.client.post(f"/solicitations/{SOLICITATION_ID}/review", headers=OFFICER_HEADERS)
     decide_everything(service)
-    key = idempotency_key(SOLICITATION_ID, service.logs[SOLICITATION_ID].entries()[-1].hash)
+    head = service.logs[SOLICITATION_ID].entries()[-1].hash
+    key = idempotency_key(SOLICITATION_ID, service.worksheet.worksheet_hash, head)
     erp_client = in_process_client(create_erp_app(service.erp_store), base_url="http://erp")
     erp_client.post(
         "/award-recommendations", json={"solicitation_id": SOLICITATION_ID}, headers={"Idempotency-Key": key}
@@ -194,28 +199,9 @@ def test_award_conflict_at_the_erp_goes_to_a_human(tmp_path: Path) -> None:
 
 
 def test_service_wired_to_the_core_decision_log_and_guard(tmp_path: Path) -> None:
-    decisions = pytest.importorskip("bidesk.core.decisions")
-    guard_module = pytest.importorskip("bidesk.core.guard")
-    memo = pytest.importorskip("bidesk.core.memo")
     worksheet = make_review_worksheet()
-    database = tmp_path / "service.sqlite3"
-    erp_store = ErpStore()
-    dependencies = ServiceDependencies(
-        review=lambda solicitation_id: worksheet,
-        decision_log=lambda solicitation_id: decisions.DecisionLog(tmp_path / f"{solicitation_id}.jsonl"),
-        current_decisions=decisions.current_decisions,
-        guard=guard_module.guard,
-        draft_memo=lambda sheet, current, signoff: memo.draft_memo(
-            sheet, current, signoff=signoff, rulebook=make_rulebook()
-        ),
-        worksheets=WorksheetStore(database),
-        outbox=Outbox(database, sleep=lambda seconds: None, random_source=random.Random(5)),
-        erp_client=in_process_client(create_erp_app(erp_store), base_url="http://erp"),
-        rejected_decision_errors=(decisions.InvalidDecision,),
-        conflicting_decision_errors=(decisions.StaleWorksheet, decisions.DecisionLogCorrupt),
-    )
-    client = in_process_client(create_app(dependencies), base_url="http://service")
-    client.post(f"/solicitations/{SOLICITATION_ID}/review")
+    service = build_wired_service(tmp_path, worksheet)
+    client = service.client
     url = f"/solicitations/{SOLICITATION_ID}/decisions"
     first, second, material = worksheet.findings
     current = {"worksheet_hash": worksheet.worksheet_hash}
@@ -239,6 +225,79 @@ def test_service_wired_to_the_core_decision_log_and_guard(tmp_path: Path) -> Non
     award = client.post(f"/solicitations/{SOLICITATION_ID}/award", headers=OFFICER_HEADERS)
     assert award.status_code == 200, award.text
     assert award.json()["state"] == "SENT"
-    assert len(erp_store.records) == 1
-    memo_markdown = erp_store.records[0].received["memo_markdown"]
+    assert len(service.erp_store.records) == 1
+    memo_markdown = service.erp_store.records[0].received["memo_markdown"]
     assert isinstance(memo_markdown, str) and "FICTIONAL" in memo_markdown
+
+
+def test_review_needs_an_officer_and_a_well_formed_solicitation_id(tmp_path: Path) -> None:
+    service = build(tmp_path)
+    url = f"/solicitations/{SOLICITATION_ID}/review"
+    assert service.client.post(url).status_code == 401
+    assert service.client.post(url, headers={"X-Bidesk-Officer": "officer:"}).status_code == 403
+    assert service.client.post(url, headers={"X-Bidesk-Officer": "officer:ada lindqvist"}).status_code == 403
+    for malformed in ("q-2026-901", "Q-2026-9011", "Q-2026-90\u0661", "..%2Fetc"):
+        response = service.client.post(f"/solicitations/{malformed}/review", headers=OFFICER_HEADERS)
+        assert response.status_code in (404, 422), malformed
+        assert response.status_code != 200
+    assert service.client.get("/solicitations/q-2026-901/worksheet").status_code == 422
+    assert service.outbox.entries() == []
+
+
+def test_a_review_that_loads_another_solicitation_is_refused(tmp_path: Path) -> None:
+    other = make_review_worksheet().model_copy(update={"solicitation_id": "Q-2026-902"})
+    service = build_wired_service(tmp_path, make_review_worksheet())
+    service.reviews.append(other)
+    response = service.client.post(f"/solicitations/{SOLICITATION_ID}/review", headers=OFFICER_HEADERS)
+    assert response.status_code == 409
+    assert service.worksheets.solicitation_ids() == [SOLICITATION_ID]
+
+
+def test_an_outbox_entry_naming_another_worksheet_is_refused_not_returned_as_sent(tmp_path: Path) -> None:
+    worksheet = make_review_worksheet()
+    service = build_wired_service(tmp_path, worksheet)
+    for finding in worksheet.findings:
+        body = {"worksheet_hash": worksheet.worksheet_hash, "finding_id": finding.finding_id, "action": "confirm"}
+        decided = service.client.post(f"/solicitations/{SOLICITATION_ID}/decisions", json=body, headers=OFFICER_HEADERS)
+        assert decided.status_code == 201
+    entry = service.client.post(f"/solicitations/{SOLICITATION_ID}/award", headers=OFFICER_HEADERS).json()
+    assert entry["state"] == "SENT"
+    with sqlite3.connect(tmp_path / "service.sqlite3") as connection:
+        stored = connection.execute(
+            "SELECT payload FROM outbox WHERE idempotency_key = ?", (entry["idempotency_key"],)
+        ).fetchone()[0]
+        connection.execute(
+            "UPDATE outbox SET payload = ? WHERE idempotency_key = ?",
+            (stored.replace(worksheet.worksheet_hash, "e" * 64), entry["idempotency_key"]),
+        )
+    response = service.client.post(f"/solicitations/{SOLICITATION_ID}/award", headers=OFFICER_HEADERS)
+    assert response.status_code == 409
+    assert "names a different worksheet" in response.json()["detail"]
+
+
+def test_the_lifespan_drainer_retries_a_waiting_award_without_another_request(tmp_path: Path) -> None:
+    worksheet = make_review_worksheet()
+    reviews = [worksheet]
+    erp_store = ErpStore()
+    faults = FaultPlan({ERP_AWARD: [Fault(kind="rate_limited", retry_after_seconds=30)]})
+    clock = [datetime(2026, 3, 12, 9, 0, tzinfo=UTC)]
+    dependencies = replace(
+        wired_dependencies(tmp_path, reviews, erp_store, faults),
+        outbox=Outbox(tmp_path / "service.sqlite3", sleep=lambda seconds: None, now=lambda: clock[0]),
+        outbox_drain_interval_seconds=0.02,
+    )
+    dependencies.worksheets.save(worksheet)
+    with TestClient(create_app(dependencies)) as client:
+        for finding in worksheet.findings:
+            body = {"worksheet_hash": worksheet.worksheet_hash, "finding_id": finding.finding_id, "action": "confirm"}
+            decided = client.post(f"/solicitations/{SOLICITATION_ID}/decisions", json=body, headers=OFFICER_HEADERS)
+            assert decided.status_code == 201
+        waiting = client.post(f"/solicitations/{SOLICITATION_ID}/award", headers=OFFICER_HEADERS)
+        assert (waiting.status_code, waiting.json()["state"]) == (202, "PENDING_RETRY")
+        clock[0] += timedelta(seconds=31)
+        key = waiting.json()["idempotency_key"]
+        deadline = time.monotonic() + 5
+        while dependencies.outbox.require(key).state != "SENT" and time.monotonic() < deadline:
+            time.sleep(0.02)
+    assert dependencies.outbox.require(key).state == "SENT"
+    assert len(erp_store.records) == 1

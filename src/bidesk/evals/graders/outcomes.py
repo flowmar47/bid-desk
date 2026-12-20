@@ -1,17 +1,17 @@
 """Rule-outcome graders over (packet, rule) pairs: false PASS, recall, accuracy, abstention, twins and stability.
 
-Graded pairs are the labeled rules of REVIEWED packets and of LATE packets, whose R01 LATE_RECEIPT result comes
-from the receipt log. A FAILED_MODEL packet was not reviewed: its labeled MATERIAL_DEFECT pairs are counted on
-their own and are never false passes. A SUPERSEDED packet has no results and no labeled rules. A rule with no
-result is absent, never PASS.
+Graded pairs are the labeled rules of REVIEWED packets only. LATE and SUPERSEDED packets are receipt-log outcomes,
+not model quality, and are not graded here. A FAILED_MODEL packet was not reviewed: its labeled MATERIAL_DEFECT pairs
+are counted on their own, against recall, and are never false passes. A rule with no result is absent, never PASS.
 """
 
 from dataclasses import dataclass, field
 
+from bidesk.contracts.base import Contract
 from bidesk.contracts.evals import ConfusionMatrix, ErrorExample, Labels, PacketReview, Proportion
 from bidesk.contracts.labels import ExpectedRuleOutcome
 from bidesk.contracts.results import PacketStatus, RuleResult, Worksheet
-from bidesk.contracts.rules import OUTCOME_SEVERITY, RULE_IDS, Outcome, aggregate_outcome
+from bidesk.contracts.rules import OUTCOME_SEVERITY, Outcome, aggregate_outcome
 from bidesk.evals.graders.population import GradedPacket
 from bidesk.evals.stats import Tally
 
@@ -20,6 +20,8 @@ from bidesk.evals.stats import Tally
 GRADED_STATUSES: frozenset[PacketStatus] = frozenset({"REVIEWED"})
 ABSTAINING_OUTCOMES: frozenset[Outcome] = frozenset({"CANNOT_DETERMINE", "NEEDS_REVIEW"})
 TWIN_FREE_RULE = "R12"
+# R01 comes from the receipt log, identical in every run by construction, so it says nothing about model stability.
+RECEIPT_RULE = "R01"
 
 
 def rule_outcomes(results: list[RuleResult]) -> dict[str, Outcome]:
@@ -128,18 +130,46 @@ def grade_twins(twin_reviews: list[PacketReview], labels: Labels, originals: dic
     return tally
 
 
-def grade_stability(runs: list[list[Worksheet]], packet_ids: list[str]) -> Proportion:
-    """Share of (packet, rule) pairs, over all 14 rules, whose aggregate outcome is the same in every run.
+class StabilityAgreement(Contract):
+    """Packet-level agreement is the headline. Rule pairs inside one packet are correlated, so no interval is given."""
 
-    A rule with no result in a run counts as absent, so a packet that failed the model in only some runs is unstable.
+    packets_identical: int
+    packets_compared: int
+    rule_pairs_identical: int
+    rule_pairs_compared: int
+    excluded_packet_ids: list[str]
+
+
+def grade_stability(runs: list[list[Worksheet]], packet_ids: list[str]) -> StabilityAgreement:
+    """Agreement across runs over the packets REVIEWED in every run; any other packet is excluded and listed.
+
+    R01 is left out, and a rule counts for a packet only when at least one run has a result for it. A packet agrees
+    when every counted rule has the same aggregate outcome in every run.
     """
+    status_by_run = [
+        {packet_id: status for worksheet in run for packet_id, status in worksheet.packet_status.items()}
+        for run in runs
+    ]
     results_by_run = [
         {packet_id: results for worksheet in run for packet_id, results in worksheet.rule_results.items()}
         for run in runs
     ]
-    tally = Tally()
-    for packet_id in packet_ids:
-        outcomes_by_run = [rule_outcomes(results.get(packet_id, [])) for results in results_by_run]
-        for rule_id in RULE_IDS:
-            tally.add(len({outcomes.get(rule_id) for outcomes in outcomes_by_run}) == 1)
-    return tally.proportion()
+    compared = [
+        packet_id
+        for packet_id in packet_ids
+        if all(statuses.get(packet_id) == "REVIEWED" for statuses in status_by_run)
+    ]
+    packets, pairs = Tally(), Tally()
+    for packet_id in compared:
+        outcomes_by_run = [rule_outcomes(results[packet_id]) for results in results_by_run]
+        rule_ids = sorted({rule_id for outcomes in outcomes_by_run for rule_id in outcomes} - {RECEIPT_RULE})
+        agreeing = [len({outcomes.get(rule_id) for outcomes in outcomes_by_run}) == 1 for rule_id in rule_ids]
+        pairs.add_counts(sum(agreeing), len(agreeing))
+        packets.add(all(agreeing))
+    return StabilityAgreement(
+        packets_identical=packets.num,
+        packets_compared=packets.den,
+        rule_pairs_identical=pairs.num,
+        rule_pairs_compared=pairs.den,
+        excluded_packet_ids=[packet_id for packet_id in packet_ids if packet_id not in compared],
+    )

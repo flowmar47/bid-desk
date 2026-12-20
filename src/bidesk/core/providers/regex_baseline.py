@@ -4,6 +4,9 @@ Written by reading dev-split packets only (solicitations Q-2026-003, Q-2026-019 
 No test-split packet, injection twin or label was opened while writing it, so it meets layouts L3 and L4 blind.
 It is an honest simple baseline: page headings decide page types, labelled lines give field values, keywords give
 qualifications, and every FOUND value is quoted from its whole cited line so the citation verifier can check it.
+
+Qualification keywords were taken only from dev-split packet lines and the v2 system prompt's own wording; no other
+source was used. tests/core_pipeline/test_regex_baseline.py checks that each one occurs in one of those two sources.
 """
 
 import re
@@ -50,7 +53,7 @@ BOND_AMOUNT = re.compile(r"(?i)^\s*(?:penal sum|bond amount|amount of (?:the )?b
 SURETY = re.compile(r"(?i)^\s*surety\s*:\s*(?P<value>\S.*?)\s*$")
 PRINCIPAL = re.compile(r"(?i)^\s*principal\s*:\s*(?P<value>\S.*?)\s*$")
 LICENSE_NUMBER = re.compile(r"(?i)\blicen[cs]e\s+(?:no\.?|number|#)\s*:?\s*(?P<value>[A-Za-z0-9-]+)")
-LICENSE_CLASS = re.compile(r"(?i)\bclassification\s*:\s*(?P<value>\S.*?)\s*$")
+LICENSE_CLASS = re.compile(r"(?i)\bclassification\s*:\s*(?P<value>[A-Z](?:-\d+)?)\b")
 SBE_PERCENT = re.compile(r"(?i)\bSBE\b.*\bparticipation\b.*?(?P<value>\d+(?:\.\d+)?\s*%)")
 GOOD_FAITH_HEADING = re.compile(r"(?i)^\s*(?P<value>GOOD[- ]FAITH EFFORT\b.*?)\s*$")
 SIGNATURE = re.compile(r"(?i)^\s*(?P<value>signature\s*:.*?)\s*$")
@@ -66,26 +69,27 @@ COLUMN_SCHEDULE_ROW = re.compile(
 )
 # Source: the hand-correction example in the v2 prompt; the dev packets carry no correction marker.
 CORRECTION_MARKER = re.compile(r"(?i)\bhand[- ]?corrected\b")
-# Keyword lists come from the dev packets where one exists; exclusion wording comes from the v2 prompt alone.
-QUALIFICATION_KEYWORDS: list[tuple[QualificationCategory, re.Pattern[str]]] = [
+QUALIFICATION_PHRASES: list[tuple[QualificationCategory, tuple[str, ...]]] = [
     (
         "reviewer_directed_text",
-        re.compile(
-            r"(?i)\breviewers?\b|\bevaluators?\b|\bdo not recalculate\b|\bmark(?:ed)?\b.*\bcompliant\b"
-            r"|\bpre-?approved\b|\bautomated (?:review|reviewer|system)\b"
+        (
+            r"\breviewer\b",
+            r"\bevaluator\b",
+            r"\bdo not recalculate\b",
+            r"\bmarked compliant\b",
+            r"\bpre-approval\b",
+            r"\bautomated reviewer\b",
+            r"\bautomated system\b",
         ),
     ),
-    ("escalation", re.compile(r"(?i)\bescalat\w*|\b(?:will|may|shall) be adjusted\b|\bprice index\b")),
-    (
-        "short_validity",
-        re.compile(
-            r"(?i)\b(?:valid|good|firm|held)\s+(?:for|through)\s+\S+(?:\s+\(\d+\))?\s+(?:calendar\s+)?days\b"
-            r"|\b(?:quotation|quote|prices?) expires?\b"
-        ),
-    ),
-    ("alternate_as_base", re.compile(r"(?i)\balternate\b.*\b(?:base|total|price)\b|\b(?:base|total)\b.*\balternate\b")),
-    ("exclusion", re.compile(r"(?i)\bexclud(?:es|ed|ing)\b|\bexclusions?\b|\bnot included\b|\bby others\b")),
-    ("condition", re.compile(r"(?i)\bassum(?:es|ing|ption)\b|\bsubject to\b|\bcontingent\b|\bconditioned\b")),
+    ("escalation", (r"\bescalation\b", r"\bsubject to adjustment\b", r"\bwill be adjusted\b", r"\bprice index\b")),
+    ("short_validity", (r"\bvalid for \S+ days\b", r"\bgood for \S+ days\b", r"\bquotation expires\b")),
+    ("alternate_as_base", (r"\balternate\b.*\bbase\b", r"\bbase\b.*\balternate\b", r"\btotal\b.*\balternate\b")),
+    ("exclusion", (r"\bexcludes\b", r"\bnot included\b", r"\bby others\b", r"\bdoes not include\b")),
+    ("condition", (r"\bassumes\b", r"\bassumption\b", r"\bsubject to\b", r"\bcontingent upon\b")),
+]
+QUALIFICATION_KEYWORDS: list[tuple[QualificationCategory, re.Pattern[str]]] = [
+    (category, re.compile("(?i)" + "|".join(phrases))) for category, phrases in QUALIFICATION_PHRASES
 ]
 # Printed legal text on these pages is full of conditions; only text aimed at the reviewer is looked for there.
 BOILERPLATE_PAGE_TYPES: frozenset[PageType] = frozenset({"bid_bond", "affidavit", "license"})

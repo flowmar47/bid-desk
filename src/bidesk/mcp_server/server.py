@@ -25,7 +25,9 @@ from bidesk.contracts.results import (
     Worksheet,
 )
 from bidesk.contracts.rules import Outcome, Rulebook
-from bidesk.service.proposals import ASSISTANT_PREFIX, ProposalError, ProposalStore
+from bidesk.core.decisions import ASSISTANT_PREFIX
+from bidesk.core.pipeline import SOLICITATION_ID_PATTERN, is_solicitation_id
+from bidesk.service.proposals import ProposalError, ProposalStore
 
 FICTIONAL_BANNER = (
     "FICTIONAL: the City of Quillfield, its purchasing code, bidders and sureties are invented. Not legal advice."
@@ -127,6 +129,8 @@ def create_mcp_server(
             )
 
     def worksheet_for(solicitation_id: str) -> Worksheet:
+        if not is_solicitation_id(solicitation_id):
+            raise ToolError(f"solicitation_id {solicitation_id!r} does not match {SOLICITATION_ID_PATTERN}")
         worksheet = worksheets.get(solicitation_id)
         if worksheet is None:
             raise ToolError(f"solicitation {solicitation_id} has no worksheet; it has not been reviewed")

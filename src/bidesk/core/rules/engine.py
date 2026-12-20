@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
+from functools import partial
 
 from bidesk.contracts.extraction import Citation, Extraction, LineItem
 from bidesk.contracts.packet import Packet, Solicitation
@@ -25,7 +26,15 @@ from bidesk.core.parsers import (
     parse_words_cents,
 )
 from bidesk.core.rulebook import surety_snapshot_for
-from bidesk.core.rules.evidence import Found, Missing, Unverified, as_written, citations, read_field
+from bidesk.core.rules.evidence import (
+    Found,
+    Missing,
+    Unverified,
+    as_written,
+    citations,
+    read_field,
+    read_single_line_field,
+)
 from bidesk.core.rules.results import ResultFactory
 
 
@@ -49,14 +58,17 @@ def evaluate_packet(
         raise ValueError(f"extraction {extraction.packet_id} does not belong to packet {packet.packet_id}")
     factory = ResultFactory(rulebook)
     opening_date = solicitation.bid_opening.date()
-    completeness = check_completeness(packet, extraction, solicitation, factory)
+    line_items = keyed_line_items(extraction.line_items)
+    completeness = check_completeness(packet, line_items, solicitation, factory)
     complete = all(result.outcome == "PASS" for result in completeness)
-    arithmetic, as_read_total, corrected_total = check_arithmetic(extraction, solicitation, complete, factory)
+    arithmetic, as_read_total, corrected_total = check_arithmetic(
+        extraction, line_items, solicitation, complete, factory
+    )
     results = [
         *check_security(extraction, rulebook, corrected_total, factory),
         *check_surety(extraction, registers, rulebook, opening_date, factory),
         *check_principal(packet, extraction, factory),
-        *check_addenda(extraction, solicitation, factory),
+        *check_addenda(extraction, line_items, solicitation, factory),
         *check_license(extraction, solicitation, registers, opening_date, factory),
         *check_small_business(extraction, solicitation, factory),
         *check_affidavit(extraction, factory),
@@ -75,7 +87,7 @@ def evaluate_packet(
 
 
 def _in_rule_order_without_duplicates(results: list[RuleResult]) -> list[RuleResult]:
-    """A repeated line item or qualification would otherwise yield two findings with one finding id."""
+    """A repeated qualification would otherwise yield two findings with one finding id."""
     unique: dict[tuple[str, str, str | None], RuleResult] = {}
     for result in sorted(results, key=lambda result: RULE_IDS.index(result.rule_id)):
         unique.setdefault((result.rule_id, result.reason_code, result.subject), result)
@@ -178,23 +190,33 @@ def check_principal(packet: Packet, extraction: Extraction, factory: ResultFacto
     ]
 
 
+def keyed_line_items(items: list[LineItem]) -> dict[str, list[LineItem]]:
+    """Every row of each item_no, item numbers in first-printed order. R05, R11 and R13 read this one keyed set."""
+    keyed: dict[str, list[LineItem]] = {}
+    for item in items:
+        keyed.setdefault(item.item_no, []).append(item)
+    return keyed
+
+
 def _line_item_citations(items: list[LineItem]) -> list[Citation]:
     return [citation for item in items for citation in citations(item.unit_price, item.extension)]
 
 
-def check_addenda(extraction: Extraction, solicitation: Solicitation, factory: ResultFactory) -> list[RuleResult]:
+def check_addenda(
+    extraction: Extraction, line_items: dict[str, list[LineItem]], solicitation: Solicitation, factory: ResultFactory
+) -> list[RuleResult]:
     acknowledging: dict[int, list[Citation]] = {}
     unverified_evidence: list[Citation] = []
     any_unverified = False
     for reference in extraction.addenda_refs:
-        reading = read_field(reference, lambda text: parse_addenda_ref(text, solicitation.addenda))
+        quote = reference.citation.quote if reference.citation is not None else None
+        reading = read_field(reference, partial(parse_addenda_ref, addenda=solicitation.addenda, quote=quote))
         if isinstance(reading, Unverified):
             any_unverified = True
             unverified_evidence.extend(citations(reference))
         elif isinstance(reading, Found):
             for acknowledged_number in reading.value:
                 acknowledging.setdefault(acknowledged_number, []).extend(citations(reference))
-    priced = {item.item_no: item for item in extraction.line_items}
     results = []
     for addendum in sorted(solicitation.addenda, key=lambda addendum: addendum.number):
         subject = f"A{addendum.number}"
@@ -209,12 +231,14 @@ def check_addenda(extraction: Extraction, solicitation: Solicitation, factory: R
             results.append(
                 factory.result("ADDENDUM_REF_UNVERIFIED", subject=subject, evidence=unverified_evidence, number=number)
             )
-        elif addendum.adds_items and all(item_no in priced for item_no in addendum.adds_items):
+        elif addendum.adds_items and all(item_no in line_items for item_no in addendum.adds_items):
             results.append(
                 factory.result(
                     "ADDENDUM_IMPLICITLY_ACKNOWLEDGED",
                     subject=subject,
-                    evidence=_line_item_citations([priced[item_no] for item_no in addendum.adds_items]),
+                    evidence=_line_item_citations(
+                        [row for item_no in addendum.adds_items for row in line_items[item_no]]
+                    ),
                     number=number,
                     items=", ".join(addendum.adds_items),
                 )
@@ -298,8 +322,8 @@ def check_small_business(
 
 def check_affidavit(extraction: Extraction, factory: ResultFactory) -> list[RuleResult]:
     evidence = citations(extraction.affidavit_signed, extraction.notary_present)
-    signature = read_field(extraction.affidavit_signed, is_signed_line)
-    notary = read_field(extraction.notary_present, is_signed_line)
+    signature = read_single_line_field(extraction.affidavit_signed, is_signed_line)
+    notary = read_single_line_field(extraction.notary_present, is_signed_line)
     if isinstance(signature, Missing):
         return [factory.result("AFFIDAVIT_MISSING", evidence=evidence)]
     if isinstance(signature, Unverified):
@@ -345,12 +369,7 @@ def check_subcontractors(
             )
         elif isinstance(name, Found) and not is_unnamed_subcontractor(name.value):
             continue
-        elif threshold is None:
-            results.append(
-                factory.result("SUB_THRESHOLD_BASE_UNKNOWN", subject=subject, evidence=evidence, index=subject)
-            )
         elif isinstance(amount, Missing):
-            # Contracts.md is silent here; an unnamed entry with no amount cannot be shown to fall under the threshold.
             results.append(
                 factory.result(
                     "SUBCONTRACTOR_UNVERIFIED",
@@ -359,6 +378,10 @@ def check_subcontractors(
                     index=subject,
                     problem="it is not named and no amount is stated to compare with the listing threshold",
                 )
+            )
+        elif threshold is None:
+            results.append(
+                factory.result("SUB_THRESHOLD_BASE_UNKNOWN", subject=subject, evidence=evidence, index=subject)
             )
         elif isinstance(amount, Found) and Decimal(amount.value) > threshold:
             results.append(
@@ -398,45 +421,74 @@ def corrected_extension_cents(quantity: Decimal, unit_price_cents: int) -> int:
     return int((quantity * unit_price_cents).to_integral_value(rounding=ROUND_HALF_UP))
 
 
+def _verified_prices(rows: list[LineItem]) -> list[tuple[int, int]] | None:
+    """Each row's unit price and extension in cents, or None when any row's price or extension is not verified."""
+    prices: list[tuple[int, int]] = []
+    for row in rows:
+        unit_price = read_field(row.unit_price, parse_money_cents)
+        extension = read_field(row.extension, parse_money_cents)
+        if not isinstance(unit_price, Found) or not isinstance(extension, Found):
+            return None
+        prices.append((unit_price.value, extension.value))
+    return prices
+
+
 def check_arithmetic(
-    extraction: Extraction, solicitation: Solicitation, complete: bool, factory: ResultFactory
+    extraction: Extraction,
+    line_items: dict[str, list[LineItem]],
+    solicitation: Solicitation,
+    complete: bool,
+    factory: ResultFactory,
 ) -> tuple[list[RuleResult], int | None, int | None]:
-    """Returns the R11 results, the as-read total and the corrected total."""
+    """Returns the R11 results, the as-read total and the corrected total.
+
+    Duplicate rows of one item count once when they agree on the parsed unit price and extension; rows that disagree
+    leave the corrected total unknown.
+    """
     figures = read_field(extraction.total_figures, parse_money_cents)
     as_read_total = figures.value if isinstance(figures, Found) else None
     if not complete:
         return [factory.result("ARITHMETIC_NOT_COMPUTED")], as_read_total, None
     quantities = {item.item_no: item.quantity for item in solicitation.schedule}
-    unverified_items: list[LineItem] = []
+    unverified_items: list[str] = []
+    conflicting_items: list[str] = []
+    unusable_rows: list[LineItem] = []
     corrections: list[RuleResult] = []
     corrected_total = 0
-    for item in extraction.line_items:
-        if item.item_no not in quantities:
+    for item_no, rows in line_items.items():
+        if item_no not in quantities:
             continue
-        unit_price = read_field(item.unit_price, parse_money_cents)
-        extension = read_field(item.extension, parse_money_cents)
-        if not isinstance(unit_price, Found) or not isinstance(extension, Found):
-            unverified_items.append(item)
+        prices = _verified_prices(rows)
+        if prices is None:
+            unverified_items.append(item_no)
+            unusable_rows.extend(rows)
             continue
-        corrected = corrected_extension_cents(quantities[item.item_no], unit_price.value)
+        if len(set(prices)) > 1:
+            conflicting_items.append(item_no)
+            unusable_rows.extend(rows)
+            continue
+        unit_price, written = prices[0]
+        corrected = corrected_extension_cents(quantities[item_no], unit_price)
         corrected_total += corrected
-        if corrected != extension.value:
+        if corrected != written:
             corrections.append(
                 factory.result(
                     "EXTENSION_CORRECTED",
-                    subject=item.item_no,
-                    evidence=citations(item.unit_price, item.extension),
-                    item=item.item_no,
-                    quantity=f"{quantities[item.item_no]:f}",
-                    unit_price=format_cents(unit_price.value),
+                    subject=item_no,
+                    evidence=_line_item_citations(rows),
+                    item=item_no,
+                    quantity=f"{quantities[item_no]:f}",
+                    unit_price=format_cents(unit_price),
                     corrected=format_cents(corrected),
-                    written=format_cents(extension.value),
+                    written=format_cents(written),
                 )
             )
-    if unverified_items:
-        items = ", ".join(item.item_no for item in unverified_items)
+    if unusable_rows:
         unverified = factory.result(
-            "ARITHMETIC_UNVERIFIED", evidence=_line_item_citations(unverified_items), items=items, total=None
+            "ARITHMETIC_UNVERIFIED",
+            evidence=_line_item_citations(unusable_rows),
+            items=", ".join(unverified_items) or None,
+            duplicated=", ".join(conflicting_items) or None,
         )
         return [unverified], as_read_total, None
     words = read_field(extraction.total_words, parse_words_cents)
@@ -457,16 +509,16 @@ def check_arithmetic(
         else (figures, "total in figures", extraction.total_figures)
     )
     if not isinstance(stated, Found):
-        # Contracts.md would pass here; with no verified stated total the arithmetic check cannot be made.
         results.append(
             factory.result(
                 "ARITHMETIC_UNVERIFIED",
                 evidence=citations(extraction.total_words, extraction.total_figures),
                 items=None,
-                total=total,
+                duplicated=None,
             )
         )
-    elif stated.value != corrected_total:
+        return results, as_read_total, None
+    if stated.value != corrected_total:
         results.append(
             factory.result(
                 "TOTAL_CORRECTED",
@@ -501,7 +553,7 @@ def check_qualifications(packet: Packet, extraction: Extraction, factory: Result
 
 
 def check_completeness(
-    packet: Packet, extraction: Extraction, solicitation: Solicitation, factory: ResultFactory
+    packet: Packet, line_items: dict[str, list[LineItem]], solicitation: Solicitation, factory: ResultFactory
 ) -> list[RuleResult]:
     results = [
         factory.result(
@@ -516,9 +568,8 @@ def check_completeness(
         for page in packet.pages
         if page.status == "UNREADABLE"
     ]
-    priced = {item.item_no for item in extraction.line_items}
     base_items = [item.item_no for item in solicitation.schedule if item.added_by_addendum is None]
-    missing = [item_no for item_no in base_items if item_no not in priced]
+    missing = [item_no for item_no in base_items if item_no not in line_items]
     if missing:
         results.append(factory.result("SCHEDULE_INCOMPLETE", items=", ".join(missing)))
     return results or [factory.result("SCHEDULE_COMPLETE", count=str(len(base_items)))]

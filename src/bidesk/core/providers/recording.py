@@ -92,7 +92,8 @@ class RecordingStore:
 
 
 class RecordingProvider:
-    """Used by the recorder: every result from the inner provider is saved, failures included."""
+    """Every result from the inner provider is saved, model failures included. ProviderUnavailable propagates before
+    anything is saved, so a call that never reached a model is made again on the next run."""
 
     def __init__(self, inner: Provider, store: RecordingStore) -> None:
         self.inner = inner

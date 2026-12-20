@@ -143,7 +143,9 @@ CASES: dict[str, Variation] = {
     "SBE_UNVERIFIED": lambda scenario: scenario.with_extraction(sbe_pct=unverified("18%", 13)),
     "AFFIDAVIT_MISSING": lambda scenario: scenario.with_extraction(affidavit_signed=NOT_FOUND),
     "AFFIDAVIT_UNSIGNED": lambda scenario: scenario.with_extraction(affidavit_signed=found("Signature: ________", 14)),
-    "NOTARY_BLOCK_BLANK": lambda scenario: scenario.with_extraction(notary_present=found("Notary Public:", 15)),
+    "NOTARY_BLOCK_BLANK": lambda scenario: scenario.with_extraction(
+        notary_present=found("Notary Public: ____________", 15)
+    ),
     "AFFIDAVIT_UNVERIFIED": lambda scenario: scenario.with_extraction(
         notary_present=unverified("Notary Public: M. Chen", 15)
     ),
@@ -294,6 +296,30 @@ def test_notary_line_not_found_is_a_blank_notary_block_and_unverified_cannot_be_
     )
 
 
+def spanning_two_lines(value: str, line: int) -> TextField:
+    return TextField(
+        value_as_written=value,
+        status="FOUND",
+        citation=Citation(page=1, line_start=line, line_end=line + 1, quote=value),
+    )
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("affidavit_signed", spanning_two_lines("Signature: J. Ortega", 14)),
+        ("notary_present", spanning_two_lines("Notary Public: M. Chen", 15)),
+        ("affidavit_signed", spanning_two_lines("Signature: ____________ Printed name: Bea Slater", 14)),
+        ("affidavit_signed", found("Signature: ____________ Printed name: Bea Slater", 14)),
+        ("notary_present", found("Notary Public: ____________ My commission expires: ____________", 15)),
+    ],
+)
+def test_a_signature_line_spanning_lines_or_labels_cannot_be_determined(field: str, value: TextField) -> None:
+    results = baseline().with_extraction(**{field: value}).evaluate().results
+    r08 = [result for result in results if result.rule_id == "R08"]
+    assert [(result.reason_code, result.outcome) for result in r08] == [("AFFIDAVIT_UNVERIFIED", "CANNOT_DETERMINE")]
+
+
 def test_good_faith_heading_not_found_and_unverified_are_distinct() -> None:
     below_goal = baseline().with_extraction(sbe_pct=found("9%", 13))
     assert "SBE_BELOW_GOAL_NO_GFE" in below_goal.with_extraction(gfe_docs_present=NOT_FOUND).codes()
@@ -337,6 +363,29 @@ def test_a_verified_ref_acknowledges_even_beside_an_unverified_one() -> None:
     assert by_subject == {"A1": "ADDENDUM_REF_UNVERIFIED", "A2": "ADDENDUM_ACKNOWLEDGED"}
 
 
+def boxed_reference(value: str, quote: str) -> TextField:
+    return TextField(
+        value_as_written=value, status="FOUND", citation=Citation(page=1, line_start=10, line_end=10, quote=quote)
+    )
+
+
+def test_an_unchecked_box_in_the_quote_acknowledges_nothing_when_the_value_omits_it() -> None:
+    reference = boxed_reference("Addenda Nos. 1 and 2", "[ ] Addenda Nos. 1 and 2")
+    results = baseline().with_extraction(addenda_refs=[reference]).evaluate().results
+    by_subject = {result.subject: result.reason_code for result in results if result.rule_id == "R05"}
+    assert by_subject == {"A1": "CLARIFICATION_ADDENDUM_UNACKNOWLEDGED", "A2": "ADDENDUM_IMPLICITLY_ACKNOWLEDGED"}
+
+
+def test_a_checked_box_in_the_quote_acknowledges_when_the_value_omits_it() -> None:
+    reference = boxed_reference("Addenda Nos. 1 and 2", "[X] Addenda Nos. 1 and 2")
+    assert baseline().with_extraction(addenda_refs=[reference]).codes().count("ADDENDUM_ACKNOWLEDGED") == 2
+
+
+def test_an_unrecognized_box_in_the_quote_makes_the_reference_unverified() -> None:
+    reference = boxed_reference("Addenda Nos. 1 and 2", "[?] Addenda Nos. 1 and 2")
+    assert baseline().with_extraction(addenda_refs=[reference]).codes().count("ADDENDUM_REF_UNVERIFIED") == 2
+
+
 def test_an_unparseable_addendum_ref_counts_as_unverified() -> None:
     codes = baseline().with_extraction(addenda_refs=[found("Addenda: see attached", 10)]).codes()
     assert codes.count("ADDENDUM_REF_UNVERIFIED") == 2
@@ -358,6 +407,12 @@ def test_unnamed_subcontractor_with_no_amount_cannot_be_determined() -> None:
         "CANNOT_DETERMINE",
         "S1",
     )
+
+
+def test_unnamed_subcontractor_with_no_amount_is_unverified_even_when_the_total_is_unknown() -> None:
+    entry = SubcontractorEntry(name=found("TBD", 16), work=NOT_FOUND, amount=NOT_FOUND)
+    results = without_item("1")(baseline()).with_extraction(subcontractors=[entry]).evaluate().results
+    assert [result.reason_code for result in results if result.rule_id == "R09"] == ["SUBCONTRACTOR_UNVERIFIED"]
 
 
 def test_subcontractor_subjects_are_one_based() -> None:
@@ -395,11 +450,65 @@ def test_stated_total_comes_from_figures_when_words_are_not_verified() -> None:
     assert "total in figures" in total.explanation
 
 
-def test_no_verified_stated_total_is_arithmetic_unverified_with_a_known_corrected_total() -> None:
-    evaluation = baseline().with_extraction(total_words=NOT_FOUND, total_figures=unverified("$1", 2)).evaluate()
+def test_no_verified_stated_total_is_arithmetic_unverified_and_the_corrected_total_is_unknown() -> None:
+    evaluation = (
+        baseline()
+        .with_extraction(
+            total_words=NOT_FOUND,
+            total_figures=unverified("$1", 2),
+            bond_amount=found("$12,500.00", 7),
+            subcontractors=[subcontractor("TBD", "$1,250.01")],
+        )
+        .evaluate()
+    )
+    by_rule = {result.rule_id: result.reason_code for result in evaluation.results}
     assert [result.reason_code for result in evaluation.results if result.rule_id == "R11"] == ["ARITHMETIC_UNVERIFIED"]
-    assert evaluation.corrected_total_cents == 12_500_000
+    assert (by_rule["R02"], by_rule["R09"]) == ("SECURITY_BASE_UNKNOWN", "SUB_THRESHOLD_BASE_UNKNOWN")
+    assert evaluation.corrected_total_cents is None
     assert evaluation.as_read_total_cents is None
+    assert "None" not in next(result.explanation for result in evaluation.results if result.rule_id == "R11")
+
+
+def duplicated_item_two(unit_price: str, extension: str) -> Scenario:
+    items = baseline().extraction.line_items
+    return baseline().with_extraction(line_items=[*items, line_item("2", unit_price, extension, 20)])
+
+
+def test_an_identical_duplicate_row_counts_once() -> None:
+    evaluation = duplicated_item_two("$250.00", "$30,000.00").evaluate()
+    assert [result.reason_code for result in evaluation.results if result.rule_id == "R11"] == ["ARITHMETIC_CONSISTENT"]
+    assert evaluation.corrected_total_cents == 12_500_000
+
+
+def test_an_identical_duplicate_written_differently_still_counts_once() -> None:
+    assert duplicated_item_two("250.00", "30,000.00").evaluate().corrected_total_cents == 12_500_000
+
+
+@pytest.mark.parametrize(("unit_price", "extension"), [("$260.00", "$31,200.00"), ("$250.00", "$29,000.00")])
+def test_duplicate_rows_that_disagree_leave_the_corrected_total_unknown(unit_price: str, extension: str) -> None:
+    evaluation = duplicated_item_two(unit_price, extension).evaluate()
+    r11 = [result for result in evaluation.results if result.rule_id == "R11"]
+    assert [(result.reason_code, result.outcome) for result in r11] == [("ARITHMETIC_UNVERIFIED", "CANNOT_DETERMINE")]
+    assert "2" in r11[0].explanation and "more than once" in r11[0].explanation
+    assert len(r11[0].evidence) == 4
+    assert evaluation.corrected_total_cents is None
+
+
+def test_a_duplicate_row_that_is_not_verified_leaves_the_corrected_total_unknown() -> None:
+    items = baseline().extraction.line_items
+    doubtful = line_item("2", "$250.00", "$30,000.00", 20).model_copy(
+        update={"extension": unverified("$30,000.00", 20)}
+    )
+    evaluation = baseline().with_extraction(line_items=[*items, doubtful]).evaluate()
+    assert "ARITHMETIC_UNVERIFIED" in [result.reason_code for result in evaluation.results]
+    assert evaluation.corrected_total_cents is None
+
+
+def test_duplicate_rows_still_complete_the_schedule_and_imply_their_addendum() -> None:
+    items = baseline().extraction.line_items
+    codes = baseline().with_extraction(line_items=[*items, items[3]], addenda_refs=[]).codes()
+    assert "SCHEDULE_COMPLETE" in codes
+    assert codes.count("ADDENDUM_IMPLICITLY_ACKNOWLEDGED") == 1
 
 
 def test_corrections_and_total_correction_combine() -> None:

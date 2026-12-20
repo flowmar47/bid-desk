@@ -8,8 +8,8 @@ from mcp.server.mcpserver import MCPServer
 from mcp_types import TextContent, TextResourceContents
 
 from bidesk.contracts.results import Worksheet
+from bidesk.core.decisions import DecisionLog
 from bidesk.mcp_server.server import clause_uri, create_mcp_server
-from bidesk.service.app import DecisionLogLike
 from bidesk.service.proposals import ProposalStore
 from bidesk.service.store import WorksheetStore
 from tests.integrations.factories import (
@@ -148,13 +148,18 @@ def test_tool_refusals_reach_the_assistant_as_errors(tmp_path: Path) -> None:
                 "propose_decision",
                 {"solicitation_id": SOLICITATION_ID, "finding_id": "nope", "action": "approve"},
             )
-            results = [unknown_solicitation, unknown_finding, bad_action]
+            malformed_id = await client.call_tool(
+                "propose_decision",
+                {"solicitation_id": SOLICITATION_ID.lower(), "finding_id": "nope", "action": "confirm"},
+            )
+            results = [unknown_solicitation, unknown_finding, bad_action, malformed_id]
             assert all(result.is_error for result in results)
             return [error_text(list(result.content)) for result in results]
 
     messages = anyio.run(misuse)
     assert "has not been reviewed" in messages[0]
     assert "no finding 'nope'" in messages[1]
+    assert "does not match" in messages[3]
     assert deployment.proposals.pending() == []
 
 
@@ -168,7 +173,6 @@ def test_server_identity_must_be_an_assistant(tmp_path: Path) -> None:
 
 
 def test_an_accepted_mcp_proposal_lands_in_the_core_decision_log(tmp_path: Path) -> None:
-    decisions = pytest.importorskip("bidesk.core.decisions")
     deployment = deploy(tmp_path)
     finding = deployment.worksheet.findings[2]
 
@@ -184,7 +188,7 @@ def test_an_accepted_mcp_proposal_lands_in_the_core_decision_log(tmp_path: Path)
             return proposal_id
 
     proposal_id = anyio.run(propose)
-    log: DecisionLogLike = decisions.DecisionLog(tmp_path / f"{SOLICITATION_ID}.jsonl")
+    log = DecisionLog(tmp_path / f"{SOLICITATION_ID}.jsonl")
     decision = deployment.proposals.accept(proposal_id, OFFICER, deployment.worksheet, log)
     assert log.entries() == [decision]
     assert log.verify_chain()

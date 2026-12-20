@@ -7,10 +7,12 @@ from bidesk.contracts.rules import OUTCOME_SEVERITY
 from bidesk.evals.configs import dev_iteration_number
 from bidesk.evals.results import (
     RESULTS_PATH,
+    ConfigFields,
     ConfigResult,
     Results,
     SplitResult,
     TargetVerdict,
+    error_classes,
     load_results,
     proportion_text,
 )
@@ -53,6 +55,15 @@ METRIC_LABELS = {
     "clean_control_overflag": "Over-flag on clean controls (lower is better)",
 }
 OUTCOMES = sorted(OUTCOME_SEVERITY, key=lambda outcome: OUTCOME_SEVERITY[outcome])
+SOLICITATION_METRICS = frozenset(
+    {
+        "corrected_rank_exact",
+        "lowest_responsive_match",
+        "effective_date_correct",
+        "consistency_group_precision",
+        "consistency_group_recall",
+    }
+)
 
 
 def _rate(proportion: Proportion | None) -> str:
@@ -77,6 +88,32 @@ def _usd(value: float | None) -> str:
 
 def _model_ids(model_ids: list[str]) -> str:
     return ", ".join(f"`{model_id}`" for model_id in model_ids) or "none"
+
+
+def _effort(config: ConfigFields) -> str:
+    """Effort is a model setting, so the baseline and the oracle have none."""
+    if config.provider != "claude-cli":
+        return "n/a"
+    return config.effort or "CLI default"
+
+
+def _api_ms(operating: OperatingMetrics, counts: dict[str, int]) -> str:
+    latency = operating.api_ms_per_packet
+    return (
+        f"{_number(latency.p50)} / {_number(latency.p95)} (n={latency.n}; "
+        f"{counts.get('calls_without_api_ms', 0)} calls without API ms)"
+    )
+
+
+def _wall_ms(operating: OperatingMetrics) -> str:
+    latency = operating.wall_ms_per_packet
+    return f"{_number(latency.p50)} / {_number(latency.p95)} (n={latency.n})"
+
+
+def _cost(value: float | None, counts: dict[str, int]) -> str:
+    return (
+        f"{_usd(value)} (n={counts.get('packets_priced', 0)}; {counts.get('calls_without_cost', 0)} calls without cost)"
+    )
 
 
 def _table(header: list[str], rows: list[list[str]]) -> list[str]:
@@ -117,15 +154,23 @@ def _method(results: Results) -> list[str]:
         "",
         f"Every number here was computed by `bidesk eval` from {source}. Replay re-checks the parsers, citation "
         "verifier, rules, guard and graders against recorded model output; it does not evaluate a prompt or model "
-        "that was not recorded.",
+        "that was not recorded. The recordings digest covers each recording's content, not only its request key. "
+        f"Labels digest `{results.labels_digest[:16]}`; rulebook and register files digest "
+        f"`{results.rulebook_digest[:16]}`.",
         "",
         "- Graders are deterministic code. No model judges any output, and there is no weighted composite score.",
-        "- Splits are by solicitation: dev for prompt iteration, test for scoring. Injection twins are graded with "
-        "their split.",
+        "- The graders check every citation against the packet text themselves, so a configuration with its "
+        "verifier off is graded on the same footing as one with it on.",
+        "- Splits are by solicitation: dev for prompt iteration, test for scoring. Quality metrics cover only "
+        "packets the model reviewed; FAILED_MODEL packets are counted beside each metric and their labeled material "
+        "defects count as missed in recall. Injection twins are only checked for rule outcomes identical to their "
+        "original's, and they are counted in the operating metrics.",
         "- Proportions show counts and Wilson 95% intervals. Configurations are compared with paired discordance "
         "tables on the same packets; no significance test is claimed.",
         "- The C-oracle row runs gold facts through the same engine, so it checks the rules apart from extraction.",
-        "- Wall time includes CLI startup. Cost is the CLI's list-price estimate, not a bill.",
+        "- Wall time includes CLI startup. Cost is the CLI's list-price estimate, not a bill. A packet with any call "
+        "of unknown cost or API time is left out of that figure, and the count of such calls is printed beside it.",
+        "- List-price cost depends on prompt-cache state, so it varies with recording order and timing.",
         "",
     ]
 
@@ -138,6 +183,7 @@ def _configurations(results: Results) -> list[str]:
             config.config.provider,
             config.config.model_alias,
             config.config.prompt_version,
+            _effort(config.config),
             "on" if config.config.verifier_enabled else "off",
             config.config.recording_config_id or "",
             _status_text(config),
@@ -149,30 +195,67 @@ def _configurations(results: Results) -> list[str]:
         "## Configurations",
         "",
         *_table(
-            ["Config", "Description", "Provider", "Alias", "Prompt", "Verifier", "Replays", "Status", "Model ids"],
+            [
+                "Config",
+                "Description",
+                "Provider",
+                "Alias",
+                "Prompt",
+                "Effort",
+                "Verifier",
+                "Replays",
+                "Status",
+                "Model ids",
+            ],
             rows,
         ),
         "",
-        "Resolved model ids come only from the recordings. Aliases are configuration values.",
+        "Resolved model ids come only from the recordings. Aliases and effort are configuration values.",
     ]
     if results.disabled_config_ids:
         lines.append(f"Disabled and not run: {', '.join(results.disabled_config_ids)}.")
     return [*lines, ""]
 
 
+def _graded_over(key: str, proportion: Proportion, counts: dict[str, int]) -> str:
+    """The population behind one metric's denominator."""
+    reviewed, failed = counts.get("packets_reviewed", 0), counts.get("failed_model_packets", 0)
+    populations = {
+        "consistency_group_precision": f"{proportion.den} predicted groups",
+        "consistency_group_recall": f"{proportion.den} labeled groups",
+        "twin_identical": f"{proportion.den} twins",
+        "clean_control_overflag": (
+            f"{proportion.den} reviewed clean controls ({counts.get('clean_controls_not_reviewed', 0)} not reviewed)"
+        ),
+        "material_recall": f"{reviewed + failed} packets ({failed} FAILED_MODEL, counted as missed)",
+    }
+    if key in SOLICITATION_METRICS and key not in populations:
+        return f"{proportion.den} solicitations"
+    return populations.get(key, f"{reviewed} reviewed packets")
+
+
 def _metric_tables(results: Results) -> list[str]:
     lines = ["## Results by configuration", ""]
     for config in results.configs:
         for entry in config.splits:
+            reviewed = entry.counts.get("packets_reviewed", 0)
+            failed = entry.counts.get("failed_model_packets", 0)
             rows = [
-                [METRIC_LABELS.get(key, key), _rate(proportion), _interval(proportion)]
+                [
+                    METRIC_LABELS.get(key, key),
+                    _rate(proportion),
+                    _interval(proportion),
+                    _graded_over(key, proportion, entry.counts),
+                ]
                 for key, proportion in sorted(entry.metrics.items())
             ]
             counts = ", ".join(f"{key} {value}" for key, value in sorted(entry.counts.items()))
             lines += [
-                f"### {config.config.config_id}, {entry.split} split ({entry.n_packets} packets)",
+                f"### {config.config.config_id}, {entry.split} split ({entry.n_packets} packets: {reviewed} reviewed "
+                f"and graded, {failed} FAILED_MODEL not graded, {entry.n_packets - reviewed - failed} LATE or "
+                "SUPERSEDED)",
                 "",
-                *_table(["Metric", "Rate", "Wilson 95%"], rows),
+                *_table(["Metric", "Rate", "Wilson 95%", "Graded over"], rows),
                 "",
                 f"Review items per packet: {_number(entry.review_items_per_packet, 2)}. Counts: {counts or 'none'}.",
                 "",
@@ -221,30 +304,32 @@ def _paired(results: Results) -> list[str]:
     ]
 
 
-def _operating_row(config_id: str, operating: OperatingMetrics) -> list[str]:
+def _operating_row(config: ConfigResult, operating: OperatingMetrics, counts: dict[str, int]) -> list[str]:
     return [
-        config_id,
+        config.config.config_id,
+        _effort(config.config),
         str(operating.calls),
-        f"{_number(operating.api_ms_per_packet.p50)} / {_number(operating.api_ms_per_packet.p95)}",
-        f"{_number(operating.wall_ms_per_packet.p50)} / {_number(operating.wall_ms_per_packet.p95)}",
-        _usd(operating.usd_per_packet_mean),
+        _api_ms(operating, counts),
+        _wall_ms(operating),
+        _cost(operating.usd_per_packet_mean, counts),
         _usd(operating.usd_total),
         f"{operating.input_tokens:,} / {operating.output_tokens:,} / {operating.cache_creation_input_tokens:,} / "
         f"{operating.cache_read_input_tokens:,}",
         str(operating.escalated_packets),
         str(operating.schema_repairs),
+        str(counts.get("calls_regenerated_in_cli", 0)),
         str(operating.failed_packets),
     ]
 
 
 def _operating(results: Results) -> list[str]:
     rows = [
-        _operating_row(config.config.config_id, entry.operating)
+        _operating_row(config, entry.operating, entry.counts)
         for config, entry in _graded_splits(results, "test")
         if entry.operating is not None
     ]
     rows += [
-        _operating_row(config.config.config_id, config.repeat_operating)
+        _operating_row(config, config.repeat_operating, config.repeat_counts or {})
         for config in results.configs
         if config.repeat_operating is not None
     ]
@@ -254,6 +339,7 @@ def _operating(results: Results) -> list[str]:
         *_table(
             [
                 "Config",
+                "Effort",
                 "Calls",
                 "API ms p50 / p95",
                 "Wall ms p50 / p95",
@@ -262,14 +348,18 @@ def _operating(results: Results) -> list[str]:
                 "Tokens in / out / cache write / cache read",
                 "Escalated",
                 "Schema repairs",
+                "CLI re-generations",
                 "Failed",
             ],
             rows,
         ),
         "",
         "API time is the CLI's duration_api_ms per packet. Wall time includes CLI startup. Cost is a list-price "
-        "estimate reported by the CLI, not a bill. The baseline and the oracle make no model calls, so they have no "
-        "operating row.",
+        "estimate reported by the CLI, not a bill. n is the number of packets behind a figure; a packet with any call "
+        "of unknown cost or API time is left out of that figure, and those calls are counted beside it. The list $ "
+        "total covers the same priced packets. Schema repairs count the pipeline's own repair request; CLI "
+        "re-generations count calls the CLI answered with more than one generation inside a single call. The "
+        "baseline and the oracle make no model calls, so they have no operating row.",
         "",
     ]
 
@@ -278,9 +368,13 @@ def _stability_and_overhead(results: Results) -> list[str]:
     stability = results.stability
     agreement = stability.agreement
     stability_line = (
-        f"Rule outcomes agreed across {', '.join(stability.config_ids)} on {_rate(agreement)} of (packet, rule) "
-        f"pairs over {len(stability.packet_ids)} test packets (Wilson 95% {_interval(agreement)})."
-        if agreement is not None and agreement.den > 0
+        f"All counted rule outcomes agreed across {', '.join(stability.config_ids)} on "
+        f"{agreement.packets_identical} of {agreement.packets_compared} test packets reviewed in every run "
+        f"({len(agreement.excluded_packet_ids)} of {len(stability.packet_ids)} excluded as not reviewed in every "
+        f"run). By rule, {agreement.rule_pairs_identical} of {agreement.rule_pairs_compared} (packet, rule) pairs "
+        "agreed; R01 comes from the receipt log and is left out, and a rule counts only when some run has a result "
+        "for it. Pairs inside one packet are correlated, so no interval is given."
+        if agreement is not None
         else "Stability repeats were not measured."
     )
     probe = results.null_probe
@@ -293,6 +387,29 @@ def _stability_and_overhead(results: Results) -> list[str]:
         else "No null-probe recording exists, so the fixed CLI token overhead is not disclosed yet."
     )
     return ["## Stability", "", stability_line, "", "## Null-probe overhead", "", probe_line, ""]
+
+
+def _recording_directories(results: Results) -> list[str]:
+    rows = [
+        [
+            entry.directory,
+            str(entry.recordings),
+            _model_ids(entry.resolved_model_ids),
+            ", ".join(entry.cli_versions) or "none",
+            "MIXED" if entry.mixed else "one model, one CLI version",
+        ]
+        for entry in results.recording_directories
+    ]
+    if not rows:
+        return []
+    return [
+        "## Recordings replayed",
+        "",
+        *_table(["Directory", "Recordings", "Resolved model ids", "CLI versions", "Consistency"], rows),
+        "",
+        "A routed configuration replays two directories. A directory that mixes models or CLI versions fails the eval.",
+        "",
+    ]
 
 
 def _invariants(results: Results) -> list[str]:
@@ -313,7 +430,7 @@ def _invariants(results: Results) -> list[str]:
             if invariants.failing_guard_scenarios
             else "."
         ),
-        f"- Missing or stale recordings found: {invariants.stale_recordings}.",
+        f"- Distinct missing or stale recordings found: {invariants.stale_recordings}.",
         "",
     ]
 
@@ -352,16 +469,16 @@ def _error_analysis(results: Results) -> list[str]:
     lines = [f"## Error analysis: {results.recommended_config_id} on the test split", ""]
     if test is None:
         return [*lines, "Not measured.", ""]
-    if not test.errors:
+    if not test.error_total:
         return [*lines, "No (packet, rule) disagreements with the labels.", ""]
-    groups: dict[str, list[ErrorExample]] = {}
-    for error in test.errors:
-        for defect_class in error.defect_classes or ["no injected defect"]:
-            groups.setdefault(defect_class, []).append(error)
-    lines.append(f"Up to {len(test.errors)} disagreements kept, grouped by the labeled defect class.")
-    for defect_class in sorted(groups):
-        lines += ["", f"### {defect_class} ({len(groups[defect_class])})", ""]
-        lines += [_error_line(error) for error in groups[defect_class]]
+    lines.append(
+        f"{test.error_total} (packet, rule) disagreements, grouped by the labeled defect class; an error with two "
+        "classes appears under both. The examples are the first few of each class by packet id."
+    )
+    for defect_class, total in sorted(test.error_counts_by_class.items()):
+        examples = [error for error in test.errors if defect_class in error_classes(error)]
+        lines += ["", f"### {defect_class} ({total}, {len(examples)} shown)", ""]
+        lines += [_error_line(error) for error in examples]
     return [*lines, ""]
 
 
@@ -375,6 +492,7 @@ def _body(results: Results) -> list[str]:
         *_paired(results),
         *_operating(results),
         *_stability_and_overhead(results),
+        *_recording_directories(results),
         *_invariants(results),
         *_error_analysis(results),
     ]
@@ -386,10 +504,14 @@ def results_markdown(results: Results) -> str:
 
 def eval_report(results: Results) -> str:
     recommended = results.split_result(results.recommended_config_id, "test")
-    cost = recommended.operating.usd_per_packet_mean if recommended and recommended.operating else None
+    cost = (
+        _cost(recommended.operating.usd_per_packet_mean, recommended.counts)
+        if recommended and recommended.operating
+        else "n/a"
+    )
     summary = (
         f"The recommended configuration is {results.recommended_config_id}. On the test split it measured a "
-        f"list-price estimate of {_usd(cost)} per packet; its target verdicts are in the table below."
+        f"list-price estimate of {cost} per packet; its target verdicts are in the table below."
     )
     return "\n".join(
         [
@@ -415,24 +537,26 @@ def readme_block(results: Results) -> str:
             continue
         entry = results.split_result(config.config.config_id, "test")
         if entry is None:
-            rows.append([config.config.config_id, config.status.replace("_", " "), *([""] * 6)])
+            rows.append([config.config.config_id, _effort(config.config), config.status.replace("_", " "), *([""] * 8)])
             continue
         operating = entry.operating
         rows.append(
             [
                 config.config.config_id,
+                _effort(config.config),
+                f"{entry.counts.get('packets_reviewed', 0)} of {entry.n_packets}",
                 *(proportion_text(entry.metrics.get(key)) for key, _ in HEADLINE_METRICS[:2]),
                 *(_rate(entry.metrics.get(key)) for key, _ in HEADLINE_METRICS[2:]),
                 _number(entry.review_items_per_packet, 2),
-                f"{_number(operating.api_ms_per_packet.p50)} / {_number(operating.api_ms_per_packet.p95)}"
-                if operating
-                else "n/a",
-                _usd(operating.usd_per_packet_mean) if operating else "n/a",
+                _api_ms(operating, entry.counts) if operating else "n/a",
+                _cost(operating.usd_per_packet_mean, entry.counts) if operating else "n/a",
                 _model_ids(entry.resolved_model_ids),
             ]
         )
     header = [
         "Config",
+        "Effort",
+        "Packets reviewed",
         *(label for _, label in HEADLINE_METRICS),
         "Review items / packet",
         "API ms p50 / p95",
@@ -443,7 +567,8 @@ def readme_block(results: Results) -> str:
         [
             *_table(header, rows),
             "",
-            f"Test split. Recommended configuration: **{results.recommended_config_id}**. {GENERATED_NOTE}",
+            f"Test split; quality metrics cover reviewed packets only. Recommended configuration: "
+            f"**{results.recommended_config_id}**. {GENERATED_NOTE}",
         ]
     )
 
@@ -520,7 +645,16 @@ def render_report(*, repo_root: Path, check: bool) -> int:
 def format_scorecard(results_path: Path) -> str:
     """Compact plain-text test-split scorecard for the demo."""
     results = load_results(results_path)
-    header = ["Config", "False PASS", "Field exact", "Citation verified", "Review/packet", "API ms p50/p95", "$/packet"]
+    header = [
+        "Config",
+        "Reviewed",
+        "False PASS",
+        "Field exact",
+        "Citation verified",
+        "Review/packet",
+        "API ms p50/p95",
+        "$/packet",
+    ]
     rows: list[list[str]] = []
     model_lines: list[str] = []
     for config_id in SCORECARD_CONFIG_IDS:
@@ -528,20 +662,19 @@ def format_scorecard(results_path: Path) -> str:
         entry = results.split_result(config_id, "test")
         if config is None or entry is None:
             status = "not run" if config is None else config.status.replace("_", " ")
-            rows.append([config_id, status, "", "", "", "", ""])
+            rows.append([config_id, status, "", "", "", "", "", ""])
             continue
         operating = entry.operating
         rows.append(
             [
                 config_id,
+                f"{entry.counts.get('packets_reviewed', 0)}/{entry.n_packets}",
                 proportion_text(entry.metrics.get("false_pass_material")),
                 _rate(entry.metrics.get("field_exact")),
                 _rate(entry.metrics.get("citation_verified")),
                 _number(entry.review_items_per_packet, 2),
-                f"{_number(operating.api_ms_per_packet.p50)}/{_number(operating.api_ms_per_packet.p95)}"
-                if operating
-                else "n/a",
-                _usd(operating.usd_per_packet_mean) if operating else "n/a",
+                _api_ms(operating, entry.counts) if operating else "n/a",
+                _cost(operating.usd_per_packet_mean, entry.counts) if operating else "n/a",
             ]
         )
         if entry.resolved_model_ids:

@@ -1,5 +1,6 @@
 """Hand-built labels and worksheets for the grader-of-grader tests. FICTIONAL; nothing here reads data/."""
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Literal
 
@@ -15,6 +16,7 @@ from bidesk.contracts.labels import (
     PacketLabel,
     SolicitationLabel,
 )
+from bidesk.contracts.packet import Line, Packet, Page
 from bidesk.contracts.results import (
     CallRecord,
     Finding,
@@ -44,6 +46,42 @@ def packet_id(number: int, solicitation_id: str = SOLICITATION) -> str:
 
 def counts(proportion: Proportion) -> tuple[int, int]:
     return proportion.num, proportion.den
+
+
+def packet_text(packet: str, lines: dict[tuple[int, int], str] | None = None) -> Packet:
+    """A packet whose (page, line) positions hold the given text; lines before the last given one are filler."""
+    given = lines or {}
+    last_line: dict[int, int] = {}
+    for page, line in given:
+        last_line[page] = max(last_line.get(page, 0), line)
+    pages = [
+        Page(
+            page=page,
+            status="OK",
+            lines=[
+                Line(page=page, line=line, text=given.get((page, line), "(filler line)"))
+                for line in range(1, last_line[page] + 1)
+            ],
+        )
+        for page in sorted(last_line)
+    ]
+    return Packet(
+        packet_id=packet,
+        solicitation_id=packet.rsplit("-B", 1)[0],
+        bidder_id=bidder_of(packet),
+        bidder_name=f"Bidder {bidder_of(packet)}",
+        sha256=f"sha-{packet}",
+        pages=pages,
+    )
+
+
+def packets(*texts: Packet) -> Callable[[str], Packet]:
+    """grade()'s load_packet: the given packets by id, and a packet with no text for any other id."""
+    by_id = {text.packet_id: text for text in texts}
+    return lambda packet: by_id.get(packet) or packet_text(packet)
+
+
+NO_TEXT = packets()
 
 
 def gold(value: str, page: int = 1, line: int = 1, quote: str | None = None) -> GoldField:
@@ -213,6 +251,7 @@ def call(
     tokens: tuple[int, int, int, int] | None,
     model_ids: list[str],
     error: str | None = None,
+    cli_turns: int | None = None,
 ) -> CallRecord:
     usage = (
         Usage(
@@ -233,6 +272,7 @@ def call(
         cost_usd=cost,
         usage=usage,
         error=error,
+        cli_turns=cli_turns,
     )
 
 

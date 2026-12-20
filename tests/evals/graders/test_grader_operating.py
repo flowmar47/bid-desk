@@ -3,13 +3,13 @@
 import pytest
 
 from bidesk.contracts.results import PacketOperating
-from bidesk.evals.graders import operating_metrics
+from bidesk.evals.graders import operating_counts, operating_metrics
 from tests.evals.graders.grader_builders import PacketRun, call, packet_id, result, twin_review, worksheet
 
 B01, B02, B03 = packet_id(1), packet_id(2), packet_id(3)
 
 
-def test_operating_metrics_sum_calls_per_packet_and_skip_unknown_values() -> None:
+def test_operating_metrics_leave_out_a_packet_with_any_unknown_value_and_count_the_calls_beside_it() -> None:
     sheet = worksheet(
         [
             PacketRun(
@@ -26,7 +26,14 @@ def test_operating_metrics_sum_calls_per_packet_and_skip_unknown_values() -> Non
                 operating=PacketOperating(
                     calls=[
                         call(api_ms=None, wall_ms=2000, cost=None, tokens=None, model_ids=[], error="schema"),
-                        call(api_ms=500, wall_ms=1500, cost=0.02, tokens=(20, 10, 0, 50), model_ids=["fake-b"]),
+                        call(
+                            api_ms=500,
+                            wall_ms=1500,
+                            cost=0.02,
+                            tokens=(20, 10, 0, 50),
+                            model_ids=["fake-b"],
+                            cli_turns=3,
+                        ),
                     ],
                     escalated=True,
                     schema_repair_used=True,
@@ -55,19 +62,25 @@ def test_operating_metrics_sum_calls_per_packet_and_skip_unknown_values() -> Non
     )
 
     metrics = operating_metrics([sheet], [twin])
+    unmeasured = operating_counts([sheet], [twin])
 
     assert metrics.calls == 5
-    # API ms per packet: B01 1000, B02 500 (the failed first call has none), twin 2000; B03 has none and is left out.
-    assert metrics.api_ms_per_packet.n == 3
-    assert metrics.api_ms_per_packet.p50 == pytest.approx(1000)
-    assert metrics.api_ms_per_packet.p95 == pytest.approx(1900)  # position 1.9 between 1000 and 2000
+    # API ms per packet: B01 1000 and the twin 2000. B02's first call and B03's only call have none, so a partial
+    # sum would understate them; both packets are left out and their two calls counted instead.
+    assert metrics.api_ms_per_packet.n == 2
+    assert metrics.api_ms_per_packet.p50 == pytest.approx(1500)
+    assert metrics.api_ms_per_packet.p95 == pytest.approx(1950)  # position 0.95 between 1000 and 2000
+    assert unmeasured["calls_without_api_ms"] == 2
     # Wall ms per packet: 100, 3000, 3500, 4000.
     assert metrics.wall_ms_per_packet.n == 4
     assert metrics.wall_ms_per_packet.p50 == pytest.approx(3250)
     assert metrics.wall_ms_per_packet.p95 == pytest.approx(3925)  # position 2.85 between 3500 and 4000
-    # Cost over the three packets with a known cost: 0.01 + 0.02 + 0.03.
-    assert metrics.usd_total == pytest.approx(0.06)
+    # Cost over the two packets whose every call has a cost: 0.01 + 0.03.
+    assert metrics.usd_total == pytest.approx(0.04)
     assert metrics.usd_per_packet_mean == pytest.approx(0.02)
+    assert (unmeasured["packets_priced"], unmeasured["calls_without_cost"]) == (2, 2)
+    # B02's second call was a second generation inside the CLI; its schema repair is counted separately.
+    assert unmeasured["calls_regenerated_in_cli"] == 1
     assert (metrics.input_tokens, metrics.output_tokens) == (60, 30)
     assert (metrics.cache_creation_input_tokens, metrics.cache_read_input_tokens) == (100, 50)
     assert metrics.resolved_model_ids == ["fake-a", "fake-b"]

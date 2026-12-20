@@ -9,16 +9,20 @@ decision logs are the core's per-solicitation JSONL files. shortcut: one SQLite 
 to run several, move the three stores to Postgres with the same tables and one transaction per operation.
 
 Endpoints are plain `def` so FastAPI runs them in worker threads: the review pipeline and the outbox drain block
-on HTTP, and the in-process mock transport must not run inside an event loop.
+on HTTP, and the in-process mock transport must not run inside an event loop. For the same reason the background
+outbox drainer, started by the application lifespan, is a thread.
 """
 
-from collections.abc import Callable
+import logging
+import threading
+from collections.abc import AsyncIterator, Callable
+from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Protocol
+from typing import Annotated, Protocol
 
 import httpx
-from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi import FastAPI, HTTPException, Path, Request, Response
 from fastapi.responses import HTMLResponse
 from pydantic import JsonValue
 
@@ -33,11 +37,12 @@ from bidesk.contracts.results import (
     StaleWorksheet,
     Worksheet,
 )
+from bidesk.core.decisions import OFFICER_PREFIX, WORKSHEET_PROPOSER, is_officer_id
+from bidesk.core.pipeline import SOLICITATION_ID_PATTERN
 from bidesk.service.outbox import Outbox, OutboxConflict, OutboxState, idempotency_key
-from bidesk.service.proposals import OFFICER_PREFIX
 from bidesk.service.store import WorksheetStore
 
-WORKSHEET_PROPOSER = "system:worksheet"
+SolicitationId = Annotated[str, Path(pattern=SOLICITATION_ID_PATTERN)]
 AWARD_STATUS_CODES: dict[OutboxState, int] = {
     "SENT": 200,
     "PENDING": 202,
@@ -59,7 +64,8 @@ class ServiceDependencies:
     """Everything the service does beyond HTTP plumbing is injected. draft_memo takes (worksheet, current
     decisions, signoff) with the rulebook already bound, and must give the same text for the same inputs.
     rejected_decision_errors are answered with 422 (core: InvalidDecision); conflicting_decision_errors with 409
-    (core: StaleWorksheet, DecisionLogCorrupt)."""
+    (core: StaleWorksheet, DecisionLogCorrupt); refused_review_errors with 409 (core: SolicitationMismatch,
+    StaleRecording). The lifespan drainer retries PENDING_RETRY awards every outbox_drain_interval_seconds."""
 
     review: Callable[[str], Worksheet]
     decision_log: Callable[[str], DecisionLogLike]
@@ -73,6 +79,8 @@ class ServiceDependencies:
     officer_header: str = "X-Bidesk-Officer"
     rejected_decision_errors: tuple[type[Exception], ...] = (ValueError,)
     conflicting_decision_errors: tuple[type[Exception], ...] = (StaleWorksheet,)
+    refused_review_errors: tuple[type[Exception], ...] = ()
+    outbox_drain_interval_seconds: float = 5.0
 
 
 class ReviewSummary(Contract):
@@ -111,15 +119,43 @@ class AwardResponse(Contract):
     erp_record: dict[str, JsonValue] | None
 
 
+def drain_until_stopped(dependencies: ServiceDependencies, stop: threading.Event) -> None:
+    """Retries PENDING and PENDING_RETRY awards without waiting for another award request. A failed drain is
+    logged and tried again on the next tick rather than ending the thread."""
+    while True:
+        try:
+            dependencies.outbox.drain(dependencies.erp_client)
+        except Exception:
+            logging.getLogger(__name__).exception("ERP outbox drain failed; retrying on the next tick")
+        if stop.wait(dependencies.outbox_drain_interval_seconds):
+            return
+
+
 def create_app(dependencies: ServiceDependencies) -> FastAPI:
-    app = FastAPI(title="bid-desk review service (FICTIONAL reference engagement)")
+    @asynccontextmanager
+    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        stop = threading.Event()
+        drainer = threading.Thread(
+            target=drain_until_stopped, args=(dependencies, stop), name="erp-outbox-drainer", daemon=True
+        )
+        drainer.start()
+        try:
+            yield
+        finally:
+            stop.set()
+            drainer.join()
+
+    app = FastAPI(title="bid-desk review service (FICTIONAL reference engagement)", lifespan=lifespan)
 
     def officer_identity(request: Request) -> str:
         officer_id = request.headers.get(dependencies.officer_header)
         if not officer_id:
             raise HTTPException(401, f"missing {dependencies.officer_header} header (mock auth)")
-        if not officer_id.startswith(OFFICER_PREFIX):
-            raise HTTPException(403, f"{dependencies.officer_header} must name an '{OFFICER_PREFIX}' identity")
+        if not is_officer_id(officer_id):
+            raise HTTPException(
+                403,
+                f"{dependencies.officer_header} must be '{OFFICER_PREFIX}' and a name of letters, digits, . _ or -",
+            )
         return officer_id
 
     def stored_worksheet(solicitation_id: str) -> Worksheet:
@@ -138,9 +174,19 @@ def create_app(dependencies: ServiceDependencies) -> FastAPI:
         return {"status": "ok"}
 
     @app.post("/solicitations/{solicitation_id}/review")
-    def review(solicitation_id: str) -> ReviewSummary:
+    def review(solicitation_id: SolicitationId, request: Request) -> ReviewSummary:
+        officer_identity(request)
         previous = dependencies.worksheets.get(solicitation_id)
-        worksheet = dependencies.review(solicitation_id)
+        try:
+            worksheet = dependencies.review(solicitation_id)
+        except FileNotFoundError as error:
+            raise HTTPException(404, f"no solicitation {solicitation_id}") from error
+        except dependencies.refused_review_errors as error:
+            raise HTTPException(409, str(error)) from error
+        if worksheet.solicitation_id != solicitation_id:
+            raise HTTPException(
+                409, f"requested {solicitation_id} but the review produced {worksheet.solicitation_id}; not stored"
+            )
         dependencies.worksheets.save(worksheet)
         return ReviewSummary(
             solicitation_id=worksheet.solicitation_id,
@@ -152,7 +198,7 @@ def create_app(dependencies: ServiceDependencies) -> FastAPI:
         )
 
     @app.get("/solicitations/{solicitation_id}/worksheet")
-    def get_worksheet(solicitation_id: str, request: Request) -> Response:
+    def get_worksheet(solicitation_id: SolicitationId, request: Request) -> Response:
         worksheet = stored_worksheet(solicitation_id)
         renderer = dependencies.render_worksheet_html
         if renderer is not None and "text/html" in request.headers.get("accept", ""):
@@ -161,7 +207,7 @@ def create_app(dependencies: ServiceDependencies) -> FastAPI:
         return Response(worksheet.model_dump_json(), media_type="application/json")
 
     @app.post("/solicitations/{solicitation_id}/decisions", status_code=201)
-    def post_decision(solicitation_id: str, decision: DecisionRequest, request: Request) -> Decision:
+    def post_decision(solicitation_id: SolicitationId, decision: DecisionRequest, request: Request) -> Decision:
         officer_id = officer_identity(request)
         worksheet = stored_worksheet(solicitation_id)
         if decision.worksheet_hash != worksheet.worksheet_hash:
@@ -179,20 +225,37 @@ def create_app(dependencies: ServiceDependencies) -> FastAPI:
             raise HTTPException(422, str(error)) from error
 
     @app.post("/solicitations/{solicitation_id}/award")
-    def post_award(solicitation_id: str, request: Request, response: Response) -> AwardResponse:
+    def post_award(solicitation_id: SolicitationId, request: Request, response: Response) -> AwardResponse:
         officer_id = officer_identity(request)
         worksheet = stored_worksheet(solicitation_id)
         log = dependencies.decision_log(solicitation_id)
         if not log.verify_chain():
             raise HTTPException(409, "decision log hash chain does not verify; award refused")
         entries, current, guard_result = guard_state(worksheet, log)
+        # An unkeyed chain still verifies after its newest lines are dropped; the heads earlier awards recorded in
+        # the outbox are the only witness of what the log held.
+        chain_hashes = {GENESIS_HASH, *(entry.hash for entry in entries)}
+        missing = [
+            entry.decision_log_head
+            for entry in dependencies.outbox.entries(solicitation_id)
+            if entry.decision_log_head not in chain_hashes
+        ]
+        if missing:
+            raise HTTPException(
+                409,
+                f"decision log no longer holds head {missing[0][:12]} that an earlier award recorded; it was truncated"
+                " or rewritten, award refused",
+            )
         if not guard_result.clear:
             raise HTTPException(
                 409, {"message": "equal-treatment guard is open", "guard": guard_result.model_dump(mode="json")}
             )
         head = entries[-1].hash if entries else GENESIS_HASH
-        key = idempotency_key(solicitation_id, head)
-        if dependencies.outbox.get(key) is None:
+        key = idempotency_key(solicitation_id, worksheet.worksheet_hash, head)
+        existing = dependencies.outbox.get(key)
+        if existing is not None and existing.payload.get("worksheet_hash") != worksheet.worksheet_hash:
+            raise HTTPException(409, f"outbox entry {key[:12]} names a different worksheet; award refused")
+        if existing is None:
             try:
                 memo = dependencies.draft_memo(worksheet, current, officer_id)
                 recommendation = AwardRecommendation(
@@ -203,7 +266,9 @@ def create_app(dependencies: ServiceDependencies) -> FastAPI:
                     signoff_officer_id=officer_id,
                     memo_markdown=memo,
                 )
-                dependencies.outbox.enqueue(solicitation_id, head, recommendation.model_dump(mode="json"))
+                dependencies.outbox.enqueue(
+                    solicitation_id, worksheet.worksheet_hash, head, recommendation.model_dump(mode="json")
+                )
             except GuardBlocked as error:
                 raise HTTPException(
                     409, {"message": str(error), "guard": error.result.model_dump(mode="json")}

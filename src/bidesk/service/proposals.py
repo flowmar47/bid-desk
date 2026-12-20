@@ -17,9 +17,7 @@ from bidesk.contracts.results import (
     StaleWorksheet,
     Worksheet,
 )
-
-ASSISTANT_PREFIX = "assistant:"
-OFFICER_PREFIX = "officer:"
+from bidesk.core.decisions import ASSISTANT_PREFIX, OFFICER_PREFIX, is_officer_id
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS proposals (
@@ -134,7 +132,7 @@ class ProposalStore:
             raise ProposalNotPending(f"proposal {proposal_id} is {proposal.status}")
         if officer_id == proposal.proposer_id:
             raise SelfAcceptance(f"{officer_id} proposed {proposal_id} and cannot accept it")
-        if not officer_id.startswith(OFFICER_PREFIX) or officer_id == OFFICER_PREFIX:
+        if not is_officer_id(officer_id):
             raise InvalidIdentity(f"officer_id must look like '{OFFICER_PREFIX}<name>', got {officer_id!r}")
         if proposal.worksheet_hash != worksheet.worksheet_hash:
             raise StaleWorksheet(

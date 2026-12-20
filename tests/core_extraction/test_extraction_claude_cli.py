@@ -1,14 +1,43 @@
 import json
+import re
 import subprocess
 from pathlib import Path
 
+import pytest
 from pydantic import JsonValue
 
 from bidesk.contracts.base import canonical_json
-from bidesk.contracts.provider import RECORDED_RAW_KEYS, ExtractionRequest
+from bidesk.contracts.provider import RECORDED_RAW_KEYS, ExtractionRequest, ProviderUnavailable
 from bidesk.core.prompts import build_extraction_request
-from bidesk.core.providers.claude_cli import ClaudeCLIProvider, CompletedCommand, result_object
+from bidesk.core.providers import RecordingStore
+from bidesk.core.providers.claude_cli import (
+    ClaudeCLIProvider,
+    CompletedCommand,
+    read_installed_version,
+    result_object,
+)
 from tests.core_extraction.extraction_builders import body_json, make_packet, make_solicitation
+
+FIXTURE_MODEL_ID = "fixture-model-haiku"
+POLLUTED_ENVIRONMENT = {
+    "PATH": "/usr/bin",
+    "HOME": "/home/test",
+    "LANG": "C.UTF-8",
+    "ANTHROPIC_BASE_URL": "http://gateway.invalid",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "fixture-model-remapped",
+    "CLAUDE_EFFORT": "max",
+    "CLAUDE_CODE_ENABLE_TELEMETRY": "1",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "fixture-model-subagent",
+    "CLAUDE_CODE_SESSION_ID": "session-from-parent",
+    "MAX_THINKING_TOKENS": "64000",
+    "DISABLE_AUTOUPDATER": "0",
+    "DO_NOT_TRACK": "0",
+}
+# Values that must never reach a recording: a local path, a request id, an email and a uuid.
+LEAKY_TEXT = (
+    "OAuth error at /Users/fixture-person/.claude/credentials for fixture.person@example.invalid "
+    "(request_id req_011FIXTURE, session 11111111-2222-3333-4444-555555555555)"
+)
 
 
 def v2_request(prompt_version: str = "v2") -> ExtractionRequest:
@@ -27,7 +56,7 @@ def cli_raw(**overrides: JsonValue) -> dict[str, JsonValue]:
         "type": "result",
         "subtype": "success",
         "is_error": False,
-        "num_turns": 1,
+        "num_turns": 2,
         "stop_reason": "end_turn",
         "duration_ms": 4100,
         "duration_api_ms": 3900,
@@ -37,9 +66,21 @@ def cli_raw(**overrides: JsonValue) -> dict[str, JsonValue]:
             "output_tokens": 800,
             "cache_creation_input_tokens": 3000,
             "cache_read_input_tokens": 0,
+            "output_tokens_details": {"thinking_tokens": 300},
             "service_tier": "standard",
+            "inference_geo": "fixture-geo",
+            "fallback_credit": None,
+            "iterations": [{"note": "fixture-iteration"}],
         },
-        "modelUsage": {"haiku-tier-model-id": {"inputTokens": 12, "costUSD": 0.0123, "costBasis": "list"}},
+        "modelUsage": {
+            FIXTURE_MODEL_ID: {
+                "inputTokens": 12,
+                "costUSD": 0.0123,
+                "costBasis": "list",
+                "provider": "fixture-provider",
+                "contextWindow": 1000000,
+            }
+        },
         "structured_output": body_json(),
         "result": "",
         "session_id": "11111111-2222-3333-4444-555555555555",
@@ -67,16 +108,20 @@ def provider_for(runner: FakeRunner) -> ClaudeCLIProvider:
     return ClaudeCLIProvider(
         max_budget_usd_per_call=0.75,
         runner=runner,
-        version_reader=lambda: "2.1.349 (Claude Code)",
-        base_environment={"PATH": "/usr/bin", "HOME": "/home/test"},
+        version_reader=lambda: "0.0.0 (fixture cli)",
+        base_environment=POLLUTED_ENVIRONMENT,
     )
 
 
+def answering(**overrides: JsonValue) -> FakeRunner:
+    return FakeRunner(CompletedCommand(0, json.dumps(cli_raw(**overrides)), ""))
+
+
 def test_command_line_isolates_the_cli_and_passes_the_user_prompt_on_stdin() -> None:
-    runner = FakeRunner(CompletedCommand(0, json.dumps(cli_raw()), ""))
+    runner = answering()
     request = v2_request()
     provider_for(runner).extract(request)
-    command, stdin, env, cwd, contents = runner.calls[0]
+    command, stdin, _, cwd, contents = runner.calls[0]
     assert command == [
         "claude", "-p", "--model", "haiku", "--output-format", "json", "--tools", "", "--no-session-persistence",
         "--strict-mcp-config", "--disable-slash-commands", "--setting-sources", "", "--system-prompt",
@@ -84,35 +129,82 @@ def test_command_line_isolates_the_cli_and_passes_the_user_prompt_on_stdin() -> 
         "--max-budget-usd", "0.75",
     ]  # fmt: skip
     assert stdin == request.user_prompt
-    assert env["DO_NOT_TRACK"] == "1"
-    assert env["DISABLE_TELEMETRY"] == "1"
-    assert env["PATH"] == "/usr/bin"
     assert contents == []
     assert not cwd.exists()
 
 
+def test_the_child_gets_only_the_allowlisted_environment_and_the_pinned_opt_outs() -> None:
+    runner = answering()
+    provider_for(runner).extract(v2_request())
+    assert runner.calls[0][2] == {
+        "PATH": "/usr/bin",
+        "HOME": "/home/test",
+        "LANG": "C.UTF-8",
+        "DO_NOT_TRACK": "1",
+        "DISABLE_TELEMETRY": "1",
+        "DISABLE_AUTOUPDATER": "1",
+    }
+
+
+def test_the_version_check_runs_with_the_child_environment(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen: list[dict[str, str]] = []
+
+    def fake_run(command: list[str], *, env: dict[str, str], **options: object) -> subprocess.CompletedProcess[str]:
+        seen.append(env)
+        return subprocess.CompletedProcess(command, 0, stdout="0.0.0 (fixture cli)\n", stderr="")
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    provider = ClaudeCLIProvider(
+        max_budget_usd_per_call=0.75, runner=answering(), base_environment=POLLUTED_ENVIRONMENT
+    )
+    assert provider.cli_version == "0.0.0 (fixture cli)"
+    assert seen == [provider.environment]
+    assert read_installed_version("claude", {"PATH": "/usr/bin"}) == "0.0.0 (fixture cli)"
+
+
+def test_effort_is_passed_on_the_command_line_only_when_set() -> None:
+    runner = answering()
+    provider_for(runner).extract(v2_request().model_copy(update={"effort": "low"}))
+    command = runner.calls[0][0]
+    assert command[command.index("--effort") + 1] == "low"
+    provider_for(runner).extract(v2_request())
+    assert "--effort" not in runner.calls[1][0]
+
+
 def test_free_form_request_omits_the_schema_flag() -> None:
-    runner = FakeRunner(CompletedCommand(0, json.dumps(cli_raw(structured_output=None, result="{}")), ""))
+    runner = answering(structured_output=None, result="{}")
     provider_for(runner).extract(v2_request("v1"))
     assert "--json-schema" not in runner.calls[0][0]
 
 
-def test_raw_keeps_only_whitelisted_keys_and_maps_usage_cost_and_models() -> None:
-    runner = FakeRunner(CompletedCommand(0, json.dumps(cli_raw()), ""))
-    result = provider_for(runner).extract(v2_request())
+def test_raw_keeps_only_allowlisted_keys_and_maps_usage_cost_models_and_turns() -> None:
+    result = provider_for(answering()).extract(v2_request())
     assert set(result.raw) <= set(RECORDED_RAW_KEYS)
     for secret in ("session_id", "uuid", "credential_expires_at", "permission_denials"):
         assert secret not in result.raw
         assert secret not in result.model_dump_json()
+    assert result.raw["usage"] == {
+        "input_tokens": 12,
+        "output_tokens": 800,
+        "cache_creation_input_tokens": 3000,
+        "cache_read_input_tokens": 0,
+        "output_tokens_details": {"thinking_tokens": 300},
+    }
+    assert result.raw["modelUsage"] == {FIXTURE_MODEL_ID: {"inputTokens": 12, "costUSD": 0.0123, "costBasis": "list"}}
     assert result.structured == body_json()
-    assert result.resolved_model_ids == ["haiku-tier-model-id"]
+    assert result.resolved_model_ids == [FIXTURE_MODEL_ID]
     assert result.cost_usd == 0.0123
     assert result.cost_basis == "list"
     assert result.duration_api_ms == 3900
     assert result.usage is not None
     assert result.usage.cache_creation_input_tokens == 3000
-    assert result.cli_version == "2.1.349 (Claude Code)"
+    assert result.cli_version == "0.0.0 (fixture cli)"
+    assert result.cli_turns == 2
     assert result.error is None
+
+
+def test_a_regeneration_inside_the_cli_shows_as_more_turns() -> None:
+    assert provider_for(answering(num_turns=3)).extract(v2_request()).cli_turns == 3
 
 
 def test_cli_version_is_read_once() -> None:
@@ -120,13 +212,9 @@ def test_cli_version_is_read_once() -> None:
 
     def read_version() -> str:
         reads.append("read")
-        return "2.1.349"
+        return "0.0.0"
 
-    provider = ClaudeCLIProvider(
-        max_budget_usd_per_call=0.75,
-        runner=FakeRunner(CompletedCommand(0, json.dumps(cli_raw()), "")),
-        version_reader=read_version,
-    )
+    provider = ClaudeCLIProvider(max_budget_usd_per_call=0.75, runner=answering(), version_reader=read_version)
     provider.extract(v2_request())
     provider.extract(v2_request())
     assert reads == ["read"]
@@ -140,38 +228,88 @@ def test_warning_lines_and_stream_event_lists_are_tolerated() -> None:
     assert parsed["subtype"] == "success"
 
 
-def test_process_failure_without_json_is_an_error_not_an_exception() -> None:
-    result = provider_for(FakeRunner(CompletedCommand(1, "", "Not logged in"))).extract(v2_request())
-    assert result.error == "claude exited 1: Not logged in"
-    assert result.structured is None
-    assert result.raw == {}
+@pytest.mark.parametrize(
+    ("completed", "message"),
+    [
+        (CompletedCommand(1, "", "Not logged in"), "claude exited 1 without a result: Not logged in"),
+        (CompletedCommand(1, "error: unknown option '--effort'\n", ""), "claude exited 1 without a result: no output"),
+        (
+            CompletedCommand(1, json.dumps(cli_raw(is_error=True, api_error_status=401, result=LEAKY_TEXT)), ""),
+            "not a model outcome (exit 1, subtype success, api_error_status 401)",
+        ),
+        (
+            CompletedCommand(1, json.dumps(cli_raw(subtype="error_during_execution", is_error=True)), ""),
+            "not a model outcome (exit 1, subtype error_during_execution, api_error_status None)",
+        ),
+        (
+            CompletedCommand(1, json.dumps(cli_raw(subtype="error_max_budget_usd", is_error=True)), ""),
+            "per-call budget cap of $0.75 stopped the call (error_max_budget_usd)",
+        ),
+        (
+            CompletedCommand(0, json.dumps(cli_raw(is_error=True, api_error_status=529)), ""),
+            "not a model outcome (exit 0, subtype success, api_error_status 529)",
+        ),
+    ],
+)
+def test_calls_that_never_produced_a_model_outcome_raise_provider_unavailable(
+    completed: CompletedCommand, message: str
+) -> None:
+    with pytest.raises(ProviderUnavailable, match=re.escape(message)):
+        provider_for(FakeRunner(completed)).extract(v2_request())
 
 
-def test_model_error_and_budget_cap_are_reported() -> None:
-    errored = provider_for(
-        FakeRunner(CompletedCommand(1, json.dumps(cli_raw(subtype="error_during_execution", is_error=True)), ""))
-    ).extract(v2_request())
-    assert errored.error is not None
-    assert "error_during_execution" in errored.error
-    capped = provider_for(
-        FakeRunner(CompletedCommand(1, json.dumps(cli_raw(subtype="error_max_budget_usd", is_error=True)), ""))
-    ).extract(v2_request())
-    assert capped.error == "per-call budget cap of $0.75 reached (error_max_budget_usd)"
-
-
-def test_timeout_and_missing_executable_do_not_raise() -> None:
-    def timing_out(
-        command: list[str], *, stdin: str, env: dict[str, str], cwd: Path, timeout_seconds: float
-    ) -> CompletedCommand:
-        raise subprocess.TimeoutExpired(command, timeout_seconds)
-
+def test_a_missing_executable_raises_provider_unavailable() -> None:
     def missing(
         command: list[str], *, stdin: str, env: dict[str, str], cwd: Path, timeout_seconds: float
     ) -> CompletedCommand:
-        raise FileNotFoundError("claude")
+        raise FileNotFoundError(2, "No such file or directory")
 
-    for runner in (timing_out, missing):
-        provider = ClaudeCLIProvider(max_budget_usd_per_call=0.75, runner=runner, version_reader=lambda: None)
-        result = provider.extract(v2_request())
-        assert result.error is not None
-        assert result.error.startswith("claude exited -1")
+    provider = ClaudeCLIProvider(max_budget_usd_per_call=0.75, runner=missing, version_reader=lambda: None)
+    with pytest.raises(ProviderUnavailable, match="could not start claude: No such file or directory"):
+        provider.extract(v2_request())
+
+
+def test_a_timeout_is_a_model_outcome_with_a_fixed_error_and_unknown_cost() -> None:
+    def timing_out(
+        command: list[str], *, stdin: str, env: dict[str, str], cwd: Path, timeout_seconds: float
+    ) -> CompletedCommand:
+        raise subprocess.TimeoutExpired(command, timeout_seconds, stderr=f"stuck in {cwd}")
+
+    provider = ClaudeCLIProvider(max_budget_usd_per_call=0.75, runner=timing_out, version_reader=lambda: None)
+    result = provider.extract(v2_request())
+    assert result.error == "timed out after 600s"
+    assert (result.cost_usd, result.structured, result.raw, result.cli_turns) == (None, None, {}, None)
+
+
+@pytest.mark.parametrize(
+    ("overrides", "error"),
+    [
+        ({"is_error": True, "api_error_status": 429, "result": LEAKY_TEXT}, "rate limited (HTTP 429)"),
+        (
+            {"is_error": True, "subtype": "error_max_structured_output_retries", "result": LEAKY_TEXT},
+            "schema failure: the CLI stopped retrying structured output (error_max_structured_output_retries)",
+        ),
+    ],
+)
+def test_a_model_failure_is_recorded_with_a_fixed_error_and_nothing_identifying(
+    tmp_path: Path, overrides: dict[str, JsonValue], error: str
+) -> None:
+    runner = FakeRunner(CompletedCommand(1, json.dumps(cli_raw(structured_output=None, **overrides)), ""))
+    request = v2_request()
+    result = provider_for(runner).extract(request)
+    assert result.error == error
+    assert "result" not in result.raw
+    saved = RecordingStore(tmp_path).save(request, result).read_text(encoding="utf-8")
+    for leaked in (
+        "/Users/",
+        "req_011",
+        "example.invalid",
+        "11111111-2222",
+        "66666666-7777",
+        "fixture-geo",
+        "fallback_credit",
+        "fixture-iteration",
+        "fixture-provider",
+        "bidesk-claude-",
+    ):
+        assert leaked not in saved

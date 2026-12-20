@@ -4,7 +4,14 @@ from pathlib import Path
 
 import pytest
 
-from bidesk.contracts.provider import ExtractionRequest, StaleRecording, recording_path
+from bidesk.contracts.provider import (
+    ExtractionRequest,
+    ProviderName,
+    ProviderResult,
+    ProviderUnavailable,
+    StaleRecording,
+    recording_path,
+)
 from bidesk.core.prompts import build_extraction_request
 from bidesk.core.providers import FakeProvider, RecordingProvider, RecordingStore, ReplayProvider
 from tests.core_extraction.extraction_builders import body_json, make_packet, make_result, make_solicitation
@@ -85,10 +92,25 @@ def test_resave_replaces_the_recording_atomically(tmp_path: Path) -> None:
 
 def test_recording_provider_saves_every_result_including_failures(tmp_path: Path) -> None:
     store = RecordingStore(tmp_path)
-    inner = FakeProvider({"PKT-A": make_result(body_json()), "PKT-B": make_result(None, error="claude exited 1")})
+    inner = FakeProvider({"PKT-A": make_result(body_json()), "PKT-B": make_result(None, error="timed out after 600s")})
     recorder = RecordingProvider(inner, store)
     assert recorder.name == "fake"
     recorder.extract(request_for("PKT-A"))
     recorder.extract(request_for("PKT-B"))
     assert sorted(recording.packet_id for recording in store.iter_config("C2")) == ["PKT-A", "PKT-B"]
     assert store.iter_config("C9") == []
+
+
+class UnreachableProvider:
+    name: ProviderName = "fake"
+
+    def extract(self, request: ExtractionRequest) -> ProviderResult:
+        raise ProviderUnavailable("claude exited 1 without a result: Not logged in")
+
+
+def test_a_call_that_never_reached_a_model_is_not_saved(tmp_path: Path) -> None:
+    store = RecordingStore(tmp_path)
+    with pytest.raises(ProviderUnavailable):
+        RecordingProvider(UnreachableProvider(), store).extract(request_for())
+    assert not store.exists(request_for())
+    assert store.iter_config("C2") == []

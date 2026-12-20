@@ -7,7 +7,7 @@ from pydantic import ValidationError
 from bidesk.contracts.base import Contract, canonical_json
 from bidesk.contracts.extraction import Extraction, ExtractionBody
 from bidesk.contracts.packet import Packet, Solicitation
-from bidesk.contracts.provider import ExtractionRequest, Provider, ProviderResult, RunConfig
+from bidesk.contracts.provider import Effort, ExtractionRequest, Provider, ProviderResult, RunConfig
 from bidesk.contracts.results import CallRecord
 from bidesk.core.citations import has_unverified_evidence, verify_citations
 from bidesk.core.prompts import build_extraction_request, build_repair_request
@@ -76,6 +76,7 @@ def call_record(report_config_id: str, request: ExtractionRequest, result: Provi
         cost_usd=result.cost_usd,
         usage=result.usage,
         error=result.error,
+        cli_turns=result.cli_turns,
     )
 
 
@@ -90,7 +91,9 @@ def attempt(
     prompt_version: str,
     verifier_enabled: bool,
     repeat: int,
+    effort: Effort | None,
 ) -> ExtractionOutcome:
+    """The effort is set on the request after it is built, so the repair request, a copy of it, carries it too."""
     request = build_extraction_request(
         packet,
         solicitation,
@@ -99,7 +102,7 @@ def attempt(
         model_alias=model_alias,
         prompt_version=prompt_version,
         repeat=repeat,
-    )
+    ).model_copy(update={"effort": effort})
     requests = [request]
     results = [provider.extract(request)]
     body = parse_body(request, results[0], packet) if results[0].error is None else results[0].error
@@ -142,9 +145,11 @@ def run_extraction(
     replaying C2 and C3 recordings simulates routed C4 with no new calls.
 
     Requests carry the recordings config (config.recordings_config_id() for the primary attempt, the escalation's
-    own config for the escalation) and config.repeat; every call is still reported under config.config_id.
+    own config for the escalation), that config's effort and config.repeat; every call is still reported under
+    config.config_id.
 
-    A missing or stale recording under ReplayProvider raises StaleRecording; it is not turned into FAILED_MODEL.
+    A missing or stale recording under ReplayProvider raises StaleRecording, and a call that never reached a model
+    raises ProviderUnavailable; neither is turned into FAILED_MODEL.
     """
     primary = attempt(
         packet,
@@ -156,6 +161,7 @@ def run_extraction(
         prompt_version=config.prompt_version,
         verifier_enabled=config.verifier_enabled,
         repeat=config.repeat,
+        effort=config.effort,
     )
     escalation = config.escalation
     primary_needs_review = primary.extraction is None or (
@@ -173,6 +179,7 @@ def run_extraction(
         prompt_version=escalation.prompt_version,
         verifier_enabled=config.verifier_enabled,
         repeat=config.repeat,
+        effort=escalation.effort,
     )
     return escalated.model_copy(
         update={

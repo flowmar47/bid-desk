@@ -1,4 +1,9 @@
-"""The recording path: one headless `claude -p` call per request, isolated from any project or user configuration."""
+"""The recording path: one headless `claude -p` call per request.
+
+The child runs in a fresh empty directory with tools, MCP, slash commands and settings files disabled, and with an
+allowlisted environment: no endpoint, effort, session, subagent or telemetry variable is inherited from the parent.
+The account logged in under HOME is still the one that answers.
+"""
 
 import json
 import os
@@ -13,12 +18,36 @@ from typing import Protocol
 from pydantic import JsonValue, ValidationError
 
 from bidesk.contracts.base import canonical_json
-from bidesk.contracts.provider import RECORDED_RAW_KEYS, ExtractionRequest, ProviderName, ProviderResult
+from bidesk.contracts.provider import (
+    RECORDED_RAW_KEYS,
+    ExtractionRequest,
+    ProviderName,
+    ProviderResult,
+    ProviderUnavailable,
+)
 from bidesk.contracts.results import Usage
 from bidesk.core.providers.json_objects import JSON_OBJECT
 
 DEFAULT_TIMEOUT_SECONDS = 600.0
-TELEMETRY_OPT_OUT = {"DO_NOT_TRACK": "1", "DISABLE_TELEMETRY": "1"}
+INHERITED_VARIABLES = ("PATH", "HOME", "USER", "LOGNAME", "SHELL", "LANG", "LC_ALL", "LC_CTYPE", "TMPDIR", "TERM")
+PINNED_VARIABLES = {"DO_NOT_TRACK": "1", "DISABLE_TELEMETRY": "1", "DISABLE_AUTOUPDATER": "1"}
+RATE_LIMITED_STATUS = 429
+# shortcut: this subtype for the CLI giving up on structured output is unverified (no live run produced one); if
+# the CLI names it otherwise, a schema give-up raises ProviderUnavailable and stops the run with exit 3 instead of
+# being recorded as a model failure. Confirm it from one live give-up before recording the test split.
+SCHEMA_GIVE_UP_SUBTYPE = "error_max_structured_output_retries"
+# Nested objects are allowlisted too: unknown account or routing fields would otherwise be stored whole.
+RECORDED_USAGE_KEYS = ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")
+RECORDED_OUTPUT_DETAIL_KEYS = ("thinking_tokens",)
+RECORDED_MODEL_USAGE_KEYS = (
+    "inputTokens",
+    "outputTokens",
+    "cacheReadInputTokens",
+    "cacheCreationInputTokens",
+    "thinkingTokens",
+    "costUSD",
+    "costBasis",
+)
 
 
 @dataclass(frozen=True)
@@ -43,9 +72,15 @@ def run_subprocess(
     return CompletedCommand(completed.returncode, completed.stdout, completed.stderr)
 
 
-def read_installed_version(executable: str = "claude") -> str | None:
+def child_environment(base: Mapping[str, str]) -> dict[str, str]:
+    return {**{name: base[name] for name in INHERITED_VARIABLES if name in base}, **PINNED_VARIABLES}
+
+
+def read_installed_version(executable: str, environment: dict[str, str]) -> str | None:
     try:
-        completed = subprocess.run([executable, "--version"], capture_output=True, text=True, timeout=30, check=False)
+        completed = subprocess.run(
+            [executable, "--version"], env=environment, capture_output=True, text=True, timeout=30, check=False
+        )
     except (OSError, subprocess.TimeoutExpired):
         return None
     if completed.returncode != 0:
@@ -73,18 +108,18 @@ def result_object(stdout: str) -> dict[str, JsonValue] | None:
     return None
 
 
-def _whole_number(node: JsonValue) -> int:
-    return node if isinstance(node, int) and not isinstance(node, bool) else 0
+def _integer(node: JsonValue) -> int | None:
+    return node if isinstance(node, int) and not isinstance(node, bool) else None
 
 
 def _usage(node: JsonValue) -> Usage | None:
     if not isinstance(node, dict):
         return None
     return Usage(
-        input_tokens=_whole_number(node.get("input_tokens")),
-        output_tokens=_whole_number(node.get("output_tokens")),
-        cache_creation_input_tokens=_whole_number(node.get("cache_creation_input_tokens")),
-        cache_read_input_tokens=_whole_number(node.get("cache_read_input_tokens")),
+        input_tokens=_integer(node.get("input_tokens")) or 0,
+        output_tokens=_integer(node.get("output_tokens")) or 0,
+        cache_creation_input_tokens=_integer(node.get("cache_creation_input_tokens")) or 0,
+        cache_read_input_tokens=_integer(node.get("cache_read_input_tokens")) or 0,
     )
 
 
@@ -104,12 +139,54 @@ def _cost_basis(model_usage: JsonValue) -> str | None:
     return ",".join(sorted(basis for basis in bases if isinstance(basis, str))) or None
 
 
+def _scalars(node: JsonValue, keys: tuple[str, ...]) -> dict[str, JsonValue]:
+    if not isinstance(node, dict):
+        return {}
+    return {key: node[key] for key in keys if isinstance(node.get(key), int | float | str)}
+
+
+def _recorded_usage(node: JsonValue) -> dict[str, JsonValue]:
+    if not isinstance(node, dict):
+        return {}
+    usage = _scalars(node, RECORDED_USAGE_KEYS)
+    details = _scalars(node.get("output_tokens_details"), RECORDED_OUTPUT_DETAIL_KEYS)
+    return {**usage, "output_tokens_details": details} if details else usage
+
+
+def _recorded_model_usage(node: JsonValue) -> dict[str, JsonValue]:
+    if not isinstance(node, dict):
+        return {}
+    return {model_id: _scalars(entry, RECORDED_MODEL_USAGE_KEYS) for model_id, entry in node.items()}
+
+
+def recorded_raw(raw_object: dict[str, JsonValue], *, failed: bool) -> dict[str, JsonValue]:
+    """Only RECORDED_RAW_KEYS, with usage and modelUsage allowlisted again. A failed call keeps no result text: that
+    is where API error messages, request ids and account details would sit."""
+    raw = {key: raw_object[key] for key in RECORDED_RAW_KEYS if key in raw_object and not (failed and key == "result")}
+    if "usage" in raw:
+        raw["usage"] = _recorded_usage(raw["usage"])
+    if "modelUsage" in raw:
+        raw["modelUsage"] = _recorded_model_usage(raw["modelUsage"])
+    return raw
+
+
+def model_failure(subtype: JsonValue, api_error_status: JsonValue) -> str | None:
+    """The fixed error text for a failed call that is a model outcome (contracts section 6), else None."""
+    if api_error_status == RATE_LIMITED_STATUS:
+        return f"rate limited (HTTP {RATE_LIMITED_STATUS})"
+    if subtype == SCHEMA_GIVE_UP_SUBTYPE:
+        return f"schema failure: the CLI stopped retrying structured output ({SCHEMA_GIVE_UP_SUBTYPE})"
+    return None
+
+
 class ClaudeCLIProvider:
-    """Runs `claude -p` in a fresh empty directory with tools, MCP, slash commands and settings disabled.
+    """Runs `claude -p` in a fresh empty directory with tools, MCP, slash commands and settings files disabled.
 
     The user prompt goes on stdin. Only RECORDED_RAW_KEYS survive into the result: the CLI's raw object also carries
-    session ids and credential metadata that must never be stored. Model and process failures come back as
-    ProviderResult.error; this provider does not raise on them.
+    session ids and credential metadata that must never be stored. Model outcomes (an answer, a timeout, a rate
+    limit, a structured-output give-up) are returned, failures with a fixed error text. Anything else, including a
+    missing binary, a failed login, the per-call budget cap and an exit without a result object, raises
+    ProviderUnavailable and is never recorded.
     """
 
     name: ProviderName = "claude-cli"
@@ -127,25 +204,26 @@ class ClaudeCLIProvider:
         self.max_budget_usd_per_call = max_budget_usd_per_call
         self.executable = executable
         self.runner = runner
-        self.version_reader = version_reader or (lambda: read_installed_version(executable))
-        self.base_environment = base_environment if base_environment is not None else os.environ
+        self.environment = child_environment(base_environment if base_environment is not None else os.environ)
+        self.version_reader = version_reader or (lambda: read_installed_version(executable, self.environment))
         self.timeout_seconds = timeout_seconds
         self._cli_version: str | None = None
         self._version_read = False
 
     @property
     def cli_version(self) -> str | None:
+        # shortcut: read once per provider. The child's autoupdater is off, but another claude process on the machine
+        # can still update the installed binary mid-run; read it per call when recording beside other sessions.
         if not self._version_read:
             self._cli_version = self.version_reader()
             self._version_read = True
         return self._cli_version
 
     def command(self, request: ExtractionRequest) -> list[str]:
-        command = [
-            self.executable,
-            "-p",
-            "--model",
-            request.model_alias,
+        command = [self.executable, "-p", "--model", request.model_alias]
+        if request.effort is not None:
+            command += ["--effort", request.effort]
+        command += [
             "--output-format",
             "json",
             "--tools",
@@ -163,52 +241,60 @@ class ClaudeCLIProvider:
         return [*command, "--max-budget-usd", f"{self.max_budget_usd_per_call:g}"]
 
     def extract(self, request: ExtractionRequest) -> ProviderResult:
-        environment = {**self.base_environment, **TELEMETRY_OPT_OUT}
         started = time.monotonic()
         with tempfile.TemporaryDirectory(prefix="bidesk-claude-") as empty_directory:
             try:
                 completed = self.runner(
                     self.command(request),
                     stdin=request.user_prompt,
-                    env=environment,
+                    env=self.environment,
                     cwd=Path(empty_directory),
                     timeout_seconds=self.timeout_seconds,
                 )
             except subprocess.TimeoutExpired:
-                completed = CompletedCommand(-1, "", f"timed out after {self.timeout_seconds:g}s")
+                return self._timed_out(round((time.monotonic() - started) * 1000))
             except OSError as error:
-                completed = CompletedCommand(-1, "", f"could not start {self.executable}: {error}")
-        wall_ms = round((time.monotonic() - started) * 1000)
-        return self.parse(completed, wall_ms)
+                raise ProviderUnavailable(f"could not start {self.executable}: {error.strerror or error}") from error
+        return self.parse(completed, round((time.monotonic() - started) * 1000))
+
+    def _timed_out(self, wall_ms: int) -> ProviderResult:
+        return ProviderResult(
+            structured=None,
+            raw={},
+            resolved_model_ids=[],
+            usage=None,
+            cost_usd=None,
+            cost_basis=None,
+            duration_api_ms=None,
+            wall_ms=wall_ms,
+            cli_version=self.cli_version,
+            error=f"timed out after {self.timeout_seconds:g}s",
+        )
+
+    def _unavailable(self, completed: CompletedCommand, subtype: JsonValue, api_error_status: JsonValue) -> str:
+        if isinstance(subtype, str) and "budget" in subtype:
+            return f"per-call budget cap of ${self.max_budget_usd_per_call:g} stopped the call ({subtype})"
+        return (
+            f"claude reported an error that is not a model outcome (exit {completed.returncode}, subtype {subtype}, "
+            f"api_error_status {api_error_status})"
+        )
 
     def parse(self, completed: CompletedCommand, wall_ms: int) -> ProviderResult:
         raw_object = result_object(completed.stdout)
         if raw_object is None:
-            detail = completed.stderr.strip()[-500:] or "no JSON result on stdout"
-            return ProviderResult(
-                structured=None,
-                raw={},
-                resolved_model_ids=[],
-                usage=None,
-                cost_usd=None,
-                cost_basis=None,
-                duration_api_ms=None,
-                wall_ms=wall_ms,
-                cli_version=self.cli_version,
-                error=f"claude exited {completed.returncode}: {detail}",
-            )
-        raw = {key: raw_object[key] for key in RECORDED_RAW_KEYS if key in raw_object}
-        subtype = raw.get("subtype")
-        error: str | None = None
-        if isinstance(subtype, str) and "budget" in subtype:
-            error = f"per-call budget cap of ${self.max_budget_usd_per_call:g} reached ({subtype})"
-        elif raw.get("is_error") is True or (subtype is not None and subtype != "success"):
-            error = f"claude reported an error (subtype {subtype}, api_error_status {raw.get('api_error_status')})"
-        elif completed.returncode != 0:
-            error = f"claude exited {completed.returncode}"
+            # No result object means no model outcome was reported. A crash after generation looks the same, so it
+            # stops the run for a person to look at rather than being recorded as a model failure.
+            last_line = (completed.stderr.strip().splitlines() or ["no output"])[-1][-200:]
+            raise ProviderUnavailable(f"claude exited {completed.returncode} without a result: {last_line}")
+        subtype = raw_object.get("subtype")
+        api_error_status = raw_object.get("api_error_status")
+        failed = raw_object.get("is_error") is True or subtype != "success" or completed.returncode != 0
+        error = model_failure(subtype, api_error_status) if failed else None
+        if failed and error is None:
+            raise ProviderUnavailable(self._unavailable(completed, subtype, api_error_status))
+        raw = recorded_raw(raw_object, failed=failed)
         model_usage = raw.get("modelUsage")
         total_cost = raw.get("total_cost_usd")
-        duration_api_ms = raw.get("duration_api_ms")
         return ProviderResult(
             structured=_structured(raw.get("structured_output")),
             raw=raw,
@@ -218,10 +304,9 @@ class ClaudeCLIProvider:
             if isinstance(total_cost, int | float) and not isinstance(total_cost, bool)
             else None,
             cost_basis=_cost_basis(model_usage),
-            duration_api_ms=duration_api_ms
-            if isinstance(duration_api_ms, int) and not isinstance(duration_api_ms, bool)
-            else None,
+            duration_api_ms=_integer(raw.get("duration_api_ms")),
             wall_ms=wall_ms,
             cli_version=self.cli_version,
             error=error,
+            cli_turns=_integer(raw.get("num_turns")),
         )

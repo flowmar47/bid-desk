@@ -4,6 +4,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, TypeAdapter
 
+from bidesk.contracts.base import canonical_json, sha256_hex
 from bidesk.contracts.evals import Labels, Split
 from bidesk.contracts.labels import GuardScenario, PacketLabel, SolicitationLabel
 
@@ -26,3 +27,8 @@ def load_labels(repo_root: Path) -> Labels:
         guard_scenarios=sorted(scenarios, key=lambda scenario: scenario.scenario_id),
         splits=SPLITS.validate_json((data_dir / "splits.json").read_bytes()),
     )
+
+
+def labels_digest(labels: Labels) -> str:
+    """Fingerprint of every label, guard scenario and the split, so results name the ground truth they used."""
+    return sha256_hex(canonical_json(labels.model_dump(mode="json")))

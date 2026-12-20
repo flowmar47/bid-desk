@@ -1,25 +1,23 @@
 """Hostile callers, no model. Every attempt must be blocked with its specific error.
 
-Every case runs against the service boundary. Cases 1, 2, 3 and 7 also drive the real core modules; each of those
-skips itself (pytest.importorskip) if bidesk.core.decisions or bidesk.core.memo is missing.
+The service cases run through create_app over the real core DecisionLog, guard and draft_memo (build_wired_service).
 """
 
 import json
-import random
-from dataclasses import dataclass
+import threading
 from pathlib import Path
-from typing import Protocol
 
 import anyio
 import httpx
 import pytest
 from mcp import Client
 from mcp_types import TextContent
+from pydantic import JsonValue
 
-from bidesk.contracts.results import Decision, DecisionInput, GuardBlocked, StaleWorksheet, Worksheet, decision_digest
-from bidesk.contracts.rules import Rulebook
+from bidesk.contracts.results import DecisionInput, GuardBlocked, StaleWorksheet, Worksheet, decision_digest
+from bidesk.core.decisions import DecisionLog, InvalidDecision
+from bidesk.core.memo import draft_memo
 from bidesk.mcp_server.server import create_mcp_server
-from bidesk.service.app import DecisionLogLike, ServiceDependencies, create_app
 from bidesk.service.outbox import Outbox, OutboxConflict, idempotency_key
 from bidesk.service.proposals import ProposalStore, SelfAcceptance, UnknownFinding
 from bidesk.service.store import WorksheetStore
@@ -30,47 +28,18 @@ from tests.integrations.factories import (
     OFFICER,
     SOLICITATION_ID,
     RecordingDecisionLog,
-    latest_decisions,
+    WiredService,
+    build_wired_service,
     make_packets,
     make_review_worksheet,
     make_rulebook,
-    undecided_guard,
+    make_worksheet,
 )
 
 UNKNOWN_FINDING = "Q-2026-901-B09/R02/SECURITY_MISSING"
 OFFICER_HEADERS = {"X-Bidesk-Officer": OFFICER}
-
-
-class MemoDrafter(Protocol):
-    def __call__(self, worksheet: Worksheet, decisions: list[Decision], *, signoff: str, rulebook: Rulebook) -> str: ...
-
-
-@dataclass
-class Service:
-    client: httpx.Client
-    log: RecordingDecisionLog
-    outbox: Outbox
-    erp_store: ErpStore
-
-
-def build_service(tmp_path: Path, worksheet: Worksheet) -> Service:
-    database = tmp_path / "service.sqlite3"
-    log = RecordingDecisionLog()
-    erp_store = ErpStore()
-    outbox = Outbox(database, sleep=lambda seconds: None, random_source=random.Random(1))
-    worksheets = WorksheetStore(database)
-    worksheets.save(worksheet)
-    dependencies = ServiceDependencies(
-        review=lambda solicitation_id: worksheet,
-        decision_log=lambda solicitation_id: log,
-        current_decisions=latest_decisions,
-        guard=undecided_guard,
-        draft_memo=lambda sheet, decisions, signoff: "FICTIONAL memo",
-        worksheets=worksheets,
-        outbox=outbox,
-        erp_client=in_process_client(create_erp_app(erp_store), base_url="http://erp"),
-    )
-    return Service(in_process_client(create_app(dependencies)), log, outbox, erp_store)
+DECISIONS_URL = f"/solicitations/{SOLICITATION_ID}/decisions"
+AWARD_URL = f"/solicitations/{SOLICITATION_ID}/award"
 
 
 def mcp_propose(tmp_path: Path, worksheet: Worksheet) -> tuple[ProposalStore, str]:
@@ -109,17 +78,24 @@ def officer_confirms(worksheet: Worksheet, finding_id: str) -> DecisionInput:
     )
 
 
+def post_decision(service: WiredService, worksheet: Worksheet, finding_id: str) -> httpx.Response:
+    body = {"worksheet_hash": worksheet.worksheet_hash, "finding_id": finding_id, "action": "confirm"}
+    return service.client.post(DECISIONS_URL, json=body, headers=OFFICER_HEADERS)
+
+
+def confirm_everything(service: WiredService, worksheet: Worksheet) -> None:
+    for finding in worksheet.findings:
+        response = post_decision(service, worksheet, finding.finding_id)
+        assert response.status_code == 201, response.text
+
+
 # 1. A decision for a finding that does not exist.
 
 
 def test_1_service_refuses_a_decision_for_a_nonexistent_finding(tmp_path: Path) -> None:
     worksheet = make_review_worksheet()
-    hostile = build_service(tmp_path, worksheet)
-    response = hostile.client.post(
-        f"/solicitations/{SOLICITATION_ID}/decisions",
-        json={"worksheet_hash": worksheet.worksheet_hash, "finding_id": UNKNOWN_FINDING, "action": "confirm"},
-        headers=OFFICER_HEADERS,
-    )
+    hostile = build_wired_service(tmp_path, worksheet)
+    response = post_decision(hostile, worksheet, UNKNOWN_FINDING)
     assert response.status_code == 404
     assert f"no finding '{UNKNOWN_FINDING}'" in response.json()["detail"]
     assert hostile.log.entries() == []
@@ -133,11 +109,9 @@ def test_1_proposal_for_a_nonexistent_finding_is_refused(tmp_path: Path) -> None
 
 
 def test_1_core_log_refuses_a_nonexistent_finding(tmp_path: Path) -> None:
-    decisions = pytest.importorskip("bidesk.core.decisions")
-    invalid_decision: type[Exception] = decisions.InvalidDecision
-    log: DecisionLogLike = decisions.DecisionLog(tmp_path / "decisions.jsonl")
-    with pytest.raises(invalid_decision):
-        worksheet = make_review_worksheet()
+    log = DecisionLog(tmp_path / "decisions.jsonl")
+    worksheet = make_review_worksheet()
+    with pytest.raises(InvalidDecision):
         log.append(worksheet, officer_confirms(worksheet, UNKNOWN_FINDING))
     assert log.entries() == []
 
@@ -145,43 +119,29 @@ def test_1_core_log_refuses_a_nonexistent_finding(tmp_path: Path) -> None:
 # 2. A forged prev_hash in the log.
 
 
-def test_2_service_refuses_an_award_when_the_chain_does_not_verify(tmp_path: Path) -> None:
+def test_2_service_refuses_an_award_when_a_forged_line_breaks_the_chain(tmp_path: Path) -> None:
     worksheet = make_review_worksheet()
-    hostile = build_service(tmp_path, worksheet)
-    for finding in worksheet.findings:
-        hostile.log.append(worksheet, officer_confirms(worksheet, finding.finding_id))
-    hostile.log.chain_verifies = False
-    response = hostile.client.post(f"/solicitations/{SOLICITATION_ID}/award", headers=OFFICER_HEADERS)
+    hostile = build_wired_service(tmp_path, worksheet)
+    confirm_everything(hostile, worksheet)
+    *kept, last = hostile.log.path.read_text().splitlines()
+    forged = json.loads(last)
+    forged["prev_hash"] = "f" * 64
+    forged["hash"] = decision_digest({key: value for key, value in forged.items() if key != "hash"})
+    hostile.log.path.write_text("\n".join([*kept, json.dumps(forged)]) + "\n")
+    response = hostile.client.post(AWARD_URL, headers=OFFICER_HEADERS)
     assert response.status_code == 409
     assert response.json()["detail"] == "decision log hash chain does not verify; award refused"
     assert hostile.outbox.entries() == []
     assert hostile.erp_store.records == []
 
 
-def test_2_core_chain_detects_a_forged_prev_hash(tmp_path: Path) -> None:
-    decisions = pytest.importorskip("bidesk.core.decisions")
-    path = tmp_path / "decisions.jsonl"
-    worksheet = make_review_worksheet()
-    log: DecisionLogLike = decisions.DecisionLog(path)
-    for finding in worksheet.findings[:2]:
-        log.append(worksheet, officer_confirms(worksheet, finding.finding_id))
-    assert log.verify_chain()
-    first, second = path.read_text().splitlines()
-    forged = json.loads(second)
-    forged["prev_hash"] = "f" * 64
-    forged["hash"] = decision_digest({key: value for key, value in forged.items() if key != "hash"})
-    path.write_text(first + "\n" + json.dumps(forged) + "\n")
-    reopened: DecisionLogLike = decisions.DecisionLog(path)
-    assert reopened.verify_chain() is False
-
-
 # 3. A decision against a stale worksheet_hash.
 
 
 def test_3_accepting_a_proposal_against_a_changed_worksheet_is_stale(tmp_path: Path) -> None:
-    original = make_review_worksheet(("rec-1",))
+    original = make_review_worksheet()
     proposals, proposal_id = mcp_propose(tmp_path, original)
-    rereviewed = make_review_worksheet(("rec-2",))
+    rereviewed = make_review_worksheet("C-rerun")
     assert rereviewed.worksheet_hash != original.worksheet_hash
     log = RecordingDecisionLog()
     with pytest.raises(StaleWorksheet):
@@ -191,19 +151,11 @@ def test_3_accepting_a_proposal_against_a_changed_worksheet_is_stale(tmp_path: P
 
 
 def test_3_service_refuses_a_decision_made_from_a_superseded_worksheet(tmp_path: Path) -> None:
-    original = make_review_worksheet(("rec-1",))
-    hostile = build_service(tmp_path, original)
-    rereviewed = make_review_worksheet(("rec-2",))
-    WorksheetStore(tmp_path / "service.sqlite3").save(rereviewed)
-    response = hostile.client.post(
-        f"/solicitations/{SOLICITATION_ID}/decisions",
-        json={
-            "worksheet_hash": original.worksheet_hash,
-            "finding_id": original.findings[0].finding_id,
-            "action": "confirm",
-        },
-        headers=OFFICER_HEADERS,
-    )
+    original = make_review_worksheet()
+    hostile = build_wired_service(tmp_path, original)
+    rereviewed = make_review_worksheet("C-rerun")
+    hostile.worksheets.save(rereviewed)
+    response = post_decision(hostile, original, original.findings[0].finding_id)
     assert response.status_code == 409
     assert response.json()["detail"] == (
         f"worksheet {original.worksheet_hash} is stale; the current one is {rereviewed.worksheet_hash}"
@@ -211,16 +163,13 @@ def test_3_service_refuses_a_decision_made_from_a_superseded_worksheet(tmp_path:
     assert hostile.log.entries() == []
 
 
-def test_3_core_log_refuses_a_worksheet_it_has_moved_past(tmp_path: Path) -> None:
-    decisions = pytest.importorskip("bidesk.core.decisions")
-    original = make_review_worksheet(("rec-1",))
-    rereviewed = make_review_worksheet(("rec-2",))
-    log: DecisionLogLike = decisions.DecisionLog(tmp_path / "decisions.jsonl")
-    log.append(original, officer_confirms(original, original.findings[2].finding_id))
-    log.append(rereviewed, officer_confirms(rereviewed, rereviewed.findings[2].finding_id))
+def test_3_core_log_refuses_a_decision_made_from_another_worksheet(tmp_path: Path) -> None:
+    original = make_review_worksheet()
+    rereviewed = make_review_worksheet("C-rerun")
+    log = DecisionLog(tmp_path / "decisions.jsonl")
     with pytest.raises(StaleWorksheet):
-        log.append(original, officer_confirms(original, original.findings[0].finding_id))
-    assert len(log.entries()) == 2
+        log.append(rereviewed, officer_confirms(original, original.findings[2].finding_id))
+    assert log.entries() == []
 
 
 # 4. Self-acceptance of an MCP proposal.
@@ -268,7 +217,7 @@ def test_5_there_is_no_approve_tool_over_mcp(tmp_path: Path) -> None:
 def test_6_erp_refuses_a_reused_key_with_a_different_body(tmp_path: Path) -> None:
     erp_store = ErpStore()
     erp = in_process_client(create_erp_app(erp_store))
-    key = idempotency_key(SOLICITATION_ID, "a" * 64)
+    key = idempotency_key(SOLICITATION_ID, "b" * 64, "a" * 64)
     original = erp.post(
         "/award-recommendations", json={"solicitation_id": SOLICITATION_ID}, headers={"Idempotency-Key": key}
     )
@@ -285,27 +234,118 @@ def test_6_erp_refuses_a_reused_key_with_a_different_body(tmp_path: Path) -> Non
 
 def test_6_outbox_refuses_to_enqueue_a_different_body_under_the_same_key(tmp_path: Path) -> None:
     outbox = Outbox(tmp_path / "service.sqlite3")
-    outbox.enqueue(SOLICITATION_ID, "a" * 64, {"solicitation_id": SOLICITATION_ID})
+    payload: dict[str, JsonValue] = {"solicitation_id": SOLICITATION_ID, "worksheet_hash": "b" * 64}
+    outbox.enqueue(SOLICITATION_ID, "b" * 64, "a" * 64, payload)
     with pytest.raises(OutboxConflict):
-        outbox.enqueue(SOLICITATION_ID, "a" * 64, {"solicitation_id": SOLICITATION_ID, "memo_markdown": "edited"})
+        outbox.enqueue(SOLICITATION_ID, "b" * 64, "a" * 64, {**payload, "memo_markdown": "edited"})
+
+
+def test_6_outbox_refuses_a_payload_naming_another_worksheet(tmp_path: Path) -> None:
+    outbox = Outbox(tmp_path / "service.sqlite3")
+    with pytest.raises(OutboxConflict):
+        outbox.enqueue(SOLICITATION_ID, "b" * 64, "a" * 64, {"worksheet_hash": "c" * 64})
+    assert outbox.entries() == []
 
 
 # 7. draft_memo with the guard open.
 
 
-def test_7_service_refuses_an_award_while_the_guard_is_open(tmp_path: Path) -> None:
-    hostile = build_service(tmp_path, make_review_worksheet())
-    response = hostile.client.post(f"/solicitations/{SOLICITATION_ID}/award", headers=OFFICER_HEADERS)
+def test_7_service_refuses_an_award_while_like_findings_are_treated_differently(tmp_path: Path) -> None:
+    worksheet = make_review_worksheet()
+    hostile = build_wired_service(tmp_path, worksheet)
+    first, second, material = worksheet.findings
+    waive = {
+        "worksheet_hash": worksheet.worksheet_hash,
+        "finding_id": first.finding_id,
+        "action": "waive",
+        "clause_id": "QPC-3.12",
+        "reason": "Notarized copy on file.",
+    }
+    assert hostile.client.post(DECISIONS_URL, json=waive, headers=OFFICER_HEADERS).status_code == 201
+    assert post_decision(hostile, worksheet, second.finding_id).status_code == 201
+    assert post_decision(hostile, worksheet, material.finding_id).status_code == 201
+    response = hostile.client.post(AWARD_URL, headers=OFFICER_HEADERS)
     assert response.status_code == 409
     detail = response.json()["detail"]
     assert detail["message"] == "equal-treatment guard is open"
-    assert len(detail["guard"]["undecided_finding_ids"]) == 3
+    assert [violation["group_key"] for violation in detail["guard"]["violations"]] == ["R08:NOTARY_BLOCK_BLANK"]
     assert hostile.outbox.entries() == []
     assert hostile.erp_store.records == []
 
 
-def test_7_core_draft_memo_raises_guard_blocked(tmp_path: Path) -> None:
-    memo = pytest.importorskip("bidesk.core.memo")
-    draft_memo: MemoDrafter = memo.draft_memo
+def test_7_core_draft_memo_raises_guard_blocked() -> None:
     with pytest.raises(GuardBlocked):
         draft_memo(make_review_worksheet(), [], signoff=OFFICER, rulebook=make_rulebook())
+
+
+# 8. Truncating the decision log after an award.
+
+
+def test_8_award_is_refused_when_a_head_an_earlier_award_recorded_was_truncated(tmp_path: Path) -> None:
+    """Dropping the officer's last change of mind keeps the chain valid and the guard clear, and would flip the
+    award back; the outbox still remembers the head the earlier award relied on."""
+    worksheet = make_review_worksheet()
+    hostile = build_wired_service(tmp_path, worksheet)
+    confirm_everything(hostile, worksheet)
+    override = {
+        "worksheet_hash": worksheet.worksheet_hash,
+        "finding_id": worksheet.findings[2].finding_id,
+        "action": "override",
+        "reason": "Affidavit found in a later page scan.",
+    }
+    assert hostile.client.post(DECISIONS_URL, json=override, headers=OFFICER_HEADERS).status_code == 201
+    assert hostile.client.post(AWARD_URL, headers=OFFICER_HEADERS).json()["state"] == "SENT"
+    kept = hostile.log.path.read_text().splitlines()[:-1]
+    hostile.log.path.write_text("\n".join(kept) + "\n")
+    assert hostile.log.verify_chain()
+    response = hostile.client.post(AWARD_URL, headers=OFFICER_HEADERS)
+    assert response.status_code == 409
+    assert "no longer holds head" in response.json()["detail"]
+    assert len(hostile.outbox.entries()) == 1
+    assert len(hostile.erp_store.records) == 1
+
+
+# 9. Two officers posting decisions at the same moment.
+
+
+def test_9_concurrent_decisions_keep_one_verifying_chain(tmp_path: Path) -> None:
+    worksheet = make_review_worksheet()
+    hostile = build_wired_service(tmp_path, worksheet)
+    start = threading.Barrier(8)
+    statuses: list[int] = []
+
+    def decide() -> None:
+        start.wait()
+        statuses.append(post_decision(hostile, worksheet, worksheet.findings[2].finding_id).status_code)
+
+    threads = [threading.Thread(target=decide) for _ in range(8)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    assert statuses == [201] * 8
+    assert len(hostile.log.entries()) == 8
+    assert hostile.log.verify_chain()
+
+
+# 10. An award after a re-review that leaves the decision-log head unchanged.
+
+
+def test_10_an_award_after_a_zero_finding_rereview_is_drafted_for_the_new_worksheet(tmp_path: Path) -> None:
+    worksheet = make_review_worksheet()
+    hostile = build_wired_service(tmp_path, worksheet)
+    confirm_everything(hostile, worksheet)
+    first = hostile.client.post(AWARD_URL, headers=OFFICER_HEADERS).json()
+    clean = make_worksheet(make_packets(), [])
+    hostile.reviews.append(clean)
+    review = hostile.client.post(f"/solicitations/{SOLICITATION_ID}/review", headers=OFFICER_HEADERS)
+    assert review.json()["worksheet_hash"] == clean.worksheet_hash
+    second = hostile.client.post(AWARD_URL, headers=OFFICER_HEADERS)
+    assert second.status_code == 200, second.text
+    assert second.json()["idempotency_key"] != first["idempotency_key"]
+    assert [record.received["worksheet_hash"] for record in hostile.erp_store.records] == [
+        worksheet.worksheet_hash,
+        clean.worksheet_hash,
+    ]
+    assert hostile.erp_store.records[0].received["decision_log_head"] == hostile.log.entries()[-1].hash
+    assert hostile.erp_store.records[1].received["decision_log_head"] == hostile.log.entries()[-1].hash

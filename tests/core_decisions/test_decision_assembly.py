@@ -128,14 +128,17 @@ def test_late_superseded_and_failed_packets() -> None:
     assert [row.packet_id for row in worksheet.corrected.rows] == ["P-GRANITE", "P-BLUEFIN", "P-CEDAR", "P-DUNE"]
     assert set(worksheet.extractions) == {"P-GRANITE"}
     assert set(worksheet.packet_sha256) == {"P-BLUEFIN", "P-CEDAR", "P-DUNE", "P-GRANITE"}
-    assert worksheet.worksheet_hash == worksheet_digest(["sha-P-GRANITE"], "QPC-2026-03", ["recording-1"])
+    assert worksheet.worksheet_hash == worksheet_digest(worksheet.model_dump(mode="json", exclude={"worksheet_hash"}))
 
 
-def test_worksheet_hash_tracks_recordings_and_reviewed_packets() -> None:
+def test_worksheet_hash_covers_the_whole_content() -> None:
+    """contracts.md section 8: two configs replaying the same recordings, or a changed finding, change the hash."""
     first = assemble([granite(), bluefin()])
-    rerecorded = assemble([granite(), bluefin()], recording_keys=("recording-2",))
+    other_config = assemble([granite(), bluefin()], config_id="C-other")
     fewer = assemble([granite(), bluefin()], receipt_status={"P-BLUEFIN": "LATE"})
-    assert len({first.worksheet_hash, rerecorded.worksheet_hash, fewer.worksheet_hash}) == 3
+    changed_finding = assemble([granite().with_extraction(bond_amount=found("5%", 7)), bluefin()])
+    hashes = {first.worksheet_hash, other_config.worksheet_hash, fewer.worksheet_hash, changed_finding.worksheet_hash}
+    assert len(hashes) == 4
     assert first.worksheet_hash == assemble([bluefin(), granite()]).worksheet_hash
 
 
@@ -159,7 +162,7 @@ def test_no_responsive_bidder_proposes_nobody() -> None:
 
 
 def test_consistency_groups_need_two_packets() -> None:
-    blank_notary = found("Notary Public:", 15)
+    blank_notary = found("Notary Public: ____________", 15)
     worksheet = assemble(
         [
             granite().with_extraction(notary_present=blank_notary),
@@ -210,7 +213,6 @@ def test_packet_missing_from_the_receipt_log_is_refused() -> None:
             evaluations={},
             failed_packet_ids=set(),
             operating={},
-            recording_keys=[],
         )
 
 
@@ -227,5 +229,4 @@ def test_operative_packet_without_evaluation_is_refused() -> None:
             evaluations={},
             failed_packet_ids=set(),
             operating={},
-            recording_keys=[],
         )

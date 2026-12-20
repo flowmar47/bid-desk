@@ -33,7 +33,6 @@ def assemble_worksheet(
     evaluations: dict[str, PacketEvaluation],
     failed_packet_ids: set[str],
     operating: dict[str, PacketOperating],
-    recording_keys: list[str],
 ) -> Worksheet:
     ordered = sorted(packets, key=lambda packet: packet.packet_id)
     packet_status: dict[str, PacketStatus] = {}
@@ -73,11 +72,11 @@ def assemble_worksheet(
         (row.bidder_id for row in corrected.rows if row.rank is not None and row.responsive_status == "RESPONSIVE"),
         None,
     )
-    return Worksheet(
+    unhashed = Worksheet(
         solicitation_id=solicitation.solicitation_id,
         config_id=config_id,
         rulebook_revision=rulebook.revision,
-        worksheet_hash=worksheet_digest([packet.sha256 for packet in reviewed], rulebook.revision, recording_keys),
+        worksheet_hash="",
         packet_status=packet_status,
         packet_sha256={packet.packet_id: packet.sha256 for packet in ordered},
         extractions={packet.packet_id: extractions[packet.packet_id] for packet in reviewed},
@@ -88,6 +87,14 @@ def assemble_worksheet(
         proposed_lowest_responsive_bidder_id=lowest_responsive,
         operating=dict(operating),
     )
+    return with_content_hash(unhashed)
+
+
+def with_content_hash(worksheet: Worksheet) -> Worksheet:
+    """contracts.md section 8: the hash covers every other field, so a config replaying another config's recordings
+    gets its own hash whenever its config id or any result differs."""
+    content = worksheet.model_dump(mode="json", exclude={"worksheet_hash"})
+    return worksheet.model_copy(update={"worksheet_hash": worksheet_digest(content)})
 
 
 def _findings(ordered: list[Packet], rule_results: dict[str, list[RuleResult]]) -> list[Finding]:

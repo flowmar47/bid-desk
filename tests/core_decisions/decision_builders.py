@@ -292,7 +292,7 @@ def assemble(
     *,
     receipt_status: dict[str, ReceiptStatus] | None = None,
     failed: frozenset[str] = frozenset(),
-    recording_keys: tuple[str, ...] = ("recording-1",),
+    config_id: str = "C-test",
 ) -> Worksheet:
     statuses = receipt_status or {}
     packet_ids = [scenario.packet.packet_id for scenario in scenarios]
@@ -304,7 +304,7 @@ def assemble(
     ]
     return assemble_worksheet(
         solicitation=make_solicitation(),
-        config_id="C-test",
+        config_id=config_id,
         rulebook=scenarios[0].rulebook,
         packets=[scenario.packet for scenario in scenarios],
         receipt_status={packet_id: statuses.get(packet_id, "OPERATIVE") for packet_id in packet_ids},
@@ -312,7 +312,6 @@ def assemble(
         evaluations={scenario.packet.packet_id: scenario.evaluate() for scenario in reviewed},
         failed_packet_ids=set(failed),
         operating={},
-        recording_keys=list(recording_keys),
     )
 
 
@@ -348,8 +347,9 @@ VALIDITY_GRANITE = "P-GRANITE/R10/VALIDITY_SHORT"
 PRINCIPAL_BLUEFIN = "P-BLUEFIN/R04/PRINCIPAL_MISMATCH"
 
 
-def review_worksheet(recording_key: str = "recording-1") -> Worksheet:
-    blank_notary = found("Notary Public:", 15)
+def review_worksheet(config_id: str = "C-test") -> Worksheet:
+    """Two config ids give two worksheets with the same findings and different hashes, like a re-review."""
+    blank_notary = found("Notary Public: ____________", 15)
     granite = bidder_scenario(
         "P-GRANITE",
         "B-GRANITE",
@@ -364,4 +364,4 @@ def review_worksheet(recording_key: str = "recording-1") -> Worksheet:
         total="$120,000.00",
         words="One Hundred Twenty Thousand Dollars and No Cents",
     ).with_extraction(notary_present=blank_notary, bond_principal=found("Bluefin Mech Inc", 9))
-    return assemble([granite, bluefin], recording_keys=(recording_key,))
+    return assemble([granite, bluefin], config_id=config_id)

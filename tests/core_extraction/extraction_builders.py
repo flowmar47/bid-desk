@@ -124,7 +124,7 @@ def make_result(
     *,
     raw: dict[str, JsonValue] | None = None,
     error: str | None = None,
-    model_id: str = "haiku-tier-model-id",
+    model_id: str = "fixture-model-haiku",
 ) -> ProviderResult:
     return ProviderResult(
         structured=structured,

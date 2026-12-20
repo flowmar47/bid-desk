@@ -3,6 +3,7 @@
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from bidesk.contracts.base import canonical_json, sha256_hex
 from bidesk.contracts.evals import Labels, PacketReview, Proportion, Split
 from bidesk.contracts.packet import Packet, ReceiptEntry, Solicitation
 from bidesk.contracts.provider import (
@@ -20,8 +21,9 @@ from bidesk.core.providers.recording import RecordingStore, ReplayProvider
 from bidesk.core.providers.regex_baseline import RegexBaselineProvider
 from bidesk.evals import baseline
 from bidesk.evals.configs import RECORDINGS_PATH, EvalConfig, EvalSources, load_eval_configs, open_sources
-from bidesk.evals.graders import grade, grade_guard, grade_stability, operating_metrics
-from bidesk.evals.labels import load_labels
+from bidesk.evals.graders import grade, grade_guard, grade_stability, operating_counts, operating_metrics
+from bidesk.evals.graders.outcomes import StabilityAgreement
+from bidesk.evals.labels import labels_digest, load_labels
 from bidesk.evals.record import NULL_PROBE_CONFIG_ID
 from bidesk.evals.results import (
     RESULTS_PATH,
@@ -146,18 +148,19 @@ def _run_config(entry: EvalConfig, sources: EvalSources, store: RecordingStore, 
         return ConfigRun(
             entry=entry,
             recordings={entry.splits[0]: review.recordings},
-            missing_recordings=len(review.missing_keys),
+            missing_keys=frozenset(review.missing_keys),
             repeat_operating=operating_metrics(review.worksheets, []),
+            repeat_counts=operating_counts(review.worksheets, []),
         )
     reviews = {split: _review_split(entry, split, sources, store) for split in entry.splits}
     return ConfigRun(
         entry=entry,
         grades={
-            split: grade(entry.config_id, split, review.worksheets, review.twin_reviews, labels)
+            split: grade(entry.config_id, split, review.worksheets, review.twin_reviews, labels, sources.packet)
             for split, review in reviews.items()
         },
         recordings={split: review.recordings for split, review in reviews.items()},
-        missing_recordings=len({key for review in reviews.values() for key in review.missing_keys}),
+        missing_keys=frozenset(key for review in reviews.values() for key in review.missing_keys),
     )
 
 
@@ -177,7 +180,7 @@ def _guard(
 
 def _stability(
     configs: dict[str, EvalConfig], runs: dict[str, ConfigRun], sources: EvalSources, store: RecordingStore
-) -> Proportion | None:
+) -> StabilityAgreement | None:
     """The three runs replay the same packet subset, so solicitation-level effects cannot differ between them."""
     entries = [configs.get(config_id) for config_id in STABILITY_CONFIG_IDS]
     repeat = entries[1]
@@ -192,13 +195,21 @@ def _stability(
     return grade_stability(worksheet_runs, packet_ids)
 
 
+def rulebook_digest(deployment_dir: Path) -> str:
+    """Fingerprint of every rule, register and policy file the rules read, by relative path and bytes."""
+    files = sorted(path for path in deployment_dir.rglob("*") if path.is_file() and not path.name.startswith("."))
+    contents = [[path.relative_to(deployment_dir).as_posix(), sha256_hex(path.read_bytes())] for path in files]
+    return sha256_hex(canonical_json(contents))
+
+
 def _latest_null_probe(store: RecordingStore) -> Recording | None:
     successful = [recording for recording in store.iter_config(NULL_PROBE_CONFIG_ID) if recording.result.error is None]
     return max(successful, key=lambda recording: recording.recorded_at, default=None)
 
 
 def run_eval(*, repo_root: Path, gate: bool, freeze_baseline: bool) -> int:
-    """Writes evals/results/results.json; returns 1 when freezing the baseline or a gate fails."""
+    """Writes evals/results/results.json; returns 1 when freezing the baseline or a gate fails, or when one recordings
+    directory mixes resolved models or CLI versions."""
     config_file = load_eval_configs(repo_root)
     sources = open_sources(repo_root)
     store = RecordingStore(repo_root / RECORDINGS_PATH)
@@ -219,11 +230,16 @@ def run_eval(*, repo_root: Path, gate: bool, freeze_baseline: bool) -> int:
             failing_guard_scenarios=failing_scenarios,
             stability=_stability(enabled, runs, sources, store),
             null_probe=_latest_null_probe(store),
+            labels_digest=labels_digest(labels),
+            rulebook_digest=rulebook_digest(sources.deployment_dir()),
         )
     )
     write_results(results, repo_root / RESULTS_PATH)
     print(f"wrote {RESULTS_PATH}")
     status = 0
+    for directory in results.mixed_recording_directories():
+        print(f"recordings directory {directory} mixes resolved models or CLI versions; re-record it from one model")
+        status = 1
     if freeze_baseline:
         status |= baseline.freeze_baseline(results, repo_root)
     if gate:

@@ -15,13 +15,19 @@ RUN uv sync --frozen --no-dev --no-install-project
 
 COPY src ./src
 COPY deployments ./deployments
+# data/labels (the answer key) is excluded in .dockerignore, so the image cannot serve the oracle config.
 COPY data ./data
+COPY evals/configs.yaml ./evals/configs.yaml
+COPY evals/recordings ./evals/recordings
 RUN uv sync --frozen --no-dev
 
 ENV PATH="/app/.venv/bin:$PATH"
 
-RUN useradd --create-home --uid 10001 bidesk && chown -R bidesk /app
+RUN useradd --create-home --uid 10001 bidesk && mkdir -p /app/out && chown -R bidesk /app
 USER bidesk
 
+# Worksheets, decision logs and the ERP outbox live here; mount a volume so they survive a new container.
+VOLUME ["/app/out"]
 EXPOSE 8000
-CMD ["bidesk", "serve", "--host", "0.0.0.0", "--port", "8000"]
+# serve uses the recommended config in evals/configs.yaml and exits if its recordings are missing.
+CMD ["bidesk", "--out", "/app/out", "serve", "--host", "0.0.0.0", "--port", "8000"]

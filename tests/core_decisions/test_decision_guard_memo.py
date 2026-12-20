@@ -6,14 +6,16 @@ import pytest
 from bidesk.contracts.results import Decision, DecisionInput, GuardBlocked, Worksheet
 from bidesk.core.decisions import DecisionLog
 from bidesk.core.guard import guard
-from bidesk.core.memo import draft_memo
+from bidesk.core.memo import decided_statuses, draft_memo
 from bidesk.core.worksheet_html import render_worksheet_html
 from tests.core_decisions.decision_builders import (
+    NOT_FOUND,
     NOTARY_BLUEFIN,
     NOTARY_GRANITE,
     PRINCIPAL_BLUEFIN,
     VALIDITY_GRANITE,
     WAIVER_CLAUSE,
+    Scenario,
     assemble,
     bidder_scenario,
     decide,
@@ -23,7 +25,7 @@ from tests.core_decisions.decision_builders import (
     review_worksheet,
 )
 
-SIGNOFF = "Ada Lindqvist, Procurement Officer"
+SIGNOFF = "officer:ada.lindqvist"
 TS = datetime(2026, 3, 12, 16, 0, tzinfo=UTC)
 
 
@@ -109,8 +111,8 @@ def test_the_latest_decision_per_finding_is_the_one_judged(tmp_path: Path) -> No
 
 
 def test_decisions_bound_to_an_old_worksheet_are_ignored(tmp_path: Path) -> None:
-    original = review_worksheet("recording-1")
-    rerun = review_worksheet("recording-2")
+    original = review_worksheet("C-test")
+    rerun = review_worksheet("C-rerun")
     result = guard(rerun, logged(tmp_path, original, consistent_decisions()))
     assert result.undecided_finding_ids == [finding.finding_id for finding in rerun.findings]
 
@@ -172,11 +174,75 @@ def test_overriding_every_finding_recommends_the_lowest_bid(tmp_path: Path) -> N
     assert "Award to **Granite Ledger Co**" in memo and "**$125,000.00**" in memo
 
 
-def test_memo_needs_a_named_signoff(tmp_path: Path) -> None:
+@pytest.mark.parametrize("signoff", ["   ", "Ada Lindqvist", "officer:", "officer:ada\n## Award to someone else"])
+def test_memo_needs_an_officer_signoff(tmp_path: Path, signoff: str) -> None:
     worksheet = review_worksheet()
     decisions = logged(tmp_path, worksheet, consistent_decisions())
     with pytest.raises(ValueError, match="sign-off"):
-        draft_memo(worksheet, decisions, signoff="   ", rulebook=make_rulebook())
+        draft_memo(worksheet, decisions, signoff=signoff, rulebook=make_rulebook())
+
+
+def test_memo_tabulation_shows_the_status_after_decisions(tmp_path: Path) -> None:
+    """A confirmed minor irregularity makes the packet nonresponsive; an overridden material defect does not."""
+    worksheet = review_worksheet()
+    decisions = [
+        decide(PRINCIPAL_BLUEFIN, "override", reason="Trade name of the same entity."),
+        decide(NOTARY_BLUEFIN, "confirm", distinguishing_reason="No notarized copy was ever provided."),
+        decide(
+            NOTARY_GRANITE,
+            "waive",
+            clause=WAIVER_CLAUSE,
+            reason="Notarized copy on file.",
+            distinguishing_reason="Notarized copy delivered before opening.",
+        ),
+        decide(VALIDITY_GRANITE, "override", reason="Validity extended by letter."),
+    ]
+    memo = draft_memo(worksheet, logged(tmp_path, worksheet, decisions), signoff=SIGNOFF, rulebook=make_rulebook())
+    assert "| 1 | Bluefin Mechanical | `P-BLUEFIN` | $120,000.00 | NONRESPONSIVE |" in memo
+    assert "| 2 | Granite Ledger Co | `P-GRANITE` | $125,000.00 | RESPONSIVE |" in memo
+    assert "NONRESPONSIVE_PROPOSED" not in memo
+    assert "Award to **Granite Ledger Co**" in memo
+
+
+def test_memo_names_a_reviewed_bid_whose_corrected_total_is_unknown(tmp_path: Path) -> None:
+    clean = bidder_scenario(
+        "P-GRANITE",
+        "B-GRANITE",
+        "Granite Ledger Co",
+        total="$125,000.00",
+        words="One Hundred Twenty-Five Thousand Dollars and No Cents",
+    )
+    unpriced = bidder_scenario(
+        "P-BLUEFIN", "B-BLUEFIN", "Bluefin Mechanical", total="$120,000.00", words="One Hundred Twenty Thousand"
+    ).with_extraction(total_figures=NOT_FOUND, total_words=NOT_FOUND)
+    worksheet = assemble([clean, unpriced])
+    [finding] = worksheet.findings
+    override = decide(
+        finding.finding_id, "override", reason="Total confirmed by letter.", worksheet_hash=worksheet.worksheet_hash
+    )
+    memo = draft_memo(worksheet, logged(tmp_path, worksheet, [override]), signoff=SIGNOFF, rulebook=make_rulebook())
+    assert "Award to **Granite Ledger Co**" in memo
+    assert "unknown corrected total, so they were not compared" in memo
+    assert "- **Bluefin Mechanical** (`B-BLUEFIN`, packet `P-BLUEFIN`)" in memo
+
+
+def test_decided_statuses_exclude_late_and_superseded_and_leave_failed_unreviewed() -> None:
+    def scenario(packet_id: str, bidder_id: str) -> Scenario:
+        return bidder_scenario(
+            packet_id, bidder_id, bidder_id, total="$100,000.00", words="One Hundred Thousand Dollars and No Cents"
+        )
+
+    worksheet = assemble(
+        [scenario("P-A", "B-A"), scenario("P-B", "B-B"), scenario("P-C", "B-C"), scenario("P-D", "B-D")],
+        receipt_status={"P-B": "LATE", "P-C": "SUPERSEDED"},
+        failed=frozenset({"P-D"}),
+    )
+    assert decided_statuses(worksheet, {}) == {
+        "P-A": "RESPONSIVE",
+        "P-B": "EXCLUDED",
+        "P-C": "EXCLUDED",
+        "P-D": "NOT_REVIEWED",
+    }
 
 
 def test_memo_refuses_a_different_rulebook(tmp_path: Path) -> None:

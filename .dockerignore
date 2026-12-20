@@ -9,6 +9,7 @@
 *.sqlite3
 *.db
 out
+data/labels
 tests
 synth
 docs

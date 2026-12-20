@@ -172,13 +172,31 @@ def test_days_rejects_malformed(text: str) -> None:
         ("[x] Addendum No. 3", {3}),
         ("[ ] Addendum No. 3", set()),
         ("[] Addendum No. 1", set()),
+        ("[  ] Addendum No. 2", set()),
+        ("[ X ] Addendum No. 2", {2}),
         ("Receipt acknowledged: Addendum No. 1", {1}),
         ("Addendum #2", {2}),
         ("Addenda 1 & 3", {1, 3}),
     ],
 )
 def test_addenda_reference_forms(text: str, numbers: set[int]) -> None:
-    assert parse_addenda_ref(text, ADDENDA) == numbers
+    assert parse_addenda_ref(text, ADDENDA, None) == numbers
+
+
+@pytest.mark.parametrize(
+    ("text", "quote", "numbers"),
+    [
+        ("Addendum No. 2", "[ ] Addendum No. 2", set()),
+        ("Addendum No. 2", "[  ]   Addendum No. 2", set()),
+        ("Addendum No. 2", "[X] Addendum No. 1   [ ] Addendum No. 2", set()),
+        ("Addendum No. 1", "[X] Addendum No. 1   [ ] Addendum No. 2", {1}),
+        ("Addendum No. 2", "[X] Addendum No. 2", {2}),
+        ("[X] Addendum No. 2", "[X] Addendum No. 2", {2}),
+        ("Addenda 1 and 2", "Receipt acknowledged: Addenda 1 and 2", {1, 2}),
+    ],
+)
+def test_the_box_printed_before_the_value_in_its_quote_governs(text: str, quote: str, numbers: set[int]) -> None:
+    assert parse_addenda_ref(text, ADDENDA, quote) == numbers
 
 
 @pytest.mark.parametrize(
@@ -191,11 +209,17 @@ def test_addenda_reference_forms(text: str, numbers: set[int]) -> None:
         "Addenda 3 through 1",
         "Addenda 1 through",
         "[?] Addendum No. 1",
+        "[XX] Addendum No. 1",
     ],
 )
 def test_addenda_reference_rejects_unresolvable(text: str) -> None:
     with pytest.raises(ParseError):
-        parse_addenda_ref(text, ADDENDA)
+        parse_addenda_ref(text, ADDENDA, None)
+
+
+def test_an_unrecognized_box_before_the_value_in_its_quote_does_not_parse() -> None:
+    with pytest.raises(ParseError):
+        parse_addenda_ref("Addendum No. 1", ADDENDA, "[?] Addendum No. 1")
 
 
 def test_license_number_is_digits_only() -> None:
@@ -212,17 +236,29 @@ def test_license_number_is_digits_only() -> None:
         ("Signature: ____________", False),
         ("Notary Public: /s/ R. Okafor, Commission No. 2291044", True),
         ("Notary Public: ____________", False),
-        ("Signature:", False),
-        ("Signature: Dana: Whitfield", True),
+        ("Notary Public:   ____", False),
     ],
 )
 def test_signature_lines(text: str, signed: bool) -> None:
     assert is_signed_line(text) is signed
 
 
-def test_signature_line_without_label_does_not_parse() -> None:
+@pytest.mark.parametrize(
+    "text",
+    [
+        "/s/ Dana Whitfield",
+        ": /s/ Dana Whitfield",
+        "Signature: ____________ Printed name: Bea Slater",
+        "Notary Public: ____________ My commission expires: ____________",
+        "Signature: Dana: Whitfield",
+        "Signature: ----------",
+        "Signature:",
+        "Notary Public:   ",
+    ],
+)
+def test_signature_line_outside_the_grammar_does_not_parse(text: str) -> None:
     with pytest.raises(ParseError):
-        is_signed_line("/s/ Dana Whitfield")
+        is_signed_line(text)
 
 
 @pytest.mark.parametrize(

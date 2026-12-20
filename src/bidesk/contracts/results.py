@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-from pydantic import AwareDatetime
+from pydantic import AwareDatetime, JsonValue
 
 from bidesk.contracts.base import Contract, canonical_json, sha256_hex
 from bidesk.contracts.extraction import Citation, Extraction
@@ -95,12 +95,9 @@ class Worksheet(Contract):
     operating: dict[str, PacketOperating]
 
 
-def worksheet_digest(packet_sha256: list[str], rulebook_revision: str, recording_keys: list[str]) -> str:
-    return sha256_hex(
-        canonical_json(
-            {"packets": sorted(packet_sha256), "rulebook": rulebook_revision, "recordings": sorted(recording_keys)}
-        )
-    )
+def worksheet_digest(worksheet_without_hash: dict[str, JsonValue]) -> str:
+    """The worksheet's content, every field except worksheet_hash in JSON mode, so equal hashes mean equal content."""
+    return sha256_hex(canonical_json(worksheet_without_hash))
 
 
 class DecisionInput(Contract):

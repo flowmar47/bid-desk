@@ -65,7 +65,7 @@ configs:
     include_twins: true
 
   - config_id: C4
-    description: Routed; C2, escalating a packet to C3 when the verifier rejects a field or the schema fails. Replays C2 and C3 recordings, no new calls.
+    description: Routed; C2, escalating a packet to C3 when the C2 attempt fails (a model error, or a schema failure its one repair did not fix) or leaves any field UNVERIFIED or any qualification citation unverified. Replays C2 and C3 recordings, no new calls.
     provider: claude-cli
     model_alias: haiku
     prompt_version: v2

@@ -140,9 +140,12 @@ TOTAL_CORRECTED: >-
   The stated total {{ stated }} (from the {{ basis }}) differs from the corrected sum of extensions {{ total }}.
   The corrected total governs ranking ({{ clause }}).
 ARITHMETIC_UNVERIFIED: >-
-  {% if items %}The unit price or extension for item(s) {{ items }} could not be verified, so the corrected total
-  is not computed.{% else %}Neither the total in words nor the total in figures could be verified, so the
-  corrected total {{ total }} cannot be checked against a stated total.{% endif %}
+  {% if items %}The unit price or extension for item(s) {{ items }} could not be verified{% if duplicated %}, and
+  item(s) {{ duplicated }} appear more than once with a different unit price or extension{% endif %}, so the
+  corrected total is not computed.{% elif duplicated %}Item(s) {{ duplicated }} appear more than once with a
+  different unit price or extension, so the corrected total is not computed.{% else %}Neither the total in words
+  nor the total in figures could be verified, so the corrected total is unknown: a computed sum with nothing
+  written to check it against is not a bid amount.{% endif %}
 ARITHMETIC_NOT_COMPUTED: >-
   The packet is incomplete (see R13), so the corrected total is not computed.
 

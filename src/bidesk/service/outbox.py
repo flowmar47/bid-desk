@@ -1,19 +1,21 @@
 """SQLite transactional outbox for the one write integration: pushing the award recommendation to the ERP.
 
 States: PENDING -> SENT | PENDING_RETRY | FAILED_NEEDS_HUMAN. The payload is serialized once at enqueue and the
-same bytes are sent on every attempt under Idempotency-Key = sha256(solicitation_id + decision-log head hash), so a
-retry after a commit-then-timeout, or after a crash between the send and the state update, replays the ERP's
-original record instead of creating a second one. The attempt counter is committed before each send, so the
-five-attempt cap holds across restarts. Only 429, 503 and timeouts are retried; everything else, 409 included,
-goes to FAILED_NEEDS_HUMAN.
+same bytes are sent on every attempt under Idempotency-Key = idempotency_key(solicitation_id, worksheet_hash,
+decision-log head), so a retry after a commit-then-timeout, or after a crash between the send and the state update,
+replays the ERP's original record instead of creating a second one. The attempt counter is committed before each
+send, so the five-attempt cap holds across restarts. Only 429, 503 and timeouts are retried; everything else, 409
+included, goes to FAILED_NEEDS_HUMAN. Drains of one database file are serialized in this process, and a state update
+never overwrites SENT.
 """
 
 import random
 import sqlite3
+import threading
 import time
 from collections.abc import Callable, Iterator
 from contextlib import closing, contextmanager
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Literal
 
@@ -21,7 +23,7 @@ import httpx
 from pydantic import AwareDatetime, JsonValue, TypeAdapter
 
 from bidesk.contracts.base import Contract, canonical_json, sha256_hex
-from bidesk.service.retry import RetryPolicy, retry_delay
+from bidesk.service.retry import RetryPolicy, retry_after_seconds, retry_delay
 
 OutboxState = Literal["PENDING", "SENT", "PENDING_RETRY", "FAILED_NEEDS_HUMAN"]
 AWARD_ROUTE = "/award-recommendations"
@@ -51,8 +53,19 @@ CREATE TABLE IF NOT EXISTS outbox_attempts (
 """
 
 
-def idempotency_key(solicitation_id: str, decision_log_head: str) -> str:
-    return sha256_hex(solicitation_id + decision_log_head)
+def idempotency_key(solicitation_id: str, worksheet_hash: str, decision_log_head: str) -> str:
+    """Distinct per worksheet: a re-review that leaves the log head unchanged, a zero-finding one for instance, must
+    never replay the award drafted from the previous worksheet."""
+    return sha256_hex(canonical_json([solicitation_id, worksheet_hash, decision_log_head]))
+
+
+_drain_locks: dict[Path, threading.Lock] = {}
+_drain_locks_guard = threading.Lock()
+
+
+def _drain_lock(path: Path) -> threading.Lock:
+    with _drain_locks_guard:
+        return _drain_locks.setdefault(path.resolve(), threading.Lock())
 
 
 class OutboxEntry(Contract):
@@ -77,7 +90,7 @@ class OutboxAttempt(Contract):
 
 
 class OutboxConflict(Exception):
-    """The same solicitation and decision-log head were enqueued again with a different payload."""
+    """The same key was enqueued again with a different payload, or the payload names a different worksheet."""
 
 
 class Outbox:
@@ -96,6 +109,9 @@ class Outbox:
         self._sleep = sleep
         self._random_source = random_source or random.Random()
         self._now = now
+        # shortcut: a Retry-After longer than the policy allows is remembered in memory, so a restart retries such an
+        # entry at once (one attempt early); persist a next_attempt_at column if the ERP's limits must survive restarts.
+        self._not_before: dict[str, datetime] = {}
         with self._transaction() as connection:
             connection.executescript(SCHEMA)
 
@@ -108,9 +124,13 @@ class Outbox:
     def _timestamp(self) -> str:
         return self._now().isoformat()
 
-    def enqueue(self, solicitation_id: str, decision_log_head: str, payload: dict[str, JsonValue]) -> OutboxEntry:
+    def enqueue(
+        self, solicitation_id: str, worksheet_hash: str, decision_log_head: str, payload: dict[str, JsonValue]
+    ) -> OutboxEntry:
         """Idempotent: enqueuing the same payload again returns the existing entry in whatever state it is in."""
-        key = idempotency_key(solicitation_id, decision_log_head)
+        if payload.get("worksheet_hash") != worksheet_hash:
+            raise OutboxConflict(f"payload names worksheet {payload.get('worksheet_hash')!r}, not {worksheet_hash}")
+        key = idempotency_key(solicitation_id, worksheet_hash, decision_log_head)
         payload_text = canonical_json(payload).decode()
         timestamp = self._timestamp()
         with self._transaction() as connection:
@@ -154,10 +174,18 @@ class Outbox:
 
     def drain(self, client: httpx.Client) -> list[OutboxEntry]:
         """Delivers every PENDING and PENDING_RETRY entry. Safe to kill at any point and run again."""
-        # shortcut: assumes one drainer at a time. Concurrent drainers stay harmless to the ERP (the same key
-        # replays) but can over-count attempts; add a lease column before running drains on several workers.
-        due = [entry.idempotency_key for entry in self.entries() if entry.state in ("PENDING", "PENDING_RETRY")]
-        return [self._deliver(client, key) for key in due]
+        # shortcut: drains are serialized within one process only. A second process draining the same file stays
+        # harmless to the ERP (the same key replays, SENT is never overwritten) but can over-count attempts; add a
+        # lease column before running drains from several processes.
+        with _drain_lock(self._path):
+            now = self._now()
+            due = [
+                entry.idempotency_key
+                for entry in self.entries()
+                if entry.state in ("PENDING", "PENDING_RETRY")
+                and self._not_before.get(entry.idempotency_key, now) <= now
+            ]
+            return [self._deliver(client, key) for key in due]
 
     def _deliver(self, client: httpx.Client, key: str) -> OutboxEntry:
         entry = self.require(key)
@@ -166,6 +194,8 @@ class Outbox:
             if entry.attempts >= self._max_attempts:
                 return self._resolve(key, entry.attempts, "FAILED_NEEDS_HUMAN", "abandoned", "attempt budget spent")
             attempt = self._begin_attempt(key)
+            if attempt is None:
+                return self.require(key)
             response: httpx.Response | None = None
             try:
                 response = client.post(
@@ -182,16 +212,22 @@ class Outbox:
             if entry.state == "PENDING_RETRY":
                 delay = retry_delay(self._retry_policy, attempt - 1, response, self._random_source)
                 if delay is None:
+                    retry_after = retry_after_seconds(response) if response is not None else None
+                    self._not_before[key] = self._now() + timedelta(seconds=retry_after or 0)
                     return entry
                 self._sleep(delay)
         return entry
 
-    def _begin_attempt(self, key: str) -> int:
+    def _begin_attempt(self, key: str) -> int | None:
+        """The attempt number, or None when the entry is no longer due (another process resolved it)."""
         with self._transaction() as connection:
-            connection.execute(
-                "UPDATE outbox SET attempts = attempts + 1, updated_at = ? WHERE idempotency_key = ?",
+            updated = connection.execute(
+                "UPDATE outbox SET attempts = attempts + 1, updated_at = ?"
+                " WHERE idempotency_key = ? AND state IN ('PENDING', 'PENDING_RETRY')",
                 (self._timestamp(), key),
             )
+            if updated.rowcount == 0:
+                return None
             attempt: int = connection.execute(
                 "SELECT attempts FROM outbox WHERE idempotency_key = ?", (key,)
             ).fetchone()["attempts"]
@@ -228,7 +264,8 @@ class Outbox:
     ) -> OutboxEntry:
         with self._transaction() as connection:
             connection.execute(
-                "UPDATE outbox SET state = ?, response = ?, updated_at = ? WHERE idempotency_key = ?",
+                "UPDATE outbox SET state = ?, response = ?, updated_at = ?"
+                " WHERE idempotency_key = ? AND state != 'SENT'",
                 (state, canonical_json(response).decode() if response is not None else None, self._timestamp(), key),
             )
             connection.execute(

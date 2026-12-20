@@ -60,7 +60,7 @@ def test_accept_refuses_non_officers_and_stale_worksheets(tmp_path: Path) -> Non
     with pytest.raises(InvalidIdentity):
         store.accept(proposal.proposal_id, "assistant:other", worksheet, log)
     with pytest.raises(StaleWorksheet):
-        store.accept(proposal.proposal_id, OFFICER, make_review_worksheet(("rec-2",)), log)
+        store.accept(proposal.proposal_id, OFFICER, make_review_worksheet("C-rerun"), log)
     assert log.entries() == []
     assert store.get(proposal.proposal_id).status == "PENDING"
 

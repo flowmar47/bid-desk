@@ -9,11 +9,13 @@ from bidesk.contracts.provider import (
     ExtractionRequest,
     ProviderName,
     ProviderResult,
+    ProviderUnavailable,
     StaleRecording,
 )
 from bidesk.core.extract import FAILED_MODEL_REASON, run_extraction
 from bidesk.core.prompts import build_extraction_request
 from bidesk.core.providers import FakeProvider, RecordingStore, ReplayProvider
+from bidesk.core.providers.free_form import REQUIRED_KEYS
 from tests.core_extraction.extraction_builders import (
     body_json,
     found,
@@ -30,17 +32,20 @@ ESCALATION = EscalationConfig(config_id="C3", model_alias="sonnet", prompt_versi
 
 
 class SequenceProvider:
-    """Answers each call with the next scripted result and keeps the requests it saw."""
+    """Answers each call with the next scripted result, or raises it, and keeps the requests it saw."""
 
     name: ProviderName = "fake"
 
-    def __init__(self, results: list[ProviderResult]) -> None:
+    def __init__(self, results: list[ProviderResult | ProviderUnavailable]) -> None:
         self.results = results
         self.requests: list[ExtractionRequest] = []
 
     def extract(self, request: ExtractionRequest) -> ProviderResult:
         self.requests.append(request)
-        return self.results.pop(0)
+        result = self.results.pop(0)
+        if isinstance(result, ProviderUnavailable):
+            raise result
+        return result
 
 
 def invalid_body() -> dict[str, JsonValue]:
@@ -91,18 +96,48 @@ def test_second_schema_failure_is_failed_model() -> None:
     assert len(outcome.recording_keys) == 2
 
 
-def test_provider_error_fails_immediately_without_a_repair() -> None:
-    provider = SequenceProvider([make_result(None, error="claude exited 1: Not logged in")])
+def test_model_failure_fails_immediately_without_a_repair() -> None:
+    provider = SequenceProvider([make_result(None, error="timed out after 600s")])
     outcome = run_extraction(PACKET, SOLICITATION, provider, make_config())
     assert outcome.status == "FAILED_MODEL"
-    assert outcome.failure_detail == "claude exited 1: Not logged in"
-    assert outcome.calls[0].error == "claude exited 1: Not logged in"
+    assert outcome.failure_detail == "timed out after 600s"
+    assert outcome.calls[0].error == "timed out after 600s"
     assert len(provider.requests) == 1
     assert not outcome.schema_repair_used
 
 
+def test_a_call_that_never_reached_a_model_propagates_instead_of_failing_the_packet() -> None:
+    provider = SequenceProvider([ProviderUnavailable("claude exited 1 without a result: Not logged in")])
+    with pytest.raises(ProviderUnavailable, match="Not logged in"):
+        run_extraction(PACKET, SOLICITATION, provider, make_config(escalation=ESCALATION))
+    assert len(provider.requests) == 1
+
+
+def test_the_cli_turn_count_reaches_the_call_record() -> None:
+    provider = SequenceProvider([make_result(body_json()).model_copy(update={"cli_turns": 3})])
+    assert run_extraction(PACKET, SOLICITATION, provider, make_config()).calls[0].cli_turns == 3
+
+
+def test_each_attempt_carries_its_own_configs_effort_into_the_repair_too() -> None:
+    provider = SequenceProvider(
+        [make_result(invalid_body()), make_result(unverified_body()), make_result(invalid_body()), make_result(None)]
+    )
+    escalation = ESCALATION.model_copy(update={"effort": "high"})
+    run_extraction(PACKET, SOLICITATION, provider, make_config("C4", escalation=escalation, effort="low"))
+    assert [(request.config_id, request.effort) for request in provider.requests] == [
+        ("C4", "low"),
+        ("C4", "low"),
+        ("C3", "high"),
+        ("C3", "high"),
+    ]
+    unpinned = SequenceProvider([make_result(body_json())])
+    run_extraction(PACKET, SOLICITATION, unpinned, make_config())
+    assert unpinned.requests[0].effort is None
+
+
 def test_v1_free_form_output_is_parsed_leniently() -> None:
-    text = 'Sure. {"total_figures": {"value": "$1,234,000.00", "page": 1}}'
+    nulls = "".join(f', "{key}": null' for key in REQUIRED_KEYS if key != "total_figures")
+    text = 'Sure. {"total_figures": {"value": "$1,234,000.00", "page": 1}' + nulls + "}"
     provider = SequenceProvider([make_result(None, raw={"result": text})])
     outcome = run_extraction(PACKET, SOLICITATION, provider, make_config("C1", "v1"))
     assert outcome.status == "OK"
@@ -125,7 +160,7 @@ def test_v2_without_structured_output_never_falls_back_to_the_lenient_parser() -
 
 def test_unverified_primary_escalates_on_the_same_provider_and_keeps_every_call() -> None:
     provider = SequenceProvider(
-        [make_result(unverified_body()), make_result(body_json(), model_id="sonnet-tier-model-id")]
+        [make_result(unverified_body()), make_result(body_json(), model_id="fixture-model-sonnet")]
     )
     outcome = run_extraction(PACKET, SOLICITATION, provider, make_config("C4", escalation=ESCALATION))
     assert outcome.escalated
@@ -173,10 +208,10 @@ def test_routed_config_replays_from_two_configs_recordings_with_no_new_calls(tmp
         )
 
     store.save(request("C2", "haiku"), make_result(unverified_body()))
-    store.save(request("C3", "sonnet"), make_result(body_json(), model_id="sonnet-tier-model-id"))
+    store.save(request("C3", "sonnet"), make_result(body_json(), model_id="fixture-model-sonnet"))
     outcome = run_extraction(PACKET, SOLICITATION, ReplayProvider(store), make_config("C2", escalation=ESCALATION))
     assert outcome.escalated
-    assert [call.resolved_model_ids for call in outcome.calls] == [["haiku-tier-model-id"], ["sonnet-tier-model-id"]]
+    assert [call.resolved_model_ids for call in outcome.calls] == [["fixture-model-haiku"], ["fixture-model-sonnet"]]
 
 
 def test_missing_recording_under_replay_raises_instead_of_failing_the_packet(tmp_path: Path) -> None:

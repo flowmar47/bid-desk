@@ -13,10 +13,11 @@ REVIEW_ITEMS_TOLERANCE = 1.10
 
 
 class Baseline(Contract):
-    """The recommended config's test metrics when the baseline was frozen."""
+    """The recommended config's test metrics when the baseline was frozen, and the recordings they came from."""
 
     config_id: str
     recordings_digest: str
+    failed_packets: int
     false_pass_material: int
     citation_verified: Proportion
     field_exact: Proportion
@@ -38,6 +39,7 @@ def _measured(results: Results) -> Baseline | str:
     return Baseline(
         config_id=config_id,
         recordings_digest=results.recordings_digest,
+        failed_packets=test.counts.get("failed_model_packets", 0),
         false_pass_material=test.metrics["false_pass_material"].num,
         citation_verified=test.metrics["citation_verified"],
         field_exact=test.metrics["field_exact"],
@@ -100,6 +102,13 @@ def measured_gate_failures(results: Results, baseline: Baseline | None) -> list[
         failures.append(
             f"baseline was frozen for {baseline.config_id}, but the recommended config is {measured.config_id}"
         )
+    if measured.recordings_digest != baseline.recordings_digest:
+        failures.append(
+            f"recordings changed since the baseline was frozen (baseline digest {baseline.recordings_digest[:16]}, "
+            f"now {measured.recordings_digest[:16]}); review the change and re-freeze with --freeze-baseline on purpose"
+        )
+    if measured.failed_packets > baseline.failed_packets:
+        failures.append(f"FAILED_MODEL packets {measured.failed_packets} > baseline {baseline.failed_packets}")
     if measured.false_pass_material > baseline.false_pass_material:
         failures.append(
             f"false PASS on material defects {measured.false_pass_material} > baseline {baseline.false_pass_material}"

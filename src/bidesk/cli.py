@@ -7,6 +7,7 @@ import time
 import tomllib
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 
 import yaml
@@ -22,6 +23,7 @@ from bidesk.contracts.results import (
     DecisionInput,
     Finding,
     GuardResult,
+    Proposal,
     StaleWorksheet,
     Worksheet,
     finding_id,
@@ -37,7 +39,7 @@ from bidesk.core.decisions import (
 from bidesk.core.guard import guard
 from bidesk.core.memo import draft_memo, recommended_row
 from bidesk.core.parsers import format_cents
-from bidesk.core.pipeline import review_solicitation
+from bidesk.core.pipeline import SOLICITATION_ID_PATTERN, SolicitationMismatch, is_solicitation_id, review_solicitation
 from bidesk.core.providers import OracleProvider, RecordingStore, ReplayProvider
 from bidesk.core.providers.regex_baseline import RegexBaselineProvider
 from bidesk.core.rulebook import load_rulebook
@@ -62,6 +64,7 @@ RECORDINGS_DIR = Path("evals") / "recordings"
 RESULTS_FILE = Path("evals") / "results" / "results.json"
 RECOMMENDED = "recommended"
 ORACLE_CONFIG_ID = "C-oracle"
+DEMO_DIRECTORY = "demo"
 NO_RECORDINGS_NOTICE = "no recordings yet; showing the oracle path"
 BANNER = "FICTIONAL reference engagement: the City of Quillfield, its bidders and its rules are invented."
 ESCALATE_TO_C3 = EscalationConfig(config_id="C3", model_alias="sonnet", prompt_version="v2")
@@ -171,29 +174,41 @@ def provider_for(config: RunConfig, root: Path, sources: FileSources) -> Provide
     return ReplayProvider(RecordingStore(root / RECORDINGS_DIR))
 
 
-def recordings_present(config: RunConfig, root: Path) -> bool:
-    if config.provider in ("oracle", "regex-baseline"):
+def review_inputs_present(config: RunConfig, root: Path) -> bool:
+    """What the config reviews from is on disk: its recordings, or the gold labels for the oracle."""
+    # shortcut: checks that each recordings directory holds any file, not that it covers a given solicitation; a
+    # review of an unrecorded solicitation still stops with StaleRecording. Index recordings by solicitation to
+    # refuse earlier.
+    if config.provider == "regex-baseline":
         return True
+    if config.provider == "oracle":
+        return FileSources(root).labels_dir().is_dir()
     needed = [config.recordings_config_id()] + ([config.escalation.config_id] if config.escalation else [])
     return all(any((root / RECORDINGS_DIR / config_id).glob("*.json")) for config_id in needed)
 
 
 def recommended_config_id(root: Path) -> str | None:
-    results_path = root / RESULTS_FILE
-    if not results_path.is_file():
+    """The recommendation evals/configs.yaml declares (results.json repeats it); None without that file."""
+    if not (root / CONFIGS_FILE).is_file():
         return None
-    recommended = JSON_OBJECT.validate_json(results_path.read_bytes()).get("recommended_config_id")
-    return recommended if isinstance(recommended, str) else None
+    from bidesk.evals.configs import load_eval_configs
+
+    return load_eval_configs(root).recommended_config_id
 
 
-def default_service_config(root: Path) -> RunConfig:
-    """The recommended config when its recordings exist, else the oracle path."""
-    recommended = recommended_config_id(root)
-    if recommended is not None:
-        config = find_config(root, recommended)
-        if recordings_present(config, root):
-            return config
-    return find_config(root, ORACLE_CONFIG_ID)
+def service_config(root: Path, requested: str | None) -> RunConfig:
+    """The --config asked for, else the recommended config. serve never falls back to the oracle on its own,
+    because the oracle reads the gold labels and its worksheets are correct by construction."""
+    if requested is None:
+        recommended = recommended_config_id(root)
+        if recommended is None:
+            raise UsageError(f"no recommended config: {CONFIGS_FILE} is missing; pass --config")
+        requested = recommended
+    config = find_config(root, requested)
+    if not review_inputs_present(config, root):
+        source = "the gold labels" if config.provider == "oracle" else f"recordings under {RECORDINGS_DIR}"
+        raise UsageError(f"{config.config_id} cannot serve reviews: {source} are missing; pass another --config")
+    return config
 
 
 def load_decisions(path: Path) -> list[ScenarioDecision]:
@@ -261,6 +276,38 @@ def stored_worksheet(workspace: Workspace, solicitation_id: str) -> Worksheet:
     return worksheet
 
 
+def solicitation_id_argument(value: str) -> str:
+    if not is_solicitation_id(value):
+        raise argparse.ArgumentTypeError(f"{value!r} does not match {SOLICITATION_ID_PATTERN}")
+    return value
+
+
+def worksheet_with_hash(workspace: Workspace, worksheet_hash: str) -> Worksheet | None:
+    store = workspace.worksheets()
+    sheets = [sheet for sheet_id in store.solicitation_ids() if (sheet := store.get(sheet_id)) is not None]
+    return next((sheet for sheet in sheets if sheet.worksheet_hash == worksheet_hash), None)
+
+
+def proposal_lines(proposal: Proposal, worksheet: Worksheet | None) -> list[str]:
+    """Every field the assistant wrote, quoted with repr so an embedded line break cannot forge another line."""
+    finding = (
+        next((item for item in worksheet.findings if item.finding_id == proposal.finding_id), None)
+        if worksheet
+        else None
+    )
+    outcome = f"{finding.result.outcome} under {finding.result.clause_id}" if finding else "worksheet no longer current"
+    return [
+        f"proposal {proposal.proposal_id} ({proposal.status}) on worksheet {proposal.worksheet_hash[:12]}",
+        f"  finding: {proposal.finding_id!r}",
+        f"  outcome: {outcome}",
+        f"  action: {proposal.action}",
+        f"  clause: {proposal.clause_id!r}",
+        f"  reason: {proposal.reason!r}",
+        f"  distinguishing_reason: {proposal.distinguishing_reason!r}",
+        f"  proposer: {proposal.proposer_id!r}",
+    ]
+
+
 def command_review(workspace: Workspace, arguments: argparse.Namespace) -> int:
     config = find_config(workspace.root, arguments.config)
     sources = workspace.sources()
@@ -277,11 +324,14 @@ def command_decide(workspace: Workspace, arguments: argparse.Namespace) -> int:
     if arguments.accept:
         proposals = ProposalStore(workspace.state_database())
         proposal = proposals.get(arguments.accept)
-        store = workspace.worksheets()
-        sheets = [sheet for sheet_id in store.solicitation_ids() if (sheet := store.get(sheet_id)) is not None]
-        worksheet = next((sheet for sheet in sheets if sheet.worksheet_hash == proposal.worksheet_hash), None)
+        worksheet = worksheet_with_hash(workspace, proposal.worksheet_hash)
+        print("\n".join(proposal_lines(proposal, worksheet)))
         if worksheet is None:
             raise UsageError(f"proposal {proposal.proposal_id} was made against a worksheet that is no longer stored")
+        if not arguments.yes:
+            raise UsageError(
+                f"not recorded; after reading the proposal above, add --yes to accept it as {arguments.officer}"
+            )
         decision = proposals.accept(
             proposal.proposal_id, arguments.officer, worksheet, workspace.decision_log(worksheet.solicitation_id)
         )
@@ -296,6 +346,14 @@ def command_decide(workspace: Workspace, arguments: argparse.Namespace) -> int:
         log.append(worksheet, decision_input)
     print(f"recorded {len(inputs)} decision(s) in {log.path}")
     print("\n".join(describe_guard(guard_state(worksheet, log)[1])))
+    return 0
+
+
+def command_proposals(workspace: Workspace, arguments: argparse.Namespace) -> int:
+    pending = ProposalStore(workspace.state_database()).pending(arguments.solicitation_id)
+    for proposal in pending:
+        print("\n".join(proposal_lines(proposal, worksheet_with_hash(workspace, proposal.worksheet_hash))))
+    print(f"{len(pending)} pending proposal(s); accept one with `bidesk decide --accept <id> --officer <id> --yes`")
     return 0
 
 
@@ -319,6 +377,7 @@ def build_service_app(workspace: Workspace, config: RunConfig) -> FastAPI:
             render_worksheet_html=render_worksheet_html,
             rejected_decision_errors=(InvalidDecision,),
             conflicting_decision_errors=(StaleWorksheet, DecisionLogCorrupt),
+            refused_review_errors=(SolicitationMismatch, StaleRecording),
         )
     )
 
@@ -336,8 +395,7 @@ def build_mcp_server(workspace: Workspace) -> MCPServer:
 def command_serve(workspace: Workspace, arguments: argparse.Namespace) -> int:
     import uvicorn
 
-    root = workspace.root
-    config = find_config(root, arguments.config) if arguments.config else default_service_config(root)
+    config = service_config(workspace.root, arguments.config)
     print(f"serving the review service with {config.config_id} on http://{arguments.host}:{arguments.port}")
     uvicorn.run(build_service_app(workspace, config), host=arguments.host, port=arguments.port)
     return 0
@@ -393,7 +451,7 @@ def demo_review(
     for candidate in order:
         config_id = recommended_config_id(workspace.root) if candidate == RECOMMENDED else candidate
         config = find_config(workspace.root, config_id) if config_id is not None else None
-        if config is None or not recordings_present(config, workspace.root):
+        if config is None or not review_inputs_present(config, workspace.root):
             print(f"   {NO_RECORDINGS_NOTICE}" if candidate == RECOMMENDED else f"   no recordings for {candidate}")
             continue
         try:
@@ -419,7 +477,20 @@ def demo_decisions(
     return results[0], results[1]
 
 
-def demo_push(workspace: Workspace, scenario: DemoScenario, worksheet: Worksheet, log: DecisionLog, memo: str) -> None:
+def archive_previous(path: Path, stamp: str) -> Path | None:
+    """Moves an earlier demo run's file aside under a timestamped name; never replaces an existing file."""
+    if not path.exists():
+        return None
+    archived = path.with_name(f"{path.stem}.{stamp}{path.suffix}")
+    if archived.exists():
+        raise UsageError(f"{archived} already exists; refusing to overwrite it")
+    path.rename(archived)
+    return archived
+
+
+def demo_push(
+    workspace: Workspace, scenario: DemoScenario, worksheet: Worksheet, log: DecisionLog, memo: str, stamp: str
+) -> None:
     entries = log.entries()
     head = entries[-1].hash
     erp_store = ErpStore()
@@ -429,7 +500,7 @@ def demo_push(workspace: Workspace, scenario: DemoScenario, worksheet: Worksheet
         timeout=scenario.erp.client_timeout_seconds,
     )
     outbox_path = workspace.solicitation_dir(worksheet.solicitation_id) / "outbox.sqlite3"
-    outbox_path.unlink(missing_ok=True)
+    archive_previous(outbox_path, stamp)
     outbox = Outbox(outbox_path)
     recommendation = AwardRecommendation(
         solicitation_id=worksheet.solicitation_id,
@@ -439,8 +510,8 @@ def demo_push(workspace: Workspace, scenario: DemoScenario, worksheet: Worksheet
         signoff_officer_id=scenario.officer_id,
         memo_markdown=memo,
     )
-    key = idempotency_key(worksheet.solicitation_id, head)
-    outbox.enqueue(worksheet.solicitation_id, head, recommendation.model_dump(mode="json"))
+    key = idempotency_key(worksheet.solicitation_id, worksheet.worksheet_hash, head)
+    outbox.enqueue(worksheet.solicitation_id, worksheet.worksheet_hash, head, recommendation.model_dump(mode="json"))
     outbox.drain(erp_client)
     for attempt in outbox.attempts(key):
         print(f"   attempt {attempt.attempt}: {attempt.outcome}{f' ({attempt.detail})' if attempt.detail else ''}")
@@ -460,10 +531,18 @@ def demo_push(workspace: Workspace, scenario: DemoScenario, worksheet: Worksheet
     print(f"   the ERP holds {len(erp_store.records)} award record(s)")
 
 
-def command_demo(workspace: Workspace, arguments: argparse.Namespace) -> int:
+def command_demo(shared_workspace: Workspace, arguments: argparse.Namespace) -> int:
+    """Writes under <out>/demo, so the demo never touches the worksheets and decision logs that review, decide and
+    serve keep in <out>, and moves an earlier demo run's log aside instead of deleting it."""
     started = time.monotonic()
+    stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
+    workspace = Workspace(root=shared_workspace.root, out=shared_workspace.out / DEMO_DIRECTORY)
     scenario_path = Path(arguments.scenario) if arguments.scenario else workspace.root / "demo" / "scenario.yaml"
     scenario = DemoScenario.model_validate(yaml.safe_load(scenario_path.read_text(encoding="utf-8")))
+    if not is_solicitation_id(scenario.solicitation_id):
+        raise UsageError(
+            f"scenario solicitation_id {scenario.solicitation_id!r} does not match {SOLICITATION_ID_PATTERN}"
+        )
     sources = workspace.sources()
     solicitation = sources.solicitation(scenario.solicitation_id)
     print(f"bid-desk demo: {solicitation.solicitation_id} {solicitation.title}")
@@ -481,6 +560,7 @@ def command_demo(workspace: Workspace, arguments: argparse.Namespace) -> int:
 
     print("\n2. Review")
     worksheet, config = demo_review(workspace, scenario, portal_sources, arguments.config)
+    workspace.worksheets().save(worksheet)
     print(f"   reviewed with {config.config_id} under rulebook {worksheet.rulebook_revision}")
     for packet_id, status in sorted(worksheet.packet_status.items()):
         if status in ("LATE", "SUPERSEDED"):
@@ -505,9 +585,9 @@ def command_demo(workspace: Workspace, arguments: argparse.Namespace) -> int:
 
     print("\n4. Officer decisions and the equal-treatment guard")
     log = workspace.decision_log(scenario.solicitation_id)
-    if log.path.exists():
-        log.path.replace(log.path.with_suffix(".previous.jsonl"))
-        print(f"   the previous decision log was moved to {log.path.with_suffix('.previous.jsonl').name}")
+    archived = archive_previous(log.path, stamp)
+    if archived is not None:
+        print(f"   the previous demo run's decision log was moved to {archived.name}")
     blocked, cleared = demo_decisions(scenario_path.parent, scenario, worksheet, log)
     if blocked.clear or not cleared.clear:
         raise UsageError("the scripted decisions did not block and then clear the guard")
@@ -528,7 +608,7 @@ def command_demo(workspace: Workspace, arguments: argparse.Namespace) -> int:
     print(f"   {log.path} ({len(log.entries())} entries, hash chain {verified})")
 
     print("\n6. Award push to the mock ERP through the outbox (a 429, then a commit-then-timeout)")
-    demo_push(workspace, scenario, worksheet, log, memo)
+    demo_push(workspace, scenario, worksheet, log, memo, stamp)
 
     print("\n7. Test-split scorecard")
     results_path = workspace.root / RESULTS_FILE
@@ -577,6 +657,7 @@ def command_report(workspace: Workspace, arguments: argparse.Namespace) -> int:
 COMMANDS: dict[str, Callable[[Workspace, argparse.Namespace], int]] = {
     "review": command_review,
     "decide": command_decide,
+    "proposals": command_proposals,
     "demo": command_demo,
     "serve": command_serve,
     "mcp": command_mcp,
@@ -594,14 +675,18 @@ def build_parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command", required=True)
 
     review = commands.add_parser("review", help="review one solicitation and write its worksheet")
-    review.add_argument("solicitation_id")
+    review.add_argument("solicitation_id", type=solicitation_id_argument)
     review.add_argument("--config", required=True)
 
     decide = commands.add_parser("decide", help="record officer decisions against the stored worksheet")
-    decide.add_argument("solicitation_id", nargs="?")
+    decide.add_argument("solicitation_id", nargs="?", type=solicitation_id_argument)
     decide.add_argument("--file", help="YAML file of decisions keyed by packet, rule, reason code and subject")
-    decide.add_argument("--accept", metavar="PROPOSAL_ID", help="accept a pending assistant proposal")
+    decide.add_argument("--accept", metavar="PROPOSAL_ID", help="show a pending assistant proposal; --yes accepts it")
+    decide.add_argument("--yes", action="store_true", help="with --accept: record the proposal shown")
     decide.add_argument("--officer", required=True, help="officer:<name>")
+
+    proposals = commands.add_parser("proposals", help="list pending assistant proposals in full")
+    proposals.add_argument("solicitation_id", nargs="?", type=solicitation_id_argument)
 
     demo = commands.add_parser("demo", help="the scripted one-command demo on Q-2026-014")
     demo.add_argument("--scenario", help="scenario file (default: <root>/demo/scenario.yaml)")
@@ -610,7 +695,7 @@ def build_parser() -> argparse.ArgumentParser:
     serve = commands.add_parser("serve", help="run the review service")
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", type=int, default=8000)
-    serve.add_argument("--config", help="default: the recommended config when recorded, else C-oracle")
+    serve.add_argument("--config", help="default: the recommended config in evals/configs.yaml, when recorded")
 
     commands.add_parser("mcp", help="run the MCP server on stdio")
 
@@ -638,6 +723,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         root = (arguments.root or find_repo_root(Path.cwd())).resolve()
         workspace = Workspace(root=root, out=(arguments.out or root / "out").resolve())
         return COMMANDS[arguments.command](workspace, arguments)
-    except (UsageError, InvalidDecision, StaleWorksheet, DecisionLogCorrupt, ProposalError, StaleRecording) as error:
+    except (
+        UsageError,
+        InvalidDecision,
+        StaleWorksheet,
+        DecisionLogCorrupt,
+        ProposalError,
+        StaleRecording,
+        SolicitationMismatch,
+    ) as error:
         print(f"bidesk {arguments.command}: {error}", file=sys.stderr)
         return 1

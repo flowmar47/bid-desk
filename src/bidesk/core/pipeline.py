@@ -5,6 +5,7 @@ review_packet) and replay (which runs through review_solicitation) issue the sam
 config. StaleRecording is never caught here: a missing recording stops the run instead of failing the packet.
 """
 
+import re
 from dataclasses import dataclass
 
 from bidesk.contracts.evals import PacketReview
@@ -19,6 +20,17 @@ from bidesk.core.rulebook import load_rulebook
 from bidesk.core.rules import PacketEvaluation, Registers, classify_receipts, evaluate_packet, receipt_result
 
 TWIN_SUFFIX = "-T"
+# ASCII digits: Python's \d also matches other scripts' digits, which no solicitation id uses.
+SOLICITATION_ID_PATTERN = r"^Q-[0-9]{4}-[0-9]{3}$"
+
+
+def is_solicitation_id(value: str) -> bool:
+    """The shape the CLI, HTTP and MCP boundaries accept (contracts.md section 9)."""
+    return re.fullmatch(SOLICITATION_ID_PATTERN, value) is not None
+
+
+class SolicitationMismatch(ValueError):
+    """The solicitation loaded for a review carries a different id from the one requested (contracts.md section 9)."""
 
 
 @dataclass(frozen=True)
@@ -42,7 +54,13 @@ class SolicitationContext:
 
 
 def _context(solicitation_id: str, sources: Sources) -> SolicitationContext:
+    """A case-insensitive filesystem can load Q-2026-014.json for q-2026-014; the worksheet must never be stored
+    under the loaded id while the receipt log was filtered by the requested one."""
     solicitation = sources.solicitation(solicitation_id)
+    if solicitation.solicitation_id != solicitation_id:
+        raise SolicitationMismatch(
+            f"requested solicitation {solicitation_id!r} but loaded {solicitation.solicitation_id!r}; review refused"
+        )
     return SolicitationContext(
         solicitation=solicitation,
         rulebook=load_rulebook(sources.deployment_dir(), solicitation.bid_opening.date()),
@@ -69,13 +87,11 @@ def review_solicitation(solicitation_id: str, provider: Provider, config: RunCon
     evaluations: dict[str, PacketEvaluation] = {}
     failed_packet_ids: set[str] = set()
     operating: dict[str, PacketOperating] = {}
-    recording_keys: list[str] = []
     for packet in packets:
         if receipt_status[packet.packet_id] != "OPERATIVE":
             continue
         review = _review_operative(packet, context, provider, config)
         operating[packet.packet_id] = review.operating()
-        recording_keys.extend(review.outcome.recording_keys)
         if review.outcome.extraction is None or review.evaluation is None:
             failed_packet_ids.add(packet.packet_id)
             continue
@@ -91,7 +107,6 @@ def review_solicitation(solicitation_id: str, provider: Provider, config: RunCon
         evaluations=evaluations,
         failed_packet_ids=failed_packet_ids,
         operating=operating,
-        recording_keys=recording_keys,
     )
 
 

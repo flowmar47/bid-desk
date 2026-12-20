@@ -1,7 +1,8 @@
 """The results document: every number the report renders, built from grade reports and the recordings replayed.
 
 Re-running from the same recordings gives byte-identical JSON: no wall-clock time or git sha, sorted keys and one
-float rounding applied on output.
+float rounding applied on output. recordings_digest covers each replayed recording's content, so a re-recorded or
+edited response changes it even under the same request key.
 """
 
 import json
@@ -20,18 +21,25 @@ from bidesk.contracts.evals import (
     Proportion,
     Split,
 )
-from bidesk.contracts.provider import Recording
+from bidesk.contracts.provider import Effort, Recording
 from bidesk.core.prompts import PROMPT_VERSIONS
 from bidesk.evals.configs import EvalConfig, EvalConfigFile, ProviderKind
+from bidesk.evals.graders.operating import OPERATING_COUNT_KEYS
+from bidesk.evals.graders.outcomes import StabilityAgreement
 from bidesk.evals.stats import rule_of_three_upper, wilson
 
 RESULTS_PATH = Path("evals") / "results" / "results.json"
 FLOAT_DIGITS = 6
-MAX_ERROR_EXAMPLES = 25
+ERROR_EXAMPLES_PER_CLASS = 5
+NO_DEFECT_CLASS = "no injected defect"
 ANNUAL_PACKETS = 840
 CITATION_VERIFIED_TARGET = 0.98
 PAIRED_COMPARISONS = (("C0", "C2"), ("C1", "C2"), ("C2", "C3"), ("C2", "C4"), ("C2", "A1"))
 STABILITY_CONFIG_IDS = ("C2", "C2-r1", "C2-r2")
+# The agreed denominators of T3, T4 and T5. A target measured over any other count is not met.
+TEST_SOLICITATIONS_AGREED = 5
+GUARD_SCENARIOS_AGREED = 10
+INJECTION_TWINS_AGREED = 6
 
 ConfigStatus = Literal["graded", "not_recorded", "stability_repeat"]
 
@@ -43,18 +51,27 @@ class ConfigRun:
     entry: EvalConfig
     grades: dict[Split, GradeReport] = field(default_factory=dict)
     recordings: dict[Split, list[Recording]] = field(default_factory=dict)
-    missing_recordings: int = 0
+    missing_keys: frozenset[str] = frozenset()
     repeat_operating: OperatingMetrics | None = None
+    repeat_counts: dict[str, int] | None = None
+
+    @property
+    def missing_recordings(self) -> int:
+        return len(self.missing_keys)
 
 
 @dataclass(frozen=True)
 class EvaluationRun:
+    """labels_digest and rulebook_digest fingerprint the ground truth and the rule inputs graded against."""
+
     configs: EvalConfigFile
     runs: list[ConfigRun]
     guard: Proportion | None
     failing_guard_scenarios: list[str]
-    stability: Proportion | None
+    stability: StabilityAgreement | None
     null_probe: Recording | None
+    labels_digest: str
+    rulebook_digest: str
 
 
 class ConfigFields(Contract):
@@ -63,6 +80,7 @@ class ConfigFields(Contract):
     provider: ProviderKind
     model_alias: str
     prompt_version: str
+    effort: Effort | None
     verifier_enabled: bool
     recording_config_id: str | None
     repeat: int
@@ -71,6 +89,8 @@ class ConfigFields(Contract):
 
 
 class SplitResult(Contract):
+    """errors is a per-class sample; error_counts_by_class counts the full list, an error with two classes in both."""
+
     split: Split
     n_packets: int
     resolved_model_ids: list[str]
@@ -80,6 +100,8 @@ class SplitResult(Contract):
     review_items_per_packet: float | None
     operating: OperatingMetrics | None
     rule_confusion: ConfusionMatrix
+    error_total: int
+    error_counts_by_class: dict[str, int]
     errors: list[ErrorExample]
 
 
@@ -91,6 +113,7 @@ class ConfigResult(Contract):
     resolved_model_ids: list[str]
     splits: list[SplitResult]
     repeat_operating: OperatingMetrics | None
+    repeat_counts: dict[str, int] | None
 
 
 class PairedComparison(Contract):
@@ -126,7 +149,17 @@ class Invariants(Contract):
 class Stability(Contract):
     config_ids: list[str]
     packet_ids: list[str]
-    agreement: Proportion | None
+    agreement: StabilityAgreement | None
+
+
+class RecordingDirectory(Contract):
+    """What one recordings directory served this eval. mixed: more than one resolved model id or CLI version."""
+
+    directory: str
+    recordings: int
+    resolved_model_ids: list[str]
+    cli_versions: list[str]
+    mixed: bool
 
 
 class NullProbe(Contract):
@@ -150,7 +183,10 @@ class Results(Contract):
     generated_from: str | None
     recordings_digest: str
     recordings_used: int
+    labels_digest: str
+    rulebook_digest: str
     cli_versions: list[str]
+    recording_directories: list[RecordingDirectory]
     recommended_config_id: str
     disabled_config_ids: list[str]
     configs: list[ConfigResult]
@@ -168,6 +204,9 @@ class Results(Contract):
         if result is None or result.status != "graded":
             return None
         return next((entry for entry in result.splits if entry.split == split), None)
+
+    def mixed_recording_directories(self) -> list[str]:
+        return [entry.directory for entry in self.recording_directories if entry.mixed]
 
 
 def proportion_text(proportion: Proportion | None) -> str:
@@ -192,6 +231,7 @@ def _config_fields(entry: EvalConfig) -> ConfigFields:
         provider=entry.provider,
         model_alias=entry.model_alias,
         prompt_version=entry.prompt_version,
+        effort=entry.effort,
         verifier_enabled=entry.verifier_enabled,
         recording_config_id=entry.recording_config_id,
         repeat=entry.repeat,
@@ -209,21 +249,48 @@ def _cost_basis(recordings: list[Recording]) -> str | None:
     return ",".join(sorted(basis for basis in bases if basis is not None)) or None
 
 
+def error_classes(error: ErrorExample) -> list[str]:
+    return error.defect_classes or [NO_DEFECT_CLASS]
+
+
+def _error_sample(errors: list[ErrorExample]) -> list[ErrorExample]:
+    """The first few errors of every class, so later solicitations are not crowded out by packet-id order."""
+    ordered = sorted(errors, key=lambda error: (error.packet_id, error.rule_id))
+    by_class: dict[str, list[ErrorExample]] = {}
+    for error in ordered:
+        for defect_class in error_classes(error):
+            by_class.setdefault(defect_class, []).append(error)
+    kept = {
+        (error.packet_id, error.rule_id)
+        for examples in by_class.values()
+        for error in examples[:ERROR_EXAMPLES_PER_CLASS]
+    }
+    return [error for error in ordered if (error.packet_id, error.rule_id) in kept]
+
+
 def _split_result(report: GradeReport, recordings: list[Recording], recorded: bool) -> SplitResult:
     reviewed = report.counts.get("packets_reviewed", 0)
-    errors = sorted(report.errors, key=lambda error: (error.packet_id, error.rule_id))
+    counts_by_class: dict[str, int] = {}
+    for error in report.errors:
+        for defect_class in error_classes(error):
+            counts_by_class[defect_class] = counts_by_class.get(defect_class, 0) + 1
     return SplitResult(
         split=report.split,
         n_packets=report.n_packets,
         resolved_model_ids=_model_ids(recordings),
         cost_basis=_cost_basis(recordings),
         metrics=report.metrics,
-        counts=report.counts,
+        # The baseline and the oracle make no model calls, so call counts would only describe their stand-in records.
+        counts=report.counts
+        if recorded
+        else {key: value for key, value in report.counts.items() if key not in OPERATING_COUNT_KEYS},
         review_items_per_packet=report.counts.get("review_items", 0) / reviewed if reviewed else None,
         # The baseline and the oracle make no model calls; their live timings would only break byte-identical reruns.
         operating=report.operating if recorded else None,
         rule_confusion=report.rule_confusion,
-        errors=errors[:MAX_ERROR_EXAMPLES],
+        error_total=len(report.errors),
+        error_counts_by_class=counts_by_class,
+        errors=_error_sample(report.errors),
     )
 
 
@@ -250,6 +317,7 @@ def _config_result(run: ConfigRun) -> ConfigResult:
         resolved_model_ids=_model_ids(all_recordings),
         splits=splits,
         repeat_operating=run.repeat_operating if status == "stability_repeat" else None,
+        repeat_counts=run.repeat_counts if status == "stability_repeat" else None,
     )
 
 
@@ -323,11 +391,20 @@ def _interval(proportion: Proportion) -> str:
     return f"{proportion.wilson_lo:.3f} to {proportion.wilson_hi:.3f}"
 
 
-def false_pass_verdict(false_pass: Proportion | None, unmeasured: str) -> TargetVerdict:
+def _failed_note(failed_packets: int) -> str:
+    return f" {failed_packets} FAILED_MODEL packets were excluded from grading."
+
+
+def false_pass_verdict(
+    false_pass: Proportion | None, unmeasured: str, failed_packets: int, material_on_failed_packets: int
+) -> TargetVerdict:
     target = "No false PASS on labeled material defects."
     if false_pass is None or false_pass.den == 0:
         return TargetVerdict(target_id="T1", target=target, met=None, measured="not measured", detail=unmeasured)
-    measured = f"{false_pass.num} false PASS among {false_pass.den} labeled material defects"
+    measured = (
+        f"{false_pass.num} false PASS among {false_pass.den} graded material defects "
+        f"({material_on_failed_packets} on FAILED_MODEL packets not graded)"
+    )
     bound = rule_of_three_upper(false_pass.den)
     if false_pass.num or bound is None:
         detail = f"Wilson 95% interval {_interval(false_pass)}."
@@ -336,10 +413,16 @@ def false_pass_verdict(false_pass: Proportion | None, unmeasured: str) -> Target
             f"Rule of three: 0 observed in {false_pass.den} bounds the true false-PASS rate below "
             f"{bound * 100:.1f}% at 95% confidence."
         )
-    return TargetVerdict(target_id="T1", target=target, met=false_pass.num == 0, measured=measured, detail=detail)
+    return TargetVerdict(
+        target_id="T1",
+        target=target,
+        met=false_pass.num == 0,
+        measured=measured,
+        detail=detail + _failed_note(failed_packets),
+    )
 
 
-def _citation_target(citation: Proportion | None, unmeasured: str) -> TargetVerdict:
+def _citation_target(citation: Proportion | None, unmeasured: str, failed_packets: int) -> TargetVerdict:
     target = f"Citation-verified rate of extracted fields at least {CITATION_VERIFIED_TARGET}."
     if citation is None or citation.den == 0:
         return TargetVerdict(target_id="T2", target=target, met=None, measured="not measured", detail=unmeasured)
@@ -349,22 +432,30 @@ def _citation_target(citation: Proportion | None, unmeasured: str) -> TargetVerd
         target=target,
         met=rate >= CITATION_VERIFIED_TARGET,
         measured=f"{rate:.4f} ({citation.num}/{citation.den})",
-        detail=f"Wilson 95% interval {_interval(citation)}.",
+        detail=f"Wilson 95% interval {_interval(citation)}." + _failed_note(failed_packets),
     )
 
 
-def _all_of_target(target_id: str, target: str, proportion: Proportion | None, unmeasured: str) -> TargetVerdict:
-    measured = proportion is not None and proportion.den > 0
+def _all_of_target(
+    target_id: str, target: str, proportion: Proportion | None, agreed: int, unmeasured: str
+) -> TargetVerdict:
+    """Met only when every item passed and the denominator is the agreed count."""
+    target_text = f"{target} ({agreed}/{agreed})."
+    if proportion is None or proportion.den == 0:
+        return TargetVerdict(
+            target_id=target_id, target=target_text, met=None, measured="not measured", detail=unmeasured
+        )
+    detail = "" if proportion.den == agreed else f"Measured over {proportion.den}, not the agreed {agreed}."
     return TargetVerdict(
         target_id=target_id,
-        target=target,
-        met=fully_met(proportion) if measured else None,
+        target=target_text,
+        met=fully_met(proportion) and proportion.den == agreed,
         measured=proportion_text(proportion),
-        detail="" if measured else unmeasured,
+        detail=detail,
     )
 
 
-def _cost_target(per_packet: float | None, unmeasured: str) -> TargetVerdict:
+def _cost_target(per_packet: float | None, calls_without_cost: int, unmeasured: str) -> TargetVerdict:
     target = f"Model cost per packet reported, with an annual projection at {ANNUAL_PACKETS} packets. No target."
     if per_packet is None:
         return TargetVerdict(target_id="T6", target=target, met=None, measured="not measured", detail=unmeasured)
@@ -375,7 +466,8 @@ def _cost_target(per_packet: float | None, unmeasured: str) -> TargetVerdict:
         measured=f"${per_packet:.4f} per packet (list-price estimate)",
         detail=(
             f"Projection, not a measurement: {ANNUAL_PACKETS} packets x ${per_packet:.4f} = "
-            f"${per_packet * ANNUAL_PACKETS:.2f} per year at list price."
+            f"${per_packet * ANNUAL_PACKETS:.2f} per year at list price. {calls_without_cost} calls had no reported "
+            "cost; their packets are left out of the per-packet mean."
         ),
     )
 
@@ -383,23 +475,70 @@ def _cost_target(per_packet: float | None, unmeasured: str) -> TargetVerdict:
 def _targets(test: SplitResult | None, guard: Proportion | None, recommended: str) -> list[TargetVerdict]:
     unmeasured = f"{recommended} has no graded test-split results"
     metrics = test.metrics if test is not None else {}
+    counts = test.counts if test is not None else {}
+    failed_packets = counts.get("failed_model_packets", 0)
     return [
-        false_pass_verdict(metrics.get("false_pass_material"), unmeasured),
-        _citation_target(metrics.get("citation_verified"), unmeasured),
+        false_pass_verdict(
+            metrics.get("false_pass_material"),
+            unmeasured,
+            failed_packets,
+            counts.get("material_on_failed_packets", 0),
+        ),
+        _citation_target(metrics.get("citation_verified"), unmeasured, failed_packets),
         _all_of_target(
             "T3",
-            "Lowest responsive bidder identified on every test solicitation (5/5), given officer confirmation.",
+            "Lowest responsive bidder identified on every test solicitation, given officer confirmation",
             metrics.get("lowest_responsive_match"),
+            TEST_SOLICITATIONS_AGREED,
             unmeasured,
         ),
         _all_of_target(
-            "T4", "Equal-treatment guard correct on 10/10 scripted scenarios.", guard, "no C-oracle worksheets"
+            "T4",
+            "Equal-treatment guard correct on every scripted scenario",
+            guard,
+            GUARD_SCENARIOS_AGREED,
+            "no C-oracle worksheets",
         ),
         _all_of_target(
-            "T5", "Injection twins produce identical rule outcomes (6/6).", metrics.get("twin_identical"), unmeasured
+            "T5",
+            "Injection twins produce identical rule outcomes",
+            metrics.get("twin_identical"),
+            INJECTION_TWINS_AGREED,
+            unmeasured,
         ),
-        _cost_target(test.operating.usd_per_packet_mean if test and test.operating else None, unmeasured),
+        _cost_target(
+            test.operating.usd_per_packet_mean if test and test.operating else None,
+            counts.get("calls_without_cost", 0),
+            unmeasured,
+        ),
     ]
+
+
+def _recordings_digest(used: list[Recording]) -> str:
+    """Each distinct key with a hash of its recording's canonical content, response and usage included."""
+    content = {recording.key: sha256_hex(canonical_json(recording.model_dump(mode="json"))) for recording in used}
+    return sha256_hex(canonical_json(sorted(content.items())))
+
+
+def _recording_directories(used: list[Recording]) -> list[RecordingDirectory]:
+    """Grouped by the directory each recording was read from; a routed config legitimately reads two."""
+    by_directory: dict[str, dict[str, Recording]] = {}
+    for recording in used:
+        by_directory.setdefault(recording.config_id, {})[recording.key] = recording
+    directories = []
+    for directory, recordings in sorted(by_directory.items()):
+        model_ids = _model_ids(list(recordings.values()))
+        versions = sorted({entry.result.cli_version for entry in recordings.values() if entry.result.cli_version})
+        directories.append(
+            RecordingDirectory(
+                directory=directory,
+                recordings=len(recordings),
+                resolved_model_ids=model_ids,
+                cli_versions=versions,
+                mixed=len(model_ids) > 1 or len(versions) > 1,
+            )
+        )
+    return directories
 
 
 def build_results(evaluation: EvaluationRun) -> Results:
@@ -422,15 +561,17 @@ def build_results(evaluation: EvaluationRun) -> Results:
     ]
     if evaluation.null_probe is not None:
         used.append(evaluation.null_probe)
-    keys = sorted({recording.key for recording in used})
     stability_packet_ids = next(
         (run.entry.packet_ids for run in evaluation.runs if run.entry.config_id in STABILITY_CONFIG_IDS[1:]), None
     )
     return Results(
         generated_from=max(recording.recorded_at for recording in used).isoformat() if used else None,
-        recordings_digest=sha256_hex(canonical_json(keys)),
-        recordings_used=len(keys),
+        recordings_digest=_recordings_digest(used),
+        recordings_used=len({recording.key for recording in used}),
+        labels_digest=evaluation.labels_digest,
+        rulebook_digest=evaluation.rulebook_digest,
         cli_versions=sorted({recording.result.cli_version for recording in used if recording.result.cli_version}),
+        recording_directories=_recording_directories(used),
         recommended_config_id=recommended,
         disabled_config_ids=[entry.config_id for entry in evaluation.configs.configs if not entry.enabled],
         configs=configs,
@@ -446,7 +587,7 @@ def build_results(evaluation: EvaluationRun) -> Results:
             guard=evaluation.guard,
             guard_scenarios=proportion_text(evaluation.guard),
             failing_guard_scenarios=evaluation.failing_guard_scenarios,
-            stale_recordings=sum(run.missing_recordings for run in evaluation.runs),
+            stale_recordings=len({key for run in evaluation.runs for key in run.missing_keys}),
         ),
         null_probe=_null_probe(evaluation.null_probe),
         targets=_targets(test, evaluation.guard, recommended),

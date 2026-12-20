@@ -2,10 +2,20 @@ from pathlib import Path
 
 import pytest
 
+from bidesk.contracts.packet import Solicitation
 from bidesk.contracts.provider import StaleRecording
-from bidesk.core.pipeline import review_packet, review_solicitation
-from bidesk.core.providers import RecordingStore, ReplayProvider
-from tests.core_pipeline.pipeline_builders import C2, DEMO_SOLICITATION, ORACLE, SOURCES, oracle_fake, result
+from bidesk.core.pipeline import SolicitationMismatch, is_solicitation_id, review_packet, review_solicitation
+from bidesk.core.providers import FakeProvider, RecordingStore, ReplayProvider
+from bidesk.core.sources import FileSources
+from tests.core_pipeline.pipeline_builders import (
+    C2,
+    DEMO_SOLICITATION,
+    ORACLE,
+    REPO_ROOT,
+    SOURCES,
+    oracle_fake,
+    result,
+)
 
 FAILING_PACKET = "Q-2026-014-B02"
 LATE_PACKET = "Q-2026-014-B08"
@@ -70,3 +80,23 @@ def test_review_packet_reports_failed_model() -> None:
     assert review.extraction is None
     assert [item.reason_code for item in review.rule_results] == ["ON_TIME"]
     assert review.recording_keys == [provider.requests[0].key()]
+
+
+class MisfiledSources(FileSources):
+    """Loads one dev solicitation whatever id is asked for, as a case-insensitive filesystem could."""
+
+    def solicitation(self, solicitation_id: str) -> Solicitation:
+        return super().solicitation("Q-2026-003")
+
+
+def test_a_review_that_loads_another_solicitation_is_refused_before_any_call() -> None:
+    provider = FakeProvider({})
+    with pytest.raises(SolicitationMismatch, match="Q-2026-019"):
+        review_solicitation("Q-2026-019", provider, ORACLE, MisfiledSources(REPO_ROOT))
+    assert provider.requests == []
+
+
+def test_solicitation_ids_are_ascii_and_anchored() -> None:
+    assert is_solicitation_id("Q-2026-003")
+    for malformed in ("q-2026-003", "Q-2026-003\n", "Q-2026-0031", "Q-2026-00\u0663", " Q-2026-003"):
+        assert not is_solicitation_id(malformed), malformed

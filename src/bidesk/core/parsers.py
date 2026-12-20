@@ -10,6 +10,7 @@ from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 
 from bidesk.contracts.packet import Addendum
+from bidesk.core.citations import normalize_whitespace
 
 
 class ParseError(ValueError):
@@ -213,7 +214,8 @@ _MONTHS = {
 _MONTHS.update({name[:3]: number for name, number in list(_MONTHS.items())})
 _ISO_DATE = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
 _LONG_DATE = re.compile(r"\b([A-Za-z]+)\.?\s+(\d{1,2}),\s*(\d{4})\b")
-_CHECKBOX = re.compile(r"\[(?P<mark>[^\]]?)\]\s*(?P<rest>.*)", re.DOTALL)
+_CHECKBOX = re.compile(r"\[(?P<mark>[^\]]*)\]\s*(?P<rest>.*)", re.DOTALL)
+_CHECKBOX_BEFORE_VALUE = re.compile(r"\[(?P<mark>[^\]]*)\]\s*$")
 _CHECK_MARKS = frozenset("xX✓✔")
 _ADDENDUM_KEYWORD = re.compile(r"\baddend(?:um|a)\b", re.IGNORECASE)
 _REFERENCE_TOKEN = re.compile(r"\d+|[a-z]+|[,&]")
@@ -280,15 +282,31 @@ def _addendum_numbers(text: str) -> set[int]:
     return numbers
 
 
-def parse_addenda_ref(text: str, addenda: list[Addendum]) -> set[int]:
-    """Addendum numbers acknowledged by one reference; an unchecked box acknowledges nothing."""
-    remainder = text.strip()
+def _is_checked(mark: str, text: str) -> bool:
+    """The brackets hold one mark (checked) or only whitespace (unchecked)."""
+    content = mark.strip()
+    if not content:
+        return False
+    if content not in _CHECK_MARKS:
+        raise ParseError(f"a checkbox holds one mark or only whitespace: {text!r}")
+    return True
+
+
+def _unchecked_in_quote(value: str, quote: str) -> bool:
+    """True when the box printed just before the value in its quote is empty, so a value that omits it still counts."""
+    position = quote.find(value)
+    box = _CHECKBOX_BEFORE_VALUE.search(quote[:position]) if position > 0 else None
+    return box is not None and not _is_checked(box["mark"], quote)
+
+
+def parse_addenda_ref(text: str, addenda: list[Addendum], quote: str | None) -> set[int]:
+    """Addendum numbers acknowledged by one reference; an unchecked box in the value or its quote acknowledges none."""
+    remainder = normalize_whitespace(text)
+    if quote is not None and _unchecked_in_quote(remainder, normalize_whitespace(quote)):
+        return set()
     if checkbox := _CHECKBOX.fullmatch(remainder):
-        mark = checkbox["mark"].strip()
-        if not mark:
+        if not _is_checked(checkbox["mark"], text):
             return set()
-        if mark not in _CHECK_MARKS:
-            raise ParseError(f"unrecognized checkbox mark in {text!r}")
         remainder = checkbox["rest"]
     keyword = _ADDENDUM_KEYWORD.search(remainder)
     if keyword is None:
@@ -312,10 +330,18 @@ def parse_license_number(text: str) -> str:
 
 
 def is_signed_line(text: str) -> bool:
-    _label, colon, signature = text.partition(":")
-    if not colon:
+    """One label, a colon, then an underscore run (blank) or a signature (signed: it contains a letter)."""
+    label, colon, signature = text.partition(":")
+    if not colon or not any(character.isalpha() for character in label):
         raise ParseError(f"no signature label in {text!r}")
-    return any(character.isalpha() for character in signature)
+    if ":" in signature:
+        raise ParseError(f"more than one label in {text!r}")
+    if any(character.isalpha() for character in signature):
+        return True
+    blank = signature.strip()
+    if not blank or blank.strip("_"):
+        raise ParseError(f"neither a signature nor a blank underscore run in {text!r}")
+    return False
 
 
 _NAME_PUNCTUATION = str.maketrans("", "", ".,'’\"")

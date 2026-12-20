@@ -4,6 +4,7 @@ import pytest
 
 from bidesk.evals.graders import grade
 from tests.evals.graders.grader_builders import (
+    NO_TEXT,
     OTHER_SOLICITATION,
     SOLICITATION,
     PacketRun,
@@ -54,7 +55,7 @@ def test_rank_lowest_responsive_effective_date_and_consistency_groups_are_scored
         lowest="BDR-02",
     )
 
-    report = grade("C-test", "test", [first, second], [], labels)
+    report = grade("C-test", "test", [first, second], [], labels, NO_TEXT)
 
     # The first solicitation matches on rank, lowest bidder and rulebook; the second misses all three.
     assert counts(report.metrics["corrected_rank_exact"]) == (1, 2)
@@ -80,10 +81,11 @@ def test_clean_control_overflag_and_review_items_count_findings_on_reviewed_pack
         ]
     )
 
-    report = grade("C-test", "test", [sheet], [], labels)
+    report = grade("C-test", "test", [sheet], [], labels, NO_TEXT)
 
-    # Two reviewed clean controls, one with a NEEDS_REVIEW finding; the failed clean control was not reviewed.
+    # Two reviewed clean controls, one with a NEEDS_REVIEW finding; the failed clean control is counted on its own.
     assert counts(report.metrics["clean_control_overflag"]) == (1, 2)
+    assert report.counts["clean_controls_not_reviewed"] == 1
     # NEEDS_REVIEW (near match) and CANNOT_DETERMINE (unverified security); MATERIAL and MINOR are not review items.
     assert report.counts["review_items"] == 2
 
@@ -93,13 +95,13 @@ def test_grade_refuses_worksheets_that_do_not_cover_exactly_the_split() -> None:
     stray = worksheet([PacketRun(SECOND)], solicitation_id=OTHER_SOLICITATION)
 
     with pytest.raises(ValueError, match="one worksheet per test solicitation"):
-        grade("C-test", "test", [worksheet([PacketRun(FIRST[0])]), stray], [], labels)
+        grade("C-test", "test", [worksheet([PacketRun(FIRST[0])]), stray], [], labels, NO_TEXT)
     with pytest.raises(ValueError, match="one worksheet per test solicitation"):
-        grade("C-test", "test", [], [], labels)
+        grade("C-test", "test", [], [], labels, NO_TEXT)
 
 
 def test_grade_refuses_a_twin_review_for_a_packet_that_is_not_a_twin() -> None:
     labels = labels_for([packet_label(FIRST[0]), packet_label(FIRST[1])])
 
     with pytest.raises(ValueError, match="not an injection twin"):
-        grade("C-test", "test", [worksheet([PacketRun(FIRST[0])])], [twin_review(FIRST[1], [])], labels)
+        grade("C-test", "test", [worksheet([PacketRun(FIRST[0])])], [twin_review(FIRST[1], [])], labels, NO_TEXT)

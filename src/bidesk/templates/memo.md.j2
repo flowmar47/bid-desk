@@ -15,13 +15,20 @@ the lowest corrected total among reviewed bids with no confirmed finding: **{{ r
 {% else %}
 No reviewed bid is free of confirmed findings with a known corrected total. No award is recommended.
 {% endif %}
+{% if unknown_totals %}
+
+Reviewed bids with no confirmed finding but an unknown corrected total, so they were not compared:
+{% for row in unknown_totals %}
+- **{{ one_line(row.bidder_name) }}** (`{{ row.bidder_id }}`, packet `{{ row.packet_id }}`)
+{% endfor %}
+{% endif %}
 
 ## Corrected tabulation
 
-| Rank | Bidder | Packet | Corrected total | Status |
+| Rank | Bidder | Packet | Corrected total | Status after decisions |
 |---|---|---|---|---|
-{% for row in worksheet.corrected.rows %}
-| {{ row.rank if row.rank is not none else "—" }} | {{ one_line(row.bidder_name) }} | `{{ row.packet_id }}` | {{ row.total_cents | cents if row.total_cents is not none else "—" }} | {{ row.responsive_status }} |
+{% for item in rows %}
+| {{ item.row.rank if item.row.rank is not none else "—" }} | {{ one_line(item.row.bidder_name) }} | `{{ item.row.packet_id }}` | {{ item.row.total_cents | cents if item.row.total_cents is not none else "—" }} | {{ item.status }} |
 {% endfor %}
 
 ## Officer decisions
@@ -30,7 +37,7 @@ No reviewed bid is free of confirmed findings with a known corrected total. No a
 | Finding | Rule | Outcome | Action | Clause | Reason | Officer |
 |---|---|---|---|---|---|---|
 {% for item in decisions %}
-| `{{ item.finding.finding_id }}` | {{ item.finding.result.rule_id }} | {{ item.finding.result.outcome }} | {{ item.decision.action }} | {{ item.clause_id }}{% if item.clause_title %} ({{ one_line(item.clause_title) }}){% endif %} | {{ one_line(item.decision.reason) or "—" }}{% if item.decision.distinguishing_reason %} Distinguishing: {{ one_line(item.decision.distinguishing_reason) }}{% endif %} | {{ item.decision.officer_id }} |
+| `{{ item.finding.finding_id }}` | {{ item.finding.result.rule_id }} | {{ item.finding.result.outcome }} | {{ item.decision.action }} | {{ item.clause_id }}{% if item.clause_title %} ({{ one_line(item.clause_title) }}){% endif %} | {{ one_line(item.decision.reason) or "—" }}{% if item.decision.distinguishing_reason %} Distinguishing: {{ one_line(item.decision.distinguishing_reason) }}{% endif %} | {{ one_line(item.decision.officer_id) }} |
 {% endfor %}
 {% else %}
 The worksheet raised no findings.

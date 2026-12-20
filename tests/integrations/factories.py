@@ -1,9 +1,13 @@
-"""Small contract-object fixtures for the integration tests. FICTIONAL data; nothing here depends on data/."""
+"""Small contract-object fixtures for the integration tests, and the service wired to the real core decision log,
+guard and memo. FICTIONAL data; nothing here depends on data/."""
 
+import random
+from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
 
+import httpx
 from pydantic import TypeAdapter
 
 from bidesk.contracts.base import GENESIS_HASH
@@ -21,9 +25,19 @@ from bidesk.contracts.results import (
     Worksheet,
     decision_digest,
     finding_id,
-    worksheet_digest,
 )
 from bidesk.contracts.rules import REASON_CATALOG, Clause, LicensePeriod, LicenseRecord, Rulebook, RuleSpec
+from bidesk.core.assembly import with_content_hash
+from bidesk.core.decisions import DecisionLog, DecisionLogCorrupt, InvalidDecision, current_decisions
+from bidesk.core.guard import guard
+from bidesk.core.memo import draft_memo
+from bidesk.core.pipeline import SolicitationMismatch
+from bidesk.service.app import ServiceDependencies, create_app
+from bidesk.service.outbox import Outbox
+from bidesk.service.store import WorksheetStore
+from bidesk_mocks.erp import ErpStore, create_erp_app
+from bidesk_mocks.faults import FaultPlan
+from bidesk_mocks.transport import in_process_client
 
 PACIFIC_DAYLIGHT = timezone(timedelta(hours=-7))
 SOLICITATION_ID = "Q-2026-901"
@@ -150,10 +164,7 @@ def make_finding(packet: Packet, reason_code: str, subject: str | None = None, g
     )
 
 
-def make_worksheet(
-    packets: list[Packet], findings: list[Finding], recording_keys: tuple[str, ...] = ("rec-1",)
-) -> Worksheet:
-    hashes = [packet.sha256 for packet in packets]
+def make_worksheet(packets: list[Packet], findings: list[Finding], config_id: str = "C-test") -> Worksheet:
     rows = [
         TabulationRow(
             bidder_id=packet.bidder_id,
@@ -165,11 +176,11 @@ def make_worksheet(
         )
         for packet in packets
     ]
-    return Worksheet(
+    unhashed = Worksheet(
         solicitation_id=SOLICITATION_ID,
-        config_id="C-test",
+        config_id=config_id,
         rulebook_revision=REVISION,
-        worksheet_hash=worksheet_digest(hashes, REVISION, list(recording_keys)),
+        worksheet_hash="",
         packet_status={packet.packet_id: "REVIEWED" for packet in packets},
         packet_sha256={packet.packet_id: packet.sha256 for packet in packets},
         extractions={},
@@ -180,10 +191,12 @@ def make_worksheet(
         proposed_lowest_responsive_bidder_id=None,
         operating={},
     )
+    return with_content_hash(unhashed)
 
 
-def make_review_worksheet(recording_keys: tuple[str, ...] = ("rec-1",)) -> Worksheet:
-    """Two like notary-block findings form a consistency group; one material defect stands alone."""
+def make_review_worksheet(config_id: str = "C-test") -> Worksheet:
+    """Two like notary-block findings form a consistency group; one material defect stands alone. Another config id
+    gives the same findings under a different hash, like a re-review."""
     packets = make_packets()
     group = "R08:NOTARY_BLOCK_BLANK"
     findings = [
@@ -191,7 +204,7 @@ def make_review_worksheet(recording_keys: tuple[str, ...] = ("rec-1",)) -> Works
         make_finding(packets[1], "NOTARY_BLOCK_BLANK", group=group),
         make_finding(packets[3], "AFFIDAVIT_MISSING"),
     ]
-    return make_worksheet(packets, findings, recording_keys)
+    return make_worksheet(packets, findings, config_id)
 
 
 def make_rulebook() -> Rulebook:
@@ -253,3 +266,55 @@ def undecided_guard(worksheet: Worksheet, decisions: list[Decision]) -> GuardRes
 
 def stale_error() -> StaleWorksheet:
     return StaleWorksheet("worksheet changed since this decision was prepared")
+
+
+@dataclass
+class WiredService:
+    """The service over the real DecisionLog, guard and draft_memo. POST /review returns reviews[-1]."""
+
+    client: httpx.Client
+    log: DecisionLog
+    worksheets: WorksheetStore
+    outbox: Outbox
+    erp_store: ErpStore
+    reviews: list[Worksheet]
+
+
+def wired_dependencies(
+    tmp_path: Path, reviews: list[Worksheet], erp_store: ErpStore, erp_faults: FaultPlan | None = None
+) -> ServiceDependencies:
+    database = tmp_path / "service.sqlite3"
+    return ServiceDependencies(
+        review=lambda solicitation_id: reviews[-1],
+        decision_log=lambda solicitation_id: DecisionLog(tmp_path / f"{solicitation_id}.jsonl"),
+        current_decisions=current_decisions,
+        guard=guard,
+        draft_memo=lambda sheet, current, signoff: draft_memo(
+            sheet, current, signoff=signoff, rulebook=make_rulebook()
+        ),
+        worksheets=WorksheetStore(database),
+        outbox=Outbox(database, sleep=lambda seconds: None, random_source=random.Random(5)),
+        # A short read timeout turns the mock's commit_then_timeout stall into a client timeout quickly.
+        erp_client=in_process_client(
+            create_erp_app(erp_store, erp_faults), base_url="http://erp", timeout=0.05 if erp_faults else 5.0
+        ),
+        rejected_decision_errors=(InvalidDecision,),
+        conflicting_decision_errors=(StaleWorksheet, DecisionLogCorrupt),
+        refused_review_errors=(SolicitationMismatch,),
+    )
+
+
+def build_wired_service(tmp_path: Path, worksheet: Worksheet, erp_faults: FaultPlan | None = None) -> WiredService:
+    """The worksheet starts stored, as if POST /review had already run."""
+    reviews = [worksheet]
+    erp_store = ErpStore()
+    dependencies = wired_dependencies(tmp_path, reviews, erp_store, erp_faults)
+    dependencies.worksheets.save(worksheet)
+    return WiredService(
+        client=in_process_client(create_app(dependencies), base_url="http://service"),
+        log=DecisionLog(tmp_path / f"{SOLICITATION_ID}.jsonl"),
+        worksheets=dependencies.worksheets,
+        outbox=dependencies.outbox,
+        erp_store=erp_store,
+        reviews=reviews,
+    )
