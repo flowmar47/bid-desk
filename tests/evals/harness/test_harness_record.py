@@ -1,10 +1,18 @@
 import subprocess
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
 
 from bidesk.contracts.evals import PacketReview
-from bidesk.contracts.provider import ExtractionRequest, Provider, Recording, RunConfig, Sources
+from bidesk.contracts.provider import (
+    ExtractionRequest,
+    Provider,
+    ProviderUnavailable,
+    Recording,
+    RunConfig,
+    Sources,
+)
 from bidesk.core.pipeline import review_packet
 from bidesk.core.prompts import build_extraction_request
 from bidesk.core.providers import FakeProvider, RecordingStore
@@ -69,6 +77,27 @@ class OtherModelCliRunner(FakeCliRunner):
     ) -> CompletedCommand:
         self.calls += 1
         return CompletedCommand(0, cli_json().replace(FIXTURE_MODEL_ID, "fixture-model-other"), "")
+
+
+class RateLimitedCliRunner(FakeCliRunner):
+    """Every call is throttled: the CLI reports HTTP 429 at about no cost, as after its own retries or at once."""
+
+    def __call__(
+        self, command: list[str], *, stdin: str, env: dict[str, str], cwd: Path, timeout_seconds: float
+    ) -> CompletedCommand:
+        self.calls += 1
+        return CompletedCommand(1, cli_json(cost_usd=0.0, error=True, api_error_status=429), "")
+
+
+def updated_after_first_read() -> Callable[[], str]:
+    """A version reader for a binary another session updates after the run's first call."""
+    reads: list[str] = []
+
+    def read_version() -> str:
+        reads.append("read")
+        return FIXTURE_CLI_VERSION if len(reads) == 1 else "0.0.1 (updated fixture cli)"
+
+    return read_version
 
 
 def test_record_then_replay_round_trip(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -166,9 +195,11 @@ def test_null_probe_is_saved_and_reported_as_overhead(
 ) -> None:
     root = scratch_repo(tmp_path, [BASELINE_ROW, DEV_C2], recommended="C2")
     use_fake_cli(monkeypatch, FakeCliRunner())
+    assert record(root, limit=1) == 0
 
     assert null_probe_command(repo_root=root) == 0
-    assert "input 40, cache creation 2500, cache read 900 tokens" in capsys.readouterr().out
+    output = capsys.readouterr().out
+    assert f"CLI {FIXTURE_CLI_VERSION}): input 40, cache creation 2500, cache read 900 tokens" in output
     run_eval(repo_root=root, gate=False, freeze_baseline=False)
 
     probe = load_results(root / RESULTS_PATH).null_probe
@@ -185,6 +216,60 @@ def test_calls_of_unknown_cost_are_charged_the_per_call_cap_against_the_budget(
 
     assert record(root, limit=6, budget_usd=1.0, concurrency=1) == 1
     assert runner.calls == 2
+
+
+def test_a_rate_limit_is_not_recorded_and_stops_the_run_with_exit_3(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = scratch_repo(tmp_path, [DEV_C2], recommended="C2")
+    runner = RateLimitedCliRunner()
+    use_fake_cli(monkeypatch, runner)
+
+    assert record(root, limit=4, concurrency=1) == 3
+
+    assert runner.calls == 1
+    assert not (root / RECORDINGS_PATH / "C2").exists()
+    output = capsys.readouterr().out
+    assert "new calls 1, reused 0, failed 0; list-price estimate $0.0000" in output
+    assert "stopped: rate limited (HTTP 429): throttling measures the account, not the model" in output
+
+
+def test_concurrent_rate_limited_calls_are_none_of_them_recorded(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = scratch_repo(tmp_path, [DEV_C2], recommended="C2")
+    use_fake_cli(monkeypatch, RateLimitedCliRunner())
+
+    assert record(root, limit=6, concurrency=3) == 3
+    assert not (root / RECORDINGS_PATH / "C2").exists()
+
+
+def test_a_cli_updated_mid_run_is_caught_by_the_identity_check(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = scratch_repo(tmp_path, [DEV_C2], recommended="C2")
+    runner = FakeCliRunner()
+    use_fake_cli(monkeypatch, runner, version_reader=updated_after_first_read())
+
+    assert record(root, limit=3, concurrency=1) == 4
+
+    assert runner.calls == 2
+    assert [recording.result.cli_version for recording in stored(root)] == [FIXTURE_CLI_VERSION]
+    assert "on CLI 0.0.1 (updated fixture cli), but the saved recordings name" in capsys.readouterr().out
+
+
+def test_an_unreadable_cli_version_stops_the_run_before_any_call_with_exit_3(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = scratch_repo(tmp_path, [DEV_C2], recommended="C2")
+    runner = FakeCliRunner()
+    use_fake_cli(monkeypatch, runner, version_reader=lambda: None)
+
+    assert record(root, limit=3, concurrency=1) == 3
+
+    assert runner.calls == 0
+    assert not (root / RECORDINGS_PATH / "C2").exists()
+    assert "stopped: could not read the claude CLI version" in capsys.readouterr().out
 
 
 def test_a_call_that_never_reached_the_model_stops_the_run_unrecorded_with_exit_3(
@@ -285,9 +370,25 @@ def test_a_different_cli_version_is_refused_and_stops_the_run_while_a_timeout_on
     assert len(inner.requests) == 3
 
 
+def test_a_result_without_a_cli_version_is_never_accepted_as_an_identity(tmp_path: Path) -> None:
+    inner = FakeProvider(
+        {
+            "PKT-A": make_result(body_json()).model_copy(update={"cli_version": None}),
+            "PKT-B": make_result(body_json()),
+        }
+    )
+    provider = budgeted(inner, tmp_path)
+    with pytest.raises(ProviderUnavailable, match="no CLI version"):
+        provider.extract(request_for("PKT-A"))
+    with pytest.raises(CallRefused):
+        provider.extract(request_for("PKT-B"))
+    assert list(RecordingStore(tmp_path).iter_config("C2")) == []
+
+
 def test_a_failed_null_probe_never_replaces_the_last_good_one(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     root = scratch_repo(tmp_path, [BASELINE_ROW, DEV_C2], recommended="C2")
     use_fake_cli(monkeypatch, FakeCliRunner())
+    assert record(root, limit=1) == 0
     assert null_probe_command(repo_root=root) == 0
     [probe_path] = (root / RECORDINGS_PATH / "null-probe").glob("*.json")
     good_probe = probe_path.read_text(encoding="utf-8")
@@ -297,4 +398,48 @@ def test_a_failed_null_probe_never_replaces_the_last_good_one(tmp_path: Path, mo
     use_fake_cli(monkeypatch, LoggedOutCliRunner())
     assert null_probe_command(repo_root=root) == 3
 
+    assert probe_path.read_text(encoding="utf-8") == good_probe
+
+
+def test_the_null_probe_needs_recordings_to_match_and_makes_no_call_without_them(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = scratch_repo(tmp_path, [BASELINE_ROW, DEV_C2, C3, ROUTED_C4], recommended="C4")
+    runner = FakeCliRunner()
+    use_fake_cli(monkeypatch, runner)
+
+    assert null_probe_command(repo_root=root) == 2
+
+    assert runner.calls == 0
+    assert "C2 has no recordings for the probe to match; record C2 first" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    ("runner", "version_reader", "mismatch"),
+    [
+        (FakeCliRunner(), lambda: "0.0.1 (other fixture cli)", "on ['0.0.1 (other fixture cli)']"),
+        (OtherModelCliRunner(), lambda: FIXTURE_CLI_VERSION, "resolved ['fixture-model-other']"),
+    ],
+)
+def test_a_null_probe_on_another_cli_or_model_than_the_recordings_is_not_saved(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    runner: FakeCliRunner,
+    version_reader: Callable[[], str | None],
+    mismatch: str,
+) -> None:
+    root = scratch_repo(tmp_path, [BASELINE_ROW, DEV_C2, C3, ROUTED_C4], recommended="C4")
+    use_fake_cli(monkeypatch, FakeCliRunner())
+    assert record(root, limit=1) == 0
+    assert null_probe_command(repo_root=root) == 0
+    [probe_path] = (root / RECORDINGS_PATH / "null-probe").glob("*.json")
+    good_probe = probe_path.read_text(encoding="utf-8")
+
+    use_fake_cli(monkeypatch, runner, version_reader=version_reader)
+    assert null_probe_command(repo_root=root) == 1
+
+    output = capsys.readouterr().out
+    assert mismatch in output
+    assert f"but C2's recordings name ['{FIXTURE_MODEL_ID}'] on ['{FIXTURE_CLI_VERSION}']; not saved" in output
     assert probe_path.read_text(encoding="utf-8") == good_probe

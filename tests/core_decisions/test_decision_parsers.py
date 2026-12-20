@@ -20,6 +20,7 @@ from bidesk.core.parsers import (
     parse_money_cents,
     parse_percent,
     parse_words_cents,
+    token_bounded_prefixes,
 )
 
 ADDENDA = [
@@ -180,11 +181,11 @@ def test_days_rejects_malformed(text: str) -> None:
     ],
 )
 def test_addenda_reference_forms(text: str, numbers: set[int]) -> None:
-    assert parse_addenda_ref(text, ADDENDA, None) == numbers
+    assert parse_addenda_ref(text, ADDENDA, [text]) == numbers
 
 
 @pytest.mark.parametrize(
-    ("text", "quote", "numbers"),
+    ("text", "printed", "numbers"),
     [
         ("Addendum No. 2", "[ ] Addendum No. 2", set()),
         ("Addendum No. 2", "[  ]   Addendum No. 2", set()),
@@ -193,10 +194,29 @@ def test_addenda_reference_forms(text: str, numbers: set[int]) -> None:
         ("Addendum No. 2", "[X] Addendum No. 2", {2}),
         ("[X] Addendum No. 2", "[X] Addendum No. 2", {2}),
         ("Addenda 1 and 2", "Receipt acknowledged: Addenda 1 and 2", {1, 2}),
+        ("Addendum No. 1", "[ ] Receipt of Addendum No. 1", set()),
+        ("Addendum No. 1", "[ ] Addendum No. 12   [X] Addendum No. 1", {1}),
+        ("Addendum No. 1", "[X] Addendum No. 12   [ ] Addendum No. 1", set()),
     ],
 )
-def test_the_box_printed_before_the_value_in_its_quote_governs(text: str, quote: str, numbers: set[int]) -> None:
-    assert parse_addenda_ref(text, ADDENDA, quote) == numbers
+def test_the_box_printed_before_the_value_on_its_packet_line_governs(
+    text: str, printed: str, numbers: set[int]
+) -> None:
+    assert parse_addenda_ref(text, ADDENDA, ["Bidder acknowledges receipt of:", printed]) == numbers
+
+
+@pytest.mark.parametrize(
+    "printed",
+    [
+        ["[ ] Addendum No. 12"],
+        ["[X] Addendum No. 1", "[ ] Addendum No. 1"],
+        ["[X] Addendum No. 1   [ ] Addendum No. 1"],
+        [],
+    ],
+)
+def test_a_value_held_by_no_cited_line_or_by_several_places_does_not_parse(printed: list[str]) -> None:
+    with pytest.raises(ParseError):
+        parse_addenda_ref("Addendum No. 1", ADDENDA, printed)
 
 
 @pytest.mark.parametrize(
@@ -214,12 +234,28 @@ def test_the_box_printed_before_the_value_in_its_quote_governs(text: str, quote:
 )
 def test_addenda_reference_rejects_unresolvable(text: str) -> None:
     with pytest.raises(ParseError):
-        parse_addenda_ref(text, ADDENDA, None)
+        parse_addenda_ref(text, ADDENDA, [text])
 
 
-def test_an_unrecognized_box_before_the_value_in_its_quote_does_not_parse() -> None:
+def test_an_unrecognized_box_before_the_value_on_its_line_does_not_parse() -> None:
     with pytest.raises(ParseError):
-        parse_addenda_ref("Addendum No. 1", ADDENDA, "[?] Addendum No. 1")
+        parse_addenda_ref("Addendum No. 1", ADDENDA, ["[?] Addendum No. 1"])
+
+
+@pytest.mark.parametrize(
+    ("value", "text", "prefixes"),
+    [
+        ("Addendum No. 1", "[ ] Addendum No. 12 [X] Addendum No. 1", ["[ ] Addendum No. 12 [X] "]),
+        ("Addendum No. 1", "Addendum No. 1.", [""]),
+        ("1", "1  Mobilization  LS  1  $1,234.00  $1.50", ["", "1 Mobilization LS "]),
+        ("____", "Signature: ________", []),
+        ("$1,234.00", "Total:$1,234.00", ["Total:"]),
+        ("Bea  Slater", "Printed name: Bea   Slater", ["Printed name: "]),
+        ("  ", "anything", []),
+    ],
+)
+def test_values_are_found_on_token_boundaries(value: str, text: str, prefixes: list[str]) -> None:
+    assert token_bounded_prefixes(value, text) == prefixes
 
 
 def test_license_number_is_digits_only() -> None:
@@ -249,6 +285,8 @@ def test_signature_lines(text: str, signed: bool) -> None:
         "/s/ Dana Whitfield",
         ": /s/ Dana Whitfield",
         "Signature: ____________ Printed name: Bea Slater",
+        "Signature: ____________ Bea Slater",
+        "Notary Public: ____ M. Chen",
         "Notary Public: ____________ My commission expires: ____________",
         "Signature: Dana: Whitfield",
         "Signature: ----------",

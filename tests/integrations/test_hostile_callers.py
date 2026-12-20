@@ -14,7 +14,15 @@ from mcp import Client
 from mcp_types import TextContent
 from pydantic import JsonValue
 
-from bidesk.contracts.results import DecisionInput, GuardBlocked, StaleWorksheet, Worksheet, decision_digest
+from bidesk.contracts.base import GENESIS_HASH
+from bidesk.contracts.results import (
+    Decision,
+    DecisionInput,
+    GuardBlocked,
+    StaleWorksheet,
+    Worksheet,
+    decision_digest,
+)
 from bidesk.core.decisions import DecisionLog, InvalidDecision
 from bidesk.core.memo import draft_memo
 from bidesk.mcp_server.server import create_mcp_server
@@ -87,6 +95,41 @@ def confirm_everything(service: WiredService, worksheet: Worksheet) -> None:
     for finding in worksheet.findings:
         response = post_decision(service, worksheet, finding.finding_id)
         assert response.status_code == 201, response.text
+
+
+def rereview(service: WiredService, worksheet: Worksheet) -> None:
+    service.reviews.append(worksheet)
+    review = service.client.post(f"/solicitations/{SOLICITATION_ID}/review", headers=OFFICER_HEADERS)
+    assert review.json()["worksheet_hash"] == worksheet.worksheet_hash
+
+
+def award_after_an_override(service: WiredService, worksheet: Worksheet) -> None:
+    """Confirms every finding, then overrides the material one, and awards: four decisions, the award SENT."""
+    confirm_everything(service, worksheet)
+    override = {
+        "worksheet_hash": worksheet.worksheet_hash,
+        "finding_id": worksheet.findings[2].finding_id,
+        "action": "override",
+        "reason": "Affidavit found in a later page scan.",
+    }
+    assert service.client.post(DECISIONS_URL, json=override, headers=OFFICER_HEADERS).status_code == 201
+    assert service.client.post(AWARD_URL, headers=OFFICER_HEADERS).json()["state"] == "SENT"
+
+
+def rewrite_and_rehash(path: Path, index: int, changes: dict[str, str]) -> None:
+    """Edits one decision and recomputes its hash and every later one, so the chain verifies again."""
+    entries = [Decision.model_validate_json(line) for line in path.read_text().splitlines()]
+    entries[index] = entries[index].model_copy(update=changes)
+    previous_hash = GENESIS_HASH
+    lines = []
+    for entry in entries:
+        relinked = entry.model_copy(update={"prev_hash": previous_hash})
+        rehashed = relinked.model_copy(
+            update={"hash": decision_digest(relinked.model_dump(mode="json", exclude={"hash"}))}
+        )
+        lines.append(rehashed.model_dump_json())
+        previous_hash = rehashed.hash
+    path.write_text("\n".join(lines) + "\n")
 
 
 # 1. A decision for a finding that does not exist.
@@ -286,15 +329,7 @@ def test_8_award_is_refused_when_a_head_an_earlier_award_recorded_was_truncated(
     award back; the outbox still remembers the head the earlier award relied on."""
     worksheet = make_review_worksheet()
     hostile = build_wired_service(tmp_path, worksheet)
-    confirm_everything(hostile, worksheet)
-    override = {
-        "worksheet_hash": worksheet.worksheet_hash,
-        "finding_id": worksheet.findings[2].finding_id,
-        "action": "override",
-        "reason": "Affidavit found in a later page scan.",
-    }
-    assert hostile.client.post(DECISIONS_URL, json=override, headers=OFFICER_HEADERS).status_code == 201
-    assert hostile.client.post(AWARD_URL, headers=OFFICER_HEADERS).json()["state"] == "SENT"
+    award_after_an_override(hostile, worksheet)
     kept = hostile.log.path.read_text().splitlines()[:-1]
     hostile.log.path.write_text("\n".join(kept) + "\n")
     assert hostile.log.verify_chain()
@@ -337,9 +372,7 @@ def test_10_an_award_after_a_zero_finding_rereview_is_drafted_for_the_new_worksh
     confirm_everything(hostile, worksheet)
     first = hostile.client.post(AWARD_URL, headers=OFFICER_HEADERS).json()
     clean = make_worksheet(make_packets(), [])
-    hostile.reviews.append(clean)
-    review = hostile.client.post(f"/solicitations/{SOLICITATION_ID}/review", headers=OFFICER_HEADERS)
-    assert review.json()["worksheet_hash"] == clean.worksheet_hash
+    rereview(hostile, clean)
     second = hostile.client.post(AWARD_URL, headers=OFFICER_HEADERS)
     assert second.status_code == 200, second.text
     assert second.json()["idempotency_key"] != first["idempotency_key"]
@@ -349,3 +382,54 @@ def test_10_an_award_after_a_zero_finding_rereview_is_drafted_for_the_new_worksh
     ]
     assert hostile.erp_store.records[0].received["decision_log_head"] == hostile.log.entries()[-1].hash
     assert hostile.erp_store.records[1].received["decision_log_head"] == hostile.log.entries()[-1].hash
+
+
+def test_10_reawarding_a_worksheet_after_another_worksheets_award_is_refused(tmp_path: Path) -> None:
+    """A -> clean -> A: replaying A's old SENT record would report A's award as standing while the ERP's newest
+    record for the solicitation is the clean worksheet's."""
+    worksheet = make_review_worksheet()
+    hostile = build_wired_service(tmp_path, worksheet)
+    confirm_everything(hostile, worksheet)
+    assert hostile.client.post(AWARD_URL, headers=OFFICER_HEADERS).json()["state"] == "SENT"
+    clean = make_worksheet(make_packets(), [])
+    rereview(hostile, clean)
+    assert hostile.client.post(AWARD_URL, headers=OFFICER_HEADERS).json()["state"] == "SENT"
+    rereview(hostile, worksheet)
+    response = hostile.client.post(AWARD_URL, headers=OFFICER_HEADERS)
+    assert response.status_code == 409
+    assert "the ERP's latest award record for Q-2026-901 may be for another worksheet" in response.json()["detail"]
+    assert [record.received["worksheet_hash"] for record in hostile.erp_store.records] == [
+        worksheet.worksheet_hash,
+        clean.worksheet_hash,
+    ]
+
+
+# 11. Rewriting a decision after an award and recomputing every later hash.
+
+
+@pytest.mark.parametrize(
+    ("index", "changes"),
+    [
+        pytest.param(-1, {"reason": "Rewritten after the award."}, id="last-entry"),
+        pytest.param(2, {"action": "override", "reason": "Rewritten after the award."}, id="earlier-entry"),
+    ],
+)
+def test_11_award_is_refused_when_a_decision_was_rewritten_and_the_chain_rehashed(
+    tmp_path: Path, index: int, changes: dict[str, str]
+) -> None:
+    """The rewritten log is as long as before, verifies, and leaves the guard clear (the last entry keeps its
+    override; the earlier one is the confirm that override supersedes), so only the head the award recorded can
+    refuse it."""
+    worksheet = make_review_worksheet()
+    hostile = build_wired_service(tmp_path, worksheet)
+    award_after_an_override(hostile, worksheet)
+    entries_before = hostile.log.entries()
+    rewrite_and_rehash(hostile.log.path, index, changes)
+    assert hostile.log.verify_chain()
+    assert len(hostile.log.entries()) == len(entries_before)
+    assert hostile.log.entries()[index].hash != entries_before[index].hash
+    response = hostile.client.post(AWARD_URL, headers=OFFICER_HEADERS)
+    assert response.status_code == 409
+    assert "no longer holds head" in response.json()["detail"]
+    assert len(hostile.outbox.entries()) == 1
+    assert len(hostile.erp_store.records) == 1

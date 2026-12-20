@@ -1,5 +1,6 @@
 import random
 import sqlite3
+import threading
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -13,6 +14,7 @@ from bidesk.service.outbox import Outbox, OutboxConflict, idempotency_key
 from bidesk_mocks.erp import ErpStore, create_erp_app
 from bidesk_mocks.faults import ERP_AWARD, Fault, FaultPlan
 from bidesk_mocks.transport import InProcessTransport, in_process_client
+from tests.integrations.factories import refuse_to_sleep
 
 HEAD = "a" * 64
 WORKSHEET_HASH = "b" * 64
@@ -212,3 +214,50 @@ def test_a_long_retry_after_is_honoured_across_drains(tmp_path: Path) -> None:
     assert (sent.state, sent.attempts) == ("SENT", 2)
     assert [attempt.outcome for attempt in outbox.attempts(entry.idempotency_key)] == ["429", "201"]
     assert len(store.records) == 1
+
+
+def test_a_single_pass_makes_one_attempt_per_due_entry_and_never_sleeps(tmp_path: Path) -> None:
+    """An award for one solicitation is never held up by another solicitation's retry wait."""
+    faults = FaultPlan({ERP_AWARD: [Fault(kind="rate_limited", retry_after_seconds=3)]})
+    store, app = erp(faults)
+    client = in_process_client(app)
+    clock = [datetime(2026, 3, 12, 9, 0, tzinfo=UTC)]
+    outbox = Outbox(
+        tmp_path / "service.sqlite3", sleep=refuse_to_sleep, random_source=random.Random(11), now=lambda: clock[0]
+    )
+    waiting = outbox.enqueue("Q-2026-901", WORKSHEET_HASH, HEAD, PAYLOAD)
+    [rate_limited] = outbox.deliver_due(client)
+    assert (rate_limited.state, rate_limited.attempts) == ("PENDING_RETRY", 1)
+    other = outbox.enqueue("Q-2026-902", WORKSHEET_HASH, HEAD, {**PAYLOAD, "solicitation_id": "Q-2026-902"})
+    [sent] = outbox.deliver_due(client, other.idempotency_key)
+    assert (sent.idempotency_key, sent.state, sent.attempts) == (other.idempotency_key, "SENT", 1)
+    assert outbox.deliver_due(client) == []
+    clock[0] += timedelta(seconds=4)
+    [retried] = outbox.deliver_due(client)
+    assert (retried.idempotency_key, retried.state, retried.attempts) == (waiting.idempotency_key, "SENT", 2)
+    assert [record.idempotency_key for record in store.records] == [other.idempotency_key, waiting.idempotency_key]
+
+
+def test_the_blocking_drain_releases_the_lock_while_it_waits_to_retry(tmp_path: Path) -> None:
+    faults = FaultPlan({ERP_AWARD: [Fault(kind="rate_limited", retry_after_seconds=1)]})
+    store, app = erp(faults)
+    client = in_process_client(app)
+    database = tmp_path / "service.sqlite3"
+    other_key = idempotency_key("Q-2026-902", WORKSHEET_HASH, HEAD)
+    delivered_meanwhile: list[str] = []
+
+    def deliver_another_award_from_a_second_thread(seconds: float) -> None:
+        other = outbox_at(database)
+        other.enqueue("Q-2026-902", WORKSHEET_HASH, HEAD, {**PAYLOAD, "solicitation_id": "Q-2026-902"})
+        worker = threading.Thread(
+            target=lambda: delivered_meanwhile.extend(entry.state for entry in other.deliver_due(client, other_key))
+        )
+        worker.start()
+        worker.join(timeout=5)
+
+    outbox = Outbox(database, sleep=deliver_another_award_from_a_second_thread, random_source=random.Random(11))
+    outbox.enqueue("Q-2026-901", WORKSHEET_HASH, HEAD, PAYLOAD)
+    [result] = outbox.drain(client)
+    assert (result.state, result.attempts) == ("SENT", 2)
+    assert delivered_meanwhile == ["SENT"]
+    assert len(store.records) == 2

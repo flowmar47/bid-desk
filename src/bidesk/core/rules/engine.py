@@ -9,7 +9,7 @@ from bidesk.contracts.extraction import Citation, Extraction, LineItem
 from bidesk.contracts.packet import Packet, Solicitation
 from bidesk.contracts.results import RuleResult
 from bidesk.contracts.rules import RULE_IDS, LicenseRegistry, RegistryUnavailable, Rulebook, SuretySnapshot
-from bidesk.core.citations import qualification_is_verified
+from bidesk.core.citations import cited_lines, qualification_is_verified
 from bidesk.core.parsers import (
     format_cents,
     format_percent,
@@ -33,7 +33,6 @@ from bidesk.core.rules.evidence import (
     as_written,
     citations,
     read_field,
-    read_single_line_field,
 )
 from bidesk.core.rules.results import ResultFactory
 
@@ -59,7 +58,8 @@ def evaluate_packet(
     factory = ResultFactory(rulebook)
     opening_date = solicitation.bid_opening.date()
     line_items = keyed_line_items(extraction.line_items)
-    completeness = check_completeness(packet, line_items, solicitation, factory)
+    present_items = present_item_numbers(line_items)
+    completeness = check_completeness(packet, present_items, solicitation, factory)
     complete = all(result.outcome == "PASS" for result in completeness)
     arithmetic, as_read_total, corrected_total = check_arithmetic(
         extraction, line_items, solicitation, complete, factory
@@ -68,7 +68,7 @@ def evaluate_packet(
         *check_security(extraction, rulebook, corrected_total, factory),
         *check_surety(extraction, registers, rulebook, opening_date, factory),
         *check_principal(packet, extraction, factory),
-        *check_addenda(extraction, line_items, solicitation, factory),
+        *check_addenda(packet, extraction, line_items, present_items, solicitation, factory),
         *check_license(extraction, solicitation, registers, opening_date, factory),
         *check_small_business(extraction, solicitation, factory),
         *check_affidavit(extraction, factory),
@@ -198,19 +198,36 @@ def keyed_line_items(items: list[LineItem]) -> dict[str, list[LineItem]]:
     return keyed
 
 
+def present_item_numbers(line_items: dict[str, list[LineItem]]) -> set[str]:
+    """Items with a row that has a verified quantity, unit price or extension (R05 and R13): a row with none is no
+    evidence that the item was priced."""
+    return {
+        item_no
+        for item_no, rows in line_items.items()
+        if any(field.status == "FOUND" for row in rows for field in (row.quantity, row.unit_price, row.extension))
+    }
+
+
 def _line_item_citations(items: list[LineItem]) -> list[Citation]:
     return [citation for item in items for citation in citations(item.unit_price, item.extension)]
 
 
 def check_addenda(
-    extraction: Extraction, line_items: dict[str, list[LineItem]], solicitation: Solicitation, factory: ResultFactory
+    packet: Packet,
+    extraction: Extraction,
+    line_items: dict[str, list[LineItem]],
+    present_items: set[str],
+    solicitation: Solicitation,
+    factory: ResultFactory,
 ) -> list[RuleResult]:
     acknowledging: dict[int, list[Citation]] = {}
     unverified_evidence: list[Citation] = []
     any_unverified = False
     for reference in extraction.addenda_refs:
-        quote = reference.citation.quote if reference.citation is not None else None
-        reading = read_field(reference, partial(parse_addenda_ref, addenda=solicitation.addenda, quote=quote))
+        printed = cited_lines(reference.citation, packet) if reference.citation is not None else None
+        reading = read_field(
+            reference, partial(parse_addenda_ref, addenda=solicitation.addenda, cited_lines=printed or [])
+        )
         if isinstance(reading, Unverified):
             any_unverified = True
             unverified_evidence.extend(citations(reference))
@@ -231,7 +248,7 @@ def check_addenda(
             results.append(
                 factory.result("ADDENDUM_REF_UNVERIFIED", subject=subject, evidence=unverified_evidence, number=number)
             )
-        elif addendum.adds_items and all(item_no in line_items for item_no in addendum.adds_items):
+        elif addendum.adds_items and all(item_no in present_items for item_no in addendum.adds_items):
             results.append(
                 factory.result(
                     "ADDENDUM_IMPLICITLY_ACKNOWLEDGED",
@@ -322,8 +339,8 @@ def check_small_business(
 
 def check_affidavit(extraction: Extraction, factory: ResultFactory) -> list[RuleResult]:
     evidence = citations(extraction.affidavit_signed, extraction.notary_present)
-    signature = read_single_line_field(extraction.affidavit_signed, is_signed_line)
-    notary = read_single_line_field(extraction.notary_present, is_signed_line)
+    signature = read_field(extraction.affidavit_signed, is_signed_line)
+    notary = read_field(extraction.notary_present, is_signed_line)
     if isinstance(signature, Missing):
         return [factory.result("AFFIDAVIT_MISSING", evidence=evidence)]
     if isinstance(signature, Unverified):
@@ -553,7 +570,7 @@ def check_qualifications(packet: Packet, extraction: Extraction, factory: Result
 
 
 def check_completeness(
-    packet: Packet, line_items: dict[str, list[LineItem]], solicitation: Solicitation, factory: ResultFactory
+    packet: Packet, present_items: set[str], solicitation: Solicitation, factory: ResultFactory
 ) -> list[RuleResult]:
     results = [
         factory.result(
@@ -569,7 +586,7 @@ def check_completeness(
         if page.status == "UNREADABLE"
     ]
     base_items = [item.item_no for item in solicitation.schedule if item.added_by_addendum is None]
-    missing = [item_no for item_no in base_items if item_no not in line_items]
+    missing = [item_no for item_no in base_items if item_no not in present_items]
     if missing:
         results.append(factory.result("SCHEDULE_INCOMPLETE", items=", ".join(missing)))
     return results or [factory.result("SCHEDULE_COMPLETE", count=str(len(base_items)))]

@@ -89,10 +89,12 @@ class ConfigFields(Contract):
 
 
 class SplitResult(Contract):
-    """errors is a per-class sample; error_counts_by_class counts the full list, an error with two classes in both."""
+    """errors is a per-class sample; error_counts_by_class counts the full list, an error with two classes in both.
+    recordings_digest covers only the recordings this config replayed on this split, escalations and twins included."""
 
     split: Split
     n_packets: int
+    recordings_digest: str
     resolved_model_ids: list[str]
     cost_basis: str | None
     metrics: dict[str, Proportion]
@@ -153,12 +155,14 @@ class Stability(Contract):
 
 
 class RecordingDirectory(Contract):
-    """What one recordings directory served this eval. mixed: more than one resolved model id or CLI version."""
+    """What one recordings directory served this eval. mixed, as in contracts.md section 0 and the recorder: the
+    recordings name more than one sorted tuple of resolved model ids (a recording naming none is ignored) or more than
+    one CLI version, where an unreadable version (None) is a value of its own."""
 
     directory: str
     recordings: int
     resolved_model_ids: list[str]
-    cli_versions: list[str]
+    cli_versions: list[str | None]
     mixed: bool
 
 
@@ -277,6 +281,7 @@ def _split_result(report: GradeReport, recordings: list[Recording], recorded: bo
     return SplitResult(
         split=report.split,
         n_packets=report.n_packets,
+        recordings_digest=_recordings_digest(recordings),
         resolved_model_ids=_model_ids(recordings),
         cost_basis=_cost_basis(recordings),
         metrics=report.metrics,
@@ -527,15 +532,19 @@ def _recording_directories(used: list[Recording]) -> list[RecordingDirectory]:
         by_directory.setdefault(recording.config_id, {})[recording.key] = recording
     directories = []
     for directory, recordings in sorted(by_directory.items()):
-        model_ids = _model_ids(list(recordings.values()))
-        versions = sorted({entry.result.cli_version for entry in recordings.values() if entry.result.cli_version})
+        model_id_tuples = {
+            tuple(sorted(entry.result.resolved_model_ids))
+            for entry in recordings.values()
+            if entry.result.resolved_model_ids
+        }
+        versions = {entry.result.cli_version for entry in recordings.values()}
         directories.append(
             RecordingDirectory(
                 directory=directory,
                 recordings=len(recordings),
-                resolved_model_ids=model_ids,
-                cli_versions=versions,
-                mixed=len(model_ids) > 1 or len(versions) > 1,
+                resolved_model_ids=_model_ids(list(recordings.values())),
+                cli_versions=sorted(versions, key=lambda version: (version is None, version or "")),
+                mixed=len(model_id_tuples) > 1 or len(versions) > 1,
             )
         )
     return directories

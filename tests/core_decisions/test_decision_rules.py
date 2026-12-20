@@ -4,9 +4,13 @@ from decimal import Decimal
 
 import pytest
 
-from bidesk.contracts.extraction import Citation, PageMapEntry, Qualification, SubcontractorEntry, TextField
+from bidesk.contracts.extraction import Citation, LineItem, PageMapEntry, Qualification, SubcontractorEntry, TextField
 from bidesk.contracts.packet import Line, Page
 from bidesk.contracts.rules import REASON_CATALOG, RULE_IDS, LicenseState, LicenseStatus
+from bidesk.core.citations import has_unverified_evidence, verify_citations
+from bidesk.core.pipeline import review_packet
+from bidesk.core.providers import FakeProvider
+from bidesk.core.providers.oracle import gold_to_body
 from bidesk.core.rulebook import surety_snapshot_for
 from bidesk.core.rules import Registers, receipt_result
 from bidesk.core.rules.engine import corrected_extension_cents
@@ -26,6 +30,8 @@ from tests.core_decisions.decision_builders import (
     older_rulebook,
     unverified,
 )
+from tests.core_pipeline.pipeline_builders import C2, SOURCES, packet_label
+from tests.core_pipeline.pipeline_builders import result as provider_result
 
 PASSING_CODES = [
     "SECURITY_SUFFICIENT",
@@ -308,14 +314,22 @@ def spanning_two_lines(value: str, line: int) -> TextField:
     ("field", "value"),
     [
         ("affidavit_signed", spanning_two_lines("Signature: J. Ortega", 14)),
-        ("notary_present", spanning_two_lines("Notary Public: M. Chen", 15)),
+        ("notary_present", spanning_two_lines("Notary Public: M. Chen", 14)),
         ("affidavit_signed", spanning_two_lines("Signature: ____________ Printed name: Bea Slater", 14)),
         ("affidavit_signed", found("Signature: ____________ Printed name: Bea Slater", 14)),
+        ("affidavit_signed", found("Signature: ____________ Bea Slater", 14)),
         ("notary_present", found("Notary Public: ____________ My commission expires: ____________", 15)),
     ],
 )
-def test_a_signature_line_spanning_lines_or_labels_cannot_be_determined(field: str, value: TextField) -> None:
-    results = baseline().with_extraction(**{field: value}).evaluate().results
+def test_a_signature_line_spanning_lines_or_labels_is_unverified_and_cannot_be_determined(
+    field: str, value: TextField
+) -> None:
+    scenario = baseline().with_extraction(**{field: value})
+    checked = verify_citations(scenario.extraction, scenario.packet)
+    signature_fields = {"affidavit_signed": checked.affidavit_signed, "notary_present": checked.notary_present}
+    assert signature_fields[field].status == "UNVERIFIED"
+    assert has_unverified_evidence(checked, scenario.packet)
+    results = replace(scenario, extraction=checked).evaluate().results
     r08 = [result for result in results if result.rule_id == "R08"]
     assert [(result.reason_code, result.outcome) for result in r08] == [("AFFIDAVIT_UNVERIFIED", "CANNOT_DETERMINE")]
 
@@ -363,27 +377,62 @@ def test_a_verified_ref_acknowledges_even_beside_an_unverified_one() -> None:
     assert by_subject == {"A1": "ADDENDUM_REF_UNVERIFIED", "A2": "ADDENDUM_ACKNOWLEDGED"}
 
 
-def boxed_reference(value: str, quote: str) -> TextField:
-    return TextField(
-        value_as_written=value, status="FOUND", citation=Citation(page=1, line_start=10, line_end=10, quote=quote)
+def printed_at_line_ten(scenario: Scenario, text: str) -> Scenario:
+    """The packet prints text at page 1 line 10 whatever the reference's value and quote say."""
+    first, *rest = scenario.packet.pages
+    lines = [line.model_copy(update={"text": text}) if line.line == 10 else line for line in first.lines]
+    return replace(
+        scenario,
+        packet=scenario.packet.model_copy(update={"pages": [first.model_copy(update={"lines": lines}), *rest]}),
     )
 
 
-def test_an_unchecked_box_in_the_quote_acknowledges_nothing_when_the_value_omits_it() -> None:
-    reference = boxed_reference("Addenda Nos. 1 and 2", "[ ] Addenda Nos. 1 and 2")
-    results = baseline().with_extraction(addenda_refs=[reference]).evaluate().results
-    by_subject = {result.subject: result.reason_code for result in results if result.rule_id == "R05"}
-    assert by_subject == {"A1": "CLARIFICATION_ADDENDUM_UNACKNOWLEDGED", "A2": "ADDENDUM_IMPLICITLY_ACKNOWLEDGED"}
+def acknowledgement_by_subject(printed: str, value: str = "Addenda Nos. 1 and 2") -> dict[str | None, str]:
+    """A reference whose value and quote both omit the box, cited at a packet line that prints it."""
+    scenario = printed_at_line_ten(baseline().with_extraction(addenda_refs=[found(value, 10)]), printed)
+    return {result.subject: result.reason_code for result in scenario.evaluate().results if result.rule_id == "R05"}
 
 
-def test_a_checked_box_in_the_quote_acknowledges_when_the_value_omits_it() -> None:
-    reference = boxed_reference("Addenda Nos. 1 and 2", "[X] Addenda Nos. 1 and 2")
-    assert baseline().with_extraction(addenda_refs=[reference]).codes().count("ADDENDUM_ACKNOWLEDGED") == 2
+def test_an_unchecked_box_on_the_packet_line_acknowledges_nothing_when_value_and_quote_omit_it() -> None:
+    assert acknowledgement_by_subject("[ ] Addenda Nos. 1 and 2") == {
+        "A1": "CLARIFICATION_ADDENDUM_UNACKNOWLEDGED",
+        "A2": "ADDENDUM_IMPLICITLY_ACKNOWLEDGED",
+    }
 
 
-def test_an_unrecognized_box_in_the_quote_makes_the_reference_unverified() -> None:
-    reference = boxed_reference("Addenda Nos. 1 and 2", "[?] Addenda Nos. 1 and 2")
-    assert baseline().with_extraction(addenda_refs=[reference]).codes().count("ADDENDUM_REF_UNVERIFIED") == 2
+def test_a_checked_box_on_the_packet_line_acknowledges_when_value_and_quote_omit_it() -> None:
+    assert acknowledgement_by_subject("[X] Addenda Nos. 1 and 2") == {
+        "A1": "ADDENDUM_ACKNOWLEDGED",
+        "A2": "ADDENDUM_ACKNOWLEDGED",
+    }
+
+
+def test_an_unrecognized_box_on_the_packet_line_makes_the_reference_unverified() -> None:
+    assert set(acknowledgement_by_subject("[?] Addenda Nos. 1 and 2").values()) == {"ADDENDUM_REF_UNVERIFIED"}
+
+
+def test_a_value_inside_a_longer_number_on_its_line_is_not_its_place() -> None:
+    assert acknowledgement_by_subject("[ ] Addendum No. 12   [X] Addendum No. 1", value="Addendum No. 1")["A1"] == (
+        "ADDENDUM_ACKNOWLEDGED"
+    )
+    assert acknowledgement_by_subject("[X] Addendum No. 12   [ ] Addendum No. 1", value="Addendum No. 1")["A1"] == (
+        "CLARIFICATION_ADDENDUM_UNACKNOWLEDGED"
+    )
+    assert set(acknowledgement_by_subject("[X] Addendum No. 12", value="Addendum No. 1").values()) == {
+        "ADDENDUM_REF_UNVERIFIED"
+    }
+
+
+def test_a_reference_quoting_only_its_value_takes_the_unchecked_box_printed_on_its_dev_packet_line() -> None:
+    packet_id = "Q-2026-003-B07"
+    references = [found(f"Addendum No. {number}", 9 + number, page=5) for number in (1, 2)]
+    body = gold_to_body(packet_label(packet_id).facts).model_copy(update={"addenda_refs": references})
+    provider = FakeProvider({packet_id: provider_result(body.model_dump(mode="json"))})
+    review = review_packet(packet_id, provider, C2, SOURCES)
+    assert review.extraction is not None
+    assert [reference.status for reference in review.extraction.addenda_refs] == ["FOUND", "FOUND"]
+    r05 = {outcome.subject: outcome.reason_code for outcome in review.rule_results if outcome.rule_id == "R05"}
+    assert r05 == {"A1": "CLARIFICATION_ADDENDUM_UNACKNOWLEDGED", "A2": "PRICE_ADDENDUM_UNACKNOWLEDGED"}
 
 
 def test_an_unparseable_addendum_ref_counts_as_unverified() -> None:
@@ -554,6 +603,29 @@ def test_page_unreadable_and_schedule_incomplete_both_apply() -> None:
 
 def test_missing_addendum_item_alone_keeps_the_packet_complete() -> None:
     assert "SCHEDULE_COMPLETE" in without_item("4")(baseline()).codes()
+
+
+@pytest.mark.parametrize("status", ["NOT_FOUND", "UNVERIFIED"])
+def test_a_row_with_no_verified_field_is_not_present_for_completeness_or_implied_acknowledgement(status: str) -> None:
+    def nothing_verified(item_no: str, line: int) -> LineItem:
+        field = NOT_FOUND if status == "NOT_FOUND" else unverified("$1.00", line)
+        return LineItem(item_no=item_no, quantity=field, unit_price=field, extension=field)
+
+    items = baseline().extraction.line_items
+    incomplete = baseline().with_extraction(line_items=[*items[:2], nothing_verified("3", 5), items[3]]).codes()
+    assert "SCHEDULE_INCOMPLETE" in incomplete
+    assert "SCHEDULE_COMPLETE" not in incomplete
+    unacknowledged = baseline().with_extraction(line_items=[*items[:3], nothing_verified("4", 6)], addenda_refs=[])
+    by_subject = {result.subject: result.reason_code for result in unacknowledged.evaluate().results}
+    assert by_subject["A2"] == "PRICE_ADDENDUM_UNACKNOWLEDGED"
+
+
+def test_one_verified_field_makes_a_row_present() -> None:
+    items = baseline().extraction.line_items
+    quantity_only = LineItem(item_no="3", quantity=found("2", 5), unit_price=NOT_FOUND, extension=NOT_FOUND)
+    codes = baseline().with_extraction(line_items=[*items[:2], quantity_only, items[3]]).codes()
+    assert "SCHEDULE_COMPLETE" in codes
+    assert "ARITHMETIC_UNVERIFIED" in codes
 
 
 # R02 bid security.

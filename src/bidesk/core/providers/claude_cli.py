@@ -30,6 +30,10 @@ from bidesk.core.providers.json_objects import JSON_OBJECT
 
 DEFAULT_TIMEOUT_SECONDS = 600.0
 INHERITED_VARIABLES = ("PATH", "HOME", "USER", "LOGNAME", "SHELL", "LANG", "LC_ALL", "LC_CTYPE", "TMPDIR", "TERM")
+# shortcut: remote feature flags and the CLI's other nonessential traffic are not pinned, so a flag can change CLI
+# behaviour between runs on one version without the identity check seeing it; the committed dev recordings were made
+# under this allowlist and the test split must be recorded under the same one. Pin them only together with
+# re-recording every config.
 PINNED_VARIABLES = {"DO_NOT_TRACK": "1", "DISABLE_TELEMETRY": "1", "DISABLE_AUTOUPDATER": "1"}
 RATE_LIMITED_STATUS = 429
 # shortcut: this subtype for the CLI giving up on structured output is unverified (no live run produced one); if
@@ -184,9 +188,10 @@ class ClaudeCLIProvider:
 
     The user prompt goes on stdin. Only RECORDED_RAW_KEYS survive into the result: the CLI's raw object also carries
     session ids and credential metadata that must never be stored. Model outcomes (an answer, a timeout, a rate
-    limit, a structured-output give-up) are returned, failures with a fixed error text. Anything else, including a
-    missing binary, a failed login, the per-call budget cap and an exit without a result object, raises
-    ProviderUnavailable and is never recorded.
+    limit, a structured-output give-up) are returned, failures with a fixed error text; a recording run still stops
+    on a rate limit without saving it. Anything else, including an unreadable CLI version, a missing binary, a failed
+    login, the per-call budget cap and an exit without a result object, raises ProviderUnavailable and is never
+    recorded.
     """
 
     name: ProviderName = "claude-cli"
@@ -207,17 +212,16 @@ class ClaudeCLIProvider:
         self.environment = child_environment(base_environment if base_environment is not None else os.environ)
         self.version_reader = version_reader or (lambda: read_installed_version(executable, self.environment))
         self.timeout_seconds = timeout_seconds
-        self._cli_version: str | None = None
-        self._version_read = False
 
-    @property
-    def cli_version(self) -> str | None:
-        # shortcut: read once per provider. The child's autoupdater is off, but another claude process on the machine
-        # can still update the installed binary mid-run; read it per call when recording beside other sessions.
-        if not self._version_read:
-            self._cli_version = self.version_reader()
-            self._version_read = True
-        return self._cli_version
+    def _installed_version(self) -> str:
+        # Read before every call, not once per run: another claude process on the machine can update the installed
+        # binary mid-run, and the recorder's identity check sees that only if each result names the binary that
+        # answered it. shortcut: an update in the milliseconds between this read and the child's start goes unseen;
+        # read the version again after the call if a run must prove it.
+        version = self.version_reader()
+        if version is None:
+            raise ProviderUnavailable(f"could not read the {self.executable} CLI version, which every recording names")
+        return version
 
     def command(self, request: ExtractionRequest) -> list[str]:
         command = [self.executable, "-p", "--model", request.model_alias]
@@ -241,6 +245,7 @@ class ClaudeCLIProvider:
         return [*command, "--max-budget-usd", f"{self.max_budget_usd_per_call:g}"]
 
     def extract(self, request: ExtractionRequest) -> ProviderResult:
+        cli_version = self._installed_version()
         started = time.monotonic()
         with tempfile.TemporaryDirectory(prefix="bidesk-claude-") as empty_directory:
             try:
@@ -252,12 +257,12 @@ class ClaudeCLIProvider:
                     timeout_seconds=self.timeout_seconds,
                 )
             except subprocess.TimeoutExpired:
-                return self._timed_out(round((time.monotonic() - started) * 1000))
+                return self._timed_out(round((time.monotonic() - started) * 1000), cli_version)
             except OSError as error:
                 raise ProviderUnavailable(f"could not start {self.executable}: {error.strerror or error}") from error
-        return self.parse(completed, round((time.monotonic() - started) * 1000))
+        return self.parse(completed, round((time.monotonic() - started) * 1000), cli_version)
 
-    def _timed_out(self, wall_ms: int) -> ProviderResult:
+    def _timed_out(self, wall_ms: int, cli_version: str) -> ProviderResult:
         return ProviderResult(
             structured=None,
             raw={},
@@ -267,7 +272,7 @@ class ClaudeCLIProvider:
             cost_basis=None,
             duration_api_ms=None,
             wall_ms=wall_ms,
-            cli_version=self.cli_version,
+            cli_version=cli_version,
             error=f"timed out after {self.timeout_seconds:g}s",
         )
 
@@ -279,7 +284,7 @@ class ClaudeCLIProvider:
             f"api_error_status {api_error_status})"
         )
 
-    def parse(self, completed: CompletedCommand, wall_ms: int) -> ProviderResult:
+    def parse(self, completed: CompletedCommand, wall_ms: int, cli_version: str) -> ProviderResult:
         raw_object = result_object(completed.stdout)
         if raw_object is None:
             # No result object means no model outcome was reported. A crash after generation looks the same, so it
@@ -306,7 +311,7 @@ class ClaudeCLIProvider:
             cost_basis=_cost_basis(model_usage),
             duration_api_ms=_integer(raw.get("duration_api_ms")),
             wall_ms=wall_ms,
-            cli_version=self.cli_version,
+            cli_version=cli_version,
             error=error,
             cli_turns=_integer(raw.get("num_turns")),
         )

@@ -3,7 +3,7 @@
 import re
 
 from bidesk.contracts.provider import ExtractionRequest, RunConfig
-from bidesk.core.citations import field_is_verified, text_fields
+from bidesk.core.citations import text_fields, verify_citations
 from bidesk.core.pipeline import review_packet
 from bidesk.core.prompts.v2 import SYSTEM_PROMPT
 from bidesk.core.providers.regex_baseline import QUALIFICATION_PHRASES, RegexBaselineProvider
@@ -21,7 +21,10 @@ def test_dev_packet_is_reviewed_with_every_found_field_verified() -> None:
     packet = SOURCES.packet(DEV_PACKET)
     found = [item for item in text_fields(extraction) if item.status != "NOT_FOUND"]
     assert found
-    assert all(field_is_verified(item, packet) for item in found)
+    assert [
+        item.status for item in text_fields(verify_citations(extraction, packet)) if item.status != "NOT_FOUND"
+    ] == ["FOUND"] * len(found)
+    assert extraction.affidavit_signed.status == extraction.notary_present.status == "FOUND"
     assert extraction.total_figures.value_as_written == "436,610.83"
     assert extraction.bond_amount.value_as_written == "10% of the total amount bid"
     assert extraction.validity_days.value_as_written == "90 calendar days"

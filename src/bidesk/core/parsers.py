@@ -10,7 +10,6 @@ from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 
 from bidesk.contracts.packet import Addendum
-from bidesk.core.citations import normalize_whitespace
 
 
 class ParseError(ValueError):
@@ -215,8 +214,9 @@ _MONTHS.update({name[:3]: number for name, number in list(_MONTHS.items())})
 _ISO_DATE = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
 _LONG_DATE = re.compile(r"\b([A-Za-z]+)\.?\s+(\d{1,2}),\s*(\d{4})\b")
 _CHECKBOX = re.compile(r"\[(?P<mark>[^\]]*)\]\s*(?P<rest>.*)", re.DOTALL)
-_CHECKBOX_BEFORE_VALUE = re.compile(r"\[(?P<mark>[^\]]*)\]\s*$")
+_BOX = re.compile(r"\[([^\]]*)\]")
 _CHECK_MARKS = frozenset("xX✓✔")
+_TOKEN_CHARACTER = re.compile(r"\w")
 _ADDENDUM_KEYWORD = re.compile(r"\baddend(?:um|a)\b", re.IGNORECASE)
 _REFERENCE_TOKEN = re.compile(r"\d+|[a-z]+|[,&]")
 _NUMBER_PREFIXES = ("no", "nos", "number", "numbers")
@@ -292,22 +292,52 @@ def _is_checked(mark: str, text: str) -> bool:
     return True
 
 
-def _unchecked_in_quote(value: str, quote: str) -> bool:
-    """True when the box printed just before the value in its quote is empty, so a value that omits it still counts."""
-    position = quote.find(value)
-    box = _CHECKBOX_BEFORE_VALUE.search(quote[:position]) if position > 0 else None
-    return box is not None and not _is_checked(box["mark"], quote)
+def token_bounded_prefixes(value: str, text: str) -> list[str]:
+    """The text printed before each place the value appears in the text without splitting a token, both
+    whitespace-normalized.
+
+    A token is a run of letters, digits and underscores, and a number keeps a "," or "." between digits, so "Addendum
+    No. 1" is not inside "Addendum No. 12", "1" is not inside "$1,234.00" and "____" is not inside "________".
+    """
+    value = " ".join(value.split())
+    if not value:
+        return []
+    no_token_before = (r"(?<!\w)" if _TOKEN_CHARACTER.fullmatch(value[0]) else "") + (
+        r"(?<!\d[,.])" if value[0].isdigit() else ""
+    )
+    no_token_after = (r"(?!\w)" if _TOKEN_CHARACTER.fullmatch(value[-1]) else "") + (
+        r"(?![,.]\d)" if value[-1].isdigit() else ""
+    )
+    printed = " ".join(text.split())
+    pattern = re.compile(no_token_before + re.escape(value) + no_token_after)
+    return [printed[: match.start()] for match in pattern.finditer(printed)]
 
 
-def parse_addenda_ref(text: str, addenda: list[Addendum], quote: str | None) -> set[int]:
-    """Addendum numbers acknowledged by one reference; an unchecked box in the value or its quote acknowledges none."""
-    remainder = normalize_whitespace(text)
-    if quote is not None and _unchecked_in_quote(remainder, normalize_whitespace(quote)):
-        return set()
+def _printed_before(value: str, cited_lines: list[str]) -> str:
+    """What the packet prints before the value, on the one cited line that holds it once."""
+    prefixes = [prefix for line in cited_lines for prefix in token_bounded_prefixes(value, line)]
+    if len(prefixes) != 1:
+        where = "no cited line holds" if not prefixes else "more than one place on the cited lines holds"
+        raise ParseError(f"{where} {value!r}")
+    return prefixes[0]
+
+
+def parse_addenda_ref(text: str, addenda: list[Addendum], cited_lines: list[str]) -> set[int]:
+    """Addendum numbers acknowledged by one reference; an unchecked box acknowledges none.
+
+    The box that governs is read from the packet, never from the model's quote: the value's own leading box, or else
+    the nearest box printed before the value on its cited line.
+    """
+    remainder = " ".join(text.split())
+    printed_before = _printed_before(remainder, cited_lines)
+    mark: str | None
     if checkbox := _CHECKBOX.fullmatch(remainder):
-        if not _is_checked(checkbox["mark"], text):
-            return set()
-        remainder = checkbox["rest"]
+        mark, remainder = checkbox["mark"], checkbox["rest"]
+    else:
+        boxes = _BOX.findall(printed_before)
+        mark = boxes[-1] if boxes else None
+    if mark is not None and not _is_checked(mark, text):
+        return set()
     keyword = _ADDENDUM_KEYWORD.search(remainder)
     if keyword is None:
         raise ParseError(f"not an addendum reference: {text!r}")
@@ -336,10 +366,13 @@ def is_signed_line(text: str) -> bool:
         raise ParseError(f"no signature label in {text!r}")
     if ":" in signature:
         raise ParseError(f"more than one label in {text!r}")
+    blank = signature.strip()
+    after_underscores = blank.lstrip("_")
+    if after_underscores and after_underscores != blank:
+        raise ParseError(f"text after a blank underscore run in {text!r}")
     if any(character.isalpha() for character in signature):
         return True
-    blank = signature.strip()
-    if not blank or blank.strip("_"):
+    if not blank or after_underscores:
         raise ParseError(f"neither a signature nor a blank underscore run in {text!r}")
     return False
 

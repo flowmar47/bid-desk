@@ -169,9 +169,11 @@ QUALIFICATION_UNVERIFIED: >-
   against the packet.
 
 SCHEDULE_COMPLETE: >-
-  Every one of the {{ count }} base schedule items is priced and every page is readable.
+  Every one of the {{ count }} base schedule items has a bid schedule row with a verified quantity, unit price or
+  extension, and every page is readable.
 SCHEDULE_INCOMPLETE: >-
-  Base schedule item(s) {{ items }} are missing from the bid schedule ({{ clause }}).
+  Base schedule item(s) {{ items }} have no bid schedule row with a verified quantity, unit price or extension
+  ({{ clause }}).
 PAGE_UNREADABLE: >-
   Page {{ page }} is marked unreadable, so its contents cannot be reviewed ({{ clause }}).
 

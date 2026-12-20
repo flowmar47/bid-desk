@@ -23,6 +23,7 @@ from tests.integrations.factories import (
     build_wired_service,
     latest_decisions,
     make_review_worksheet,
+    refuse_to_sleep,
     stale_error,
     undecided_guard,
     wired_dependencies,
@@ -38,6 +39,7 @@ class Service:
     erp_store: ErpStore
     outbox: Outbox
     worksheet: Worksheet
+    clock: list[datetime]
 
 
 def render(worksheet: Worksheet, decisions: list[Decision], guard_result: GuardResult) -> str:
@@ -50,7 +52,8 @@ def build(tmp_path: Path, erp_faults: FaultPlan | None = None, with_renderer: bo
     database = tmp_path / "service.sqlite3"
     logs: defaultdict[str, RecordingDecisionLog] = defaultdict(RecordingDecisionLog)
     erp_store = ErpStore()
-    outbox = Outbox(database, sleep=lambda seconds: None, random_source=random.Random(5))
+    clock = [datetime(2026, 3, 12, 9, 0, tzinfo=UTC)]
+    outbox = Outbox(database, sleep=refuse_to_sleep, random_source=random.Random(5), now=lambda: clock[0])
     dependencies = ServiceDependencies(
         review=lambda solicitation_id: worksheet,
         decision_log=lambda solicitation_id: logs[solicitation_id],
@@ -63,7 +66,7 @@ def build(tmp_path: Path, erp_faults: FaultPlan | None = None, with_renderer: bo
         render_worksheet_html=render if with_renderer else None,
     )
     client = in_process_client(create_app(dependencies), base_url="http://service")
-    return Service(client, logs, erp_store, outbox, worksheet)
+    return Service(client, logs, erp_store, outbox, worksheet, clock)
 
 
 def decide_everything(service: Service) -> None:
@@ -164,16 +167,26 @@ def test_award_is_refused_when_the_decision_chain_does_not_verify(tmp_path: Path
     assert service.erp_store.records == []
 
 
-def test_award_pushes_once_through_rate_limit_and_commit_then_timeout(tmp_path: Path) -> None:
+def test_each_award_request_makes_one_attempt_and_the_erp_keeps_one_record(tmp_path: Path) -> None:
+    """A 429 and then a commit-then-timeout: each request reports the state after its one attempt, a request before
+    the entry is due again sends nothing, and the third attempt replays the record the timed-out one committed."""
     faults = FaultPlan({ERP_AWARD: [Fault(kind="rate_limited"), Fault(kind="commit_then_timeout")]})
     service = build(tmp_path, faults)
     service.client.post(f"/solicitations/{SOLICITATION_ID}/review", headers=OFFICER_HEADERS)
     decide_everything(service)
-    first = service.client.post(f"/solicitations/{SOLICITATION_ID}/award", headers=OFFICER_HEADERS)
-    assert first.status_code == 200, first.text
-    assert (first.json()["state"], first.json()["attempts"]) == ("SENT", 3)
-    second = service.client.post(f"/solicitations/{SOLICITATION_ID}/award", headers=OFFICER_HEADERS)
-    assert second.json()["erp_record"] == first.json()["erp_record"]
+    award_url = f"/solicitations/{SOLICITATION_ID}/award"
+    states = []
+    for advance_seconds in (0, 0, 2, 2, 0):
+        service.clock[0] += timedelta(seconds=advance_seconds)
+        response = service.client.post(award_url, headers=OFFICER_HEADERS)
+        states.append((response.status_code, response.json()["state"], response.json()["attempts"]))
+    assert states == [
+        (202, "PENDING_RETRY", 1),
+        (202, "PENDING_RETRY", 1),
+        (202, "PENDING_RETRY", 2),
+        (200, "SENT", 3),
+        (200, "SENT", 3),
+    ]
     assert len(service.erp_store.records) == 1
     record = service.erp_store.records[0]
     head = service.logs[SOLICITATION_ID].entries()[-1].hash
@@ -275,29 +288,62 @@ def test_an_outbox_entry_naming_another_worksheet_is_refused_not_returned_as_sen
     assert "names a different worksheet" in response.json()["detail"]
 
 
-def test_the_lifespan_drainer_retries_a_waiting_award_without_another_request(tmp_path: Path) -> None:
+def test_the_lifespan_drainer_retries_a_waiting_award_one_attempt_per_tick(tmp_path: Path) -> None:
+    """The drainer's own 429 is recorded and retried on a later tick once the clock passes it, never slept out."""
     worksheet = make_review_worksheet()
     reviews = [worksheet]
     erp_store = ErpStore()
-    faults = FaultPlan({ERP_AWARD: [Fault(kind="rate_limited", retry_after_seconds=30)]})
+    faults = FaultPlan(
+        {
+            ERP_AWARD: [
+                Fault(kind="rate_limited", retry_after_seconds=30),
+                Fault(kind="rate_limited", retry_after_seconds=1),
+            ]
+        }
+    )
     clock = [datetime(2026, 3, 12, 9, 0, tzinfo=UTC)]
+    sleeps: list[float] = []
     dependencies = replace(
         wired_dependencies(tmp_path, reviews, erp_store, faults),
-        outbox=Outbox(tmp_path / "service.sqlite3", sleep=lambda seconds: None, now=lambda: clock[0]),
+        outbox=Outbox(tmp_path / "service.sqlite3", sleep=sleeps.append, now=lambda: clock[0]),
         outbox_drain_interval_seconds=0.02,
     )
     dependencies.worksheets.save(worksheet)
+
+    def outcomes_reach(expected: list[str]) -> list[str]:
+        deadline = time.monotonic() + 5
+        while (outcomes := [attempt.outcome for attempt in dependencies.outbox.attempts(key)]) != expected:
+            if time.monotonic() > deadline:
+                return outcomes
+            time.sleep(0.02)
+        return outcomes
+
     with TestClient(create_app(dependencies)) as client:
         for finding in worksheet.findings:
             body = {"worksheet_hash": worksheet.worksheet_hash, "finding_id": finding.finding_id, "action": "confirm"}
             decided = client.post(f"/solicitations/{SOLICITATION_ID}/decisions", json=body, headers=OFFICER_HEADERS)
             assert decided.status_code == 201
         waiting = client.post(f"/solicitations/{SOLICITATION_ID}/award", headers=OFFICER_HEADERS)
-        assert (waiting.status_code, waiting.json()["state"]) == (202, "PENDING_RETRY")
-        clock[0] += timedelta(seconds=31)
+        assert (waiting.status_code, waiting.json()["state"], waiting.json()["attempts"]) == (202, "PENDING_RETRY", 1)
         key = waiting.json()["idempotency_key"]
-        deadline = time.monotonic() + 5
-        while dependencies.outbox.require(key).state != "SENT" and time.monotonic() < deadline:
-            time.sleep(0.02)
+        clock[0] += timedelta(seconds=31)
+        assert outcomes_reach(["429", "429"]) == ["429", "429"]
+        clock[0] += timedelta(seconds=2)
+        assert outcomes_reach(["429", "429", "201"]) == ["429", "429", "201"]
     assert dependencies.outbox.require(key).state == "SENT"
+    assert sleeps == []
     assert len(erp_store.records) == 1
+
+
+def test_an_award_never_delivers_another_solicitations_waiting_entries(tmp_path: Path) -> None:
+    service = build(tmp_path)
+    other = service.outbox.enqueue(
+        "Q-2026-902", "c" * 64, "d" * 64, {"solicitation_id": "Q-2026-902", "worksheet_hash": "c" * 64}
+    )
+    service.client.post(f"/solicitations/{SOLICITATION_ID}/review", headers=OFFICER_HEADERS)
+    decide_everything(service)
+    award = service.client.post(f"/solicitations/{SOLICITATION_ID}/award", headers=OFFICER_HEADERS)
+    assert (award.status_code, award.json()["attempts"]) == (200, 1)
+    untouched = service.outbox.require(other.idempotency_key)
+    assert (untouched.state, untouched.attempts) == ("PENDING", 0)
+    assert [record.received["solicitation_id"] for record in service.erp_store.records] == [SOLICITATION_ID]

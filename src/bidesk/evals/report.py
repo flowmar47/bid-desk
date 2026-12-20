@@ -368,12 +368,15 @@ def _stability_and_overhead(results: Results) -> list[str]:
     stability = results.stability
     agreement = stability.agreement
     stability_line = (
-        f"All counted rule outcomes agreed across {', '.join(stability.config_ids)} on "
-        f"{agreement.packets_identical} of {agreement.packets_compared} test packets reviewed in every run "
-        f"({len(agreement.excluded_packet_ids)} of {len(stability.packet_ids)} excluded as not reviewed in every "
-        f"run). By rule, {agreement.rule_pairs_identical} of {agreement.rule_pairs_compared} (packet, rule) pairs "
-        "agreed; R01 comes from the receipt log and is left out, and a rule counts only when some run has a result "
-        "for it. Pairs inside one packet are correlated, so no interval is given."
+        f"The packet status and all counted rule outcomes agreed across {', '.join(stability.config_ids)} on "
+        f"{agreement.packets_identical} of {agreement.packets_compared} test packets reviewed in at least one run. "
+        f"{len(agreement.status_flip_packet_ids)} of those {agreement.packets_compared} were reviewed in some runs "
+        "and not in others, and count as not identical. "
+        f"{len(agreement.excluded_packet_ids)} of {len(stability.packet_ids)} were reviewed in no run and are "
+        f"excluded. By rule, {agreement.rule_pairs_identical} of {agreement.rule_pairs_compared} (packet, rule) pairs "
+        "agreed; R01 comes from the receipt log and is left out, a rule counts only when some run has a result for "
+        "it, and a run with no result for a counted rule disagrees on it. Pairs inside one packet are correlated, so "
+        "no interval is given."
         if agreement is not None
         else "Stability repeats were not measured."
     )
@@ -395,8 +398,8 @@ def _recording_directories(results: Results) -> list[str]:
             entry.directory,
             str(entry.recordings),
             _model_ids(entry.resolved_model_ids),
-            ", ".join(entry.cli_versions) or "none",
-            "MIXED" if entry.mixed else "one model, one CLI version",
+            ", ".join(version or "unreadable" for version in entry.cli_versions) or "none",
+            "MIXED" if entry.mixed else "one model-id set, one CLI version",
         ]
         for entry in results.recording_directories
     ]
@@ -586,16 +589,25 @@ def iteration_log(results: Results) -> str:
             [
                 config.config.config_id,
                 config.config.prompt_version,
+                _effort(config.config),
                 f"`{config.prompt_sha256[:12]}`" if config.prompt_sha256 else "n/a",
                 config.config.description,
                 _status_text(config),
                 *(_rate(dev.metrics.get(key)) if dev else "" for key, _ in HEADLINE_METRICS),
+                _rate(dev.metrics.get("rule_outcome_accuracy")) if dev else "",
                 _number(dev.review_items_per_packet, 2) if dev else "",
+                _api_ms(dev.operating, dev.counts) if dev and dev.operating else "",
             ]
         )
-    header = ["Iteration", "Prompt", "System prompt sha256", "What changed", "Status"]
-    header += [label for _, label in HEADLINE_METRICS] + ["Review items / packet"]
-    return "\n".join([*lines, *_table(header, rows), ""])
+    header = ["Iteration", "Prompt", "Effort", "System prompt sha256", "What changed", "Status"]
+    header += [label for _, label in HEADLINE_METRICS]
+    header += [METRIC_LABELS["rule_outcome_accuracy"], "Review items / packet", "Dev API ms p50 / p95"]
+    note = (
+        "Every figure is on the dev split. API time is the CLI's duration_api_ms per packet; n "
+        "is the number of packets behind it, and a packet with any call of unknown API time is left out, with those "
+        "calls counted beside it."
+    )
+    return "\n".join([*lines, *_table(header, rows), "", note, ""])
 
 
 def _with_block(readme: str, block: str) -> str | None:

@@ -26,5 +26,5 @@ typecheck:
 	uv run mypy
 
 check: lint typecheck test
-	uv run bidesk eval --gate
+	uv run bidesk eval --check --gate
 	uv run bidesk report --check

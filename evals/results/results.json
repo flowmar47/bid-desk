@@ -199,6 +199,7 @@
           },
           "n_packets": 22,
           "operating": null,
+          "recordings_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
           "resolved_model_ids": [],
           "review_items_per_packet": 0.818182,
           "rule_confusion": {
@@ -779,6 +780,7 @@
           },
           "n_packets": 38,
           "operating": null,
+          "recordings_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
           "resolved_model_ids": [],
           "review_items_per_packet": 1.944444,
           "rule_confusion": {
@@ -1021,6 +1023,7 @@
           },
           "n_packets": 22,
           "operating": null,
+          "recordings_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
           "resolved_model_ids": [],
           "review_items_per_packet": 0.818182,
           "rule_confusion": {
@@ -1240,6 +1243,7 @@
           },
           "n_packets": 38,
           "operating": null,
+          "recordings_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
           "resolved_model_ids": [],
           "review_items_per_packet": 1.083333,
           "rule_confusion": {
@@ -1698,6 +1702,7 @@
               "p95": 48252.15
             }
           },
+          "recordings_digest": "e6669ec21c8f898921971111da841c00c7d5662259abe24f5e608b8af6a9b17e",
           "resolved_model_ids": [
             "claude-haiku-5-5"
           ],
@@ -1972,6 +1977,7 @@
               "p95": 48228.45
             }
           },
+          "recordings_digest": "680240b19cbf90012c60426ae80e4ce705a9090ad5327dab144b21b1158b5884",
           "resolved_model_ids": [
             "claude-haiku-5-5"
           ],
@@ -2246,6 +2252,7 @@
               "p95": 47156.7
             }
           },
+          "recordings_digest": "e264a7c0acc3e0e90b0019aedd9717213c14a1445266fcbd8dd00d576d14c038",
           "resolved_model_ids": [
             "claude-haiku-5-5"
           ],
@@ -2520,6 +2527,7 @@
               "p95": 48584.0
             }
           },
+          "recordings_digest": "532c064007bc757afaf36dd3f4aa59bf460c2b3625eec8af13075bc295673653",
           "resolved_model_ids": [
             "claude-haiku-5-5"
           ],
@@ -2814,6 +2822,7 @@
               "p95": 48410.2
             }
           },
+          "recordings_digest": "4339d35e95b9fc68522d610a3e46ca4eeedf3c433acecc9cd74389eb6b42513e",
           "resolved_model_ids": [
             "claude-haiku-5-5"
           ],
@@ -3088,6 +3097,7 @@
               "p95": 68762.7
             }
           },
+          "recordings_digest": "642c3263423f8841af6a0fd005bb811c41a003fef12404a1079ea0cda4703df3",
           "resolved_model_ids": [
             "claude-haiku-5-5"
           ],

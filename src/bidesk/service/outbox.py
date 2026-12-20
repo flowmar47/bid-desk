@@ -5,8 +5,8 @@ same bytes are sent on every attempt under Idempotency-Key = idempotency_key(sol
 decision-log head), so a retry after a commit-then-timeout, or after a crash between the send and the state update,
 replays the ERP's original record instead of creating a second one. The attempt counter is committed before each
 send, so the five-attempt cap holds across restarts. Only 429, 503 and timeouts are retried; everything else, 409
-included, goes to FAILED_NEEDS_HUMAN. Drains of one database file are serialized in this process, and a state update
-never overwrites SENT.
+included, goes to FAILED_NEEDS_HUMAN. Attempts on one database file are serialized in this process, the lock is never
+held while waiting to retry, and a state update never overwrites SENT.
 """
 
 import random
@@ -109,8 +109,8 @@ class Outbox:
         self._sleep = sleep
         self._random_source = random_source or random.Random()
         self._now = now
-        # shortcut: a Retry-After longer than the policy allows is remembered in memory, so a restart retries such an
-        # entry at once (one attempt early); persist a next_attempt_at column if the ERP's limits must survive restarts.
+        # shortcut: when an entry is next due is remembered in memory, so a restart retries a waiting entry at once
+        # (one attempt early); persist a next_attempt_at column if the ERP's limits must survive restarts.
         self._not_before: dict[str, datetime] = {}
         with self._transaction() as connection:
             connection.executescript(SCHEMA)
@@ -172,51 +172,70 @@ class Outbox:
             ).fetchall()
         return [OutboxAttempt.model_validate(dict(row)) for row in rows]
 
-    def drain(self, client: httpx.Client) -> list[OutboxEntry]:
-        """Delivers every PENDING and PENDING_RETRY entry. Safe to kill at any point and run again."""
-        # shortcut: drains are serialized within one process only. A second process draining the same file stays
-        # harmless to the ERP (the same key replays, SENT is never overwritten) but can over-count attempts; add a
-        # lease column before running drains from several processes.
+    def deliver_due(self, client: httpx.Client, key: str | None = None) -> list[OutboxEntry]:
+        """One attempt for every due PENDING and PENDING_RETRY entry, or only for `key`. Never waits: a retryable
+        outcome records when the entry is next due and returns, so a later call makes the next attempt."""
+        # shortcut: attempts are serialized within one process only. A second process delivering from the same file
+        # stays harmless to the ERP (the same key replays, SENT is never overwritten) but can over-count attempts; add
+        # a lease column before delivering from several processes.
         with _drain_lock(self._path):
-            now = self._now()
-            due = [
-                entry.idempotency_key
-                for entry in self.entries()
-                if entry.state in ("PENDING", "PENDING_RETRY")
-                and self._not_before.get(entry.idempotency_key, now) <= now
-            ]
-            return [self._deliver(client, key) for key in due]
+            return [self._attempt(client, due_key)[0] for due_key in self._due_keys(key)]
 
-    def _deliver(self, client: httpx.Client, key: str) -> OutboxEntry:
+    def drain(self, client: httpx.Client) -> list[OutboxEntry]:
+        """Delivers every due entry until it settles or waits on a Retry-After longer than the policy allows,
+        sleeping out shorter waits with the lock released. It blocks for whole retry sequences, so it suits a
+        scripted run; the service calls deliver_due. Safe to kill at any point and run again."""
+        settled: list[OutboxEntry] = []
+        for key in self._due_keys():
+            while True:
+                with _drain_lock(self._path):
+                    entry, wait_seconds = self._attempt(client, key)
+                if wait_seconds is None:
+                    break
+                self._sleep(wait_seconds)
+            settled.append(entry)
+        return settled
+
+    def _due_keys(self, key: str | None = None) -> list[str]:
+        now = self._now()
+        return [
+            entry.idempotency_key
+            for entry in self.entries()
+            if (key is None or entry.idempotency_key == key)
+            and entry.state in ("PENDING", "PENDING_RETRY")
+            and self._not_before.get(entry.idempotency_key, now) <= now
+        ]
+
+    def _attempt(self, client: httpx.Client, key: str) -> tuple[OutboxEntry, float | None]:
+        """One send. Returns the entry and, when it should be retried within the policy, the seconds to wait first.
+        Every retryable outcome records when the entry is next due; a longer Retry-After keeps it waiting until then."""
         entry = self.require(key)
-        payload_bytes = canonical_json(entry.payload)
-        while entry.state in ("PENDING", "PENDING_RETRY"):
-            if entry.attempts >= self._max_attempts:
-                return self._resolve(key, entry.attempts, "FAILED_NEEDS_HUMAN", "abandoned", "attempt budget spent")
-            attempt = self._begin_attempt(key)
-            if attempt is None:
-                return self.require(key)
-            response: httpx.Response | None = None
-            try:
-                response = client.post(
-                    AWARD_ROUTE,
-                    content=payload_bytes,
-                    headers={"Idempotency-Key": key, "Content-Type": "application/json"},
-                )
-            except httpx.TimeoutException as error:
-                entry = self._resolve_retryable(key, attempt, "timeout", str(error))
-            except httpx.TransportError as error:
-                return self._resolve(key, attempt, "FAILED_NEEDS_HUMAN", type(error).__name__, str(error))
-            else:
-                entry = self._resolve_response(key, attempt, response)
-            if entry.state == "PENDING_RETRY":
-                delay = retry_delay(self._retry_policy, attempt - 1, response, self._random_source)
-                if delay is None:
-                    retry_after = retry_after_seconds(response) if response is not None else None
-                    self._not_before[key] = self._now() + timedelta(seconds=retry_after or 0)
-                    return entry
-                self._sleep(delay)
-        return entry
+        if entry.state not in ("PENDING", "PENDING_RETRY"):
+            return entry, None
+        if entry.attempts >= self._max_attempts:
+            return self._resolve(key, entry.attempts, "FAILED_NEEDS_HUMAN", "abandoned", "attempt budget spent"), None
+        attempt = self._begin_attempt(key)
+        if attempt is None:
+            return self.require(key), None
+        response: httpx.Response | None = None
+        try:
+            response = client.post(
+                AWARD_ROUTE,
+                content=canonical_json(entry.payload),
+                headers={"Idempotency-Key": key, "Content-Type": "application/json"},
+            )
+        except httpx.TimeoutException as error:
+            entry = self._resolve_retryable(key, attempt, "timeout", str(error))
+        except httpx.TransportError as error:
+            return self._resolve(key, attempt, "FAILED_NEEDS_HUMAN", type(error).__name__, str(error)), None
+        else:
+            entry = self._resolve_response(key, attempt, response)
+        if entry.state != "PENDING_RETRY":
+            return entry, None
+        delay = retry_delay(self._retry_policy, attempt - 1, response, self._random_source)
+        retry_after = retry_after_seconds(response) if response is not None else None
+        self._not_before[key] = self._now() + timedelta(seconds=delay if delay is not None else retry_after or 0)
+        return entry, delay
 
     def _begin_attempt(self, key: str) -> int | None:
         """The attempt number, or None when the entry is no longer due (another process resolved it)."""

@@ -129,8 +129,8 @@ def recording_path(recordings_root: Path, config_id: str, key: str) -> Path:
 
 
 class ProviderUnavailable(Exception):
-    """The call never reached a model: missing binary, expired login, refused budget cap. Never recorded, so a
-    later run makes the call again; only model outcomes (answers, schema failures, timeouts) are recorded."""
+    """The call produced no model outcome (missing binary, expired login, refused budget cap, unreadable CLI version),
+    or a recording run refuses to save it (a rate limit). Never recorded, so a later run makes the call again."""
 
 
 class StaleRecording(Exception):

@@ -19,6 +19,7 @@ from bidesk.core.providers.claude_cli import (
 from tests.core_extraction.extraction_builders import body_json, make_packet, make_solicitation
 
 FIXTURE_MODEL_ID = "fixture-model-haiku"
+FIXTURE_CLI_VERSION = "0.0.0 (fixture cli)"
 POLLUTED_ENVIRONMENT = {
     "PATH": "/usr/bin",
     "HOME": "/home/test",
@@ -108,7 +109,7 @@ def provider_for(runner: FakeRunner) -> ClaudeCLIProvider:
     return ClaudeCLIProvider(
         max_budget_usd_per_call=0.75,
         runner=runner,
-        version_reader=lambda: "0.0.0 (fixture cli)",
+        version_reader=lambda: FIXTURE_CLI_VERSION,
         base_environment=POLLUTED_ENVIRONMENT,
     )
 
@@ -151,15 +152,15 @@ def test_the_version_check_runs_with_the_child_environment(monkeypatch: pytest.M
 
     def fake_run(command: list[str], *, env: dict[str, str], **options: object) -> subprocess.CompletedProcess[str]:
         seen.append(env)
-        return subprocess.CompletedProcess(command, 0, stdout="0.0.0 (fixture cli)\n", stderr="")
+        return subprocess.CompletedProcess(command, 0, stdout=f"{FIXTURE_CLI_VERSION}\n", stderr="")
 
     monkeypatch.setattr(subprocess, "run", fake_run)
     provider = ClaudeCLIProvider(
         max_budget_usd_per_call=0.75, runner=answering(), base_environment=POLLUTED_ENVIRONMENT
     )
-    assert provider.cli_version == "0.0.0 (fixture cli)"
+    assert provider.extract(v2_request()).cli_version == FIXTURE_CLI_VERSION
     assert seen == [provider.environment]
-    assert read_installed_version("claude", {"PATH": "/usr/bin"}) == "0.0.0 (fixture cli)"
+    assert read_installed_version("claude", {"PATH": "/usr/bin"}) == FIXTURE_CLI_VERSION
 
 
 def test_effort_is_passed_on_the_command_line_only_when_set() -> None:
@@ -198,7 +199,7 @@ def test_raw_keeps_only_allowlisted_keys_and_maps_usage_cost_models_and_turns() 
     assert result.duration_api_ms == 3900
     assert result.usage is not None
     assert result.usage.cache_creation_input_tokens == 3000
-    assert result.cli_version == "0.0.0 (fixture cli)"
+    assert result.cli_version == FIXTURE_CLI_VERSION
     assert result.cli_turns == 2
     assert result.error is None
 
@@ -207,17 +208,22 @@ def test_a_regeneration_inside_the_cli_shows_as_more_turns() -> None:
     assert provider_for(answering(num_turns=3)).extract(v2_request()).cli_turns == 3
 
 
-def test_cli_version_is_read_once() -> None:
-    reads: list[str] = []
+def test_the_cli_version_is_read_before_every_call_so_an_update_mid_run_shows() -> None:
+    versions = iter([FIXTURE_CLI_VERSION, "0.0.1 (updated fixture cli)"])
+    provider = ClaudeCLIProvider(
+        max_budget_usd_per_call=0.75, runner=answering(), version_reader=lambda: next(versions)
+    )
+    first = provider.extract(v2_request())
+    second = provider.extract(v2_request())
+    assert (first.cli_version, second.cli_version) == (FIXTURE_CLI_VERSION, "0.0.1 (updated fixture cli)")
 
-    def read_version() -> str:
-        reads.append("read")
-        return "0.0.0"
 
-    provider = ClaudeCLIProvider(max_budget_usd_per_call=0.75, runner=answering(), version_reader=read_version)
-    provider.extract(v2_request())
-    provider.extract(v2_request())
-    assert reads == ["read"]
+def test_an_unreadable_cli_version_raises_provider_unavailable_before_the_call() -> None:
+    runner = answering()
+    provider = ClaudeCLIProvider(max_budget_usd_per_call=0.75, runner=runner, version_reader=lambda: None)
+    with pytest.raises(ProviderUnavailable, match="could not read the claude CLI version"):
+        provider.extract(v2_request())
+    assert runner.calls == []
 
 
 def test_warning_lines_and_stream_event_lists_are_tolerated() -> None:
@@ -264,7 +270,9 @@ def test_a_missing_executable_raises_provider_unavailable() -> None:
     ) -> CompletedCommand:
         raise FileNotFoundError(2, "No such file or directory")
 
-    provider = ClaudeCLIProvider(max_budget_usd_per_call=0.75, runner=missing, version_reader=lambda: None)
+    provider = ClaudeCLIProvider(
+        max_budget_usd_per_call=0.75, runner=missing, version_reader=lambda: FIXTURE_CLI_VERSION
+    )
     with pytest.raises(ProviderUnavailable, match="could not start claude: No such file or directory"):
         provider.extract(v2_request())
 
@@ -275,10 +283,13 @@ def test_a_timeout_is_a_model_outcome_with_a_fixed_error_and_unknown_cost() -> N
     ) -> CompletedCommand:
         raise subprocess.TimeoutExpired(command, timeout_seconds, stderr=f"stuck in {cwd}")
 
-    provider = ClaudeCLIProvider(max_budget_usd_per_call=0.75, runner=timing_out, version_reader=lambda: None)
+    provider = ClaudeCLIProvider(
+        max_budget_usd_per_call=0.75, runner=timing_out, version_reader=lambda: FIXTURE_CLI_VERSION
+    )
     result = provider.extract(v2_request())
     assert result.error == "timed out after 600s"
     assert (result.cost_usd, result.structured, result.raw, result.cli_turns) == (None, None, {}, None)
+    assert result.cli_version == FIXTURE_CLI_VERSION
 
 
 @pytest.mark.parametrize(
@@ -291,7 +302,7 @@ def test_a_timeout_is_a_model_outcome_with_a_fixed_error_and_unknown_cost() -> N
         ),
     ],
 )
-def test_a_model_failure_is_recorded_with_a_fixed_error_and_nothing_identifying(
+def test_a_model_failure_is_returned_with_a_fixed_error_and_nothing_identifying(
     tmp_path: Path, overrides: dict[str, JsonValue], error: str
 ) -> None:
     runner = FakeRunner(CompletedCommand(1, json.dumps(cli_raw(structured_output=None, **overrides)), ""))

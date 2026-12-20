@@ -65,7 +65,8 @@ class ServiceDependencies:
     decisions, signoff) with the rulebook already bound, and must give the same text for the same inputs.
     rejected_decision_errors are answered with 422 (core: InvalidDecision); conflicting_decision_errors with 409
     (core: StaleWorksheet, DecisionLogCorrupt); refused_review_errors with 409 (core: SolicitationMismatch,
-    StaleRecording). The lifespan drainer retries PENDING_RETRY awards every outbox_drain_interval_seconds."""
+    StaleRecording). POST /award makes at most one delivery attempt for its own award; the lifespan drainer makes
+    the next attempt at every due award each outbox_drain_interval_seconds."""
 
     review: Callable[[str], Worksheet]
     decision_log: Callable[[str], DecisionLogLike]
@@ -120,11 +121,12 @@ class AwardResponse(Contract):
 
 
 def drain_until_stopped(dependencies: ServiceDependencies, stop: threading.Event) -> None:
-    """Retries PENDING and PENDING_RETRY awards without waiting for another award request. A failed drain is
-    logged and tried again on the next tick rather than ending the thread."""
+    """Retries PENDING and PENDING_RETRY awards without waiting for another award request. Each tick makes one
+    attempt per due award and never sleeps inside the outbox, so stopping waits for at most one tick's sends. A
+    failed tick is logged and tried again on the next one rather than ending the thread."""
     while True:
         try:
-            dependencies.outbox.drain(dependencies.erp_client)
+            dependencies.outbox.deliver_due(dependencies.erp_client)
         except Exception:
             logging.getLogger(__name__).exception("ERP outbox drain failed; retrying on the next tick")
         if stop.wait(dependencies.outbox_drain_interval_seconds):
@@ -255,6 +257,23 @@ def create_app(dependencies: ServiceDependencies) -> FastAPI:
         existing = dependencies.outbox.get(key)
         if existing is not None and existing.payload.get("worksheet_hash") != worksheet.worksheet_hash:
             raise HTTPException(409, f"outbox entry {key[:12]} names a different worksheet; award refused")
+        # Replaying an old SENT record after another worksheet's award would tell the officer this worksheet's award
+        # stands while the ERP's newest record for the solicitation is the other one.
+        if existing is not None and existing.state == "SENT":
+            superseding = [
+                entry
+                for entry in dependencies.outbox.entries(solicitation_id)
+                if entry.created_at > existing.created_at
+                and entry.payload.get("worksheet_hash") != worksheet.worksheet_hash
+            ]
+            if superseding:
+                newest = superseding[-1]
+                raise HTTPException(
+                    409,
+                    f"the ERP's latest award record for {solicitation_id} may be for another worksheet: outbox entry"
+                    f" {newest.idempotency_key[:12]} ({newest.state}) names a different worksheet and is newer than"
+                    " this worksheet's SENT award; award refused",
+                )
         if existing is None:
             try:
                 memo = dependencies.draft_memo(worksheet, current, officer_id)
@@ -275,7 +294,7 @@ def create_app(dependencies: ServiceDependencies) -> FastAPI:
                 ) from error
             except OutboxConflict as error:
                 raise HTTPException(409, str(error)) from error
-        dependencies.outbox.drain(dependencies.erp_client)
+        dependencies.outbox.deliver_due(dependencies.erp_client, key)
         entry = dependencies.outbox.require(key)
         response.status_code = AWARD_STATUS_CODES[entry.state]
         return AwardResponse(idempotency_key=key, state=entry.state, attempts=entry.attempts, erp_record=entry.response)

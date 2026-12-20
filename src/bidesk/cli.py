@@ -626,7 +626,12 @@ def command_demo(shared_workspace: Workspace, arguments: argparse.Namespace) -> 
 def command_eval(workspace: Workspace, arguments: argparse.Namespace) -> int:
     from bidesk.evals.run import run_eval
 
-    return run_eval(repo_root=workspace.root, gate=arguments.gate, freeze_baseline=arguments.freeze_baseline)
+    return run_eval(
+        repo_root=workspace.root,
+        gate=arguments.gate,
+        freeze_baseline=arguments.freeze_baseline,
+        check=arguments.check,
+    )
 
 
 def command_record(workspace: Workspace, arguments: argparse.Namespace) -> int:
@@ -701,7 +706,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     evaluate = commands.add_parser("eval", help="score every config from recordings")
     evaluate.add_argument("--gate", action="store_true")
-    evaluate.add_argument("--freeze-baseline", action="store_true")
+    writes_or_checks = evaluate.add_mutually_exclusive_group()
+    writes_or_checks.add_argument("--freeze-baseline", action="store_true")
+    writes_or_checks.add_argument(
+        "--check", action="store_true", help="write nothing; fail when the committed results.json is out of date"
+    )
 
     record = commands.add_parser("record", help="record model calls for one config (spends money)")
     record.add_argument("--config", required=True)

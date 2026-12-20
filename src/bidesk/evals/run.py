@@ -31,6 +31,7 @@ from bidesk.evals.results import (
     ConfigRun,
     EvaluationRun,
     build_results,
+    results_text,
     write_results,
 )
 
@@ -207,9 +208,11 @@ def _latest_null_probe(store: RecordingStore) -> Recording | None:
     return max(successful, key=lambda recording: recording.recorded_at, default=None)
 
 
-def run_eval(*, repo_root: Path, gate: bool, freeze_baseline: bool) -> int:
+def run_eval(*, repo_root: Path, gate: bool, freeze_baseline: bool, check: bool = False) -> int:
     """Writes evals/results/results.json; returns 1 when freezing the baseline or a gate fails, or when one recordings
-    directory mixes resolved models or CLI versions."""
+    directory mixes resolved models or CLI versions. With check it writes nothing: it returns 1 when the committed
+    results.json differs byte for byte from what the recordings, labels, rules and configs produce now, and the gate
+    reads the rebuilt results. The CLI refuses check with freeze_baseline, which writes."""
     config_file = load_eval_configs(repo_root)
     sources = open_sources(repo_root)
     store = RecordingStore(repo_root / RECORDINGS_PATH)
@@ -234,9 +237,16 @@ def run_eval(*, repo_root: Path, gate: bool, freeze_baseline: bool) -> int:
             rulebook_digest=rulebook_digest(sources.deployment_dir()),
         )
     )
-    write_results(results, repo_root / RESULTS_PATH)
-    print(f"wrote {RESULTS_PATH}")
     status = 0
+    results_file = repo_root / RESULTS_PATH
+    if not check:
+        write_results(results, results_file)
+        print(f"wrote {RESULTS_PATH}")
+    elif not results_file.is_file() or results_file.read_bytes() != results_text(results).encode("utf-8"):
+        print(f"{RESULTS_PATH} differs from what the recordings, labels, rules and configs produce; run bidesk eval")
+        status = 1
+    else:
+        print(f"{RESULTS_PATH} matches what the recordings, labels, rules and configs produce")
     for directory in results.mixed_recording_directories():
         print(f"recordings directory {directory} mixes resolved models or CLI versions; re-record it from one model")
         status = 1

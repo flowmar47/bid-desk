@@ -1,6 +1,7 @@
 """Scratch repositories over the real data, eval config files and a fake claude CLI with canned JSON output."""
 
 import json
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
@@ -52,7 +53,7 @@ def write_configs(root: Path, configs: list[dict[str, JsonValue]], recommended: 
     path.write_text(yaml.safe_dump(document, sort_keys=False), encoding="utf-8")
 
 
-def cli_json(*, cost_usd: float = 0.01, error: bool = False) -> str:
+def cli_json(*, cost_usd: float = 0.01, error: bool = False, api_error_status: int | None = None) -> str:
     raw: dict[str, JsonValue] = {
         "type": "result",
         "subtype": "error_during_execution" if error else "success",
@@ -71,6 +72,8 @@ def cli_json(*, cost_usd: float = 0.01, error: bool = False) -> str:
         "structured_output": None if error else body_json(),
         "result": "",
     }
+    if api_error_status is not None:
+        raw["api_error_status"] = api_error_status
     return json.dumps(raw)
 
 
@@ -89,12 +92,16 @@ class FakeCliRunner:
         return CompletedCommand(0, cli_json(cost_usd=self.cost_usd, error=self.error), "")
 
 
-def use_fake_cli(monkeypatch: pytest.MonkeyPatch, runner: FakeCliRunner) -> None:
+def use_fake_cli(
+    monkeypatch: pytest.MonkeyPatch,
+    runner: FakeCliRunner,
+    version_reader: Callable[[], str | None] = lambda: FIXTURE_CLI_VERSION,
+) -> None:
     def fake_provider(max_budget_usd_per_call: float) -> Provider:
         return ClaudeCLIProvider(
             max_budget_usd_per_call=max_budget_usd_per_call,
             runner=runner,
-            version_reader=lambda: FIXTURE_CLI_VERSION,
+            version_reader=version_reader,
             base_environment={"PATH": "/usr/bin", "HOME": "/nonexistent"},
         )
 

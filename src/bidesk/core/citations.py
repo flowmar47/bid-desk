@@ -6,20 +6,27 @@ missing citation, cites nothing and so fails verification instead of passing as 
 
 from bidesk.contracts.extraction import Citation, Extraction, Qualification, SubcontractorEntry, TextField
 from bidesk.contracts.packet import Packet
+from bidesk.core.parsers import ParseError, is_signed_line
 
 
 def normalize_whitespace(text: str) -> str:
     return " ".join(text.split())
 
 
-def cited_text(citation: Citation, packet: Packet) -> str | None:
-    """The cited lines joined with single spaces, or None when the page or line range cannot be cited."""
+def cited_lines(citation: Citation, packet: Packet) -> list[str] | None:
+    """The text of each cited line, or None when the page or line range cannot be cited."""
     page = next((candidate for candidate in packet.pages if candidate.page == citation.page), None)
     if page is None or page.status != "OK":
         return None
     if not 1 <= citation.line_start <= citation.line_end <= len(page.lines):
         return None
-    return " ".join(line.text for line in page.lines if citation.line_start <= line.line <= citation.line_end)
+    return [line.text for line in page.lines if citation.line_start <= line.line <= citation.line_end]
+
+
+def cited_text(citation: Citation, packet: Packet) -> str | None:
+    """The cited lines joined with single spaces, or None when the page or line range cannot be cited."""
+    lines = cited_lines(citation, packet)
+    return None if lines is None else " ".join(lines)
 
 
 def citation_is_valid(citation: Citation, packet: Packet) -> bool:
@@ -28,11 +35,26 @@ def citation_is_valid(citation: Citation, packet: Packet) -> bool:
     return bool(quote) and source is not None and quote in normalize_whitespace(source)
 
 
-def field_is_verified(field: TextField, packet: Packet) -> bool:
-    """True only for a FOUND field whose quote checks out and contains the value as written."""
+def _is_signature_line(text: str) -> bool:
+    """Inside the section 3 grammar for affidavit_signed and notary_present, signed or blank."""
+    try:
+        is_signed_line(text)
+    except ParseError:
+        return False
+    return True
+
+
+def field_is_verified(field: TextField, packet: Packet, *, single_line: bool = False) -> bool:
+    """True only for a FOUND field whose quote checks out and contains the value as written.
+
+    single_line is condition 5, for affidavit_signed and notary_present: the citation is one line and the value is a
+    signature line inside the grammar.
+    """
     if field.status != "FOUND" or field.citation is None or field.value_as_written is None:
         return False
     value = normalize_whitespace(field.value_as_written)
+    if single_line and (field.citation.line_end != field.citation.line_start or not _is_signature_line(value)):
+        return False
     return (
         bool(value)
         and citation_is_valid(field.citation, packet)
@@ -89,8 +111,8 @@ def verify_citations(extraction: Extraction, packet: Packet, *, enabled: bool = 
     if not enabled:
         return extraction
 
-    def checked(field: TextField) -> TextField:
-        if field.status == "FOUND" and not field_is_verified(field, packet):
+    def checked(field: TextField, *, single_line: bool = False) -> TextField:
+        if field.status == "FOUND" and not field_is_verified(field, packet, single_line=single_line):
             return field.model_copy(update={"status": "UNVERIFIED"})
         return field
 
@@ -105,8 +127,8 @@ def verify_citations(extraction: Extraction, packet: Packet, *, enabled: bool = 
             "license_class": checked(extraction.license_class),
             "sbe_pct": checked(extraction.sbe_pct),
             "gfe_docs_present": checked(extraction.gfe_docs_present),
-            "affidavit_signed": checked(extraction.affidavit_signed),
-            "notary_present": checked(extraction.notary_present),
+            "affidavit_signed": checked(extraction.affidavit_signed, single_line=True),
+            "notary_present": checked(extraction.notary_present, single_line=True),
             "validity_days": checked(extraction.validity_days),
             "line_items": [
                 item.model_copy(

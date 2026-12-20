@@ -131,20 +131,27 @@ def grade_twins(twin_reviews: list[PacketReview], labels: Labels, originals: dic
 
 
 class StabilityAgreement(Contract):
-    """Packet-level agreement is the headline. Rule pairs inside one packet are correlated, so no interval is given."""
+    """Packet-level agreement is the headline. Rule pairs inside one packet are correlated, so no interval is given.
+
+    status_flip_packet_ids were REVIEWED in some runs and not in others: compared, and never identical.
+    excluded_packet_ids were REVIEWED in no run, so no run has a model outcome to compare.
+    """
 
     packets_identical: int
     packets_compared: int
     rule_pairs_identical: int
     rule_pairs_compared: int
+    status_flip_packet_ids: list[str]
     excluded_packet_ids: list[str]
 
 
 def grade_stability(runs: list[list[Worksheet]], packet_ids: list[str]) -> StabilityAgreement:
-    """Agreement across runs over the packets REVIEWED in every run; any other packet is excluded and listed.
+    """Agreement across runs over the packets REVIEWED in at least one run; a packet REVIEWED in no run is excluded.
 
-    R01 is left out, and a rule counts for a packet only when at least one run has a result for it. A packet agrees
-    when every counted rule has the same aggregate outcome in every run.
+    The packet status is part of the outcome: the officer sees a packet REVIEWED in one run and NOT_REVIEWED in
+    another, so such a packet never agrees. R01 is left out, and a rule counts for a packet only when at least one run
+    has a result for it; a run with no result for a counted rule disagrees on it. A packet agrees when its status and
+    every counted rule's aggregate outcome are the same in every run.
     """
     status_by_run = [
         {packet_id: status for worksheet in run for packet_id, status in worksheet.packet_status.items()}
@@ -154,22 +161,23 @@ def grade_stability(runs: list[list[Worksheet]], packet_ids: list[str]) -> Stabi
         {packet_id: results for worksheet in run for packet_id, results in worksheet.rule_results.items()}
         for run in runs
     ]
-    compared = [
-        packet_id
-        for packet_id in packet_ids
-        if all(statuses.get(packet_id) == "REVIEWED" for statuses in status_by_run)
-    ]
+    reviewed_in_runs = {
+        packet_id: [statuses.get(packet_id) == "REVIEWED" for statuses in status_by_run] for packet_id in packet_ids
+    }
+    compared = [packet_id for packet_id in packet_ids if any(reviewed_in_runs[packet_id])]
+    status_flips = [packet_id for packet_id in compared if not all(reviewed_in_runs[packet_id])]
     packets, pairs = Tally(), Tally()
     for packet_id in compared:
-        outcomes_by_run = [rule_outcomes(results[packet_id]) for results in results_by_run]
+        outcomes_by_run = [rule_outcomes(results.get(packet_id, [])) for results in results_by_run]
         rule_ids = sorted({rule_id for outcomes in outcomes_by_run for rule_id in outcomes} - {RECEIPT_RULE})
         agreeing = [len({outcomes.get(rule_id) for outcomes in outcomes_by_run}) == 1 for rule_id in rule_ids]
         pairs.add_counts(sum(agreeing), len(agreeing))
-        packets.add(all(agreeing))
+        packets.add(packet_id not in status_flips and all(agreeing))
     return StabilityAgreement(
         packets_identical=packets.num,
         packets_compared=packets.den,
         rule_pairs_identical=pairs.num,
         rule_pairs_compared=pairs.den,
+        status_flip_packet_ids=status_flips,
         excluded_packet_ids=[packet_id for packet_id in packet_ids if packet_id not in compared],
     )

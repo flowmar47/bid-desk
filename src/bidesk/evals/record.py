@@ -9,7 +9,7 @@ from bidesk.contracts.base import sha256_hex
 from bidesk.contracts.evals import Split
 from bidesk.contracts.provider import ExtractionRequest, Provider, ProviderName, ProviderResult, ProviderUnavailable
 from bidesk.core.pipeline import review_packet
-from bidesk.core.providers.claude_cli import ClaudeCLIProvider
+from bidesk.core.providers.claude_cli import RATE_LIMITED_STATUS, ClaudeCLIProvider
 from bidesk.core.providers.recording import RecordingStore
 from bidesk.evals.configs import RECORDINGS_PATH, EvalConfig, covered_packet_ids, load_eval_configs, open_sources
 
@@ -37,6 +37,32 @@ class RecordedIdentity:
     model_ids: set[tuple[str, ...]]
     cli_versions: set[str | None]
 
+    def describe(self) -> str:
+        model_ids = sorted(", ".join(ids) for ids in self.model_ids)
+        return f"{model_ids} on {sorted(str(version) for version in self.cli_versions)}"
+
+
+def recorded_identity(store: RecordingStore, config_id: str) -> RecordedIdentity:
+    """The sorted resolved-model-id tuples (results that report none are ignored) and CLI versions of a config's
+    saved recordings."""
+    saved = [recording.result for recording in store.iter_config(config_id)]
+    return RecordedIdentity(
+        model_ids={tuple(sorted(stored.resolved_model_ids)) for stored in saved if stored.resolved_model_ids},
+        cli_versions={stored.cli_version for stored in saved},
+    )
+
+
+def _unsaved_outcome(result: ProviderResult) -> str | None:
+    """Outcomes a recording run never saves; each stops the run as a call that could not reach the model does."""
+    if result.error is not None and result.raw.get("api_error_status") == RATE_LIMITED_STATUS:
+        return (
+            f"rate limited (HTTP {RATE_LIMITED_STATUS}): throttling measures the account, not the model; wait for the "
+            f"limit to reset"
+        )
+    if result.cli_version is None:
+        return "the call reports no CLI version, and an unreadable version is never a recording identity"
+    return None
+
 
 def make_cli_provider(max_budget_usd_per_call: float) -> Provider:
     return ClaudeCLIProvider(max_budget_usd_per_call=max_budget_usd_per_call)
@@ -44,9 +70,10 @@ def make_cli_provider(max_budget_usd_per_call: float) -> Provider:
 
 class BudgetedRecordingProvider:
     """Saves every model outcome, reuses saved ones, and refuses new calls once this run's list-price spend reaches the
-    budget or the run stops. A call of unknown cost is charged the per-call cap. A result whose resolved model or CLI
-    version differs from the config's saved recordings is not saved. Thread safe: counters are guarded, the call
-    itself runs outside the lock."""
+    budget or the run stops. A call of unknown cost is charged the per-call cap. A rate limit or a result without a CLI
+    version is not saved and stops the run as ProviderUnavailable. A result whose resolved model or CLI version
+    differs from the config's saved recordings is not saved. Thread safe: counters are guarded, the call itself runs
+    outside the lock."""
 
     def __init__(
         self, inner: Provider, store: RecordingStore, *, budget_usd: float, max_budget_usd_per_call: float
@@ -97,6 +124,10 @@ class BudgetedRecordingProvider:
             raise
         with self._lock:
             self._charge(result.cost_usd)
+            unsaved = _unsaved_outcome(result)
+            if unsaved is not None:
+                self.stop_reason = self.stop_reason or unsaved
+                raise ProviderUnavailable(unsaved)
             self.failed += result.error is not None
             conflict = self._identity_conflict(request.config_id, result)
             if conflict is not None:
@@ -113,23 +144,16 @@ class BudgetedRecordingProvider:
         """Called under the lock. An accepted result's identity is kept at once, so concurrent first saves agree."""
         known = self._identities.get(config_id)
         if known is None:
-            saved = [recording.result for recording in self.store.iter_config(config_id)]
-            known = RecordedIdentity(
-                model_ids={tuple(sorted(stored.resolved_model_ids)) for stored in saved if stored.resolved_model_ids},
-                cli_versions={stored.cli_version for stored in saved},
-            )
+            known = recorded_identity(self.store, config_id)
             self._identities[config_id] = known
         model_ids = tuple(sorted(result.resolved_model_ids))
         # A timeout reports no model ids; it is still checked for the CLI version.
         candidate_model_ids = known.model_ids | {model_ids} if model_ids else known.model_ids
         candidate_versions = known.cli_versions | {result.cli_version}
         if len(candidate_model_ids) > 1 or len(candidate_versions) > 1:
-            saved_ids = sorted(", ".join(ids) for ids in known.model_ids)
-            saved_versions = sorted(str(version) for version in known.cli_versions)
             return (
                 f"{config_id}: this call resolved [{', '.join(model_ids)}] on CLI {result.cli_version}, but the saved "
-                f"recordings name {saved_ids} on {saved_versions}; not saved. Record into a fresh config or "
-                f"re-record the config"
+                f"recordings name {known.describe()}; not saved. Record into a fresh config or re-record the config"
             )
         known.model_ids = candidate_model_ids
         known.cli_versions = candidate_versions
@@ -173,7 +197,8 @@ def record_command(
     concurrency: int,
 ) -> int:
     """Exit 0 when every packet finished, 1 when the budget stopped the run, 2 on a usage error, 3 when a call could
-    not reach the model, 4 when any other error stopped the run. The spend summary is always printed."""
+    not reach the model, was rate limited or had no readable CLI version, 4 when any other error stopped the run. The
+    spend summary is always printed."""
     configs = load_eval_configs(repo_root)
     entry = configs.find(config_id)
     if entry is None:
@@ -264,11 +289,18 @@ def null_probe_request(model_alias: str) -> ExtractionRequest:
 
 def null_probe_command(*, repo_root: Path) -> int:
     """One trivial call on the recommended config's tier, so the report can disclose the CLI's fixed token overhead.
-    Only a successful probe is saved, so a failed one never replaces the last good probe."""
+    Only a successful probe on the CLI version and resolved model ids of the recommended config's recordings is saved,
+    so a failed or mismatched one never replaces the last good probe."""
     configs = load_eval_configs(repo_root)
     entry = configs.find(configs.recommended_config_id)
     if entry is None or entry.provider != "claude-cli":
         print(f"recommended config {configs.recommended_config_id} makes no model calls; nothing to probe")
+        return EXIT_USAGE_ERROR
+    store = RecordingStore(repo_root / RECORDINGS_PATH)
+    recordings_config_id = entry.run_config().recordings_config_id()
+    recorded = recorded_identity(store, recordings_config_id)
+    if not recorded.cli_versions:
+        print(f"{recordings_config_id} has no recordings for the probe to match; record {recordings_config_id} first")
         return EXIT_USAGE_ERROR
     request = null_probe_request(entry.model_alias)
     try:
@@ -279,11 +311,18 @@ def null_probe_command(*, repo_root: Path) -> int:
     if result.error is not None or result.usage is None:
         print(f"null probe failed: {result.error or 'no usage reported'}; not saved, the last good probe stays")
         return EXIT_PROBE_FAILED
-    path = RecordingStore(repo_root / RECORDINGS_PATH).save(request, result)
+    probe = RecordedIdentity(model_ids={tuple(sorted(result.resolved_model_ids))}, cli_versions={result.cli_version})
+    if probe != recorded:
+        print(
+            f"null probe resolved {probe.describe()}, but {recordings_config_id}'s recordings name "
+            f"{recorded.describe()}; not saved, the last good probe stays"
+        )
+        return EXIT_PROBE_FAILED
+    path = store.save(request, result)
     usage = result.usage
     print(
-        f"null probe ({entry.model_alias}; resolved model ids {', '.join(result.resolved_model_ids) or 'none'}): "
-        f"input {usage.input_tokens}, cache creation {usage.cache_creation_input_tokens}, "
+        f"null probe ({entry.model_alias}; resolved model ids {', '.join(result.resolved_model_ids)}; "
+        f"CLI {result.cli_version}): input {usage.input_tokens}, cache creation {usage.cache_creation_input_tokens}, "
         f"cache read {usage.cache_read_input_tokens} tokens; saved {path}"
     )
     return 0

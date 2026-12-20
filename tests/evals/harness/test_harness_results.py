@@ -1,13 +1,18 @@
 import json
+import re
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 from pydantic import JsonValue
 
+from bidesk.cli import build_parser
+from bidesk.contracts.evals import Split
+from bidesk.contracts.provider import ProviderResult, Recording
 from bidesk.evals.baseline import BASELINE_PATH, Baseline, measured_gate_failures
 from bidesk.evals.configs import EvalConfig, EvalConfigFile, load_eval_configs, open_sources, operative_packet_ids
 from bidesk.evals.graders import grade
-from bidesk.evals.report import README_PATH, render_report, results_markdown
+from bidesk.evals.report import README_PATH, iteration_log, render_report, results_markdown
 from bidesk.evals.results import (
     ERROR_EXAMPLES_PER_CLASS,
     RESULTS_PATH,
@@ -33,6 +38,8 @@ from tests.evals.graders.grader_builders import (
 )
 from tests.evals.harness.harness_builders import (
     BASELINE_ROW,
+    FIXTURE_CLI_VERSION,
+    FIXTURE_MODEL_ID,
     ORACLE_ROW,
     REPO_ROOT,
     FakeCliRunner,
@@ -40,7 +47,10 @@ from tests.evals.harness.harness_builders import (
     record,
     scratch_repo,
     use_fake_cli,
+    write_configs,
 )
+
+HELPER_MODEL_ID = "fixture-model-helper"
 
 
 def baseline_repo(root: Path) -> Path:
@@ -63,12 +73,19 @@ def test_results_are_byte_identical_when_rerun_from_the_same_recordings(
     assert load_results(root / RESULTS_PATH).generated_from is not None
 
 
-def edit_first_recording(root: Path, config_id: str, **result_update: JsonValue) -> None:
+def recording_paths(root: Path, config_id: str) -> list[Path]:
+    return sorted((root / "evals" / "recordings" / config_id).glob("*.json"))
+
+
+def edit_recording(path: Path, **result_update: JsonValue) -> None:
     """Rewrites one stored recording's result in place, keeping its request key: a re-recorded or edited response."""
-    path = sorted((root / "evals" / "recordings" / config_id).glob("*.json"))[0]
     document = json.loads(path.read_text(encoding="utf-8"))
     document["result"].update(result_update)
     path.write_text(json.dumps(document), encoding="utf-8")
+
+
+def edit_first_recording(root: Path, config_id: str, **result_update: JsonValue) -> None:
+    edit_recording(recording_paths(root, config_id)[0], **result_update)
 
 
 def recorded_dev_repo(root: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
@@ -189,12 +206,17 @@ def test_gate_reports_a_regression_against_the_frozen_baseline(
         f"gate failed: material-defect recall {frozen.material_recall} is more than 1 defect below baseline "
         f"{raised.material_recall}" in capsys.readouterr().out
     )
-    # A baseline frozen from other recordings fails until it is re-frozen on purpose.
-    elsewhere = frozen.model_copy(update={"recordings_digest": "0" * 64})
-    assert any(
-        "recordings changed since the baseline was frozen" in failure
-        for failure in measured_gate_failures(results, elsewhere)
-    )
+    # A baseline frozen from other test-split recordings, labels or rule files fails, naming the input, until it is
+    # re-frozen on purpose.
+    for field, name in (
+        ("test_recordings_digest", "C0 test-split recordings"),
+        ("labels_digest", "labels"),
+        ("rulebook_digest", "rule, register and policy files"),
+    ):
+        elsewhere = frozen.model_copy(update={field: "0" * 64})
+        assert [failure.split(" (")[0] for failure in measured_gate_failures(results, elsewhere)] == [
+            f"{name} changed since the baseline was frozen"
+        ]
     # One more FAILED_MODEL packet than the baseline fails, even though every quality metric is unchanged.
     document = json.loads(results.model_dump_json())
     test_split = next(entry for entry in document["configs"] if entry["config"]["config_id"] == "C0")["splits"]
@@ -263,10 +285,13 @@ def test_stability_repeats_record_new_calls_under_c2_and_replay_in_agreement(
     agreement = results.stability.agreement
     assert agreement is not None
     assert (agreement.packets_identical, agreement.packets_compared, agreement.excluded_packet_ids) == (3, 3, [])
+    assert agreement.status_flip_packet_ids == []
     assert agreement.rule_pairs_identical == agreement.rule_pairs_compared
 
 
-def hand_graded_results(classes: list[str]) -> Results:
+def hand_graded_results(
+    classes: list[str], recordings: dict[Split, list[Recording]] | None = None, null_probe: Recording | None = None
+) -> Results:
     """C2 graded on a hand-built split of one solicitation: one false PASS per packet, of the given defect class."""
     packet_ids = [packet_id(number) for number in range(1, len(classes) + 1)]
     labels = labels_for(
@@ -288,11 +313,11 @@ def hand_graded_results(classes: list[str]) -> Results:
     return build_results(
         EvaluationRun(
             configs=EvalConfigFile(recommended_config_id="C2", configs=[entry]),
-            runs=[ConfigRun(entry=entry, grades={"test": report})],
+            runs=[ConfigRun(entry=entry, grades={"test": report}, recordings=recordings or {})],
             guard=None,
             failing_guard_scenarios=[],
             stability=None,
-            null_probe=None,
+            null_probe=null_probe,
             labels_digest="labels",
             rulebook_digest="rulebook",
         )
@@ -317,3 +342,143 @@ def test_an_all_of_target_measured_over_fewer_items_than_agreed_is_not_met() -> 
     lowest = next(target for target in results.targets if target.target_id == "T3")
     assert (lowest.met, lowest.measured) == (False, "1/1")
     assert lowest.detail == "Measured over 1, not the agreed 5."
+
+
+@pytest.mark.parametrize(
+    "update",
+    [{"resolved_model_ids": [FIXTURE_MODEL_ID, HELPER_MODEL_ID]}, {"cli_version": None}],
+    ids=["another model-id set", "unreadable cli version"],
+)
+def test_a_directory_with_another_model_id_set_or_an_unreadable_cli_version_is_mixed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, update: dict[str, JsonValue]
+) -> None:
+    root = recorded_dev_repo(tmp_path, monkeypatch)
+    edit_first_recording(root, "C2", **update)
+
+    status, results = evaluate(root)
+
+    assert (status, results.mixed_recording_directories()) == (1, ["C2"])
+
+
+def test_a_directory_whose_recordings_all_name_the_same_model_id_pair_is_not_mixed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = recorded_dev_repo(tmp_path, monkeypatch)
+    for path in recording_paths(root, "C2"):
+        edit_recording(path, resolved_model_ids=[HELPER_MODEL_ID, FIXTURE_MODEL_ID])
+    # A result naming no model, as a timeout does, is ignored for the model-id check.
+    edit_first_recording(root, "C2", resolved_model_ids=[])
+
+    status, results = evaluate(root)
+
+    assert (status, results.mixed_recording_directories()) == (0, [])
+    assert results.recording_directories[0].cli_versions == [FIXTURE_CLI_VERSION]
+
+
+def fictional_recording(packet: str, config_id: str, cost_usd: float = 0.01) -> Recording:
+    return Recording(
+        key=f"key-{config_id}-{packet}",
+        config_id=config_id,
+        model_alias="haiku",
+        prompt_version="v2",
+        system_prompt_sha256="system",
+        user_prompt_sha256=f"user-{packet}",
+        json_schema_sha256="schema",
+        packet_id=packet,
+        packet_sha256=f"sha-{packet}",
+        repeat=0,
+        recorded_at=datetime(2099, 1, 1, tzinfo=UTC),
+        result=ProviderResult(
+            structured=None,
+            raw={},
+            resolved_model_ids=[FIXTURE_MODEL_ID],
+            usage=None,
+            cost_usd=cost_usd,
+            cost_basis=None,
+            duration_api_ms=None,
+            wall_ms=0,
+            cli_version=FIXTURE_CLI_VERSION,
+            error=None,
+        ),
+    )
+
+
+def test_the_gated_recordings_digest_covers_only_what_the_config_replayed_on_the_test_split() -> None:
+    test_call = fictional_recording(packet_id(1), "C2")
+    dev_call = fictional_recording(packet_id(2), "C2")
+
+    def digests(test: Recording, dev: Recording, probe: Recording | None) -> tuple[str, str]:
+        results = hand_graded_results(["late_class"], {"test": [test], "dev": [dev]}, probe)
+        split = results.split_result("C2", "test")
+        assert split is not None
+        return split.recordings_digest, results.recordings_digest
+
+    frozen_test, frozen_all = digests(test_call, dev_call, None)
+    # A re-recorded dev call and a new null probe move the whole-eval digest but not the test split's.
+    later_test, later_all = digests(
+        test_call, fictional_recording(packet_id(2), "C2", 0.5), fictional_recording("probe", "null-probe")
+    )
+    assert (later_test, later_all != frozen_all) == (frozen_test, True)
+    # A re-recorded test call moves it.
+    assert digests(fictional_recording(packet_id(1), "C2", 0.5), dev_call, None)[0] != frozen_test
+
+
+def dev_baseline_repo(root: Path) -> Path:
+    return scratch_repo(root, [eval_entry("C0", "regex-baseline", splits=["dev"])], recommended="C0")
+
+
+def test_eval_check_writes_nothing_and_fails_when_the_committed_results_are_out_of_date(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = dev_baseline_repo(tmp_path)
+    run_eval(repo_root=root, gate=False, freeze_baseline=False)
+    committed = (root / RESULTS_PATH).read_bytes()
+    capsys.readouterr()
+
+    assert run_eval(repo_root=root, gate=False, freeze_baseline=False, check=True) == 0
+    assert f"{RESULTS_PATH} matches" in capsys.readouterr().out
+
+    # configs.yaml edited and committed without re-running eval: the published fields no longer match the config.
+    write_configs(root, [eval_entry("C0", "regex-baseline", splits=["dev"], description="edited")], "C0")
+    assert run_eval(repo_root=root, gate=False, freeze_baseline=False, check=True) == 1
+    assert f"{RESULTS_PATH} differs" in capsys.readouterr().out
+    assert (root / RESULTS_PATH).read_bytes() == committed
+
+    # The gate reads the rebuilt results, and still nothing is written.
+    assert run_eval(repo_root=root, gate=True, freeze_baseline=False, check=True) == 1
+    assert "gate failed: baseline not frozen" in capsys.readouterr().out
+    assert (root / RESULTS_PATH).read_bytes() == committed
+    assert not (root / BASELINE_PATH).exists()
+
+    (root / RESULTS_PATH).unlink()
+    assert run_eval(repo_root=root, gate=False, freeze_baseline=False, check=True) == 1
+    assert f"{RESULTS_PATH} differs" in capsys.readouterr().out
+    assert not (root / RESULTS_PATH).exists()
+
+
+def test_eval_refuses_check_together_with_freeze_baseline() -> None:
+    with pytest.raises(SystemExit):
+        build_parser().parse_args(["eval", "--check", "--freeze-baseline"])
+
+
+def table_cells(line: str) -> list[str]:
+    return [cell.strip() for cell in line.strip().strip("|").split("|")]
+
+
+def test_iteration_log_shows_effort_dev_api_time_and_rule_outcome_accuracy(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    iteration = eval_entry("dev-iter-3", "claude-cli", splits=["dev"], effort="low")
+    root = scratch_repo(tmp_path, [iteration], recommended="dev-iter-3")
+    use_fake_cli(monkeypatch, FakeCliRunner())
+    assert record(root, "dev-iter-3") == 0
+    _, results = evaluate(root)
+
+    lines = iteration_log(results).splitlines()
+
+    header = table_cells(next(line for line in lines if line.startswith("| Iteration |")))
+    row = dict(zip(header, table_cells(next(line for line in lines if line.startswith("| dev-iter-3 |"))), strict=True))
+    assert row["Effort"] == "low"
+    assert re.fullmatch(r"\d+\.\d% \(\d+/[1-9]\d*\)", row["Rule outcome accuracy"])
+    # The fake CLI reports 1,500 ms of API time for its one call per packet.
+    assert re.fullmatch(r"1,500 / 1,500 \(n=[1-9]\d*; 0 calls without API ms\)", row["Dev API ms p50 / p95"])

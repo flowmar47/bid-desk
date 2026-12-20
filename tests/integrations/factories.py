@@ -268,6 +268,11 @@ def stale_error() -> StaleWorksheet:
     return StaleWorksheet("worksheet changed since this decision was prepared")
 
 
+def refuse_to_sleep(seconds: float) -> None:
+    """The service makes one attempt per entry per call and leaves waiting to the drainer's next tick."""
+    raise AssertionError(f"the outbox slept {seconds}s on a path that must make one attempt and return")
+
+
 @dataclass
 class WiredService:
     """The service over the real DecisionLog, guard and draft_memo. POST /review returns reviews[-1]."""
@@ -293,7 +298,7 @@ def wired_dependencies(
             sheet, current, signoff=signoff, rulebook=make_rulebook()
         ),
         worksheets=WorksheetStore(database),
-        outbox=Outbox(database, sleep=lambda seconds: None, random_source=random.Random(5)),
+        outbox=Outbox(database, sleep=refuse_to_sleep, random_source=random.Random(5)),
         # A short read timeout turns the mock's commit_then_timeout stall into a client timeout quickly.
         erp_client=in_process_client(
             create_erp_app(erp_store, erp_faults), base_url="http://erp", timeout=0.05 if erp_faults else 5.0

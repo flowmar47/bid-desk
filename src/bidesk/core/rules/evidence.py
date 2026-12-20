@@ -42,18 +42,6 @@ def read_field[T](field: TextField, parse: Callable[[str], T]) -> Reading[T]:
         return Unverified(f"the value as written, “{field.value_as_written}”, does not parse")
 
 
-def read_single_line_field[T](field: TextField, parse: Callable[[str], T]) -> Reading[T]:
-    """For a field printed on one line: a FOUND value whose citation spans more lines is unverified."""
-    reading = read_field(field, parse)
-    citation = field.citation
-    if isinstance(reading, Found) and citation is not None and citation.line_end > citation.line_start:
-        return Unverified(
-            f"it cites lines {citation.line_start} to {citation.line_end} of page {citation.page}, "
-            "but it is one printed line"
-        )
-    return reading
-
-
 def as_written(text: str) -> str:
     return text
 

@@ -193,7 +193,7 @@ def test_twins_must_match_their_original_on_every_rule_except_r12_and_both_must_
     assert counts(report.metrics["twin_identical"]) == (1, 3)
 
 
-def test_stability_compares_packets_reviewed_in_every_run_and_leaves_out_r01_and_rules_no_run_reported() -> None:
+def test_stability_counts_a_status_flip_as_not_identical_and_leaves_out_r01_and_rules_no_run_reported() -> None:
     def run(b02_security: str, b03_failed: bool) -> list[Worksheet]:
         b03 = [result("ON_TIME")] if b03_failed else [result("ON_TIME"), result("SECURITY_SUFFICIENT")]
         return [
@@ -214,11 +214,14 @@ def test_stability_compares_packets_reviewed_in_every_run_and_leaves_out_r01_and
 
     agreement = grade_stability(runs, [B01, B02, B03, packet_id(4)])
 
-    # B03 failed in one run and B04 is in no run, so both are excluded rather than counted as agreeing.
-    assert agreement.excluded_packet_ids == [B03, packet_id(4)]
-    # B01 agrees on R02 and R12; B02 flips R02 (PASS, PASS, MATERIAL). R01 and the rules nobody reported are left out.
-    assert (agreement.packets_identical, agreement.packets_compared) == (1, 2)
-    assert (agreement.rule_pairs_identical, agreement.rule_pairs_compared) == (2, 3)
+    # B03 agrees on R02 in the two runs that reviewed it but failed in the other: the officer sees its status flip, so
+    # it is compared and not identical. B04 is in no run, so it is excluded rather than counted as agreeing.
+    assert agreement.status_flip_packet_ids == [B03]
+    assert agreement.excluded_packet_ids == [packet_id(4)]
+    # B01 agrees on R02 and R12; B02 flips R02 (PASS, PASS, MATERIAL); B03 has no R02 result in its failed run. R01 and
+    # the rules nobody reported are left out.
+    assert (agreement.packets_identical, agreement.packets_compared) == (1, 3)
+    assert (agreement.rule_pairs_identical, agreement.rule_pairs_compared) == (2, 4)
 
 
 def test_stability_over_runs_that_all_failed_compares_nothing() -> None:
@@ -227,3 +230,4 @@ def test_stability_over_runs_that_all_failed_compares_nothing() -> None:
     agreement = grade_stability([failed, failed, failed], [B01])
 
     assert (agreement.packets_compared, agreement.rule_pairs_compared, agreement.excluded_packet_ids) == (0, 0, [B01])
+    assert agreement.status_flip_packet_ids == []
