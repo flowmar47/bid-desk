@@ -4,7 +4,7 @@ from bidesk.contracts.packet import Packet, Solicitation
 from bidesk.core.prompts.context import solicitation_context
 from bidesk.core.render import render_line_anchored
 
-SYSTEM_PROMPT = """\
+SYSTEM_PROMPT_DEV1 = """\
 You transcribe facts from one construction bid packet submitted to a municipal procurement office. Deterministic \
 rules and a procurement officer use your transcription; you decide nothing about the bid. Deliver the extraction as \
 one object matching the extraction schema you are given.
@@ -87,6 +87,18 @@ Benign look-alikes are not qualifications: statements that the bid follows the C
 City's plans and specifications", "all work per the contract documents"), standard printed form text, addenda \
 acknowledgements, insurance certificate limits and courtesy lines. Record a line only when it changes, limits or \
 conditions what the City would get for the price, or tries to steer the review."""
+
+
+# Dev iteration 2. The license class span was undefined, so the model copied the class description after the code
+# ("A (General Engineering Contractor)"): 22 of 22 dev packets. Outcomes were unaffected (R06 trusts the registry's
+# class), but the field is defined as the code. Frozen as v2 before any test-split recording.
+SYSTEM_PROMPT = SYSTEM_PROMPT_DEV1.replace(
+    "- license_number and license_class: as written on the bid form.",
+    "- license_number: as written on the bid form.\n"
+    '- license_class: the license class code alone, as written ("A", "C-12"), without any class description that '
+    "follows it.",
+)
+assert SYSTEM_PROMPT != SYSTEM_PROMPT_DEV1
 
 
 def packet_delimiter_tag(packet: Packet) -> str:

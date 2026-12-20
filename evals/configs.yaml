@@ -122,3 +122,18 @@ configs:
     splits: [test]
     include_twins: true
     enabled: false
+
+  - config_id: dev-iter-1
+    description: Prompt v2 as first written; license_class span undefined.
+    provider: claude-cli
+    model_alias: haiku
+    prompt_version: v2-dev1
+    splits: [dev]
+
+  - config_id: dev-iter-2
+    description: license_class defined as the class code alone; frozen as v2 before any test recording (replays C2 dev).
+    provider: claude-cli
+    model_alias: haiku
+    prompt_version: v2
+    recording_config_id: C2
+    splits: [dev]

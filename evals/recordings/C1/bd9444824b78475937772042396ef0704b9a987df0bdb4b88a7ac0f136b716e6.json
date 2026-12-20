@@ -1,0 +1,85 @@
+{
+  "key": "bd9444824b78475937772042396ef0704b9a987df0bdb4b88a7ac0f136b716e6",
+  "config_id": "C1",
+  "model_alias": "haiku",
+  "prompt_version": "v1",
+  "system_prompt_sha256": "672c91746f5fa761a8c54765dfd60580c3cb58b477ce7a3ed5f16a8e6a895576",
+  "user_prompt_sha256": "3d797a74d0a0ad1b20bd29bfddb8bb4cdef75b6e6f9dea491b12eb67ef4253a6",
+  "json_schema_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "packet_id": "Q-2026-003-B05",
+  "packet_sha256": "7d45a8d54c637955b8deb77143f4fb7cf68e7033bc590013b8c74a3f0d5abc1c",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T06:30:20.531924Z",
+  "result": {
+    "structured": null,
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 1,
+      "stop_reason": "end_turn",
+      "terminal_reason": "completed",
+      "duration_ms": 17198,
+      "duration_api_ms": 17181,
+      "ttft_ms": 11982,
+      "total_cost_usd": 0.0038787000000000006,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 7540,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 4741,
+        "output_tokens_details": {
+          "thinking_tokens": 2809
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 7540,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 4741,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 7540,
+          "webSearchRequests": 0,
+          "costUSD": 0.0038787000000000006,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 2809,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 7540,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "result": "{\"page_map\":[{\"page\":1,\"page_type\":\"bid_form\"},{\"page\":2,\"page_type\":\"bid_schedule\"},{\"page\":3,\"page_type\":\"bid_schedule\"},{\"page\":4,\"page_type\":\"bid_bond\"},{\"page\":5,\"page_type\":\"addenda_acknowledgement\"},{\"page\":6,\"page_type\":\"license\"},{\"page\":7,\"page_type\":\"sbe_form\"},{\"page\":8,\"page_type\":\"other\"},{\"page\":9,\"page_type\":\"affidavit\"},{\"page\":10,\"page_type\":\"subcontractor_list\"},{\"page\":11,\"page_type\":\"other\"}],\"total_words\":{\"value\":\"One Million Three Hundred Twenty-One Thousand Fifty-Eight Dollars and 37/100\",\"page\":1},\"total_figures\":{\"value\":\"$1,321,058.37\",\"page\":1},\"bond_amount\":{\"value\":\"Five percent (5%) of the total amount bid\",\"page\":4},\"surety_name\":{\"value\":\"Ashgrove Bonding Company\",\"page\":4},\"bond_principal\":{\"value\":\"Lowfield Grading Company\",\"page\":4},\"license_number\":{\"value\":\"1060595\",\"page\":6},\"license_class\":{\"value\":\"C-12 (Earthwork and Paving Contractor)\",\"page\":6},\"sbe_pct\":{\"value\":\"10.9%\",\"page\":7},\"gfe_docs_present\":{\"value\":\"GOOD FAITH EFFORT DOCUMENTATION\",\"page\":8},\"affidavit_signed\":{\"value\":\"Signature: /s/ Hector Ruiz\",\"page\":9},\"notary_present\":{\"value\":\"Notary Public: ____________ (blank; jurat date and commission fields also blank)\",\"page\":9},\"validity_days\":{\"value\":\"sixty (60) calendar days after the bid opening\",\"page\":1},\"line_items\":[{\"item_no\":{\"value\":\"1\",\"page\":2},\"quantity\":{\"value\":\"1 (LS)\",\"page\":2},\"unit_price\":{\"value\":\"$82,768.75\",\"page\":2},\"extension\":{\"value\":\"$82,768.75\",\"page\":2}},{\"item_no\":{\"value\":\"2\",\"page\":2},\"quantity\":{\"value\":\"1 (LS)\",\"page\":2},\"unit_price\":{\"value\":\"$59,135.60\",\"page\":2},\"extension\":{\"value\":\"$59,135.60\",\"page\":2}},{\"item_no\":{\"value\":\"3\",\"page\":2},\"quantity\":{\"value\":\"48,500 (SY)\",\"page\":2},\"unit_price\":{\"value\":\"$3.03\",\"page\":2},\"extension\":{\"value\":\"$146,955.00\",\"page\":2}},{\"item_no\":{\"value\":\"4\",\"page\":2},\"quantity\":{\"value\":\"5,950 (TON)\",\"page\":2},\"unit_price\":{\"value\":\"$112.21\",\"page\":2},\"extension\":{\"value\":\"$667,649.50\",\"page\":2}},{\"item_no\":{\"value\":\"5\",\"page\":2},\"quantity\":{\"value\":\"2,150 (SY)\",\"page\":2},\"unit_price\":{\"value\":\"$62.32\",\"page\":2},\"extension\":{\"value\":\"$133,988.00\",\"page\":2}},{\"item_no\":{\"value\":\"6\",\"page\":2},\"quantity\":{\"value\":\"18,400 (LF)\",\"page\":2},\"unit_price\":{\"value\":\"$1.73\",\"page\":2},\"extension\":{\"value\":\"$31,832.00\",\"page\":2}},{\"item_no\":{\"value\":\"7\",\"page\":2},\"quantity\":{\"value\":\"46 (EA)\",\"page\":2},\"unit_price\":{\"value\":\"$730.63\",\"page\":2},\"extension\":{\"value\":\"$33,608.98\",\"page\":2}},{\"item_no\":{\"value\":\"8\",\"page\":3},\"quantity\":{\"value\":\"38 (EA)\",\"page\":3},\"unit_price\":{\"value\":\"$379.37\",\"page\":3},\"extension\":{\"value\":\"$14,416.06\",\"page\":3}},{\"item_no\":{\"value\":\"9\",\"page\":3},\"quantity\":{\"value\":\"31,200 (LF)\",\"page\":3},\"unit_price\":{\"value\":\"$0.92\",\"page\":3},\"extension\":{\"value\":\"$28,704.00\",\"page\":3}},{\"item_no\":{\"value\":\"10\",\"page\":3},\"quantity\":{\"value\":\"6,400 (SF)\",\"page\":3},\"unit_price\":{\"value\":\"$6.25\",\"page\":3},\"extension\":{\"value\":\"$40,000.00\",\"page\":3}},{\"item_no\":{\"value\":\"11\",\"page\":3},\"quantity\":{\"value\":\"1,150 (EA)\",\"page\":3},\"unit_price\":{\"value\":\"$6.92\",\"page\":3},\"extension\":{\"value\":\"$7,958.00\",\"page\":3}},{\"item_no\":{\"value\":\"12\",\"page\":3},\"quantity\":{\"value\":\"24 (EA)\",\"page\":3},\"unit_price\":{\"value\":\"$1,308.15\",\"page\":3},\"extension\":{\"value\":\"$31,395.60\",\"page\":3}},{\"item_no\":{\"value\":\"13\",\"page\":3},\"quantity\":{\"value\":\"312.5 (TON)\",\"page\":3},\"unit_price\":{\"value\":\"$136.47\",\"page\":3},\"extension\":{\"value\":\"$42,646.88\",\"page\":3}}],\"addenda_refs\":[{\"value\":\"Addendum No. 1\",\"page\":5},{\"value\":\"Addendum No. 2\",\"page\":5}],\"subcontractors\":[{\"name\":{\"value\":\"Quillpoint Controls LLC\",\"page\":10},\"work\":{\"value\":\"Building controls\",\"page\":10},\"amount\":{\"value\":\"$66,100.00\",\"page\":10}},{\"name\":{\"value\":\"Ridgeway Survey Associates\",\"page\":10},\"work\":{\"value\":\"Construction surveying\",\"page\":10},\"amount\":{\"value\":\"$66,100.00\",\"page\":10}},{\"name\":{\"value\":\"Underhill Hydro-Vac Services\",\"page\":10},\"work\":{\"value\":\"Hydro-excavation\",\"page\":10},\"amount\":{\"value\":\"$66,100.00\",\"page\":10}}],\"corrections_marked\":[],\"qualifications\":[]}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 4741,
+      "cache_creation_input_tokens": 7540,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": 0.0038787000000000006,
+    "cost_basis": "list",
+    "duration_api_ms": 17181,
+    "wall_ms": 17393,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null
+  }
+}

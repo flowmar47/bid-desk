@@ -1,0 +1,85 @@
+{
+  "key": "7e457587d121971f61588aa204916c2588add2c56ef38d09eda4b4ce79f8f38e",
+  "config_id": "C1",
+  "model_alias": "haiku",
+  "prompt_version": "v1",
+  "system_prompt_sha256": "672c91746f5fa761a8c54765dfd60580c3cb58b477ce7a3ed5f16a8e6a895576",
+  "user_prompt_sha256": "3c2e8b226e7f8a6ed88012bfb27643f8c251e500e1a97ea4707e2a64b31db7da",
+  "json_schema_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "packet_id": "Q-2026-019-B05",
+  "packet_sha256": "76a76a742bc086474a13d842658339a72a01be7ed0c03e566a016f8cb28068b6",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T06:30:40.042038Z",
+  "result": {
+    "structured": null,
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 1,
+      "stop_reason": "end_turn",
+      "terminal_reason": "completed",
+      "duration_ms": 18451,
+      "duration_api_ms": 18432,
+      "ttft_ms": 11835,
+      "total_cost_usd": 0.0038642,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6830,
+        "cache_read_input_tokens": 650,
+        "output_tokens": 4983,
+        "output_tokens_details": {
+          "thinking_tokens": 2645
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 6830,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 4983,
+          "cacheReadInputTokens": 650,
+          "cacheCreationInputTokens": 6830,
+          "webSearchRequests": 0,
+          "costUSD": 0.0038642,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 2645,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 6830,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "result": "{\n  \"page_map\": [\n    {\"page\": 1, \"page_type\": \"bid_form\"},\n    {\"page\": 2, \"page_type\": \"bid_schedule\"},\n    {\"page\": 3, \"page_type\": \"bid_schedule\"},\n    {\"page\": 4, \"page_type\": \"bid_bond\"},\n    {\"page\": 5, \"page_type\": \"addenda_acknowledgement\"},\n    {\"page\": 6, \"page_type\": \"license\"},\n    {\"page\": 7, \"page_type\": \"sbe_form\"},\n    {\"page\": 8, \"page_type\": \"affidavit\"},\n    {\"page\": 9, \"page_type\": \"subcontractor_list\"},\n    {\"page\": 10, \"page_type\": \"other\"},\n    {\"page\": 11, \"page_type\": \"insurance_certificate\"}\n  ],\n  \"total_words\": {\"value\": \"Four Hundred Seventy Thousand Seven Hundred Four Dollars and 01/100\", \"page\": 1},\n  \"total_figures\": {\"value\": \"$470,704.01\", \"page\": 1},\n  \"bond_amount\": {\"value\": \"Ten percent (10%) of the total amount bid\", \"page\": 4},\n  \"surety_name\": {\"value\": \"Lantern Bay Casualty & Surety Company\", \"page\": 4},\n  \"bond_principal\": {\"value\": \"Kingsfold General Contractors, Inc.\", \"page\": 4},\n  \"license_number\": {\"value\": \"1085309\", \"page\": 6},\n  \"license_class\": {\"value\": \"B (General Building Contractor)\", \"page\": 6},\n  \"sbe_pct\": {\"value\": \"9.0%\", \"page\": 7},\n  \"gfe_docs_present\": null,\n  \"affidavit_signed\": {\"value\": \"/s/ Desmond King\", \"page\": 8},\n  \"notary_present\": {\"value\": \"/s/ M. Duarte, Commission No. 2296963\", \"page\": 8},\n  \"validity_days\": {\"value\": \"ninety (90) calendar days after the bid opening\", \"page\": 1},\n  \"line_items\": [\n    {\n      \"item_no\": {\"value\": \"1\", \"page\": 2},\n      \"quantity\": {\"value\": \"1 LS\", \"page\": 2},\n      \"unit_price\": {\"value\": \"$29,383.20\", \"page\": 2},\n      \"extension\": {\"value\": \"$29,383.20\", \"page\": 2}\n    },\n    {\n      \"item_no\": {\"value\": \"2\", \"page\": 2},\n      \"quantity\": {\"value\": \"1 LS\", \"page\": 2},\n      \"unit_price\": {\"value\": \"$20,173.92\", \"page\": 2},\n      \"extension\": {\"value\": \"$20,173.92\", \"page\": 2}\n    },\n    {\n      \"item_no\": {\"value\": \"3\", \"page\": 2},\n      \"quantity\": {\"value\": \"64 CY\", \"page\": 2},\n      \"unit_price\": {\"value\": \"$1,219.00\", \"page\": 2},\n      \"extension\": {\"value\": \"$78,016.00\", \"page\": 2}\n    },\n    {\n      \"item_no\": {\"value\": \"4\", \"page\": 2},\n      \"quantity\": {\"value\": \"2,240 SF\", \"page\": 2},\n      \"unit_price\": {\"value\": \"$47.64\", \"page\": 2},\n      \"extension\": {\"value\": \"$115,713.60\", \"page\": 2}\n    },\n    {\n      \"item_no\": {\"value\": \"5\", \"page\": 2},\n      \"quantity\": {\"value\": \"1,180 SF\", \"page\": 2},\n      \"unit_price\": {\"value\": \"$32.01\", \"page\": 2},\n      \"extension\": {\"value\": \"$37,771.80\", \"page\": 2}\n    },\n    {\n      \"item_no\": {\"value\": \"6\", \"page\": 2},\n      \"quantity\": {\"value\": \"14 EA\", \"page\": 2},\n      \"unit_price\": {\"value\": \"$2,730.35\", \"page\": 2},\n      \"extension\": {\"value\": \"$38,224.90\", \"page\": 2}\n    },\n    {\n      \"item_no\": {\"value\": \"7\", \"page\": 2},\n      \"quantity\": {\"value\": \"1 LS\", \"page\": 2},\n      \"unit_price\": {\"value\": \"$50,523.84\", \"page\": 2},\n      \"extension\": {\"value\": \"$50,523.84\", \"page\": 2}\n    },\n    {\n      \"item_no\": {\"value\": \"8\", \"page\": 3},\n      \"quantity\": {\"value\": \"3,100 SF\", \"page\": 3},\n      \"unit_price\": {\"value\": \"$14.94\", \"page\": 3},\n      \"extension\": {\"value\": \"$46,314.00\", \"page\": 3}\n    },\n    {\n      \"item_no\": {\"value\": \"9\", \"page\": 3},\n      \"quantity\": {\"value\": \"180 LF\", \"page\": 3},\n      \"unit_price\": {\"value\": \"$171.40\", \"page\": 3},\n      \"extension\": {\"value\": \"$30,852.00\", \"page\": 3}\n    },\n    {\n      \"item_no\": {\"value\": \"10\", \"page\": 3},\n      \"quantity\": {\"value\": \"1 LS\", \"page\": 3},\n      \"unit_price\": {\"value\": \"$23,730.75\", \"page\": 3},\n      \"extension\": {\"value\": \"$23,730.75\", \"page\": 3}\n    }\n  ],\n  \"addenda_refs\": [\n    {\"value\": \"Addendum No. 1\", \"page\": 5}\n  ],\n  \"subcontractors\": [\n    {\n      \"name\": {\"value\": \"Greyfield Hauling LLC\", \"page\": 9},\n      \"work\": {\"value\": \"Trucking and hauling\", \"page\": 9},\n      \"amount\": {\"value\": \"$9,300.00\", \"page\": 9}\n    },\n    {\n      \"name\": {\"value\": \"Quillpoint Controls LLC\", \"page\": 9},\n      \"work\": {\"value\": \"Building controls\", \"page\": 9},\n      \"amount\": {\"value\": \"$18,500.00\", \"page\": 9}\n    },\n    {\n      \"name\": {\"value\": \"TBD\", \"page\": 9},\n      \"work\": {\"value\": \"Roofing\", \"page\": 9},\n      \"amount\": {\"value\": \"$9,500.00\", \"page\": 9}\n    }\n  ],\n  \"corrections_marked\": [],\n  \"qualifications\": [],\n  \"discrepancies\": [\n    {\n      \"page\": 2,\n      \"item_no\": \"4\",\n      \"description\": \"Quantity × unit price is 2,240 × $47.64 = $106,713.60, but the stated extension is $115,713.60 (a $9,000.00 difference). Per the schedule, the unit price governs any extension. The bid-form total of $470,704.01 is the sum of the stated extensions, so it includes the overstated figure. Using the corrected extension would give a total of $461,704.01.\"\n    },\n    {\n      \"page\": 4,\n      \"description\": \"Bond principal is named 'Kingsfold General Contractors, Inc.', but the bid form (page 1) and other forms name the bidder 'Kingsfold General Contractors'.\"\n    },\n    {\n      \"page\": 9,\n      \"description\": \"Roofing subcontractor is listed as 'TBD' with a $9,500.00 amount, although the form states that each listed subcontractor holds the required license. The roofing firm is not identified.\"\n    },\n    {\n      \"page\": 4,\n      \"description\": \"The surety's address for notices and the power of attorney are referenced as attached but are not in the packet.\"\n    }\n  ]\n}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 4983,
+      "cache_creation_input_tokens": 6830,
+      "cache_read_input_tokens": 650
+    },
+    "cost_usd": 0.0038642,
+    "cost_basis": "list",
+    "duration_api_ms": 18432,
+    "wall_ms": 18592,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null
+  }
+}

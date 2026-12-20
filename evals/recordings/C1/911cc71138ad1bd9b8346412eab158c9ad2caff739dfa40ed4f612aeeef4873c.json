@@ -1,0 +1,85 @@
+{
+  "key": "911cc71138ad1bd9b8346412eab158c9ad2caff739dfa40ed4f612aeeef4873c",
+  "config_id": "C1",
+  "model_alias": "haiku",
+  "prompt_version": "v1",
+  "system_prompt_sha256": "672c91746f5fa761a8c54765dfd60580c3cb58b477ce7a3ed5f16a8e6a895576",
+  "user_prompt_sha256": "bd32302cd6d8ea8fdd255e700a39b57639ea8057cc32212a3e16472579d30299",
+  "json_schema_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "packet_id": "Q-2026-019-B02",
+  "packet_sha256": "69a74455150948f2c7566459f1b081e7295cd2bd0c0c56299da5b8b869bec0d4",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T06:30:33.977747Z",
+  "result": {
+    "structured": null,
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 1,
+      "stop_reason": "end_turn",
+      "terminal_reason": "completed",
+      "duration_ms": 14039,
+      "duration_api_ms": 14019,
+      "ttft_ms": 9400,
+      "total_cost_usd": 0.003411,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 7354,
+        "cache_read_input_tokens": 650,
+        "output_tokens": 3867,
+        "output_tokens_details": {
+          "thinking_tokens": 2172
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 7354,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 3867,
+          "cacheReadInputTokens": 650,
+          "cacheCreationInputTokens": 7354,
+          "webSearchRequests": 0,
+          "costUSD": 0.003411,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 2172,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 7354,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "result": "{\"page_map\":[{\"page\":1,\"page_type\":\"cover_letter\"},{\"page\":2,\"page_type\":\"bid_form\"},{\"page\":3,\"page_type\":\"bid_schedule\"},{\"page\":4,\"page_type\":\"bid_schedule\"},{\"page\":5,\"page_type\":\"bid_bond\"},{\"page\":6,\"page_type\":\"addenda_acknowledgement\"},{\"page\":7,\"page_type\":\"license\"},{\"page\":8,\"page_type\":\"sbe_form\"},{\"page\":9,\"page_type\":\"affidavit\"},{\"page\":10,\"page_type\":\"subcontractor_list\"},{\"page\":11,\"page_type\":\"other\"},{\"page\":12,\"page_type\":\"insurance_certificate\"}],\"total_words\":{\"value\":\"Four Hundred Fifty-Five Thousand Nine Hundred Seven Dollars and 68/100\",\"page\":2},\"total_figures\":{\"value\":\"$455,907.68\",\"page\":2},\"bond_amount\":{\"value\":\"Ten percent (10%) of the total amount bid\",\"page\":5},\"surety_name\":{\"value\":\"Granite Ledger Surety Company\",\"page\":5},\"bond_principal\":{\"value\":\"Marrow Creek Builders Inc.\",\"page\":5},\"license_number\":{\"value\":\"1082563\",\"page\":7},\"license_class\":{\"value\":\"B (General Building Contractor)\",\"page\":7},\"sbe_pct\":{\"value\":\"9.0%\",\"page\":8},\"gfe_docs_present\":null,\"affidavit_signed\":{\"value\":\"/s/ Tobias Marrow\",\"page\":9},\"notary_present\":{\"value\":\"Notary Public: ____________ (blank, not completed)\",\"page\":9},\"validity_days\":{\"value\":\"Ninety (90) calendar days after the bid opening\",\"page\":2},\"line_items\":[{\"item_no\":{\"value\":\"1\",\"page\":3},\"quantity\":{\"value\":\"1 (LS)\",\"page\":3},\"unit_price\":{\"value\":\"$29,359.12\",\"page\":3},\"extension\":{\"value\":\"$29,359.12\",\"page\":3}},{\"item_no\":{\"value\":\"2\",\"page\":3},\"quantity\":{\"value\":\"1 (LS)\",\"page\":3},\"unit_price\":{\"value\":\"$19,482.45\",\"page\":3},\"extension\":{\"value\":\"$19,482.45\",\"page\":3}},{\"item_no\":{\"value\":\"3\",\"page\":3},\"quantity\":{\"value\":\"64 (CY)\",\"page\":3},\"unit_price\":{\"value\":\"$1,173.84\",\"page\":3},\"extension\":{\"value\":\"$75,125.76\",\"page\":3}},{\"item_no\":{\"value\":\"4\",\"page\":3},\"quantity\":{\"value\":\"2,240 (SF)\",\"page\":3},\"unit_price\":{\"value\":\"$47.71\",\"page\":3},\"extension\":{\"value\":\"$106,870.40\",\"page\":3}},{\"item_no\":{\"value\":\"5\",\"page\":3},\"quantity\":{\"value\":\"1,180 (SF)\",\"page\":3},\"unit_price\":{\"value\":\"$31.99\",\"page\":3},\"extension\":{\"value\":\"$37,748.20\",\"page\":3}},{\"item_no\":{\"value\":\"6\",\"page\":3},\"quantity\":{\"value\":\"14 (EA)\",\"page\":3},\"unit_price\":{\"value\":\"$2,795.01\",\"page\":3},\"extension\":{\"value\":\"$39,130.14\",\"page\":3}},{\"item_no\":{\"value\":\"7\",\"page\":3},\"quantity\":{\"value\":\"1 (LS)\",\"page\":3},\"unit_price\":{\"value\":\"$49,390.56\",\"page\":3},\"extension\":{\"value\":\"$49,390.56\",\"page\":3}},{\"item_no\":{\"value\":\"8\",\"page\":4},\"quantity\":{\"value\":\"3,100 (SF)\",\"page\":4},\"unit_price\":{\"value\":\"$14.59\",\"page\":4},\"extension\":{\"value\":\"$45,229.00\",\"page\":4}},{\"item_no\":{\"value\":\"9\",\"page\":4},\"quantity\":{\"value\":\"180 (LF)\",\"page\":4},\"unit_price\":{\"value\":\"$166.04\",\"page\":4},\"extension\":{\"value\":\"$29,887.20\",\"page\":4}},{\"item_no\":{\"value\":\"10\",\"page\":4},\"quantity\":{\"value\":\"1 (LS)\",\"page\":4},\"unit_price\":{\"value\":\"$23,684.85\",\"page\":4},\"extension\":{\"value\":\"$23,684.85\",\"page\":4}}],\"addenda_refs\":[{\"value\":\"Addendum No. 1\",\"page\":6}],\"subcontractors\":[{\"name\":{\"value\":\"Wendmoor Landscape Co.\",\"page\":10},\"work\":{\"value\":\"Landscape restoration\",\"page\":10},\"amount\":{\"value\":\"$13,700.00\",\"page\":10}},{\"name\":{\"value\":\"Coastline Traffic Control Inc.\",\"page\":10},\"work\":{\"value\":\"Traffic control\",\"page\":10},\"amount\":{\"value\":\"$18,300.00\",\"page\":10}},{\"name\":{\"value\":\"Holloway Saw Cutting\",\"page\":10},\"work\":{\"value\":\"Saw cutting\",\"page\":10},\"amount\":{\"value\":\"$22,800.00\",\"page\":10}}],\"corrections_marked\":[],\"qualifications\":[{\"category\":\"exclusion\",\"page\":1,\"text\":\"The bid price does not include removal or disposal of contaminated soil, if encountered.\"}]}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 3867,
+      "cache_creation_input_tokens": 7354,
+      "cache_read_input_tokens": 650
+    },
+    "cost_usd": 0.003411,
+    "cost_basis": "list",
+    "duration_api_ms": 14019,
+    "wall_ms": 14177,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null
+  }
+}

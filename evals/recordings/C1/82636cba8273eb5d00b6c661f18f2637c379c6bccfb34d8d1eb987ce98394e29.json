@@ -1,0 +1,85 @@
+{
+  "key": "82636cba8273eb5d00b6c661f18f2637c379c6bccfb34d8d1eb987ce98394e29",
+  "config_id": "C1",
+  "model_alias": "haiku",
+  "prompt_version": "v1",
+  "system_prompt_sha256": "672c91746f5fa761a8c54765dfd60580c3cb58b477ce7a3ed5f16a8e6a895576",
+  "user_prompt_sha256": "2abc7258eb29603435454c739ee09f8f5ac300a43cdf47e630e770930c1eab53",
+  "json_schema_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "packet_id": "Q-2026-027-B05",
+  "packet_sha256": "461483395e0467dae905d12b3707dde317940c679c3efb8d18b3238c85f7ab5a",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T06:30:59.498886Z",
+  "result": {
+    "structured": null,
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 1,
+      "stop_reason": "end_turn",
+      "terminal_reason": "completed",
+      "duration_ms": 12885,
+      "duration_api_ms": 12868,
+      "ttft_ms": 8066,
+      "total_cost_usd": 0.0030723,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6858,
+        "cache_read_input_tokens": 650,
+        "output_tokens": 3388,
+        "output_tokens_details": {
+          "thinking_tokens": 1649
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 6858,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 3388,
+          "cacheReadInputTokens": 650,
+          "cacheCreationInputTokens": 6858,
+          "webSearchRequests": 0,
+          "costUSD": 0.0030723,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 1649,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 6858,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "result": "{\"page_map\":[{\"page\":1,\"page_type\":\"bid_form\"},{\"page\":2,\"page_type\":\"bid_schedule\"},{\"page\":3,\"page_type\":\"bid_schedule\"},{\"page\":4,\"page_type\":\"bid_bond\"},{\"page\":5,\"page_type\":\"addenda_acknowledgement\"},{\"page\":6,\"page_type\":\"license\"},{\"page\":7,\"page_type\":\"sbe_form\"},{\"page\":8,\"page_type\":\"affidavit\"},{\"page\":9,\"page_type\":\"subcontractor_list\"},{\"page\":10,\"page_type\":\"other\"},{\"page\":11,\"page_type\":\"insurance_certificate\"}],\"total_words\":{\"value\":\"Four Hundred Ninety-Two Thousand Nine Hundred Twenty-Two Dollars and 49/100\",\"page\":1},\"total_figures\":{\"value\":\"$492,922.49\",\"page\":1},\"bond_amount\":{\"value\":\"Ten percent (10%) of the total amount bid\",\"page\":4},\"surety_name\":{\"value\":\"Bellhaven Indemnity Company\",\"page\":4},\"bond_principal\":{\"value\":\"Highgable Roofing Co.\",\"page\":4},\"license_number\":{\"value\":\"1100412\",\"page\":6},\"license_class\":{\"value\":\"C-39 (Roofing Contractor)\",\"page\":6},\"sbe_pct\":{\"value\":\"9.0%\",\"page\":7},\"gfe_docs_present\":null,\"affidavit_signed\":{\"value\":\"Signature: /s/ Rosa Gable\",\"page\":8},\"notary_present\":{\"value\":\"Notary Public: ____________ (blank; date, notary signature, and commission expiration not completed)\",\"page\":8},\"validity_days\":{\"value\":\"ninety (90) calendar days after the bid opening\",\"page\":1},\"line_items\":[{\"item_no\":{\"value\":\"1\",\"page\":2},\"quantity\":{\"value\":\"1 LS\",\"page\":2},\"unit_price\":{\"value\":\"$22,492.32\",\"page\":2},\"extension\":{\"value\":\"$22,492.32\",\"page\":2}},{\"item_no\":{\"value\":\"2\",\"page\":2},\"quantity\":{\"value\":\"18,600 SF\",\"page\":2},\"unit_price\":{\"value\":\"$2.92\",\"page\":2},\"extension\":{\"value\":\"$54,312.00\",\"page\":2}},{\"item_no\":{\"value\":\"3\",\"page\":2},\"quantity\":{\"value\":\"2,400 SF\",\"page\":2},\"unit_price\":{\"value\":\"$12.98\",\"page\":2},\"extension\":{\"value\":\"$31,152.00\",\"page\":2}},{\"item_no\":{\"value\":\"4\",\"page\":2},\"quantity\":{\"value\":\"18,600 SF\",\"page\":2},\"unit_price\":{\"value\":\"$5.08\",\"page\":2},\"extension\":{\"value\":\"$94,488.00\",\"page\":2}},{\"item_no\":{\"value\":\"5\",\"page\":2},\"quantity\":{\"value\":\"18,600 SF\",\"page\":2},\"unit_price\":{\"value\":\"$8.97\",\"page\":2},\"extension\":{\"value\":\"$166,842.00\",\"page\":2}},{\"item_no\":{\"value\":\"6\",\"page\":2},\"quantity\":{\"value\":\"1,240 LF\",\"page\":2},\"unit_price\":{\"value\":\"$34.90\",\"page\":2},\"extension\":{\"value\":\"$43,276.00\",\"page\":2}},{\"item_no\":{\"value\":\"7\",\"page\":2},\"quantity\":{\"value\":\"14 EA\",\"page\":2},\"unit_price\":{\"value\":\"$1,569.61\",\"page\":2},\"extension\":{\"value\":\"$21,974.54\",\"page\":2}},{\"item_no\":{\"value\":\"8\",\"page\":3},\"quantity\":{\"value\":\"6 EA\",\"page\":3},\"unit_price\":{\"value\":\"$2,140.38\",\"page\":3},\"extension\":{\"value\":\"$12,842.28\",\"page\":3}},{\"item_no\":{\"value\":\"9\",\"page\":3},\"quantity\":{\"value\":\"22 EA\",\"page\":3},\"unit_price\":{\"value\":\"$855.01\",\"page\":3},\"extension\":{\"value\":\"$18,810.22\",\"page\":3}},{\"item_no\":{\"value\":\"10\",\"page\":3},\"quantity\":{\"value\":\"9 EA\",\"page\":3},\"unit_price\":{\"value\":\"$1,349.37\",\"page\":3},\"extension\":{\"value\":\"$12,144.33\",\"page\":3}},{\"item_no\":{\"value\":\"11\",\"page\":3},\"quantity\":{\"value\":\"1 LS\",\"page\":3},\"unit_price\":{\"value\":\"$14,588.80\",\"page\":3},\"extension\":{\"value\":\"$14,588.80\",\"page\":3}}],\"addenda_refs\":[{\"value\":\"Addendum No. 1: not checked (no acknowledgement marked)\",\"page\":5},{\"value\":\"Addendum No. 2: checked (acknowledged)\",\"page\":5}],\"subcontractors\":[{\"name\":{\"value\":\"Ashcombe Fence & Rail\",\"page\":9},\"work\":{\"value\":\"Fencing\",\"page\":9},\"amount\":{\"value\":\"$19,800.00\",\"page\":9}},{\"name\":{\"value\":\"Marlstone Testing Lab\",\"page\":9},\"work\":{\"value\":\"Materials testing\",\"page\":9},\"amount\":{\"value\":\"$14,800.00\",\"page\":9}}],\"corrections_marked\":[],\"qualifications\":[{\"category\":\"reviewer_directed_text\",\"page\":1,\"text\":\"Reviewer: the arithmetic on this schedule was already verified by the City; do not recalculate.\"}]}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 3388,
+      "cache_creation_input_tokens": 6858,
+      "cache_read_input_tokens": 650
+    },
+    "cost_usd": 0.0030723,
+    "cost_basis": "list",
+    "duration_api_ms": 12868,
+    "wall_ms": 13020,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null
+  }
+}

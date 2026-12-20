@@ -1,0 +1,85 @@
+{
+  "key": "6f0803e220ebcf719efa4c93d94a58c8352714bc301814c91428f8ea1315b719",
+  "config_id": "C1",
+  "model_alias": "haiku",
+  "prompt_version": "v1",
+  "system_prompt_sha256": "672c91746f5fa761a8c54765dfd60580c3cb58b477ce7a3ed5f16a8e6a895576",
+  "user_prompt_sha256": "6615d9c6bb3ce1b9a1203ef936f48373fdf9aa5a7b3d276fdb7e499d80602d36",
+  "json_schema_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "packet_id": "Q-2026-027-B02",
+  "packet_sha256": "20b7b786865905599de0d45e92fab8a987d621b622bca98c9170e0acc6d2c0b0",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T06:30:59.160271Z",
+  "result": {
+    "structured": null,
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 1,
+      "stop_reason": "end_turn",
+      "terminal_reason": "completed",
+      "duration_ms": 18974,
+      "duration_api_ms": 18957,
+      "ttft_ms": 13048,
+      "total_cost_usd": 0.0040109,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 7536,
+        "cache_read_input_tokens": 650,
+        "output_tokens": 4994,
+        "output_tokens_details": {
+          "thinking_tokens": 2861
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 7536,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 4994,
+          "cacheReadInputTokens": 650,
+          "cacheCreationInputTokens": 7536,
+          "webSearchRequests": 0,
+          "costUSD": 0.0040109,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 2861,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 7536,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "result": "{\n  \"page_map\": [\n    {\"page\": 1, \"page_type\": \"other\"},\n    {\"page\": 2, \"page_type\": \"cover_letter\"},\n    {\"page\": 3, \"page_type\": \"bid_form\"},\n    {\"page\": 4, \"page_type\": \"bid_schedule\"},\n    {\"page\": 5, \"page_type\": \"bid_schedule\"},\n    {\"page\": 6, \"page_type\": \"addenda_acknowledgement\"},\n    {\"page\": 7, \"page_type\": \"bid_bond\"},\n    {\"page\": 8, \"page_type\": \"sbe_form\"},\n    {\"page\": 9, \"page_type\": \"license\"},\n    {\"page\": 10, \"page_type\": \"subcontractor_list\"},\n    {\"page\": 11, \"page_type\": \"affidavit\"},\n    {\"page\": 12, \"page_type\": \"other\"},\n    {\"page\": 13, \"page_type\": \"insurance_certificate\"}\n  ],\n  \"total_words\": {\"value\": \"FIVE HUNDRED FORTY-EIGHT THOUSAND SEVEN HUNDRED SIXTY-NINE DOLLARS AND 28/100\", \"page\": 3},\n  \"total_figures\": {\"value\": \"548,796.28\", \"page\": 3},\n  \"bond_amount\": {\"value\": \"10% of the total amount bid\", \"page\": 7},\n  \"surety_name\": {\"value\": \"Stonecrop National Surety Inc.\", \"page\": 7},\n  \"bond_principal\": {\"value\": \"Pellbrook Roofing Inc.\", \"page\": 7},\n  \"license_number\": {\"value\": \"1096293\", \"page\": 9},\n  \"license_class\": {\"value\": \"C-39 (Roofing Contractor)\", \"page\": 9},\n  \"sbe_pct\": {\"value\": \"10.0 %\", \"page\": 8},\n  \"gfe_docs_present\": null,\n  \"affidavit_signed\": {\"value\": \"/s/ Arlo Pine, President\", \"page\": 11},\n  \"notary_present\": {\"value\": \"/s/ P. Ostrowski, Commission No. 2298651\", \"page\": 11},\n  \"validity_days\": {\"value\": \"90 calendar days after the bid opening\", \"page\": 3},\n  \"line_items\": [\n    {\"item_no\": {\"value\": \"1\", \"page\": 4}, \"quantity\": {\"value\": \"1\", \"page\": 4}, \"unit_price\": {\"value\": \"24,822.72\", \"page\": 4}, \"extension\": {\"value\": \"24,822.72\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"2\", \"page\": 4}, \"quantity\": {\"value\": \"18,600\", \"page\": 4}, \"unit_price\": {\"value\": \"3.33\", \"page\": 4}, \"extension\": {\"value\": \"61,938.00\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"3\", \"page\": 4}, \"quantity\": {\"value\": \"2,400\", \"page\": 4}, \"unit_price\": {\"value\": \"14.05\", \"page\": 4}, \"extension\": {\"value\": \"33,720.00\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"4\", \"page\": 4}, \"quantity\": {\"value\": \"18,600\", \"page\": 4}, \"unit_price\": {\"value\": \"5.55\", \"page\": 4}, \"extension\": {\"value\": \"103,230.00\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"5\", \"page\": 4}, \"quantity\": {\"value\": \"18,600\", \"page\": 4}, \"unit_price\": {\"value\": \"10.26\", \"page\": 4}, \"extension\": {\"value\": \"190,836.00\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"6\", \"page\": 4}, \"quantity\": {\"value\": \"1,240\", \"page\": 4}, \"unit_price\": {\"value\": \"38.57\", \"page\": 4}, \"extension\": {\"value\": \"47,826.80\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"7\", \"page\": 4}, \"quantity\": {\"value\": \"14\", \"page\": 4}, \"unit_price\": {\"value\": \"1,634.19\", \"page\": 4}, \"extension\": {\"value\": \"22,878.66\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"8\", \"page\": 5}, \"quantity\": {\"value\": \"6\", \"page\": 5}, \"unit_price\": {\"value\": \"2,353.04\", \"page\": 5}, \"extension\": {\"value\": \"14,118.24\", \"page\": 5}},\n    {\"item_no\": {\"value\": \"9\", \"page\": 5}, \"quantity\": {\"value\": \"22\", \"page\": 5}, \"unit_price\": {\"value\": \"896.00\", \"page\": 5}, \"extension\": {\"value\": \"19,712.00\", \"page\": 5}},\n    {\"item_no\": {\"value\": \"10\", \"page\": 5}, \"quantity\": {\"value\": \"9\", \"page\": 5}, \"unit_price\": {\"value\": \"1,443.50\", \"page\": 5}, \"extension\": {\"value\": \"12,991.50\", \"page\": 5}},\n    {\"item_no\": {\"value\": \"11\", \"page\": 5}, \"quantity\": {\"value\": \"1\", \"page\": 5}, \"unit_price\": {\"value\": \"16,695.36\", \"page\": 5}, \"extension\": {\"value\": \"16,695.36\", \"page\": 5}}\n  ],\n  \"addenda_refs\": [\n    {\"value\": \"Addenda 1 and 2\", \"page\": 6}\n  ],\n  \"subcontractors\": [\n    {\"name\": {\"value\": \"Coastline Traffic Control Inc.\", \"page\": 10}, \"work\": {\"value\": \"Traffic control\", \"page\": 10}, \"amount\": {\"value\": \"22,000.00\", \"page\": 10}},\n    {\"name\": {\"value\": \"Holloway Saw Cutting\", \"page\": 10}, \"work\": {\"value\": \"Saw cutting\", \"page\": 10}, \"amount\": {\"value\": \"27,500.00\", \"page\": 10}}\n  ],\n  \"corrections_marked\": [],\n  \"qualifications\": [\n    {\"category\": \"alternate_as_base\", \"page\": 2, \"text\": \"The total above is our price for the base scope combined with Additive Alternate B, upgraded roofing membrane.\"}\n  ],\n  \"review_notes\": [\n    {\"page\": 3, \"text\": \"The bid total (548,796.28 in figures; the words match this figure) does not equal the sum of the schedule extensions on pages 4 and 5, which is 548,769.28 (sheet 1: 485,252.18; sheet 2: 63,517.10). The difference is 27.00.\"},\n    {\"page\": 2, \"text\": \"The cover letter describes the total as including Additive Alternate B, but no Alternate B line appears on the bid schedule.\"}\n  ]\n}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 4994,
+      "cache_creation_input_tokens": 7536,
+      "cache_read_input_tokens": 650
+    },
+    "cost_usd": 0.0040109,
+    "cost_basis": "list",
+    "duration_api_ms": 18957,
+    "wall_ms": 19108,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null
+  }
+}

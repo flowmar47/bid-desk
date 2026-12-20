@@ -24,6 +24,7 @@ class PromptVersion:
 
 PROMPT_VERSIONS: dict[str, PromptVersion] = {
     "v1": PromptVersion("v1", v1.SYSTEM_PROMPT, v1.render_user_prompt, uses_json_schema=False),
+    "v2-dev1": PromptVersion("v2-dev1", v2.SYSTEM_PROMPT_DEV1, v2.render_user_prompt, uses_json_schema=True),
     "v2": PromptVersion("v2", v2.SYSTEM_PROMPT, v2.render_user_prompt, uses_json_schema=True),
 }
 

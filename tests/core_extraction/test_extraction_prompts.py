@@ -21,7 +21,7 @@ def request_for(prompt_version: str, repeat: int = 0, config_id: str = "C2") -> 
 
 
 def test_prompt_versions_are_registered() -> None:
-    assert set(PROMPT_VERSIONS) == {"v1", "v2"}
+    assert set(PROMPT_VERSIONS) == {"v1", "v2-dev1", "v2"}
 
 
 def test_v2_uses_the_schema_line_anchors_and_untrusted_delimiters() -> None:
@@ -70,3 +70,15 @@ def test_repair_request_has_a_new_user_prompt_and_key_with_the_errors_included()
     assert repair == build_repair_request(
         original, '{"total_words":1}', "- total_words: Input should be a valid dictionary"
     )
+
+
+def test_frozen_v2_differs_from_its_first_draft_only_in_the_license_class_note() -> None:
+    first, frozen = PROMPT_VERSIONS["v2-dev1"].system_prompt, PROMPT_VERSIONS["v2"].system_prompt
+    removed = set(first.splitlines()) - set(frozen.splitlines())
+    added = set(frozen.splitlines()) - set(first.splitlines())
+    assert removed == {"- license_number and license_class: as written on the bid form."}
+    assert added == {
+        "- license_number: as written on the bid form.",
+        '- license_class: the license class code alone, as written ("A", "C-12"), without any class description that '
+        "follows it.",
+    }

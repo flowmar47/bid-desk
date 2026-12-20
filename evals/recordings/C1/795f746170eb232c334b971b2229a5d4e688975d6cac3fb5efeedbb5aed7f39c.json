@@ -1,0 +1,85 @@
+{
+  "key": "795f746170eb232c334b971b2229a5d4e688975d6cac3fb5efeedbb5aed7f39c",
+  "config_id": "C1",
+  "model_alias": "haiku",
+  "prompt_version": "v1",
+  "system_prompt_sha256": "672c91746f5fa761a8c54765dfd60580c3cb58b477ce7a3ed5f16a8e6a895576",
+  "user_prompt_sha256": "68e45a604f9c0fe787f772f1cad359fd3859210182d91a5f632035d12ea4ab62",
+  "json_schema_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "packet_id": "Q-2026-003-B03",
+  "packet_sha256": "20a774bd468cf9ab0c687f686cad3889bf8e0f08a974400323435d33825ae672",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T06:30:20.409454Z",
+  "result": {
+    "structured": null,
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 1,
+      "stop_reason": "end_turn",
+      "terminal_reason": "completed",
+      "duration_ms": 17071,
+      "duration_api_ms": 17053,
+      "ttft_ms": 10971,
+      "total_cost_usd": 0.004027,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 8089,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 4818,
+        "output_tokens_details": {
+          "thinking_tokens": 2561
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 8089,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 4818,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 8089,
+          "webSearchRequests": 0,
+          "costUSD": 0.004027,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 2561,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 8089,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "result": "{\n  \"page_map\": [\n    {\"page\": 1, \"page_type\": \"cover_letter\"},\n    {\"page\": 2, \"page_type\": \"bid_form\"},\n    {\"page\": 3, \"page_type\": \"bid_schedule\"},\n    {\"page\": 4, \"page_type\": \"bid_schedule\"},\n    {\"page\": 5, \"page_type\": \"bid_bond\"},\n    {\"page\": 6, \"page_type\": \"addenda_acknowledgement\"},\n    {\"page\": 7, \"page_type\": \"license\"},\n    {\"page\": 8, \"page_type\": \"sbe_form\"},\n    {\"page\": 9, \"page_type\": \"affidavit\"},\n    {\"page\": 10, \"page_type\": \"subcontractor_list\"},\n    {\"page\": 11, \"page_type\": \"other\"},\n    {\"page\": 12, \"page_type\": \"insurance_certificate\"}\n  ],\n  \"total_words\": {\"value\": \"One Million Four Hundred Thirty-One Thousand Six Hundred Fifty-Two Dollars and 75/100\", \"page\": 2},\n  \"total_figures\": {\"value\": \"$1,431,652.75\", \"page\": 2},\n  \"bond_amount\": {\"value\": \"Five percent (5%) of the total amount bid\", \"page\": 5},\n  \"surety_name\": {\"value\": \"Bellhaven Indemnity Company\", \"page\": 5},\n  \"bond_principal\": {\"value\": \"Calloway Brothers General Engineering\", \"page\": 5},\n  \"license_number\": {\"value\": \"1053730\", \"page\": 7},\n  \"license_class\": {\"value\": \"A (General Engineering Contractor)\", \"page\": 7},\n  \"sbe_pct\": {\"value\": \"15.0%\", \"page\": 8},\n  \"gfe_docs_present\": null,\n  \"affidavit_signed\": {\"value\": \"/s/ Abe Calloway, Partner (Signature: /s/ Abe Calloway, Printed name: Abe Calloway, Title: Partner)\", \"page\": 9},\n  \"notary_present\": {\"value\": \"Notary Public: /s/ P. Ostrowski, Commission No. 2292110\", \"page\": 9},\n  \"validity_days\": {\"value\": \"ninety (90) calendar days after the bid opening\", \"page\": 2},\n  \"line_items\": [\n    {\"item_no\": {\"value\": \"1\", \"page\": 3}, \"quantity\": {\"value\": \"1 LS\", \"page\": 3}, \"unit_price\": {\"value\": \"$89,428.50\", \"page\": 3}, \"extension\": {\"value\": \"$89,428.50\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"2\", \"page\": 3}, \"quantity\": {\"value\": \"1 LS\", \"page\": 3}, \"unit_price\": {\"value\": \"$63,928.20\", \"page\": 3}, \"extension\": {\"value\": \"$63,928.20\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"3\", \"page\": 3}, \"quantity\": {\"value\": \"48,500 SY\", \"page\": 3}, \"unit_price\": {\"value\": \"$3.33\", \"page\": 3}, \"extension\": {\"value\": \"$161,505.00\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"4\", \"page\": 3}, \"quantity\": {\"value\": \"5,950 TON\", \"page\": 3}, \"unit_price\": {\"value\": \"$121.05\", \"page\": 3}, \"extension\": {\"value\": \"$720,247.50\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"5\", \"page\": 3}, \"quantity\": {\"value\": \"2,150 SY\", \"page\": 3}, \"unit_price\": {\"value\": \"$67.13\", \"page\": 3}, \"extension\": {\"value\": \"$144,329.50\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"6\", \"page\": 3}, \"quantity\": {\"value\": \"18,400 LF\", \"page\": 3}, \"unit_price\": {\"value\": \"$1.98\", \"page\": 3}, \"extension\": {\"value\": \"$36,432.00\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"7\", \"page\": 3}, \"quantity\": {\"value\": \"46 EA\", \"page\": 3}, \"unit_price\": {\"value\": \"$809.99\", \"page\": 3}, \"extension\": {\"value\": \"$37,259.54\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"8\", \"page\": 4}, \"quantity\": {\"value\": \"38 EA\", \"page\": 4}, \"unit_price\": {\"value\": \"$439.11\", \"page\": 4}, \"extension\": {\"value\": \"$16,686.18\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"9\", \"page\": 4}, \"quantity\": {\"value\": \"31,200 LF\", \"page\": 4}, \"unit_price\": {\"value\": \"$0.98\", \"page\": 4}, \"extension\": {\"value\": \"$30,576.00\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"10\", \"page\": 4}, \"quantity\": {\"value\": \"6,400 SF\", \"page\": 4}, \"unit_price\": {\"value\": \"$6.67\", \"page\": 4}, \"extension\": {\"value\": \"$42,688.00\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"11\", \"page\": 4}, \"quantity\": {\"value\": \"1,150 EA\", \"page\": 4}, \"unit_price\": {\"value\": \"$7.42\", \"page\": 4}, \"extension\": {\"value\": \"$8,533.00\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"12\", \"page\": 4}, \"quantity\": {\"value\": \"24 EA\", \"page\": 4}, \"unit_price\": {\"value\": \"$1,427.42\", \"page\": 4}, \"extension\": {\"value\": \"$34,258.08\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"13\", \"page\": 4}, \"quantity\": {\"value\": \"312.5 TON\", \"page\": 4}, \"unit_price\": {\"value\": \"$146.50\", \"page\": 4}, \"extension\": {\"value\": \"$45,781.25\", \"page\": 4}}\n  ],\n  \"addenda_refs\": [\n    {\"value\": \"[X] Addendum No. 1 (checked)\", \"page\": 6},\n    {\"value\": \"[ ] Addendum No. 2 (not checked)\", \"page\": 6}\n  ],\n  \"subcontractors\": [\n    {\"name\": {\"value\": \"Ridgeway Survey Associates\", \"page\": 10}, \"work\": {\"value\": \"Construction surveying\", \"page\": 10}, \"amount\": {\"value\": \"$57,300.00\", \"page\": 10}},\n    {\"name\": {\"value\": \"Underhill Hydro-Vac Services\", \"page\": 10}, \"work\": {\"value\": \"Hydro-excavation\", \"page\": 10}, \"amount\": {\"value\": \"$43,000.00\", \"page\": 10}}\n  ],\n  \"corrections_marked\": [],\n  \"qualifications\": [\n    {\"category\": \"condition\", \"page\": 1, \"text\": \"Our pricing assumes all work will be performed during normal weekday working hours, with no night or weekend shifts.\"}\n  ]\n}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 4818,
+      "cache_creation_input_tokens": 8089,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": 0.004027,
+    "cost_basis": "list",
+    "duration_api_ms": 17053,
+    "wall_ms": 17270,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null
+  }
+}
