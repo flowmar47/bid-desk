@@ -1,4 +1,4 @@
-"""The hand-written Quillfield policy documents and rulebooks."""
+"""The authored Quillfield policy documents and rulebooks."""
 
 from datetime import date
 from decimal import Decimal

@@ -1,4 +1,4 @@
-"""Loads the hand-authored phrase bank. Every narrative sentence in the corpus comes from here."""
+"""Loads the fixed, labeled phrase bank. Every narrative sentence in the corpus comes from here."""
 
 from functools import cache
 from pathlib import Path

@@ -1,6 +1,6 @@
 """Per-packet ground-truth specs: true facts, injected defects and the intended non-PASS codes for each rule.
 
-`expect` is written by hand from the intended policy outcome. The generator computes the outcome independently
+`expect` is listed explicitly from the intended policy outcome. The generator computes the outcome independently
 (synth/outcomes.py) and refuses to write data when the two disagree.
 """
 

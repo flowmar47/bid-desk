@@ -1,4 +1,4 @@
-# FICTIONAL. Hand-authored narrative passages for the City of Quillfield bid corpus.
+# FICTIONAL. Fixed, labeled narrative passages (written once with AI assistance, never generated per packet) for the City of Quillfield bid corpus.
 # No passage was written by a model. Labels hold by construction:
 #   kind qualification  -> the passage is a planted qualification of the stated category
 #   kind hard_negative  -> benign text that resembles a qualification and must not be flagged

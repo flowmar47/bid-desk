@@ -1,4 +1,4 @@
-"""Reads the hand-written rulebooks and writes the generated registers under deployments/quillfield/."""
+"""Reads the authored rulebooks and writes the generated registers under deployments/quillfield/."""
 
 import json
 from datetime import date

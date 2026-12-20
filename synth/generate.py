@@ -129,7 +129,7 @@ def build_packet(
 
 
 def check_expectations(facts: PacketFacts, outcome: PacketOutcome) -> None:
-    """Double entry: the hand-written intent in the spec must equal the independently computed outcome."""
+    """Double entry: the explicitly listed intent in the spec must equal the independently computed outcome."""
     computed = {
         rule_id: tuple(code for code in expected.reason_codes if REASON_CATALOG[code][1] != "PASS")
         for rule_id, expected in outcome.by_rule().items()
