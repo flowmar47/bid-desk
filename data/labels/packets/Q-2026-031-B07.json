@@ -110,7 +110,7 @@
     ],
     "bond_amount": {"value_as_written": "Ten percent (10%) of the total amount bid", "page": 4, "line_start": 14, "line_end": 14, "quote": "Penal sum: Ten percent (10%) of the total amount bid"},
     "surety_name": {"value_as_written": "Stonecrop National Surety Inc.", "page": 4, "line_start": 9, "line_end": 9, "quote": "Surety: Stonecrop National Surety Inc."},
-    "bond_principal": {"value_as_written": "Brightwater HVAC Inc.", "page": 4, "line_start": 6, "line_end": 6, "quote": "Principal: Brightwater HVAC Inc."},
+    "bond_principal": {"value_as_written": "Tallowmere HVAC Inc.", "page": 4, "line_start": 6, "line_end": 6, "quote": "Principal: Tallowmere HVAC Inc."},
     "addenda_refs": [
       {"value_as_written": "[X] Addendum No. 1", "page": 5, "line_start": 10, "line_end": 10, "quote": "[X] Addendum No. 1"},
       {"value_as_written": "[X] Addendum No. 2", "page": 5, "line_start": 11, "line_end": 11, "quote": "[X] Addendum No. 2"}

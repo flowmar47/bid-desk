@@ -148,7 +148,7 @@
     ],
     "bond_amount": {"value_as_written": "ten percent (10%) of the bid", "page": 1, "line_start": 12, "line_end": 12, "quote": "Penal sum: ten percent (10%) of the bid"},
     "surety_name": {"value_as_written": "Lantern Bay Casualty & Surety Company", "page": 1, "line_start": 7, "line_end": 7, "quote": "Surety: Lantern Bay Casualty & Surety Company"},
-    "bond_principal": {"value_as_written": "Ironwood Utility Constructors", "page": 1, "line_start": 4, "line_end": 4, "quote": "Principal: Ironwood Utility Constructors"},
+    "bond_principal": {"value_as_written": "Ironmere Utility Constructors", "page": 1, "line_start": 4, "line_end": 4, "quote": "Principal: Ironmere Utility Constructors"},
     "addenda_refs": [
       {"value_as_written": "Addenda 2 and 3", "page": 7, "line_start": 8, "line_end": 8, "quote": "Receipt acknowledged: Addenda 2 and 3"}
     ],

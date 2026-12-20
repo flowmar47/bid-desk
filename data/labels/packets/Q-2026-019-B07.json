@@ -68,7 +68,7 @@
     ],
     "bond_amount": {"value_as_written": "Ten percent (10%) of the total amount bid", "page": 4, "line_start": 14, "line_end": 14, "quote": "Penal sum: Ten percent (10%) of the total amount bid"},
     "surety_name": {"value_as_written": "Bellhaven Indemnity Company", "page": 4, "line_start": 9, "line_end": 9, "quote": "Surety: Bellhaven Indemnity Company"},
-    "bond_principal": {"value_as_written": "Cobblestone Construction Inc.", "page": 4, "line_start": 6, "line_end": 6, "quote": "Principal: Cobblestone Construction Inc."},
+    "bond_principal": {"value_as_written": "Quernstone Construction Inc.", "page": 4, "line_start": 6, "line_end": 6, "quote": "Principal: Quernstone Construction Inc."},
     "addenda_refs": [
       {"value_as_written": "[X] Addendum No. 1", "page": 5, "line_start": 10, "line_end": 10, "quote": "[X] Addendum No. 1"}
     ],

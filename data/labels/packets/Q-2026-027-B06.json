@@ -94,7 +94,7 @@
     ],
     "bond_amount": {"value_as_written": "10% of the total amount bid", "page": 7, "line_start": 13, "line_end": 13, "quote": "Penal sum: 10% of the total amount bid"},
     "surety_name": {"value_as_written": "Harbor Crest Surety Group", "page": 7, "line_start": 8, "line_end": 8, "quote": "Surety: Harbor Crest Surety Group"},
-    "bond_principal": {"value_as_written": "Weatherline Roofing Inc.", "page": 7, "line_start": 5, "line_end": 5, "quote": "Principal: Weatherline Roofing Inc."},
+    "bond_principal": {"value_as_written": "Corvane Roofing Inc.", "page": 7, "line_start": 5, "line_end": 5, "quote": "Principal: Corvane Roofing Inc."},
     "addenda_refs": [
       {"value_as_written": "Addenda 1 and 2", "page": 6, "line_start": 9, "line_end": 9, "quote": "Receipt acknowledged: Addenda 1 and 2"}
     ],

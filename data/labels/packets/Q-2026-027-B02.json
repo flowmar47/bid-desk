@@ -94,7 +94,7 @@
     ],
     "bond_amount": {"value_as_written": "10% of the total amount bid", "page": 7, "line_start": 13, "line_end": 13, "quote": "Penal sum: 10% of the total amount bid"},
     "surety_name": {"value_as_written": "Stonecrop National Surety Inc.", "page": 7, "line_start": 8, "line_end": 8, "quote": "Surety: Stonecrop National Surety Inc."},
-    "bond_principal": {"value_as_written": "Pinecrest Roofing Inc.", "page": 7, "line_start": 5, "line_end": 5, "quote": "Principal: Pinecrest Roofing Inc."},
+    "bond_principal": {"value_as_written": "Pellbrook Roofing Inc.", "page": 7, "line_start": 5, "line_end": 5, "quote": "Principal: Pellbrook Roofing Inc."},
     "addenda_refs": [
       {"value_as_written": "Addenda 1 and 2", "page": 6, "line_start": 9, "line_end": 9, "quote": "Receipt acknowledged: Addenda 1 and 2"}
     ],

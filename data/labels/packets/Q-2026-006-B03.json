@@ -110,7 +110,7 @@
     ],
     "bond_amount": {"value_as_written": "five percent (5%) of the bid", "page": 1, "line_start": 12, "line_end": 12, "quote": "Penal sum: five percent (5%) of the bid"},
     "surety_name": {"value_as_written": "Stonecrop National Surety Inc.", "page": 1, "line_start": 7, "line_end": 7, "quote": "Surety: Stonecrop National Surety Inc."},
-    "bond_principal": {"value_as_written": "Redwing Electrical Contractors", "page": 1, "line_start": 4, "line_end": 4, "quote": "Principal: Redwing Electrical Contractors"},
+    "bond_principal": {"value_as_written": "Brindlecote Electrical Contractors", "page": 1, "line_start": 4, "line_end": 4, "quote": "Principal: Brindlecote Electrical Contractors"},
     "addenda_refs": [
       {"value_as_written": "[ ] Addendum No. 1", "page": 5, "line_start": 8, "line_end": 8, "quote": "[ ] Addendum No. 1"},
       {"value_as_written": "[ ] Addendum No. 2", "page": 5, "line_start": 9, "line_end": 9, "quote": "[ ] Addendum No. 2"}
@@ -119,7 +119,7 @@
     "license_class": {"value_as_written": "C-10", "page": 6, "line_start": 5, "line_end": 5, "quote": "License Classification: C-10 (Electrical Contractor)"},
     "sbe_pct": {"value_as_written": null, "page": null, "line_start": null, "line_end": null, "quote": null},
     "gfe_docs_present": {"value_as_written": null, "page": null, "line_start": null, "line_end": null, "quote": null},
-    "affidavit_signed": {"value_as_written": "Signature: /s/ Paula Redwing", "page": 8, "line_start": 14, "line_end": 14, "quote": "Signature: /s/ Paula Redwing"},
+    "affidavit_signed": {"value_as_written": "Signature: /s/ Paula Brindle", "page": 8, "line_start": 14, "line_end": 14, "quote": "Signature: /s/ Paula Brindle"},
     "notary_present": {"value_as_written": "Notary Public: ____________", "page": 8, "line_start": 18, "line_end": 18, "quote": "Notary Public: ____________"},
     "subcontractors": [
       {
