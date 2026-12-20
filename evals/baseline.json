@@ -1,0 +1,23 @@
+{
+  "config_id": "C4",
+  "test_recordings_digest": "93e5116169ea21fe2dc5b4933951b62ec1a43cccb27dcb2408747584dc6f542f",
+  "labels_digest": "5aae4a9bbe047ad90ee21cd60561c7fa74afbe9a7b23b5428c96b9321243e425",
+  "rulebook_digest": "4a34f799c47cb4ceb0f10fecbe7166e596639bf922185ade27de396b877c8396",
+  "failed_packets": 0,
+  "false_pass_material": 0,
+  "citation_verified": {
+    "num": 2356,
+    "den": 2356,
+    "wilson_lo": 0.9983721538297251,
+    "wilson_hi": 1.0
+  },
+  "field_exact": {
+    "num": 2141,
+    "den": 2391,
+    "wilson_lo": 0.8825356600012219,
+    "wilson_hi": 0.9070781964765028
+  },
+  "material_recall": 42,
+  "review_items_per_packet": 1.111111,
+  "lowest_responsive_match": 5
+}

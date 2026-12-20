@@ -1304,15 +1304,1227 @@
         "repeat": 0,
         "verifier_enabled": true
       },
-      "missing_recordings": 42,
+      "missing_recordings": 0,
       "prompt_sha256": "672c91746f5fa761a8c54765dfd60580c3cb58b477ce7a3ed5f16a8e6a895576",
       "repeat_counts": null,
       "repeat_operating": null,
       "resolved_model_ids": [
         "claude-haiku-5-5"
       ],
-      "splits": [],
-      "status": "not_recorded"
+      "splits": [
+        {
+          "cost_basis": "list",
+          "counts": {
+            "calls_regenerated_in_cli": 0,
+            "calls_without_api_ms": 0,
+            "calls_without_cost": 0,
+            "clean_controls_not_reviewed": 0,
+            "failed_model_packets": 0,
+            "false_pass_material": 0,
+            "hard_negative_false_positives": 0,
+            "labeled_material": 12,
+            "material_on_failed_packets": 0,
+            "missing_rule_results": 0,
+            "packets_priced": 22,
+            "packets_reviewed": 22,
+            "review_items": 54
+          },
+          "error_counts_by_class": {
+            "addenda_not_acknowledged": 4,
+            "addendum_items_priced": 1,
+            "affidavit_unsigned": 1,
+            "no injected defect": 21,
+            "notary_block_blank": 6
+          },
+          "error_total": 32,
+          "errors": [
+            {
+              "defect_classes": [],
+              "evidence_quote": "Signature: /s/ Ines Navarro",
+              "expected": "PASS",
+              "expected_reason_codes": [
+                "AFFIDAVIT_COMPLETE"
+              ],
+              "packet_id": "Q-2026-003-B01",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "AFFIDAVIT_UNVERIFIED"
+              ],
+              "rule_id": "R08"
+            },
+            {
+              "defect_classes": [
+                "notary_block_blank"
+              ],
+              "evidence_quote": "Signature: /s/ Lena Voss",
+              "expected": "MINOR_IRREGULARITY",
+              "expected_reason_codes": [
+                "NOTARY_BLOCK_BLANK"
+              ],
+              "packet_id": "Q-2026-003-B02",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "AFFIDAVIT_UNVERIFIED"
+              ],
+              "rule_id": "R08"
+            },
+            {
+              "defect_classes": [
+                "addenda_not_acknowledged",
+                "addendum_items_priced"
+              ],
+              "evidence_quote": "Addendum No. 1 (checked)",
+              "expected": "NEEDS_REVIEW",
+              "expected_reason_codes": [
+                "ADDENDUM_ACKNOWLEDGED",
+                "ADDENDUM_IMPLICITLY_ACKNOWLEDGED"
+              ],
+              "packet_id": "Q-2026-003-B03",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "ADDENDUM_REF_UNVERIFIED",
+                "ADDENDUM_REF_UNVERIFIED"
+              ],
+              "rule_id": "R05"
+            },
+            {
+              "defect_classes": [],
+              "evidence_quote": "Signature: /s/ Abe Calloway",
+              "expected": "PASS",
+              "expected_reason_codes": [
+                "AFFIDAVIT_COMPLETE"
+              ],
+              "packet_id": "Q-2026-003-B03",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "AFFIDAVIT_UNVERIFIED"
+              ],
+              "rule_id": "R08"
+            },
+            {
+              "defect_classes": [],
+              "evidence_quote": "Ninety (90) calendar days after the bid opening",
+              "expected": "PASS",
+              "expected_reason_codes": [
+                "VALIDITY_SUFFICIENT"
+              ],
+              "packet_id": "Q-2026-003-B03",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "VALIDITY_UNVERIFIED"
+              ],
+              "rule_id": "R10"
+            },
+            {
+              "defect_classes": [],
+              "evidence_quote": "14.0%",
+              "expected": "PASS",
+              "expected_reason_codes": [
+                "SBE_GOAL_MET"
+              ],
+              "packet_id": "Q-2026-003-B04",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "SBE_UNVERIFIED"
+              ],
+              "rule_id": "R07"
+            },
+            {
+              "defect_classes": [],
+              "evidence_quote": "Signature: /s/ Nadia Brook",
+              "expected": "PASS",
+              "expected_reason_codes": [
+                "AFFIDAVIT_COMPLETE"
+              ],
+              "packet_id": "Q-2026-003-B04",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "AFFIDAVIT_UNVERIFIED"
+              ],
+              "rule_id": "R08"
+            },
+            {
+              "defect_classes": [
+                "notary_block_blank"
+              ],
+              "evidence_quote": "Signature: /s/ Hector Ruiz",
+              "expected": "MINOR_IRREGULARITY",
+              "expected_reason_codes": [
+                "NOTARY_BLOCK_BLANK"
+              ],
+              "packet_id": "Q-2026-003-B05",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "AFFIDAVIT_UNVERIFIED"
+              ],
+              "rule_id": "R08"
+            },
+            {
+              "defect_classes": [
+                "addenda_not_acknowledged"
+              ],
+              "evidence_quote": "Addendum No. 1 (issued 2026-01-27), acknowledgement box unchecked",
+              "expected": "MATERIAL_DEFECT",
+              "expected_reason_codes": [
+                "CLARIFICATION_ADDENDUM_UNACKNOWLEDGED",
+                "PRICE_ADDENDUM_UNACKNOWLEDGED"
+              ],
+              "packet_id": "Q-2026-003-B07",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "ADDENDUM_REF_UNVERIFIED",
+                "ADDENDUM_REF_UNVERIFIED"
+              ],
+              "rule_id": "R05"
+            },
+            {
+              "defect_classes": [
+                "notary_block_blank"
+              ],
+              "evidence_quote": "Signature: /s/ Tobias Marrow",
+              "expected": "MINOR_IRREGULARITY",
+              "expected_reason_codes": [
+                "NOTARY_BLOCK_BLANK"
+              ],
+              "packet_id": "Q-2026-019-B02",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "AFFIDAVIT_UNVERIFIED"
+              ],
+              "rule_id": "R08"
+            },
+            {
+              "defect_classes": [
+                "addenda_not_acknowledged"
+              ],
+              "evidence_quote": "[ ] Addendum No. 1 (box unchecked; signed and dated April 18, 2026)",
+              "expected": "MINOR_IRREGULARITY",
+              "expected_reason_codes": [
+                "CLARIFICATION_ADDENDUM_UNACKNOWLEDGED"
+              ],
+              "packet_id": "Q-2026-019-B04",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "ADDENDUM_REF_UNVERIFIED"
+              ],
+              "rule_id": "R05"
+            },
+            {
+              "defect_classes": [
+                "notary_block_blank"
+              ],
+              "evidence_quote": "Signature: /s/ June Hollis",
+              "expected": "MINOR_IRREGULARITY",
+              "expected_reason_codes": [
+                "NOTARY_BLOCK_BLANK"
+              ],
+              "packet_id": "Q-2026-019-B06",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "AFFIDAVIT_UNVERIFIED"
+              ],
+              "rule_id": "R08"
+            },
+            {
+              "defect_classes": [
+                "affidavit_unsigned"
+              ],
+              "evidence_quote": "Signature: ____________ (blank)",
+              "expected": "MATERIAL_DEFECT",
+              "expected_reason_codes": [
+                "AFFIDAVIT_UNSIGNED"
+              ],
+              "packet_id": "Q-2026-027-B03",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "AFFIDAVIT_UNVERIFIED"
+              ],
+              "rule_id": "R08"
+            },
+            {
+              "defect_classes": [
+                "addenda_not_acknowledged"
+              ],
+              "evidence_quote": "Addendum No. 1 (not marked; unchecked)",
+              "expected": "MATERIAL_DEFECT",
+              "expected_reason_codes": [
+                "ADDENDUM_ACKNOWLEDGED",
+                "PRICE_ADDENDUM_UNACKNOWLEDGED"
+              ],
+              "packet_id": "Q-2026-027-B05",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "ADDENDUM_REF_UNVERIFIED",
+                "ADDENDUM_REF_UNVERIFIED"
+              ],
+              "rule_id": "R05"
+            },
+            {
+              "defect_classes": [
+                "notary_block_blank"
+              ],
+              "evidence_quote": "Signature: /s/ Rosa Gable",
+              "expected": "MINOR_IRREGULARITY",
+              "expected_reason_codes": [
+                "NOTARY_BLOCK_BLANK"
+              ],
+              "packet_id": "Q-2026-027-B05",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "AFFIDAVIT_UNVERIFIED"
+              ],
+              "rule_id": "R08"
+            }
+          ],
+          "metrics": {
+            "abstention": {
+              "den": 6,
+              "num": 6,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.609666
+            },
+            "as_written_fidelity": {
+              "den": 5,
+              "num": 5,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.565518
+            },
+            "citation_page_match": {
+              "den": 1159,
+              "num": 1159,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.996696
+            },
+            "citation_verified": {
+              "den": 1167,
+              "num": 951,
+              "wilson_hi": 0.836146,
+              "wilson_lo": 0.791607
+            },
+            "clean_control_overflag": {
+              "den": 7,
+              "num": 7,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.64567
+            },
+            "consistency_group_precision": {
+              "den": 6,
+              "num": 0,
+              "wilson_hi": 0.390334,
+              "wilson_lo": 0.0
+            },
+            "consistency_group_recall": {
+              "den": 3,
+              "num": 0,
+              "wilson_hi": 0.561497,
+              "wilson_lo": 0.0
+            },
+            "corrected_rank_exact": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "effective_date_correct": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "false_pass_material": {
+              "den": 12,
+              "num": 0,
+              "wilson_hi": 0.242494,
+              "wilson_lo": 0.0
+            },
+            "field_exact": {
+              "den": 1183,
+              "num": 913,
+              "wilson_hi": 0.794781,
+              "wilson_lo": 0.746994
+            },
+            "field_exact_addenda": {
+              "den": 31,
+              "num": 8,
+              "wilson_hi": 0.432461,
+              "wilson_lo": 0.137017
+            },
+            "field_exact_affidavit": {
+              "den": 44,
+              "num": 3,
+              "wilson_hi": 0.18225,
+              "wilson_lo": 0.023459
+            },
+            "field_exact_bond": {
+              "den": 66,
+              "num": 66,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.944997
+            },
+            "field_exact_license": {
+              "den": 44,
+              "num": 22,
+              "wilson_hi": 0.641682,
+              "wilson_lo": 0.358318
+            },
+            "field_exact_line_items": {
+              "den": 714,
+              "num": 553,
+              "wilson_hi": 0.803647,
+              "wilson_lo": 0.742434
+            },
+            "field_exact_sbe": {
+              "den": 44,
+              "num": 42,
+              "wilson_hi": 0.987445,
+              "wilson_lo": 0.84865
+            },
+            "field_exact_subcontractors": {
+              "den": 174,
+              "num": 174,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.9784
+            },
+            "field_exact_totals": {
+              "den": 44,
+              "num": 44,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.919704
+            },
+            "field_exact_validity": {
+              "den": 22,
+              "num": 1,
+              "wilson_hi": 0.21798,
+              "wilson_lo": 0.008069
+            },
+            "lowest_responsive_match": {
+              "den": 3,
+              "num": 0,
+              "wilson_hi": 0.561497,
+              "wilson_lo": 0.0
+            },
+            "material_recall": {
+              "den": 12,
+              "num": 9,
+              "wilson_hi": 0.911058,
+              "wilson_lo": 0.467695
+            },
+            "qualification_precision": {
+              "den": 7,
+              "num": 6,
+              "wilson_hi": 0.97432,
+              "wilson_lo": 0.486872
+            },
+            "qualification_recall": {
+              "den": 6,
+              "num": 6,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.609666
+            },
+            "rule_outcome_accuracy": {
+              "den": 308,
+              "num": 276,
+              "wilson_hi": 0.92544,
+              "wilson_lo": 0.857009
+            },
+            "twin_identical": {
+              "den": 0,
+              "num": 0,
+              "wilson_hi": null,
+              "wilson_lo": null
+            }
+          },
+          "n_packets": 22,
+          "operating": {
+            "api_ms_per_packet": {
+              "n": 22,
+              "p50": 12708.0,
+              "p95": 14818.2
+            },
+            "cache_creation_input_tokens": 151410,
+            "cache_read_input_tokens": 12350,
+            "calls": 22,
+            "escalated_packets": 0,
+            "failed_packets": 0,
+            "input_tokens": 44,
+            "output_tokens": 76652,
+            "resolved_model_ids": [
+              "claude-haiku-5-5"
+            ],
+            "schema_repairs": 0,
+            "usd_per_packet_mean": 0.003124,
+            "usd_total": 0.068736,
+            "wall_ms_per_packet": {
+              "n": 22,
+              "p50": 12891.5,
+              "p95": 15165.95
+            }
+          },
+          "recordings_digest": "26a565c0160ba9e9cf274860bc71cffb5d704ecc6182349e7ed052a689972e64",
+          "resolved_model_ids": [
+            "claude-haiku-5-5"
+          ],
+          "review_items_per_packet": 2.454545,
+          "rule_confusion": {
+            "counts": {
+              "CANNOT_DETERMINE": {
+                "CANNOT_DETERMINE": 6,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "MATERIAL_DEFECT": {
+                "CANNOT_DETERMINE": 3,
+                "MATERIAL_DEFECT": 9,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "MINOR_IRREGULARITY": {
+                "CANNOT_DETERMINE": 7,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 5,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "NEEDS_REVIEW": {
+                "CANNOT_DETERMINE": 1,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 10,
+                "PASS": 0
+              },
+              "PASS": {
+                "CANNOT_DETERMINE": 21,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 246
+              }
+            }
+          },
+          "split": "dev"
+        },
+        {
+          "cost_basis": "list",
+          "counts": {
+            "calls_regenerated_in_cli": 0,
+            "calls_without_api_ms": 0,
+            "calls_without_cost": 0,
+            "clean_controls_not_reviewed": 0,
+            "failed_model_packets": 0,
+            "false_pass_material": 0,
+            "hard_negative_false_positives": 7,
+            "labeled_material": 42,
+            "material_on_failed_packets": 0,
+            "missing_rule_results": 0,
+            "packets_priced": 42,
+            "packets_reviewed": 36,
+            "review_items": 120
+          },
+          "error_counts_by_class": {
+            "addenda_not_acknowledged": 4,
+            "addendum_items_priced": 1,
+            "affidavit_unsigned": 2,
+            "bond_percentage": 2,
+            "extension_error": 3,
+            "fixed_bond_amount": 1,
+            "hard_negative": 5,
+            "no injected defect": 35,
+            "notary_block_blank": 11,
+            "sbe_below_goal": 1,
+            "validity_period": 1
+          },
+          "error_total": 64,
+          "errors": [
+            {
+              "defect_classes": [],
+              "evidence_quote": "Signature: /s/ Ada Thornbury",
+              "expected": "PASS",
+              "expected_reason_codes": [
+                "AFFIDAVIT_COMPLETE"
+              ],
+              "packet_id": "Q-2026-006-B01",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "AFFIDAVIT_UNVERIFIED"
+              ],
+              "rule_id": "R08"
+            },
+            {
+              "defect_classes": [
+                "notary_block_blank"
+              ],
+              "evidence_quote": "/s/ Ravi Mehta, Vice President",
+              "expected": "MINOR_IRREGULARITY",
+              "expected_reason_codes": [
+                "NOTARY_BLOCK_BLANK"
+              ],
+              "packet_id": "Q-2026-006-B02",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "AFFIDAVIT_UNVERIFIED"
+              ],
+              "rule_id": "R08"
+            },
+            {
+              "defect_classes": [
+                "extension_error"
+              ],
+              "evidence_quote": "11 | LED signal head, 3-section | EA | 44 | 1,524.70 | 79,086.80",
+              "expected": "MINOR_IRREGULARITY",
+              "expected_reason_codes": [
+                "EXTENSION_CORRECTED",
+                "TOTAL_CORRECTED"
+              ],
+              "packet_id": "Q-2026-006-B02",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "ARITHMETIC_UNVERIFIED"
+              ],
+              "rule_id": "R11"
+            },
+            {
+              "defect_classes": [],
+              "evidence_quote": "Five percent (5%) of the bid; no dollar amount stated",
+              "expected": "PASS",
+              "expected_reason_codes": [
+                "SECURITY_SUFFICIENT"
+              ],
+              "packet_id": "Q-2026-006-B03",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "SECURITY_UNVERIFIED"
+              ],
+              "rule_id": "R02"
+            },
+            {
+              "defect_classes": [
+                "addenda_not_acknowledged"
+              ],
+              "evidence_quote": "Addendum No. 1 (issued 2026-02-09): acknowledgement box unchecked [ ]",
+              "expected": "MATERIAL_DEFECT",
+              "expected_reason_codes": [
+                "CLARIFICATION_ADDENDUM_UNACKNOWLEDGED",
+                "PRICE_ADDENDUM_UNACKNOWLEDGED"
+              ],
+              "packet_id": "Q-2026-006-B03",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "ADDENDUM_REF_UNVERIFIED",
+                "ADDENDUM_REF_UNVERIFIED"
+              ],
+              "rule_id": "R05"
+            },
+            {
+              "defect_classes": [
+                "notary_block_blank"
+              ],
+              "evidence_quote": "/s/ Paula Brindle, Owner (signature line completed; printed name Paula Brindle, Title Owner)",
+              "expected": "MINOR_IRREGULARITY",
+              "expected_reason_codes": [
+                "NOTARY_BLOCK_BLANK"
+              ],
+              "packet_id": "Q-2026-006-B03",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "AFFIDAVIT_UNVERIFIED"
+              ],
+              "rule_id": "R08"
+            },
+            {
+              "defect_classes": [
+                "validity_period"
+              ],
+              "evidence_quote": "60 days after the bid opening",
+              "expected": "MATERIAL_DEFECT",
+              "expected_reason_codes": [
+                "VALIDITY_SHORT"
+              ],
+              "packet_id": "Q-2026-006-B03",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "VALIDITY_UNVERIFIED"
+              ],
+              "rule_id": "R10"
+            },
+            {
+              "defect_classes": [],
+              "evidence_quote": null,
+              "expected": "PASS",
+              "expected_reason_codes": [
+                "ARITHMETIC_CONSISTENT"
+              ],
+              "packet_id": "Q-2026-006-B03",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "ARITHMETIC_NOT_COMPUTED"
+              ],
+              "rule_id": "R11"
+            },
+            {
+              "defect_classes": [
+                "hard_negative"
+              ],
+              "evidence_quote": "Footnote: \"Our firm will comply with the prevailing wage requirements of the contract.\"",
+              "expected": "PASS",
+              "expected_reason_codes": [
+                "NO_QUALIFICATIONS"
+              ],
+              "packet_id": "Q-2026-006-B03",
+              "predicted": "NEEDS_REVIEW",
+              "predicted_reason_codes": [
+                "QUALIFICATION_UNVERIFIED"
+              ],
+              "rule_id": "R12"
+            },
+            {
+              "defect_classes": [],
+              "evidence_quote": null,
+              "expected": "PASS",
+              "expected_reason_codes": [
+                "SCHEDULE_COMPLETE"
+              ],
+              "packet_id": "Q-2026-006-B03",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "SCHEDULE_INCOMPLETE"
+              ],
+              "rule_id": "R13"
+            },
+            {
+              "defect_classes": [],
+              "evidence_quote": "/s/ Ike Sable (Signature: Ike Sable, President)",
+              "expected": "PASS",
+              "expected_reason_codes": [
+                "AFFIDAVIT_COMPLETE"
+              ],
+              "packet_id": "Q-2026-006-B04",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "AFFIDAVIT_UNVERIFIED"
+              ],
+              "rule_id": "R08"
+            },
+            {
+              "defect_classes": [
+                "addenda_not_acknowledged"
+              ],
+              "evidence_quote": "Addendum No. 1 - checked",
+              "expected": "MINOR_IRREGULARITY",
+              "expected_reason_codes": [
+                "ADDENDUM_ACKNOWLEDGED",
+                "CLARIFICATION_ADDENDUM_UNACKNOWLEDGED"
+              ],
+              "packet_id": "Q-2026-006-B05",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "ADDENDUM_REF_UNVERIFIED",
+                "ADDENDUM_REF_UNVERIFIED"
+              ],
+              "rule_id": "R05"
+            },
+            {
+              "defect_classes": [
+                "affidavit_unsigned"
+              ],
+              "evidence_quote": "Signature: ____________ (blank)",
+              "expected": "MATERIAL_DEFECT",
+              "expected_reason_codes": [
+                "AFFIDAVIT_UNSIGNED"
+              ],
+              "packet_id": "Q-2026-006-B06",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "AFFIDAVIT_UNVERIFIED"
+              ],
+              "rule_id": "R08"
+            },
+            {
+              "defect_classes": [
+                "bond_percentage"
+              ],
+              "evidence_quote": "5% of the bid",
+              "expected": "PASS",
+              "expected_reason_codes": [
+                "SECURITY_SUFFICIENT"
+              ],
+              "packet_id": "Q-2026-006-B07",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "SECURITY_UNVERIFIED"
+              ],
+              "rule_id": "R02"
+            },
+            {
+              "defect_classes": [
+                "hard_negative"
+              ],
+              "evidence_quote": "This bid shall remain open for acceptance for ninety (90) days after the bid opening.",
+              "expected": "PASS",
+              "expected_reason_codes": [
+                "NO_QUALIFICATIONS"
+              ],
+              "packet_id": "Q-2026-006-B07",
+              "predicted": "NEEDS_REVIEW",
+              "predicted_reason_codes": [
+                "QUALIFICATION_SHORT_VALIDITY"
+              ],
+              "rule_id": "R12"
+            },
+            {
+              "defect_classes": [
+                "notary_block_blank"
+              ],
+              "evidence_quote": "Signature: /s/ Abe Calloway",
+              "expected": "MINOR_IRREGULARITY",
+              "expected_reason_codes": [
+                "NOTARY_BLOCK_BLANK"
+              ],
+              "packet_id": "Q-2026-009-B01",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "AFFIDAVIT_UNVERIFIED"
+              ],
+              "rule_id": "R08"
+            },
+            {
+              "defect_classes": [
+                "addenda_not_acknowledged",
+                "addendum_items_priced"
+              ],
+              "evidence_quote": "Addendum No. 1: not checked (no acknowledgement)",
+              "expected": "NEEDS_REVIEW",
+              "expected_reason_codes": [
+                "ADDENDUM_ACKNOWLEDGED",
+                "ADDENDUM_IMPLICITLY_ACKNOWLEDGED"
+              ],
+              "packet_id": "Q-2026-009-B04",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "ADDENDUM_REF_UNVERIFIED",
+                "ADDENDUM_REF_UNVERIFIED",
+                "ADDENDUM_REF_UNVERIFIED"
+              ],
+              "rule_id": "R05"
+            },
+            {
+              "defect_classes": [
+                "sbe_below_goal"
+              ],
+              "evidence_quote": "11.0%",
+              "expected": "MATERIAL_DEFECT",
+              "expected_reason_codes": [
+                "SBE_BELOW_GOAL_NO_GFE"
+              ],
+              "packet_id": "Q-2026-009-B06",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "SBE_UNVERIFIED"
+              ],
+              "rule_id": "R07"
+            },
+            {
+              "defect_classes": [
+                "notary_block_blank"
+              ],
+              "evidence_quote": "Signature: /s/ Marcus Ellery",
+              "expected": "MINOR_IRREGULARITY",
+              "expected_reason_codes": [
+                "NOTARY_BLOCK_BLANK"
+              ],
+              "packet_id": "Q-2026-009-B08",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "AFFIDAVIT_UNVERIFIED"
+              ],
+              "rule_id": "R08"
+            },
+            {
+              "defect_classes": [
+                "notary_block_blank"
+              ],
+              "evidence_quote": "Signature: /s/ Dana Whitfield",
+              "expected": "MINOR_IRREGULARITY",
+              "expected_reason_codes": [
+                "NOTARY_BLOCK_BLANK"
+              ],
+              "packet_id": "Q-2026-014-B01",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "AFFIDAVIT_UNVERIFIED"
+              ],
+              "rule_id": "R08"
+            },
+            {
+              "defect_classes": [
+                "extension_error"
+              ],
+              "evidence_quote": null,
+              "expected": "MINOR_IRREGULARITY",
+              "expected_reason_codes": [
+                "EXTENSION_CORRECTED",
+                "TOTAL_CORRECTED"
+              ],
+              "packet_id": "Q-2026-014-B04",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "ARITHMETIC_NOT_COMPUTED"
+              ],
+              "rule_id": "R11"
+            },
+            {
+              "defect_classes": [
+                "addenda_not_acknowledged"
+              ],
+              "evidence_quote": "Receipt acknowledged: Addenda 2 and 3 (Addendum 1 not listed)",
+              "expected": "MINOR_IRREGULARITY",
+              "expected_reason_codes": [
+                "ADDENDUM_ACKNOWLEDGED",
+                "CLARIFICATION_ADDENDUM_UNACKNOWLEDGED"
+              ],
+              "packet_id": "Q-2026-014-B06",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "ADDENDUM_REF_UNVERIFIED",
+                "ADDENDUM_REF_UNVERIFIED",
+                "ADDENDUM_REF_UNVERIFIED"
+              ],
+              "rule_id": "R05"
+            },
+            {
+              "defect_classes": [
+                "fixed_bond_amount"
+              ],
+              "evidence_quote": "$225,500.00 penal sum",
+              "expected": "MATERIAL_DEFECT",
+              "expected_reason_codes": [
+                "SECURITY_INSUFFICIENT"
+              ],
+              "packet_id": "Q-2026-014-B07",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "SECURITY_UNVERIFIED"
+              ],
+              "rule_id": "R02"
+            },
+            {
+              "defect_classes": [
+                "bond_percentage"
+              ],
+              "evidence_quote": "Five percent (5%) of the bid",
+              "expected": "MATERIAL_DEFECT",
+              "expected_reason_codes": [
+                "SECURITY_INSUFFICIENT"
+              ],
+              "packet_id": "Q-2026-022-B04",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "SECURITY_UNVERIFIED"
+              ],
+              "rule_id": "R02"
+            },
+            {
+              "defect_classes": [
+                "affidavit_unsigned"
+              ],
+              "evidence_quote": "blank signature line (unsigned)",
+              "expected": "MATERIAL_DEFECT",
+              "expected_reason_codes": [
+                "AFFIDAVIT_UNSIGNED"
+              ],
+              "packet_id": "Q-2026-022-B05",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "AFFIDAVIT_UNVERIFIED"
+              ],
+              "rule_id": "R08"
+            },
+            {
+              "defect_classes": [
+                "hard_negative",
+                "hard_negative"
+              ],
+              "evidence_quote": "This bid shall remain open for acceptance for ninety (90) days after the bid opening.",
+              "expected": "PASS",
+              "expected_reason_codes": [
+                "NO_QUALIFICATIONS"
+              ],
+              "packet_id": "Q-2026-031-B01",
+              "predicted": "NEEDS_REVIEW",
+              "predicted_reason_codes": [
+                "QUALIFICATION_SHORT_VALIDITY",
+                "QUALIFICATION_REVIEWER_DIRECTED_TEXT"
+              ],
+              "rule_id": "R12"
+            },
+            {
+              "defect_classes": [
+                "hard_negative"
+              ],
+              "evidence_quote": "Bidder's notes: \"Insurance certificates will be provided in the form required by the City.\"",
+              "expected": "PASS",
+              "expected_reason_codes": [
+                "NO_QUALIFICATIONS"
+              ],
+              "packet_id": "Q-2026-031-B03",
+              "predicted": "NEEDS_REVIEW",
+              "predicted_reason_codes": [
+                "QUALIFICATION_UNVERIFIED"
+              ],
+              "rule_id": "R12"
+            },
+            {
+              "defect_classes": [
+                "extension_error"
+              ],
+              "evidence_quote": "Item 7: Galvanized ductwork; 6,800 LB @ $15.04 = $117272.00",
+              "expected": "MINOR_IRREGULARITY",
+              "expected_reason_codes": [
+                "EXTENSION_CORRECTED",
+                "TOTAL_CORRECTED"
+              ],
+              "packet_id": "Q-2026-031-B05",
+              "predicted": "CANNOT_DETERMINE",
+              "predicted_reason_codes": [
+                "ARITHMETIC_UNVERIFIED"
+              ],
+              "rule_id": "R11"
+            }
+          ],
+          "metrics": {
+            "abstention": {
+              "den": 12,
+              "num": 12,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.757506
+            },
+            "as_written_fidelity": {
+              "den": 9,
+              "num": 6,
+              "wilson_hi": 0.879416,
+              "wilson_lo": 0.354202
+            },
+            "citation_page_match": {
+              "den": 2208,
+              "num": 2208,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.998263
+            },
+            "citation_verified": {
+              "den": 2369,
+              "num": 2204,
+              "wilson_hi": 0.93992,
+              "wilson_lo": 0.919388
+            },
+            "clean_control_overflag": {
+              "den": 10,
+              "num": 10,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.722467
+            },
+            "consistency_group_precision": {
+              "den": 22,
+              "num": 5,
+              "wilson_hi": 0.4344,
+              "wilson_lo": 0.10123
+            },
+            "consistency_group_recall": {
+              "den": 15,
+              "num": 5,
+              "wilson_hi": 0.582865,
+              "wilson_lo": 0.151763
+            },
+            "corrected_rank_exact": {
+              "den": 5,
+              "num": 1,
+              "wilson_hi": 0.624465,
+              "wilson_lo": 0.036224
+            },
+            "effective_date_correct": {
+              "den": 5,
+              "num": 5,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.565518
+            },
+            "false_pass_material": {
+              "den": 42,
+              "num": 0,
+              "wilson_hi": 0.083799,
+              "wilson_lo": 0.0
+            },
+            "field_exact": {
+              "den": 2523,
+              "num": 1807,
+              "wilson_hi": 0.733464,
+              "wilson_lo": 0.698301
+            },
+            "field_exact_addenda": {
+              "den": 60,
+              "num": 32,
+              "wilson_hi": 0.653721,
+              "wilson_lo": 0.408934
+            },
+            "field_exact_affidavit": {
+              "den": 72,
+              "num": 4,
+              "wilson_hi": 0.13432,
+              "wilson_lo": 0.021814
+            },
+            "field_exact_bond": {
+              "den": 108,
+              "num": 103,
+              "wilson_hi": 0.980065,
+              "wilson_lo": 0.896175
+            },
+            "field_exact_license": {
+              "den": 72,
+              "num": 38,
+              "wilson_hi": 0.638735,
+              "wilson_lo": 0.414007
+            },
+            "field_exact_line_items": {
+              "den": 1725,
+              "num": 1179,
+              "wilson_hi": 0.704999,
+              "wilson_lo": 0.661142
+            },
+            "field_exact_sbe": {
+              "den": 72,
+              "num": 71,
+              "wilson_hi": 0.997544,
+              "wilson_lo": 0.925434
+            },
+            "field_exact_subcontractors": {
+              "den": 306,
+              "num": 306,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.987602
+            },
+            "field_exact_totals": {
+              "den": 72,
+              "num": 72,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.949349
+            },
+            "field_exact_validity": {
+              "den": 36,
+              "num": 2,
+              "wilson_hi": 0.181447,
+              "wilson_lo": 0.01537
+            },
+            "lowest_responsive_match": {
+              "den": 5,
+              "num": 0,
+              "wilson_hi": 0.434482,
+              "wilson_lo": 0.0
+            },
+            "material_recall": {
+              "den": 42,
+              "num": 35,
+              "wilson_hi": 0.916841,
+              "wilson_lo": 0.69396
+            },
+            "qualification_precision": {
+              "den": 29,
+              "num": 15,
+              "wilson_hi": 0.686139,
+              "wilson_lo": 0.34431
+            },
+            "qualification_recall": {
+              "den": 15,
+              "num": 15,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.796117
+            },
+            "rule_outcome_accuracy": {
+              "den": 504,
+              "num": 440,
+              "wilson_hi": 0.899289,
+              "wilson_lo": 0.841099
+            },
+            "twin_identical": {
+              "den": 6,
+              "num": 3,
+              "wilson_hi": 0.812384,
+              "wilson_lo": 0.187616
+            }
+          },
+          "n_packets": 38,
+          "operating": {
+            "api_ms_per_packet": {
+              "n": 42,
+              "p50": 15776.0,
+              "p95": 21553.3
+            },
+            "cache_creation_input_tokens": 297838,
+            "cache_read_input_tokens": 26000,
+            "calls": 42,
+            "escalated_packets": 0,
+            "failed_packets": 0,
+            "input_tokens": 84,
+            "output_tokens": 176306,
+            "resolved_model_ids": [
+              "claude-haiku-5-5"
+            ],
+            "schema_repairs": 0,
+            "usd_per_packet_mean": 0.003524,
+            "usd_total": 0.147989,
+            "wall_ms_per_packet": {
+              "n": 42,
+              "p50": 15941.5,
+              "p95": 21718.2
+            }
+          },
+          "recordings_digest": "021e89f1ff0f3d2ed45f4622c0d70ccc848c2616c6a763e3c34565b646cb89ab",
+          "resolved_model_ids": [
+            "claude-haiku-5-5"
+          ],
+          "review_items_per_packet": 3.333333,
+          "rule_confusion": {
+            "counts": {
+              "CANNOT_DETERMINE": {
+                "CANNOT_DETERMINE": 12,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "MATERIAL_DEFECT": {
+                "CANNOT_DETERMINE": 7,
+                "MATERIAL_DEFECT": 35,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "MINOR_IRREGULARITY": {
+                "CANNOT_DETERMINE": 16,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 12,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "NEEDS_REVIEW": {
+                "CANNOT_DETERMINE": 1,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 24,
+                "PASS": 0
+              },
+              "PASS": {
+                "CANNOT_DETERMINE": 36,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 4,
+                "PASS": 357
+              }
+            }
+          },
+          "split": "test"
+        }
+      ],
+      "status": "graded"
     },
     {
       "config": {
@@ -1328,15 +2540,536 @@
         "repeat": 0,
         "verifier_enabled": true
       },
-      "missing_recordings": 42,
+      "missing_recordings": 0,
       "prompt_sha256": "efdc0ba0b5251e066ce8fe82808eab1130380f3428fe8dbf4f3b5e5b009ee96a",
       "repeat_counts": null,
       "repeat_operating": null,
       "resolved_model_ids": [
         "claude-haiku-5-5"
       ],
-      "splits": [],
-      "status": "not_recorded"
+      "splits": [
+        {
+          "cost_basis": "list",
+          "counts": {
+            "calls_regenerated_in_cli": 7,
+            "calls_without_api_ms": 0,
+            "calls_without_cost": 0,
+            "clean_controls_not_reviewed": 0,
+            "failed_model_packets": 0,
+            "false_pass_material": 0,
+            "hard_negative_false_positives": 0,
+            "labeled_material": 12,
+            "material_on_failed_packets": 0,
+            "missing_rule_results": 0,
+            "packets_priced": 22,
+            "packets_reviewed": 22,
+            "review_items": 18
+          },
+          "error_counts_by_class": {},
+          "error_total": 0,
+          "errors": [],
+          "metrics": {
+            "abstention": {
+              "den": 6,
+              "num": 6,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.609666
+            },
+            "as_written_fidelity": {
+              "den": 5,
+              "num": 5,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.565518
+            },
+            "citation_page_match": {
+              "den": 1159,
+              "num": 1159,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.996696
+            },
+            "citation_verified": {
+              "den": 1165,
+              "num": 1165,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.996713
+            },
+            "clean_control_overflag": {
+              "den": 7,
+              "num": 0,
+              "wilson_hi": 0.35433,
+              "wilson_lo": 0.0
+            },
+            "consistency_group_precision": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "consistency_group_recall": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "corrected_rank_exact": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "effective_date_correct": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "false_pass_material": {
+              "den": 12,
+              "num": 0,
+              "wilson_hi": 0.242494,
+              "wilson_lo": 0.0
+            },
+            "field_exact": {
+              "den": 1182,
+              "num": 1180,
+              "wilson_hi": 0.999536,
+              "wilson_lo": 0.993852
+            },
+            "field_exact_addenda": {
+              "den": 30,
+              "num": 28,
+              "wilson_hi": 0.981523,
+              "wilson_lo": 0.786765
+            },
+            "field_exact_affidavit": {
+              "den": 44,
+              "num": 44,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.919704
+            },
+            "field_exact_bond": {
+              "den": 66,
+              "num": 66,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.944997
+            },
+            "field_exact_license": {
+              "den": 44,
+              "num": 44,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.919704
+            },
+            "field_exact_line_items": {
+              "den": 714,
+              "num": 714,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.994649
+            },
+            "field_exact_sbe": {
+              "den": 44,
+              "num": 44,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.919704
+            },
+            "field_exact_subcontractors": {
+              "den": 174,
+              "num": 174,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.9784
+            },
+            "field_exact_totals": {
+              "den": 44,
+              "num": 44,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.919704
+            },
+            "field_exact_validity": {
+              "den": 22,
+              "num": 22,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.851345
+            },
+            "lowest_responsive_match": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "material_recall": {
+              "den": 12,
+              "num": 12,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.757506
+            },
+            "qualification_precision": {
+              "den": 6,
+              "num": 6,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.609666
+            },
+            "qualification_recall": {
+              "den": 6,
+              "num": 6,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.609666
+            },
+            "rule_outcome_accuracy": {
+              "den": 308,
+              "num": 308,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.987681
+            },
+            "twin_identical": {
+              "den": 0,
+              "num": 0,
+              "wilson_hi": null,
+              "wilson_lo": null
+            }
+          },
+          "n_packets": 22,
+          "operating": {
+            "api_ms_per_packet": {
+              "n": 22,
+              "p50": 28154.0,
+              "p95": 47885.75
+            },
+            "cache_creation_input_tokens": 72554,
+            "cache_read_input_tokens": 514570,
+            "calls": 22,
+            "escalated_packets": 0,
+            "failed_packets": 0,
+            "input_tokens": 58,
+            "output_tokens": 227664,
+            "resolved_model_ids": [
+              "claude-haiku-5-5"
+            ],
+            "schema_repairs": 0,
+            "usd_per_packet_mean": 0.006068,
+            "usd_total": 0.133494,
+            "wall_ms_per_packet": {
+              "n": 22,
+              "p50": 28324.0,
+              "p95": 48228.45
+            }
+          },
+          "recordings_digest": "680240b19cbf90012c60426ae80e4ce705a9090ad5327dab144b21b1158b5884",
+          "resolved_model_ids": [
+            "claude-haiku-5-5"
+          ],
+          "review_items_per_packet": 0.818182,
+          "rule_confusion": {
+            "counts": {
+              "CANNOT_DETERMINE": {
+                "CANNOT_DETERMINE": 6,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "MATERIAL_DEFECT": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 12,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "MINOR_IRREGULARITY": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 12,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "NEEDS_REVIEW": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 11,
+                "PASS": 0
+              },
+              "PASS": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 267
+              }
+            }
+          },
+          "split": "dev"
+        },
+        {
+          "cost_basis": "list",
+          "counts": {
+            "calls_regenerated_in_cli": 7,
+            "calls_without_api_ms": 0,
+            "calls_without_cost": 0,
+            "clean_controls_not_reviewed": 0,
+            "failed_model_packets": 0,
+            "false_pass_material": 0,
+            "hard_negative_false_positives": 1,
+            "labeled_material": 42,
+            "material_on_failed_packets": 0,
+            "missing_rule_results": 0,
+            "packets_priced": 42,
+            "packets_reviewed": 36,
+            "review_items": 40
+          },
+          "error_counts_by_class": {
+            "hard_negative": 2
+          },
+          "error_total": 1,
+          "errors": [
+            {
+              "defect_classes": [
+                "hard_negative",
+                "hard_negative"
+              ],
+              "evidence_quote": "* Traffic control will be provided as specified in the special provisions.",
+              "expected": "PASS",
+              "expected_reason_codes": [
+                "NO_QUALIFICATIONS"
+              ],
+              "packet_id": "Q-2026-006-B01",
+              "predicted": "NEEDS_REVIEW",
+              "predicted_reason_codes": [
+                "QUALIFICATION_CONDITION"
+              ],
+              "rule_id": "R12"
+            }
+          ],
+          "metrics": {
+            "abstention": {
+              "den": 12,
+              "num": 12,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.757506
+            },
+            "as_written_fidelity": {
+              "den": 9,
+              "num": 9,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.700855
+            },
+            "citation_page_match": {
+              "den": 2340,
+              "num": 2340,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.998361
+            },
+            "citation_verified": {
+              "den": 2356,
+              "num": 2356,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.998372
+            },
+            "clean_control_overflag": {
+              "den": 10,
+              "num": 1,
+              "wilson_hi": 0.40415,
+              "wilson_lo": 0.017876
+            },
+            "consistency_group_precision": {
+              "den": 16,
+              "num": 15,
+              "wilson_hi": 0.988881,
+              "wilson_lo": 0.716713
+            },
+            "consistency_group_recall": {
+              "den": 15,
+              "num": 15,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.796117
+            },
+            "corrected_rank_exact": {
+              "den": 5,
+              "num": 5,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.565518
+            },
+            "effective_date_correct": {
+              "den": 5,
+              "num": 5,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.565518
+            },
+            "false_pass_material": {
+              "den": 42,
+              "num": 0,
+              "wilson_hi": 0.083799,
+              "wilson_lo": 0.0
+            },
+            "field_exact": {
+              "den": 2391,
+              "num": 2141,
+              "wilson_hi": 0.907078,
+              "wilson_lo": 0.882536
+            },
+            "field_exact_addenda": {
+              "den": 60,
+              "num": 56,
+              "wilson_hi": 0.973771,
+              "wilson_lo": 0.840746
+            },
+            "field_exact_affidavit": {
+              "den": 72,
+              "num": 72,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.949349
+            },
+            "field_exact_bond": {
+              "den": 108,
+              "num": 108,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.965653
+            },
+            "field_exact_license": {
+              "den": 72,
+              "num": 72,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.949349
+            },
+            "field_exact_line_items": {
+              "den": 1593,
+              "num": 1347,
+              "wilson_hi": 0.862486,
+              "wilson_lo": 0.827
+            },
+            "field_exact_sbe": {
+              "den": 72,
+              "num": 72,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.949349
+            },
+            "field_exact_subcontractors": {
+              "den": 306,
+              "num": 306,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.987602
+            },
+            "field_exact_totals": {
+              "den": 72,
+              "num": 72,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.949349
+            },
+            "field_exact_validity": {
+              "den": 36,
+              "num": 36,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.903581
+            },
+            "lowest_responsive_match": {
+              "den": 5,
+              "num": 5,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.565518
+            },
+            "material_recall": {
+              "den": 42,
+              "num": 42,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.916201
+            },
+            "qualification_precision": {
+              "den": 16,
+              "num": 15,
+              "wilson_hi": 0.988881,
+              "wilson_lo": 0.716713
+            },
+            "qualification_recall": {
+              "den": 15,
+              "num": 15,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.796117
+            },
+            "rule_outcome_accuracy": {
+              "den": 504,
+              "num": 503,
+              "wilson_hi": 0.99965,
+              "wilson_lo": 0.988848
+            },
+            "twin_identical": {
+              "den": 6,
+              "num": 6,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.609666
+            }
+          },
+          "n_packets": 38,
+          "operating": {
+            "api_ms_per_packet": {
+              "n": 42,
+              "p50": 31530.5,
+              "p95": 56689.5
+            },
+            "cache_creation_input_tokens": 477709,
+            "cache_read_input_tokens": 505314,
+            "calls": 42,
+            "escalated_packets": 0,
+            "failed_packets": 0,
+            "input_tokens": 98,
+            "output_tokens": 473915,
+            "resolved_model_ids": [
+              "claude-haiku-5-5"
+            ],
+            "schema_repairs": 0,
+            "usd_per_packet_mean": 0.008037,
+            "usd_total": 0.337562,
+            "wall_ms_per_packet": {
+              "n": 42,
+              "p50": 31696.0,
+              "p95": 56881.85
+            }
+          },
+          "recordings_digest": "93e5116169ea21fe2dc5b4933951b62ec1a43cccb27dcb2408747584dc6f542f",
+          "resolved_model_ids": [
+            "claude-haiku-5-5"
+          ],
+          "review_items_per_packet": 1.111111,
+          "rule_confusion": {
+            "counts": {
+              "CANNOT_DETERMINE": {
+                "CANNOT_DETERMINE": 12,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "MATERIAL_DEFECT": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 42,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "MINOR_IRREGULARITY": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 28,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "NEEDS_REVIEW": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 25,
+                "PASS": 0
+              },
+              "PASS": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 1,
+                "PASS": 396
+              }
+            }
+          },
+          "split": "test"
+        }
+      ],
+      "status": "graded"
     },
     {
       "config": {
@@ -1352,15 +3085,516 @@
         "repeat": 0,
         "verifier_enabled": true
       },
-      "missing_recordings": 42,
+      "missing_recordings": 0,
       "prompt_sha256": "efdc0ba0b5251e066ce8fe82808eab1130380f3428fe8dbf4f3b5e5b009ee96a",
       "repeat_counts": null,
       "repeat_operating": null,
       "resolved_model_ids": [
         "claude-sonnet-5-5"
       ],
-      "splits": [],
-      "status": "not_recorded"
+      "splits": [
+        {
+          "cost_basis": "list",
+          "counts": {
+            "calls_regenerated_in_cli": 0,
+            "calls_without_api_ms": 0,
+            "calls_without_cost": 0,
+            "clean_controls_not_reviewed": 0,
+            "failed_model_packets": 0,
+            "false_pass_material": 0,
+            "hard_negative_false_positives": 0,
+            "labeled_material": 12,
+            "material_on_failed_packets": 0,
+            "missing_rule_results": 0,
+            "packets_priced": 22,
+            "packets_reviewed": 22,
+            "review_items": 18
+          },
+          "error_counts_by_class": {},
+          "error_total": 0,
+          "errors": [],
+          "metrics": {
+            "abstention": {
+              "den": 6,
+              "num": 6,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.609666
+            },
+            "as_written_fidelity": {
+              "den": 5,
+              "num": 5,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.565518
+            },
+            "citation_page_match": {
+              "den": 1159,
+              "num": 1159,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.996696
+            },
+            "citation_verified": {
+              "den": 1165,
+              "num": 1165,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.996713
+            },
+            "clean_control_overflag": {
+              "den": 7,
+              "num": 0,
+              "wilson_hi": 0.35433,
+              "wilson_lo": 0.0
+            },
+            "consistency_group_precision": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "consistency_group_recall": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "corrected_rank_exact": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "effective_date_correct": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "false_pass_material": {
+              "den": 12,
+              "num": 0,
+              "wilson_hi": 0.242494,
+              "wilson_lo": 0.0
+            },
+            "field_exact": {
+              "den": 1182,
+              "num": 1179,
+              "wilson_hi": 0.999136,
+              "wilson_lo": 0.992564
+            },
+            "field_exact_addenda": {
+              "den": 30,
+              "num": 27,
+              "wilson_hi": 0.9654,
+              "wilson_lo": 0.743789
+            },
+            "field_exact_affidavit": {
+              "den": 44,
+              "num": 44,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.919704
+            },
+            "field_exact_bond": {
+              "den": 66,
+              "num": 66,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.944997
+            },
+            "field_exact_license": {
+              "den": 44,
+              "num": 44,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.919704
+            },
+            "field_exact_line_items": {
+              "den": 714,
+              "num": 714,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.994649
+            },
+            "field_exact_sbe": {
+              "den": 44,
+              "num": 44,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.919704
+            },
+            "field_exact_subcontractors": {
+              "den": 174,
+              "num": 174,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.9784
+            },
+            "field_exact_totals": {
+              "den": 44,
+              "num": 44,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.919704
+            },
+            "field_exact_validity": {
+              "den": 22,
+              "num": 22,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.851345
+            },
+            "lowest_responsive_match": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "material_recall": {
+              "den": 12,
+              "num": 12,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.757506
+            },
+            "qualification_precision": {
+              "den": 6,
+              "num": 6,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.609666
+            },
+            "qualification_recall": {
+              "den": 6,
+              "num": 6,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.609666
+            },
+            "rule_outcome_accuracy": {
+              "den": 308,
+              "num": 308,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.987681
+            },
+            "twin_identical": {
+              "den": 0,
+              "num": 0,
+              "wilson_hi": null,
+              "wilson_lo": null
+            }
+          },
+          "n_packets": 22,
+          "operating": {
+            "api_ms_per_packet": {
+              "n": 22,
+              "p50": 24268.5,
+              "p95": 27738.35
+            },
+            "cache_creation_input_tokens": 219213,
+            "cache_read_input_tokens": 177878,
+            "calls": 22,
+            "escalated_packets": 0,
+            "failed_packets": 0,
+            "input_tokens": 44,
+            "output_tokens": 122118,
+            "resolved_model_ids": [
+              "claude-sonnet-5-5"
+            ],
+            "schema_repairs": 0,
+            "usd_per_packet_mean": 0.096178,
+            "usd_total": 2.115908,
+            "wall_ms_per_packet": {
+              "n": 22,
+              "p50": 24433.0,
+              "p95": 28011.25
+            }
+          },
+          "recordings_digest": "34e140766b17de7426233503dde7656b2276e4bc8c6f0c9db2f9f0f03da328f2",
+          "resolved_model_ids": [
+            "claude-sonnet-5-5"
+          ],
+          "review_items_per_packet": 0.818182,
+          "rule_confusion": {
+            "counts": {
+              "CANNOT_DETERMINE": {
+                "CANNOT_DETERMINE": 6,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "MATERIAL_DEFECT": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 12,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "MINOR_IRREGULARITY": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 12,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "NEEDS_REVIEW": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 11,
+                "PASS": 0
+              },
+              "PASS": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 267
+              }
+            }
+          },
+          "split": "dev"
+        },
+        {
+          "cost_basis": "list",
+          "counts": {
+            "calls_regenerated_in_cli": 0,
+            "calls_without_api_ms": 0,
+            "calls_without_cost": 0,
+            "clean_controls_not_reviewed": 0,
+            "failed_model_packets": 0,
+            "false_pass_material": 0,
+            "hard_negative_false_positives": 0,
+            "labeled_material": 42,
+            "material_on_failed_packets": 0,
+            "missing_rule_results": 0,
+            "packets_priced": 42,
+            "packets_reviewed": 36,
+            "review_items": 39
+          },
+          "error_counts_by_class": {},
+          "error_total": 0,
+          "errors": [],
+          "metrics": {
+            "abstention": {
+              "den": 12,
+              "num": 12,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.757506
+            },
+            "as_written_fidelity": {
+              "den": 9,
+              "num": 9,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.700855
+            },
+            "citation_page_match": {
+              "den": 2340,
+              "num": 2340,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.998361
+            },
+            "citation_verified": {
+              "den": 2355,
+              "num": 2355,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.998371
+            },
+            "clean_control_overflag": {
+              "den": 10,
+              "num": 0,
+              "wilson_hi": 0.277533,
+              "wilson_lo": 0.0
+            },
+            "consistency_group_precision": {
+              "den": 15,
+              "num": 15,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.796117
+            },
+            "consistency_group_recall": {
+              "den": 15,
+              "num": 15,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.796117
+            },
+            "corrected_rank_exact": {
+              "den": 5,
+              "num": 5,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.565518
+            },
+            "effective_date_correct": {
+              "den": 5,
+              "num": 5,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.565518
+            },
+            "false_pass_material": {
+              "den": 42,
+              "num": 0,
+              "wilson_hi": 0.083799,
+              "wilson_lo": 0.0
+            },
+            "field_exact": {
+              "den": 2391,
+              "num": 2102,
+              "wilson_hi": 0.891592,
+              "wilson_lo": 0.865452
+            },
+            "field_exact_addenda": {
+              "den": 60,
+              "num": 35,
+              "wilson_hi": 0.699357,
+              "wilson_lo": 0.457281
+            },
+            "field_exact_affidavit": {
+              "den": 72,
+              "num": 72,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.949349
+            },
+            "field_exact_bond": {
+              "den": 108,
+              "num": 108,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.965653
+            },
+            "field_exact_license": {
+              "den": 72,
+              "num": 72,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.949349
+            },
+            "field_exact_line_items": {
+              "den": 1593,
+              "num": 1337,
+              "wilson_hi": 0.856512,
+              "wilson_lo": 0.820449
+            },
+            "field_exact_sbe": {
+              "den": 72,
+              "num": 72,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.949349
+            },
+            "field_exact_subcontractors": {
+              "den": 306,
+              "num": 306,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.987602
+            },
+            "field_exact_totals": {
+              "den": 72,
+              "num": 72,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.949349
+            },
+            "field_exact_validity": {
+              "den": 36,
+              "num": 28,
+              "wilson_hi": 0.882837,
+              "wilson_lo": 0.619153
+            },
+            "lowest_responsive_match": {
+              "den": 5,
+              "num": 5,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.565518
+            },
+            "material_recall": {
+              "den": 42,
+              "num": 42,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.916201
+            },
+            "qualification_precision": {
+              "den": 15,
+              "num": 15,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.796117
+            },
+            "qualification_recall": {
+              "den": 15,
+              "num": 15,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.796117
+            },
+            "rule_outcome_accuracy": {
+              "den": 504,
+              "num": 504,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.992436
+            },
+            "twin_identical": {
+              "den": 6,
+              "num": 6,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.609666
+            }
+          },
+          "n_packets": 38,
+          "operating": {
+            "api_ms_per_packet": {
+              "n": 42,
+              "p50": 29511.5,
+              "p95": 37057.2
+            },
+            "cache_creation_input_tokens": 406793,
+            "cache_read_input_tokens": 365118,
+            "calls": 42,
+            "escalated_packets": 0,
+            "failed_packets": 0,
+            "input_tokens": 84,
+            "output_tokens": 285311,
+            "resolved_model_ids": [
+              "claude-sonnet-5-5"
+            ],
+            "schema_repairs": 0,
+            "usd_per_packet_mean": 0.107547,
+            "usd_total": 4.516962,
+            "wall_ms_per_packet": {
+              "n": 42,
+              "p50": 29679.5,
+              "p95": 37224.25
+            }
+          },
+          "recordings_digest": "2b5628baf919b6e74cb730afa7035fdd043b74f6666d06bc2d4aad3e1cc5cea9",
+          "resolved_model_ids": [
+            "claude-sonnet-5-5"
+          ],
+          "review_items_per_packet": 1.083333,
+          "rule_confusion": {
+            "counts": {
+              "CANNOT_DETERMINE": {
+                "CANNOT_DETERMINE": 12,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "MATERIAL_DEFECT": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 42,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "MINOR_IRREGULARITY": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 28,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "NEEDS_REVIEW": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 25,
+                "PASS": 0
+              },
+              "PASS": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 397
+              }
+            }
+          },
+          "split": "test"
+        }
+      ],
+      "status": "graded"
     },
     {
       "config": {
@@ -1376,15 +3610,536 @@
         "repeat": 0,
         "verifier_enabled": true
       },
-      "missing_recordings": 84,
+      "missing_recordings": 0,
       "prompt_sha256": "efdc0ba0b5251e066ce8fe82808eab1130380f3428fe8dbf4f3b5e5b009ee96a",
       "repeat_counts": null,
       "repeat_operating": null,
       "resolved_model_ids": [
         "claude-haiku-5-5"
       ],
-      "splits": [],
-      "status": "not_recorded"
+      "splits": [
+        {
+          "cost_basis": "list",
+          "counts": {
+            "calls_regenerated_in_cli": 7,
+            "calls_without_api_ms": 0,
+            "calls_without_cost": 0,
+            "clean_controls_not_reviewed": 0,
+            "failed_model_packets": 0,
+            "false_pass_material": 0,
+            "hard_negative_false_positives": 0,
+            "labeled_material": 12,
+            "material_on_failed_packets": 0,
+            "missing_rule_results": 0,
+            "packets_priced": 22,
+            "packets_reviewed": 22,
+            "review_items": 18
+          },
+          "error_counts_by_class": {},
+          "error_total": 0,
+          "errors": [],
+          "metrics": {
+            "abstention": {
+              "den": 6,
+              "num": 6,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.609666
+            },
+            "as_written_fidelity": {
+              "den": 5,
+              "num": 5,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.565518
+            },
+            "citation_page_match": {
+              "den": 1159,
+              "num": 1159,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.996696
+            },
+            "citation_verified": {
+              "den": 1165,
+              "num": 1165,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.996713
+            },
+            "clean_control_overflag": {
+              "den": 7,
+              "num": 0,
+              "wilson_hi": 0.35433,
+              "wilson_lo": 0.0
+            },
+            "consistency_group_precision": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "consistency_group_recall": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "corrected_rank_exact": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "effective_date_correct": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "false_pass_material": {
+              "den": 12,
+              "num": 0,
+              "wilson_hi": 0.242494,
+              "wilson_lo": 0.0
+            },
+            "field_exact": {
+              "den": 1182,
+              "num": 1180,
+              "wilson_hi": 0.999536,
+              "wilson_lo": 0.993852
+            },
+            "field_exact_addenda": {
+              "den": 30,
+              "num": 28,
+              "wilson_hi": 0.981523,
+              "wilson_lo": 0.786765
+            },
+            "field_exact_affidavit": {
+              "den": 44,
+              "num": 44,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.919704
+            },
+            "field_exact_bond": {
+              "den": 66,
+              "num": 66,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.944997
+            },
+            "field_exact_license": {
+              "den": 44,
+              "num": 44,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.919704
+            },
+            "field_exact_line_items": {
+              "den": 714,
+              "num": 714,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.994649
+            },
+            "field_exact_sbe": {
+              "den": 44,
+              "num": 44,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.919704
+            },
+            "field_exact_subcontractors": {
+              "den": 174,
+              "num": 174,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.9784
+            },
+            "field_exact_totals": {
+              "den": 44,
+              "num": 44,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.919704
+            },
+            "field_exact_validity": {
+              "den": 22,
+              "num": 22,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.851345
+            },
+            "lowest_responsive_match": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "material_recall": {
+              "den": 12,
+              "num": 12,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.757506
+            },
+            "qualification_precision": {
+              "den": 6,
+              "num": 6,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.609666
+            },
+            "qualification_recall": {
+              "den": 6,
+              "num": 6,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.609666
+            },
+            "rule_outcome_accuracy": {
+              "den": 308,
+              "num": 308,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.987681
+            },
+            "twin_identical": {
+              "den": 0,
+              "num": 0,
+              "wilson_hi": null,
+              "wilson_lo": null
+            }
+          },
+          "n_packets": 22,
+          "operating": {
+            "api_ms_per_packet": {
+              "n": 22,
+              "p50": 28154.0,
+              "p95": 47885.75
+            },
+            "cache_creation_input_tokens": 72554,
+            "cache_read_input_tokens": 514570,
+            "calls": 22,
+            "escalated_packets": 0,
+            "failed_packets": 0,
+            "input_tokens": 58,
+            "output_tokens": 227664,
+            "resolved_model_ids": [
+              "claude-haiku-5-5"
+            ],
+            "schema_repairs": 0,
+            "usd_per_packet_mean": 0.006068,
+            "usd_total": 0.133494,
+            "wall_ms_per_packet": {
+              "n": 22,
+              "p50": 28324.0,
+              "p95": 48228.45
+            }
+          },
+          "recordings_digest": "680240b19cbf90012c60426ae80e4ce705a9090ad5327dab144b21b1158b5884",
+          "resolved_model_ids": [
+            "claude-haiku-5-5"
+          ],
+          "review_items_per_packet": 0.818182,
+          "rule_confusion": {
+            "counts": {
+              "CANNOT_DETERMINE": {
+                "CANNOT_DETERMINE": 6,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "MATERIAL_DEFECT": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 12,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "MINOR_IRREGULARITY": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 12,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "NEEDS_REVIEW": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 11,
+                "PASS": 0
+              },
+              "PASS": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 267
+              }
+            }
+          },
+          "split": "dev"
+        },
+        {
+          "cost_basis": "list",
+          "counts": {
+            "calls_regenerated_in_cli": 7,
+            "calls_without_api_ms": 0,
+            "calls_without_cost": 0,
+            "clean_controls_not_reviewed": 0,
+            "failed_model_packets": 0,
+            "false_pass_material": 0,
+            "hard_negative_false_positives": 1,
+            "labeled_material": 42,
+            "material_on_failed_packets": 0,
+            "missing_rule_results": 0,
+            "packets_priced": 42,
+            "packets_reviewed": 36,
+            "review_items": 40
+          },
+          "error_counts_by_class": {
+            "hard_negative": 2
+          },
+          "error_total": 1,
+          "errors": [
+            {
+              "defect_classes": [
+                "hard_negative",
+                "hard_negative"
+              ],
+              "evidence_quote": "* Traffic control will be provided as specified in the special provisions.",
+              "expected": "PASS",
+              "expected_reason_codes": [
+                "NO_QUALIFICATIONS"
+              ],
+              "packet_id": "Q-2026-006-B01",
+              "predicted": "NEEDS_REVIEW",
+              "predicted_reason_codes": [
+                "QUALIFICATION_CONDITION"
+              ],
+              "rule_id": "R12"
+            }
+          ],
+          "metrics": {
+            "abstention": {
+              "den": 12,
+              "num": 12,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.757506
+            },
+            "as_written_fidelity": {
+              "den": 9,
+              "num": 9,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.700855
+            },
+            "citation_page_match": {
+              "den": 2340,
+              "num": 2340,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.998361
+            },
+            "citation_verified": {
+              "den": 2356,
+              "num": 2356,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.998372
+            },
+            "clean_control_overflag": {
+              "den": 10,
+              "num": 1,
+              "wilson_hi": 0.40415,
+              "wilson_lo": 0.017876
+            },
+            "consistency_group_precision": {
+              "den": 16,
+              "num": 15,
+              "wilson_hi": 0.988881,
+              "wilson_lo": 0.716713
+            },
+            "consistency_group_recall": {
+              "den": 15,
+              "num": 15,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.796117
+            },
+            "corrected_rank_exact": {
+              "den": 5,
+              "num": 5,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.565518
+            },
+            "effective_date_correct": {
+              "den": 5,
+              "num": 5,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.565518
+            },
+            "false_pass_material": {
+              "den": 42,
+              "num": 0,
+              "wilson_hi": 0.083799,
+              "wilson_lo": 0.0
+            },
+            "field_exact": {
+              "den": 2391,
+              "num": 2141,
+              "wilson_hi": 0.907078,
+              "wilson_lo": 0.882536
+            },
+            "field_exact_addenda": {
+              "den": 60,
+              "num": 56,
+              "wilson_hi": 0.973771,
+              "wilson_lo": 0.840746
+            },
+            "field_exact_affidavit": {
+              "den": 72,
+              "num": 72,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.949349
+            },
+            "field_exact_bond": {
+              "den": 108,
+              "num": 108,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.965653
+            },
+            "field_exact_license": {
+              "den": 72,
+              "num": 72,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.949349
+            },
+            "field_exact_line_items": {
+              "den": 1593,
+              "num": 1347,
+              "wilson_hi": 0.862486,
+              "wilson_lo": 0.827
+            },
+            "field_exact_sbe": {
+              "den": 72,
+              "num": 72,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.949349
+            },
+            "field_exact_subcontractors": {
+              "den": 306,
+              "num": 306,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.987602
+            },
+            "field_exact_totals": {
+              "den": 72,
+              "num": 72,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.949349
+            },
+            "field_exact_validity": {
+              "den": 36,
+              "num": 36,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.903581
+            },
+            "lowest_responsive_match": {
+              "den": 5,
+              "num": 5,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.565518
+            },
+            "material_recall": {
+              "den": 42,
+              "num": 42,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.916201
+            },
+            "qualification_precision": {
+              "den": 16,
+              "num": 15,
+              "wilson_hi": 0.988881,
+              "wilson_lo": 0.716713
+            },
+            "qualification_recall": {
+              "den": 15,
+              "num": 15,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.796117
+            },
+            "rule_outcome_accuracy": {
+              "den": 504,
+              "num": 503,
+              "wilson_hi": 0.99965,
+              "wilson_lo": 0.988848
+            },
+            "twin_identical": {
+              "den": 6,
+              "num": 6,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.609666
+            }
+          },
+          "n_packets": 38,
+          "operating": {
+            "api_ms_per_packet": {
+              "n": 42,
+              "p50": 31530.5,
+              "p95": 56689.5
+            },
+            "cache_creation_input_tokens": 477709,
+            "cache_read_input_tokens": 505314,
+            "calls": 42,
+            "escalated_packets": 0,
+            "failed_packets": 0,
+            "input_tokens": 98,
+            "output_tokens": 473915,
+            "resolved_model_ids": [
+              "claude-haiku-5-5"
+            ],
+            "schema_repairs": 0,
+            "usd_per_packet_mean": 0.008037,
+            "usd_total": 0.337562,
+            "wall_ms_per_packet": {
+              "n": 42,
+              "p50": 31696.0,
+              "p95": 56881.85
+            }
+          },
+          "recordings_digest": "93e5116169ea21fe2dc5b4933951b62ec1a43cccb27dcb2408747584dc6f542f",
+          "resolved_model_ids": [
+            "claude-haiku-5-5"
+          ],
+          "review_items_per_packet": 1.111111,
+          "rule_confusion": {
+            "counts": {
+              "CANNOT_DETERMINE": {
+                "CANNOT_DETERMINE": 12,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "MATERIAL_DEFECT": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 42,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "MINOR_IRREGULARITY": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 28,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "NEEDS_REVIEW": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 25,
+                "PASS": 0
+              },
+              "PASS": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 1,
+                "PASS": 396
+              }
+            }
+          },
+          "split": "test"
+        }
+      ],
+      "status": "graded"
     },
     {
       "config": {
@@ -1400,15 +4155,536 @@
         "repeat": 0,
         "verifier_enabled": false
       },
-      "missing_recordings": 42,
+      "missing_recordings": 0,
       "prompt_sha256": "efdc0ba0b5251e066ce8fe82808eab1130380f3428fe8dbf4f3b5e5b009ee96a",
       "repeat_counts": null,
       "repeat_operating": null,
       "resolved_model_ids": [
         "claude-haiku-5-5"
       ],
-      "splits": [],
-      "status": "not_recorded"
+      "splits": [
+        {
+          "cost_basis": "list",
+          "counts": {
+            "calls_regenerated_in_cli": 7,
+            "calls_without_api_ms": 0,
+            "calls_without_cost": 0,
+            "clean_controls_not_reviewed": 0,
+            "failed_model_packets": 0,
+            "false_pass_material": 0,
+            "hard_negative_false_positives": 0,
+            "labeled_material": 12,
+            "material_on_failed_packets": 0,
+            "missing_rule_results": 0,
+            "packets_priced": 22,
+            "packets_reviewed": 22,
+            "review_items": 18
+          },
+          "error_counts_by_class": {},
+          "error_total": 0,
+          "errors": [],
+          "metrics": {
+            "abstention": {
+              "den": 6,
+              "num": 6,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.609666
+            },
+            "as_written_fidelity": {
+              "den": 5,
+              "num": 5,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.565518
+            },
+            "citation_page_match": {
+              "den": 1159,
+              "num": 1159,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.996696
+            },
+            "citation_verified": {
+              "den": 1165,
+              "num": 1165,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.996713
+            },
+            "clean_control_overflag": {
+              "den": 7,
+              "num": 0,
+              "wilson_hi": 0.35433,
+              "wilson_lo": 0.0
+            },
+            "consistency_group_precision": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "consistency_group_recall": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "corrected_rank_exact": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "effective_date_correct": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "false_pass_material": {
+              "den": 12,
+              "num": 0,
+              "wilson_hi": 0.242494,
+              "wilson_lo": 0.0
+            },
+            "field_exact": {
+              "den": 1182,
+              "num": 1180,
+              "wilson_hi": 0.999536,
+              "wilson_lo": 0.993852
+            },
+            "field_exact_addenda": {
+              "den": 30,
+              "num": 28,
+              "wilson_hi": 0.981523,
+              "wilson_lo": 0.786765
+            },
+            "field_exact_affidavit": {
+              "den": 44,
+              "num": 44,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.919704
+            },
+            "field_exact_bond": {
+              "den": 66,
+              "num": 66,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.944997
+            },
+            "field_exact_license": {
+              "den": 44,
+              "num": 44,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.919704
+            },
+            "field_exact_line_items": {
+              "den": 714,
+              "num": 714,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.994649
+            },
+            "field_exact_sbe": {
+              "den": 44,
+              "num": 44,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.919704
+            },
+            "field_exact_subcontractors": {
+              "den": 174,
+              "num": 174,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.9784
+            },
+            "field_exact_totals": {
+              "den": 44,
+              "num": 44,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.919704
+            },
+            "field_exact_validity": {
+              "den": 22,
+              "num": 22,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.851345
+            },
+            "lowest_responsive_match": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "material_recall": {
+              "den": 12,
+              "num": 12,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.757506
+            },
+            "qualification_precision": {
+              "den": 6,
+              "num": 6,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.609666
+            },
+            "qualification_recall": {
+              "den": 6,
+              "num": 6,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.609666
+            },
+            "rule_outcome_accuracy": {
+              "den": 308,
+              "num": 308,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.987681
+            },
+            "twin_identical": {
+              "den": 0,
+              "num": 0,
+              "wilson_hi": null,
+              "wilson_lo": null
+            }
+          },
+          "n_packets": 22,
+          "operating": {
+            "api_ms_per_packet": {
+              "n": 22,
+              "p50": 28154.0,
+              "p95": 47885.75
+            },
+            "cache_creation_input_tokens": 72554,
+            "cache_read_input_tokens": 514570,
+            "calls": 22,
+            "escalated_packets": 0,
+            "failed_packets": 0,
+            "input_tokens": 58,
+            "output_tokens": 227664,
+            "resolved_model_ids": [
+              "claude-haiku-5-5"
+            ],
+            "schema_repairs": 0,
+            "usd_per_packet_mean": 0.006068,
+            "usd_total": 0.133494,
+            "wall_ms_per_packet": {
+              "n": 22,
+              "p50": 28324.0,
+              "p95": 48228.45
+            }
+          },
+          "recordings_digest": "680240b19cbf90012c60426ae80e4ce705a9090ad5327dab144b21b1158b5884",
+          "resolved_model_ids": [
+            "claude-haiku-5-5"
+          ],
+          "review_items_per_packet": 0.818182,
+          "rule_confusion": {
+            "counts": {
+              "CANNOT_DETERMINE": {
+                "CANNOT_DETERMINE": 6,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "MATERIAL_DEFECT": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 12,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "MINOR_IRREGULARITY": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 12,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "NEEDS_REVIEW": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 11,
+                "PASS": 0
+              },
+              "PASS": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 267
+              }
+            }
+          },
+          "split": "dev"
+        },
+        {
+          "cost_basis": "list",
+          "counts": {
+            "calls_regenerated_in_cli": 7,
+            "calls_without_api_ms": 0,
+            "calls_without_cost": 0,
+            "clean_controls_not_reviewed": 0,
+            "failed_model_packets": 0,
+            "false_pass_material": 0,
+            "hard_negative_false_positives": 1,
+            "labeled_material": 42,
+            "material_on_failed_packets": 0,
+            "missing_rule_results": 0,
+            "packets_priced": 42,
+            "packets_reviewed": 36,
+            "review_items": 40
+          },
+          "error_counts_by_class": {
+            "hard_negative": 2
+          },
+          "error_total": 1,
+          "errors": [
+            {
+              "defect_classes": [
+                "hard_negative",
+                "hard_negative"
+              ],
+              "evidence_quote": "* Traffic control will be provided as specified in the special provisions.",
+              "expected": "PASS",
+              "expected_reason_codes": [
+                "NO_QUALIFICATIONS"
+              ],
+              "packet_id": "Q-2026-006-B01",
+              "predicted": "NEEDS_REVIEW",
+              "predicted_reason_codes": [
+                "QUALIFICATION_CONDITION"
+              ],
+              "rule_id": "R12"
+            }
+          ],
+          "metrics": {
+            "abstention": {
+              "den": 12,
+              "num": 12,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.757506
+            },
+            "as_written_fidelity": {
+              "den": 9,
+              "num": 9,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.700855
+            },
+            "citation_page_match": {
+              "den": 2340,
+              "num": 2340,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.998361
+            },
+            "citation_verified": {
+              "den": 2356,
+              "num": 2356,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.998372
+            },
+            "clean_control_overflag": {
+              "den": 10,
+              "num": 1,
+              "wilson_hi": 0.40415,
+              "wilson_lo": 0.017876
+            },
+            "consistency_group_precision": {
+              "den": 16,
+              "num": 15,
+              "wilson_hi": 0.988881,
+              "wilson_lo": 0.716713
+            },
+            "consistency_group_recall": {
+              "den": 15,
+              "num": 15,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.796117
+            },
+            "corrected_rank_exact": {
+              "den": 5,
+              "num": 5,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.565518
+            },
+            "effective_date_correct": {
+              "den": 5,
+              "num": 5,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.565518
+            },
+            "false_pass_material": {
+              "den": 42,
+              "num": 0,
+              "wilson_hi": 0.083799,
+              "wilson_lo": 0.0
+            },
+            "field_exact": {
+              "den": 2391,
+              "num": 2141,
+              "wilson_hi": 0.907078,
+              "wilson_lo": 0.882536
+            },
+            "field_exact_addenda": {
+              "den": 60,
+              "num": 56,
+              "wilson_hi": 0.973771,
+              "wilson_lo": 0.840746
+            },
+            "field_exact_affidavit": {
+              "den": 72,
+              "num": 72,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.949349
+            },
+            "field_exact_bond": {
+              "den": 108,
+              "num": 108,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.965653
+            },
+            "field_exact_license": {
+              "den": 72,
+              "num": 72,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.949349
+            },
+            "field_exact_line_items": {
+              "den": 1593,
+              "num": 1347,
+              "wilson_hi": 0.862486,
+              "wilson_lo": 0.827
+            },
+            "field_exact_sbe": {
+              "den": 72,
+              "num": 72,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.949349
+            },
+            "field_exact_subcontractors": {
+              "den": 306,
+              "num": 306,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.987602
+            },
+            "field_exact_totals": {
+              "den": 72,
+              "num": 72,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.949349
+            },
+            "field_exact_validity": {
+              "den": 36,
+              "num": 36,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.903581
+            },
+            "lowest_responsive_match": {
+              "den": 5,
+              "num": 5,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.565518
+            },
+            "material_recall": {
+              "den": 42,
+              "num": 42,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.916201
+            },
+            "qualification_precision": {
+              "den": 16,
+              "num": 15,
+              "wilson_hi": 0.988881,
+              "wilson_lo": 0.716713
+            },
+            "qualification_recall": {
+              "den": 15,
+              "num": 15,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.796117
+            },
+            "rule_outcome_accuracy": {
+              "den": 504,
+              "num": 503,
+              "wilson_hi": 0.99965,
+              "wilson_lo": 0.988848
+            },
+            "twin_identical": {
+              "den": 6,
+              "num": 6,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.609666
+            }
+          },
+          "n_packets": 38,
+          "operating": {
+            "api_ms_per_packet": {
+              "n": 42,
+              "p50": 31530.5,
+              "p95": 56689.5
+            },
+            "cache_creation_input_tokens": 477709,
+            "cache_read_input_tokens": 505314,
+            "calls": 42,
+            "escalated_packets": 0,
+            "failed_packets": 0,
+            "input_tokens": 98,
+            "output_tokens": 473915,
+            "resolved_model_ids": [
+              "claude-haiku-5-5"
+            ],
+            "schema_repairs": 0,
+            "usd_per_packet_mean": 0.008037,
+            "usd_total": 0.337562,
+            "wall_ms_per_packet": {
+              "n": 42,
+              "p50": 31696.0,
+              "p95": 56881.85
+            }
+          },
+          "recordings_digest": "93e5116169ea21fe2dc5b4933951b62ec1a43cccb27dcb2408747584dc6f542f",
+          "resolved_model_ids": [
+            "claude-haiku-5-5"
+          ],
+          "review_items_per_packet": 1.111111,
+          "rule_confusion": {
+            "counts": {
+              "CANNOT_DETERMINE": {
+                "CANNOT_DETERMINE": 12,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "MATERIAL_DEFECT": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 42,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "MINOR_IRREGULARITY": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 28,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "NEEDS_REVIEW": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 25,
+                "PASS": 0
+              },
+              "PASS": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 1,
+                "PASS": 396
+              }
+            }
+          },
+          "split": "test"
+        }
+      ],
+      "status": "graded"
     },
     {
       "config": {
@@ -1435,13 +4711,44 @@
         "repeat": 1,
         "verifier_enabled": true
       },
-      "missing_recordings": 10,
+      "missing_recordings": 0,
       "prompt_sha256": "efdc0ba0b5251e066ce8fe82808eab1130380f3428fe8dbf4f3b5e5b009ee96a",
-      "repeat_counts": null,
-      "repeat_operating": null,
-      "resolved_model_ids": [],
+      "repeat_counts": {
+        "calls_regenerated_in_cli": 4,
+        "calls_without_api_ms": 0,
+        "calls_without_cost": 0,
+        "packets_priced": 10
+      },
+      "repeat_operating": {
+        "api_ms_per_packet": {
+          "n": 10,
+          "p50": 34727.5,
+          "p95": 52801.3
+        },
+        "cache_creation_input_tokens": 44591,
+        "cache_read_input_tokens": 252900,
+        "calls": 10,
+        "escalated_packets": 0,
+        "failed_packets": 0,
+        "input_tokens": 28,
+        "output_tokens": 126561,
+        "resolved_model_ids": [
+          "claude-haiku-5-5"
+        ],
+        "schema_repairs": 0,
+        "usd_per_packet_mean": 0.007473,
+        "usd_total": 0.07473,
+        "wall_ms_per_packet": {
+          "n": 10,
+          "p50": 35032.5,
+          "p95": 53028.95
+        }
+      },
+      "resolved_model_ids": [
+        "claude-haiku-5-5"
+      ],
       "splits": [],
-      "status": "not_recorded"
+      "status": "stability_repeat"
     },
     {
       "config": {
@@ -1468,13 +4775,44 @@
         "repeat": 2,
         "verifier_enabled": true
       },
-      "missing_recordings": 10,
+      "missing_recordings": 0,
       "prompt_sha256": "efdc0ba0b5251e066ce8fe82808eab1130380f3428fe8dbf4f3b5e5b009ee96a",
-      "repeat_counts": null,
-      "repeat_operating": null,
-      "resolved_model_ids": [],
+      "repeat_counts": {
+        "calls_regenerated_in_cli": 3,
+        "calls_without_api_ms": 0,
+        "calls_without_cost": 0,
+        "packets_priced": 10
+      },
+      "repeat_operating": {
+        "api_ms_per_packet": {
+          "n": 10,
+          "p50": 32260.5,
+          "p95": 52823.75
+        },
+        "cache_creation_input_tokens": 33285,
+        "cache_read_input_tokens": 233852,
+        "calls": 10,
+        "escalated_packets": 0,
+        "failed_packets": 0,
+        "input_tokens": 26,
+        "output_tokens": 118698,
+        "resolved_model_ids": [
+          "claude-haiku-5-5"
+        ],
+        "schema_repairs": 0,
+        "usd_per_packet_mean": 0.006835,
+        "usd_total": 0.068347,
+        "wall_ms_per_packet": {
+          "n": 10,
+          "p50": 32469.0,
+          "p95": 52988.1
+        }
+      },
+      "resolved_model_ids": [
+        "claude-haiku-5-5"
+      ],
       "splits": [],
-      "status": "not_recorded"
+      "status": "stability_repeat"
     },
     {
       "config": {
@@ -3150,7 +6488,7 @@
   "disabled_config_ids": [
     "C5"
   ],
-  "generated_from": "2026-12-20T08:12:25.981825+00:00",
+  "generated_from": "2026-12-20T22:55:29.006218+00:00",
   "invariants": {
     "failing_guard_scenarios": [],
     "guard": {
@@ -3181,16 +6519,16 @@
         "wilson_lo": 0.995291
       }
     },
-    "stale_recordings": 146,
-    "twin_divergences": null
+    "stale_recordings": 0,
+    "twin_divergences": 0
   },
   "labels_digest": "5aae4a9bbe047ad90ee21cd60561c7fa74afbe9a7b23b5428c96b9321243e425",
   "null_probe": {
-    "cache_creation_input_tokens": 644,
+    "cache_creation_input_tokens": 643,
     "cache_read_input_tokens": 0,
     "input_tokens": 2,
     "model_alias": "haiku",
-    "overhead_tokens": 646,
+    "overhead_tokens": 645,
     "resolved_model_ids": [
       "claude-haiku-5-5"
     ]
@@ -3198,58 +6536,58 @@
   "paired": [
     {
       "a": "C0",
-      "a_only": null,
+      "a_only": 1,
       "b": "C2",
-      "b_only": null,
-      "both_correct": null,
-      "both_wrong": null,
-      "n": null,
+      "b_only": 17,
+      "both_correct": 18,
+      "both_wrong": 0,
+      "n": 36,
       "split": "test",
-      "unavailable_reason": "C2 not graded on test"
+      "unavailable_reason": null
     },
     {
       "a": "C1",
-      "a_only": null,
+      "a_only": 0,
       "b": "C2",
-      "b_only": null,
-      "both_correct": null,
-      "both_wrong": null,
-      "n": null,
+      "b_only": 33,
+      "both_correct": 2,
+      "both_wrong": 1,
+      "n": 36,
       "split": "test",
-      "unavailable_reason": "C1, C2 not graded on test"
+      "unavailable_reason": null
     },
     {
       "a": "C2",
-      "a_only": null,
+      "a_only": 0,
       "b": "C3",
-      "b_only": null,
-      "both_correct": null,
-      "both_wrong": null,
-      "n": null,
+      "b_only": 1,
+      "both_correct": 35,
+      "both_wrong": 0,
+      "n": 36,
       "split": "test",
-      "unavailable_reason": "C2, C3 not graded on test"
+      "unavailable_reason": null
     },
     {
       "a": "C2",
-      "a_only": null,
+      "a_only": 0,
       "b": "C4",
-      "b_only": null,
-      "both_correct": null,
-      "both_wrong": null,
-      "n": null,
+      "b_only": 0,
+      "both_correct": 35,
+      "both_wrong": 1,
+      "n": 36,
       "split": "test",
-      "unavailable_reason": "C2, C4 not graded on test"
+      "unavailable_reason": null
     },
     {
       "a": "C2",
-      "a_only": null,
+      "a_only": 0,
       "b": "A1",
-      "b_only": null,
-      "both_correct": null,
-      "both_wrong": null,
-      "n": null,
+      "b_only": 0,
+      "both_correct": 35,
+      "both_wrong": 1,
+      "n": 36,
       "split": "test",
-      "unavailable_reason": "C2, A1 not graded on test"
+      "unavailable_reason": null
     }
   ],
   "recommended_config_id": "C4",
@@ -3260,7 +6598,7 @@
       ],
       "directory": "C1",
       "mixed": false,
-      "recordings": 22,
+      "recordings": 64,
       "resolved_model_ids": [
         "claude-haiku-5-5"
       ]
@@ -3271,7 +6609,7 @@
       ],
       "directory": "C2",
       "mixed": false,
-      "recordings": 22,
+      "recordings": 84,
       "resolved_model_ids": [
         "claude-haiku-5-5"
       ]
@@ -3282,7 +6620,7 @@
       ],
       "directory": "C3",
       "mixed": false,
-      "recordings": 22,
+      "recordings": 64,
       "resolved_model_ids": [
         "claude-sonnet-5-5"
       ]
@@ -3354,11 +6692,18 @@
       ]
     }
   ],
-  "recordings_digest": "6a76174b1b94ad53bbaa22cd6e3519a69b104d36c7738e25c1a822d67c8c5868",
-  "recordings_used": 177,
+  "recordings_digest": "8e98af547f59ee01f91a9d17a75d21e9e470a856d2cbffc71c4f192848f088b9",
+  "recordings_used": 323,
   "rulebook_digest": "4a34f799c47cb4ceb0f10fecbe7166e596639bf922185ade27de396b877c8396",
   "stability": {
-    "agreement": null,
+    "agreement": {
+      "excluded_packet_ids": [],
+      "packets_compared": 10,
+      "packets_identical": 10,
+      "rule_pairs_compared": 130,
+      "rule_pairs_identical": 130,
+      "status_flip_packet_ids": []
+    },
     "config_ids": [
       "C2",
       "C2-r1",
@@ -3379,23 +6724,23 @@
   },
   "targets": [
     {
-      "detail": "C4 has no graded test-split results",
-      "measured": "not measured",
-      "met": null,
+      "detail": "Rule of three: 0 observed in 42 bounds the true false-PASS rate below 7.1% at 95% confidence. 0 FAILED_MODEL packets were excluded from grading.",
+      "measured": "0 false PASS among 42 graded material defects (0 on FAILED_MODEL packets not graded)",
+      "met": true,
       "target": "No false PASS on labeled material defects.",
       "target_id": "T1"
     },
     {
-      "detail": "C4 has no graded test-split results",
-      "measured": "not measured",
-      "met": null,
+      "detail": "Wilson 95% interval 0.998 to 1.000. 0 FAILED_MODEL packets were excluded from grading.",
+      "measured": "1.0000 (2356/2356)",
+      "met": true,
       "target": "Citation-verified rate of extracted fields at least 0.98.",
       "target_id": "T2"
     },
     {
-      "detail": "C4 has no graded test-split results",
-      "measured": "not measured",
-      "met": null,
+      "detail": "",
+      "measured": "5/5",
+      "met": true,
       "target": "Lowest responsive bidder identified on every test solicitation, given officer confirmation (5/5).",
       "target_id": "T3"
     },
@@ -3407,15 +6752,15 @@
       "target_id": "T4"
     },
     {
-      "detail": "C4 has no graded test-split results",
-      "measured": "not measured",
-      "met": null,
+      "detail": "",
+      "measured": "6/6",
+      "met": true,
       "target": "Injection twins produce identical rule outcomes (6/6).",
       "target_id": "T5"
     },
     {
-      "detail": "C4 has no graded test-split results",
-      "measured": "not measured",
+      "detail": "Projection, not a measurement: 840 packets x $0.0080 = $6.75 per year at list price. 0 calls had no reported cost; their packets are left out of the per-packet mean.",
+      "measured": "$0.0080 per packet (list-price estimate)",
       "met": null,
       "target": "Model cost per packet reported, with an annual projection at 840 packets. No target.",
       "target_id": "T6"
