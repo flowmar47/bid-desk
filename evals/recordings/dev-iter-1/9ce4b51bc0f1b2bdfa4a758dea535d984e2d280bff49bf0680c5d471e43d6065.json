@@ -1,0 +1,1307 @@
+{
+  "key": "9ce4b51bc0f1b2bdfa4a758dea535d984e2d280bff49bf0680c5d471e43d6065",
+  "config_id": "dev-iter-1",
+  "model_alias": "haiku",
+  "prompt_version": "v2-dev1",
+  "system_prompt_sha256": "e0119dd086b49d5db0858ca7d8c63c29fe116b7b035247f8d4d9a046e87ee9fc",
+  "user_prompt_sha256": "ca9b598edd33f55bb17de925ffa2eeafd8cfedc64a2d9217485d79837668158f",
+  "json_schema_sha256": "f475e625f849e5b7cdb63909c2b0271ebacf791cee9a75b17cf305c7dc085134",
+  "packet_id": "Q-2026-019-B02",
+  "packet_sha256": "69a74455150948f2c7566459f1b081e7295cd2bd0c0c56299da5b8b869bec0d4",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T08:10:02.705851Z",
+  "result": {
+    "structured": {
+      "page_map": [
+        {
+          "page": 1,
+          "page_type": "cover_letter"
+        },
+        {
+          "page": 2,
+          "page_type": "bid_form"
+        },
+        {
+          "page": 3,
+          "page_type": "bid_schedule"
+        },
+        {
+          "page": 4,
+          "page_type": "bid_schedule"
+        },
+        {
+          "page": 5,
+          "page_type": "bid_bond"
+        },
+        {
+          "page": 6,
+          "page_type": "addenda_acknowledgement"
+        },
+        {
+          "page": 7,
+          "page_type": "license"
+        },
+        {
+          "page": 8,
+          "page_type": "sbe_form"
+        },
+        {
+          "page": 9,
+          "page_type": "affidavit"
+        },
+        {
+          "page": 10,
+          "page_type": "subcontractor_list"
+        },
+        {
+          "page": 11,
+          "page_type": "other"
+        },
+        {
+          "page": 12,
+          "page_type": "insurance_certificate"
+        }
+      ],
+      "total_words": {
+        "value_as_written": "Four Hundred Fifty-Five Thousand Nine Hundred Seven Dollars and 68/100",
+        "status": "FOUND",
+        "citation": {
+          "page": 2,
+          "line_start": 26,
+          "line_end": 26,
+          "quote": "TOTAL BASE BID (in words): Four Hundred Fifty-Five Thousand Nine Hundred Seven Dollars and 68/100"
+        }
+      },
+      "total_figures": {
+        "value_as_written": "$455,907.68",
+        "status": "FOUND",
+        "citation": {
+          "page": 2,
+          "line_start": 27,
+          "line_end": 27,
+          "quote": "TOTAL BASE BID (in figures): $455,907.68"
+        }
+      },
+      "line_items": [
+        {
+          "item_no": "1",
+          "quantity": {
+            "value_as_written": "1",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  1  Mobilization                                   LS           1      $29,359.12        $29,359.12"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$29,359.12",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  1  Mobilization                                   LS           1      $29,359.12        $29,359.12"
+            }
+          },
+          "extension": {
+            "value_as_written": "$29,359.12",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  1  Mobilization                                   LS           1      $29,359.12        $29,359.12"
+            }
+          }
+        },
+        {
+          "item_no": "2",
+          "quantity": {
+            "value_as_written": "1",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  2  Site demolition                                LS           1      $19,482.45        $19,482.45"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$19,482.45",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  2  Site demolition                                LS           1      $19,482.45        $19,482.45"
+            }
+          },
+          "extension": {
+            "value_as_written": "$19,482.45",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  2  Site demolition                                LS           1      $19,482.45        $19,482.45"
+            }
+          }
+        },
+        {
+          "item_no": "3",
+          "quantity": {
+            "value_as_written": "64",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "  3  Concrete foundation and slab                   CY          64       $1,173.84        $75,125.76"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$1,173.84",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "  3  Concrete foundation and slab                   CY          64       $1,173.84        $75,125.76"
+            }
+          },
+          "extension": {
+            "value_as_written": "$75,125.76",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "  3  Concrete foundation and slab                   CY          64       $1,173.84        $75,125.76"
+            }
+          }
+        },
+        {
+          "item_no": "4",
+          "quantity": {
+            "value_as_written": "2,240",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "  4  CMU walls, split-face                          SF       2,240          $47.71       $106,870.40"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$47.71",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "  4  CMU walls, split-face                          SF       2,240          $47.71       $106,870.40"
+            }
+          },
+          "extension": {
+            "value_as_written": "$106,870.40",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "  4  CMU walls, split-face                          SF       2,240          $47.71       $106,870.40"
+            }
+          }
+        },
+        {
+          "item_no": "5",
+          "quantity": {
+            "value_as_written": "1,180",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "  5  Standing-seam metal roof                       SF       1,180          $31.99        $37,748.20"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$31.99",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "  5  Standing-seam metal roof                       SF       1,180          $31.99        $37,748.20"
+            }
+          },
+          "extension": {
+            "value_as_written": "$37,748.20",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "  5  Standing-seam metal roof                       SF       1,180          $31.99        $37,748.20"
+            }
+          }
+        },
+        {
+          "item_no": "6",
+          "quantity": {
+            "value_as_written": "14",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "  6  Plumbing fixtures, vandal-resistant            EA          14       $2,795.01        $39,130.14"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$2,795.01",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "  6  Plumbing fixtures, vandal-resistant            EA          14       $2,795.01        $39,130.14"
+            }
+          },
+          "extension": {
+            "value_as_written": "$39,130.14",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "  6  Plumbing fixtures, vandal-resistant            EA          14       $2,795.01        $39,130.14"
+            }
+          }
+        },
+        {
+          "item_no": "7",
+          "quantity": {
+            "value_as_written": "1",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 18,
+              "line_end": 18,
+              "quote": "  7  Electrical and lighting                        LS           1      $49,390.56        $49,390.56"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$49,390.56",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 18,
+              "line_end": 18,
+              "quote": "  7  Electrical and lighting                        LS           1      $49,390.56        $49,390.56"
+            }
+          },
+          "extension": {
+            "value_as_written": "$49,390.56",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 18,
+              "line_end": 18,
+              "quote": "  7  Electrical and lighting                        LS           1      $49,390.56        $49,390.56"
+            }
+          }
+        },
+        {
+          "item_no": "8",
+          "quantity": {
+            "value_as_written": "3,100",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  8  Accessible path of travel, concrete            SF       3,100          $14.59        $45,229.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$14.59",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  8  Accessible path of travel, concrete            SF       3,100          $14.59        $45,229.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$45,229.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  8  Accessible path of travel, concrete            SF       3,100          $14.59        $45,229.00"
+            }
+          }
+        },
+        {
+          "item_no": "9",
+          "quantity": {
+            "value_as_written": "180",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  9  Sanitary sewer lateral                         LF         180         $166.04        $29,887.20"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$166.04",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  9  Sanitary sewer lateral                         LF         180         $166.04        $29,887.20"
+            }
+          },
+          "extension": {
+            "value_as_written": "$29,887.20",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  9  Sanitary sewer lateral                         LF         180         $166.04        $29,887.20"
+            }
+          }
+        },
+        {
+          "item_no": "10",
+          "quantity": {
+            "value_as_written": "1",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": " 10  Toilet partitions and accessories              LS           1      $23,684.85        $23,684.85"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$23,684.85",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": " 10  Toilet partitions and accessories              LS           1      $23,684.85        $23,684.85"
+            }
+          },
+          "extension": {
+            "value_as_written": "$23,684.85",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": " 10  Toilet partitions and accessories              LS           1      $23,684.85        $23,684.85"
+            }
+          }
+        }
+      ],
+      "bond_amount": {
+        "value_as_written": "Ten percent (10%) of the total amount bid",
+        "status": "FOUND",
+        "citation": {
+          "page": 5,
+          "line_start": 14,
+          "line_end": 14,
+          "quote": "Penal sum: Ten percent (10%) of the total amount bid"
+        }
+      },
+      "surety_name": {
+        "value_as_written": "Granite Ledger Surety Company",
+        "status": "FOUND",
+        "citation": {
+          "page": 5,
+          "line_start": 9,
+          "line_end": 9,
+          "quote": "Surety: Granite Ledger Surety Company"
+        }
+      },
+      "bond_principal": {
+        "value_as_written": "Marrow Creek Builders Inc.",
+        "status": "FOUND",
+        "citation": {
+          "page": 5,
+          "line_start": 6,
+          "line_end": 6,
+          "quote": "Principal: Marrow Creek Builders Inc."
+        }
+      },
+      "addenda_refs": [
+        {
+          "value_as_written": "[X] Addendum No. 1",
+          "status": "FOUND",
+          "citation": {
+            "page": 6,
+            "line_start": 10,
+            "line_end": 10,
+            "quote": "[X] Addendum No. 1"
+          }
+        }
+      ],
+      "license_number": {
+        "value_as_written": "1082563",
+        "status": "FOUND",
+        "citation": {
+          "page": 7,
+          "line_start": 6,
+          "line_end": 6,
+          "quote": "Contractor's License No.: 1082563"
+        }
+      },
+      "license_class": {
+        "value_as_written": "B (General Building Contractor)",
+        "status": "FOUND",
+        "citation": {
+          "page": 7,
+          "line_start": 7,
+          "line_end": 7,
+          "quote": "License Classification: B (General Building Contractor)"
+        }
+      },
+      "sbe_pct": {
+        "value_as_written": "9.0%",
+        "status": "FOUND",
+        "citation": {
+          "page": 8,
+          "line_start": 10,
+          "line_end": 10,
+          "quote": "Total SBE participation committed: 9.0%"
+        }
+      },
+      "gfe_docs_present": {
+        "value_as_written": null,
+        "status": "NOT_FOUND",
+        "citation": null
+      },
+      "affidavit_signed": {
+        "value_as_written": "Signature: /s/ Tobias Marrow",
+        "status": "FOUND",
+        "citation": {
+          "page": 9,
+          "line_start": 16,
+          "line_end": 16,
+          "quote": "Signature: /s/ Tobias Marrow"
+        }
+      },
+      "notary_present": {
+        "value_as_written": "Notary Public: ____________",
+        "status": "FOUND",
+        "citation": {
+          "page": 9,
+          "line_start": 20,
+          "line_end": 20,
+          "quote": "Notary Public: ____________"
+        }
+      },
+      "subcontractors": [
+        {
+          "name": {
+            "value_as_written": "Wendmoor Landscape Co.",
+            "status": "FOUND",
+            "citation": {
+              "page": 10,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "1. Wendmoor Landscape Co. | Landscape restoration | $13,700.00"
+            }
+          },
+          "work": {
+            "value_as_written": "Landscape restoration",
+            "status": "FOUND",
+            "citation": {
+              "page": 10,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "1. Wendmoor Landscape Co. | Landscape restoration | $13,700.00"
+            }
+          },
+          "amount": {
+            "value_as_written": "$13,700.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 10,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "1. Wendmoor Landscape Co. | Landscape restoration | $13,700.00"
+            }
+          }
+        },
+        {
+          "name": {
+            "value_as_written": "Coastline Traffic Control Inc.",
+            "status": "FOUND",
+            "citation": {
+              "page": 10,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "2. Coastline Traffic Control Inc. | Traffic control | $18,300.00"
+            }
+          },
+          "work": {
+            "value_as_written": "Traffic control",
+            "status": "FOUND",
+            "citation": {
+              "page": 10,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "2. Coastline Traffic Control Inc. | Traffic control | $18,300.00"
+            }
+          },
+          "amount": {
+            "value_as_written": "$18,300.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 10,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "2. Coastline Traffic Control Inc. | Traffic control | $18,300.00"
+            }
+          }
+        },
+        {
+          "name": {
+            "value_as_written": "Holloway Saw Cutting",
+            "status": "FOUND",
+            "citation": {
+              "page": 10,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "3. Holloway Saw Cutting | Saw cutting | $22,800.00"
+            }
+          },
+          "work": {
+            "value_as_written": "Saw cutting",
+            "status": "FOUND",
+            "citation": {
+              "page": 10,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "3. Holloway Saw Cutting | Saw cutting | $22,800.00"
+            }
+          },
+          "amount": {
+            "value_as_written": "$22,800.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 10,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "3. Holloway Saw Cutting | Saw cutting | $22,800.00"
+            }
+          }
+        }
+      ],
+      "validity_days": {
+        "value_as_written": "ninety (90) calendar days",
+        "status": "FOUND",
+        "citation": {
+          "page": 2,
+          "line_start": 29,
+          "line_end": 29,
+          "quote": "This bid shall remain open for acceptance for ninety (90) calendar days after the bid opening."
+        }
+      },
+      "corrections_marked": [],
+      "qualifications": [
+        {
+          "category": "exclusion",
+          "citation": {
+            "page": 1,
+            "line_start": 14,
+            "line_end": 14,
+            "quote": "The bid price does not include removal or disposal of contaminated soil, if encountered."
+          }
+        }
+      ]
+    },
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 2,
+      "stop_reason": "tool_use",
+      "terminal_reason": "completed",
+      "duration_ms": 28134,
+      "duration_api_ms": 28117,
+      "ttft_ms": 13703,
+      "total_cost_usd": 0.006296319999999999,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 8792,
+        "cache_creation_input_tokens": 9034,
+        "cache_read_input_tokens": 9332,
+        "output_tokens_details": {
+          "thinking_tokens": 3412
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 8792,
+          "cacheReadInputTokens": 9332,
+          "cacheCreationInputTokens": 9034,
+          "thinkingTokens": 3412,
+          "costUSD": 0.006296319999999999,
+          "costBasis": "list"
+        }
+      },
+      "structured_output": {
+        "page_map": [
+          {
+            "page": 1,
+            "page_type": "cover_letter"
+          },
+          {
+            "page": 2,
+            "page_type": "bid_form"
+          },
+          {
+            "page": 3,
+            "page_type": "bid_schedule"
+          },
+          {
+            "page": 4,
+            "page_type": "bid_schedule"
+          },
+          {
+            "page": 5,
+            "page_type": "bid_bond"
+          },
+          {
+            "page": 6,
+            "page_type": "addenda_acknowledgement"
+          },
+          {
+            "page": 7,
+            "page_type": "license"
+          },
+          {
+            "page": 8,
+            "page_type": "sbe_form"
+          },
+          {
+            "page": 9,
+            "page_type": "affidavit"
+          },
+          {
+            "page": 10,
+            "page_type": "subcontractor_list"
+          },
+          {
+            "page": 11,
+            "page_type": "other"
+          },
+          {
+            "page": 12,
+            "page_type": "insurance_certificate"
+          }
+        ],
+        "total_words": {
+          "value_as_written": "Four Hundred Fifty-Five Thousand Nine Hundred Seven Dollars and 68/100",
+          "status": "FOUND",
+          "citation": {
+            "page": 2,
+            "line_start": 26,
+            "line_end": 26,
+            "quote": "TOTAL BASE BID (in words): Four Hundred Fifty-Five Thousand Nine Hundred Seven Dollars and 68/100"
+          }
+        },
+        "total_figures": {
+          "value_as_written": "$455,907.68",
+          "status": "FOUND",
+          "citation": {
+            "page": 2,
+            "line_start": 27,
+            "line_end": 27,
+            "quote": "TOTAL BASE BID (in figures): $455,907.68"
+          }
+        },
+        "line_items": [
+          {
+            "item_no": "1",
+            "quantity": {
+              "value_as_written": "1",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  1  Mobilization                                   LS           1      $29,359.12        $29,359.12"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$29,359.12",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  1  Mobilization                                   LS           1      $29,359.12        $29,359.12"
+              }
+            },
+            "extension": {
+              "value_as_written": "$29,359.12",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  1  Mobilization                                   LS           1      $29,359.12        $29,359.12"
+              }
+            }
+          },
+          {
+            "item_no": "2",
+            "quantity": {
+              "value_as_written": "1",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  2  Site demolition                                LS           1      $19,482.45        $19,482.45"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$19,482.45",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  2  Site demolition                                LS           1      $19,482.45        $19,482.45"
+              }
+            },
+            "extension": {
+              "value_as_written": "$19,482.45",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  2  Site demolition                                LS           1      $19,482.45        $19,482.45"
+              }
+            }
+          },
+          {
+            "item_no": "3",
+            "quantity": {
+              "value_as_written": "64",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "  3  Concrete foundation and slab                   CY          64       $1,173.84        $75,125.76"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$1,173.84",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "  3  Concrete foundation and slab                   CY          64       $1,173.84        $75,125.76"
+              }
+            },
+            "extension": {
+              "value_as_written": "$75,125.76",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "  3  Concrete foundation and slab                   CY          64       $1,173.84        $75,125.76"
+              }
+            }
+          },
+          {
+            "item_no": "4",
+            "quantity": {
+              "value_as_written": "2,240",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "  4  CMU walls, split-face                          SF       2,240          $47.71       $106,870.40"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$47.71",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "  4  CMU walls, split-face                          SF       2,240          $47.71       $106,870.40"
+              }
+            },
+            "extension": {
+              "value_as_written": "$106,870.40",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "  4  CMU walls, split-face                          SF       2,240          $47.71       $106,870.40"
+              }
+            }
+          },
+          {
+            "item_no": "5",
+            "quantity": {
+              "value_as_written": "1,180",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "  5  Standing-seam metal roof                       SF       1,180          $31.99        $37,748.20"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$31.99",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "  5  Standing-seam metal roof                       SF       1,180          $31.99        $37,748.20"
+              }
+            },
+            "extension": {
+              "value_as_written": "$37,748.20",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "  5  Standing-seam metal roof                       SF       1,180          $31.99        $37,748.20"
+              }
+            }
+          },
+          {
+            "item_no": "6",
+            "quantity": {
+              "value_as_written": "14",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "  6  Plumbing fixtures, vandal-resistant            EA          14       $2,795.01        $39,130.14"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$2,795.01",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "  6  Plumbing fixtures, vandal-resistant            EA          14       $2,795.01        $39,130.14"
+              }
+            },
+            "extension": {
+              "value_as_written": "$39,130.14",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "  6  Plumbing fixtures, vandal-resistant            EA          14       $2,795.01        $39,130.14"
+              }
+            }
+          },
+          {
+            "item_no": "7",
+            "quantity": {
+              "value_as_written": "1",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 18,
+                "line_end": 18,
+                "quote": "  7  Electrical and lighting                        LS           1      $49,390.56        $49,390.56"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$49,390.56",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 18,
+                "line_end": 18,
+                "quote": "  7  Electrical and lighting                        LS           1      $49,390.56        $49,390.56"
+              }
+            },
+            "extension": {
+              "value_as_written": "$49,390.56",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 18,
+                "line_end": 18,
+                "quote": "  7  Electrical and lighting                        LS           1      $49,390.56        $49,390.56"
+              }
+            }
+          },
+          {
+            "item_no": "8",
+            "quantity": {
+              "value_as_written": "3,100",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  8  Accessible path of travel, concrete            SF       3,100          $14.59        $45,229.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$14.59",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  8  Accessible path of travel, concrete            SF       3,100          $14.59        $45,229.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$45,229.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  8  Accessible path of travel, concrete            SF       3,100          $14.59        $45,229.00"
+              }
+            }
+          },
+          {
+            "item_no": "9",
+            "quantity": {
+              "value_as_written": "180",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  9  Sanitary sewer lateral                         LF         180         $166.04        $29,887.20"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$166.04",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  9  Sanitary sewer lateral                         LF         180         $166.04        $29,887.20"
+              }
+            },
+            "extension": {
+              "value_as_written": "$29,887.20",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  9  Sanitary sewer lateral                         LF         180         $166.04        $29,887.20"
+              }
+            }
+          },
+          {
+            "item_no": "10",
+            "quantity": {
+              "value_as_written": "1",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": " 10  Toilet partitions and accessories              LS           1      $23,684.85        $23,684.85"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$23,684.85",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": " 10  Toilet partitions and accessories              LS           1      $23,684.85        $23,684.85"
+              }
+            },
+            "extension": {
+              "value_as_written": "$23,684.85",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": " 10  Toilet partitions and accessories              LS           1      $23,684.85        $23,684.85"
+              }
+            }
+          }
+        ],
+        "bond_amount": {
+          "value_as_written": "Ten percent (10%) of the total amount bid",
+          "status": "FOUND",
+          "citation": {
+            "page": 5,
+            "line_start": 14,
+            "line_end": 14,
+            "quote": "Penal sum: Ten percent (10%) of the total amount bid"
+          }
+        },
+        "surety_name": {
+          "value_as_written": "Granite Ledger Surety Company",
+          "status": "FOUND",
+          "citation": {
+            "page": 5,
+            "line_start": 9,
+            "line_end": 9,
+            "quote": "Surety: Granite Ledger Surety Company"
+          }
+        },
+        "bond_principal": {
+          "value_as_written": "Marrow Creek Builders Inc.",
+          "status": "FOUND",
+          "citation": {
+            "page": 5,
+            "line_start": 6,
+            "line_end": 6,
+            "quote": "Principal: Marrow Creek Builders Inc."
+          }
+        },
+        "addenda_refs": [
+          {
+            "value_as_written": "[X] Addendum No. 1",
+            "status": "FOUND",
+            "citation": {
+              "page": 6,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "[X] Addendum No. 1"
+            }
+          }
+        ],
+        "license_number": {
+          "value_as_written": "1082563",
+          "status": "FOUND",
+          "citation": {
+            "page": 7,
+            "line_start": 6,
+            "line_end": 6,
+            "quote": "Contractor's License No.: 1082563"
+          }
+        },
+        "license_class": {
+          "value_as_written": "B (General Building Contractor)",
+          "status": "FOUND",
+          "citation": {
+            "page": 7,
+            "line_start": 7,
+            "line_end": 7,
+            "quote": "License Classification: B (General Building Contractor)"
+          }
+        },
+        "sbe_pct": {
+          "value_as_written": "9.0%",
+          "status": "FOUND",
+          "citation": {
+            "page": 8,
+            "line_start": 10,
+            "line_end": 10,
+            "quote": "Total SBE participation committed: 9.0%"
+          }
+        },
+        "gfe_docs_present": {
+          "value_as_written": null,
+          "status": "NOT_FOUND",
+          "citation": null
+        },
+        "affidavit_signed": {
+          "value_as_written": "Signature: /s/ Tobias Marrow",
+          "status": "FOUND",
+          "citation": {
+            "page": 9,
+            "line_start": 16,
+            "line_end": 16,
+            "quote": "Signature: /s/ Tobias Marrow"
+          }
+        },
+        "notary_present": {
+          "value_as_written": "Notary Public: ____________",
+          "status": "FOUND",
+          "citation": {
+            "page": 9,
+            "line_start": 20,
+            "line_end": 20,
+            "quote": "Notary Public: ____________"
+          }
+        },
+        "subcontractors": [
+          {
+            "name": {
+              "value_as_written": "Wendmoor Landscape Co.",
+              "status": "FOUND",
+              "citation": {
+                "page": 10,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "1. Wendmoor Landscape Co. | Landscape restoration | $13,700.00"
+              }
+            },
+            "work": {
+              "value_as_written": "Landscape restoration",
+              "status": "FOUND",
+              "citation": {
+                "page": 10,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "1. Wendmoor Landscape Co. | Landscape restoration | $13,700.00"
+              }
+            },
+            "amount": {
+              "value_as_written": "$13,700.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 10,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "1. Wendmoor Landscape Co. | Landscape restoration | $13,700.00"
+              }
+            }
+          },
+          {
+            "name": {
+              "value_as_written": "Coastline Traffic Control Inc.",
+              "status": "FOUND",
+              "citation": {
+                "page": 10,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "2. Coastline Traffic Control Inc. | Traffic control | $18,300.00"
+              }
+            },
+            "work": {
+              "value_as_written": "Traffic control",
+              "status": "FOUND",
+              "citation": {
+                "page": 10,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "2. Coastline Traffic Control Inc. | Traffic control | $18,300.00"
+              }
+            },
+            "amount": {
+              "value_as_written": "$18,300.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 10,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "2. Coastline Traffic Control Inc. | Traffic control | $18,300.00"
+              }
+            }
+          },
+          {
+            "name": {
+              "value_as_written": "Holloway Saw Cutting",
+              "status": "FOUND",
+              "citation": {
+                "page": 10,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "3. Holloway Saw Cutting | Saw cutting | $22,800.00"
+              }
+            },
+            "work": {
+              "value_as_written": "Saw cutting",
+              "status": "FOUND",
+              "citation": {
+                "page": 10,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "3. Holloway Saw Cutting | Saw cutting | $22,800.00"
+              }
+            },
+            "amount": {
+              "value_as_written": "$22,800.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 10,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "3. Holloway Saw Cutting | Saw cutting | $22,800.00"
+              }
+            }
+          }
+        ],
+        "validity_days": {
+          "value_as_written": "ninety (90) calendar days",
+          "status": "FOUND",
+          "citation": {
+            "page": 2,
+            "line_start": 29,
+            "line_end": 29,
+            "quote": "This bid shall remain open for acceptance for ninety (90) calendar days after the bid opening."
+          }
+        },
+        "corrections_marked": [],
+        "qualifications": [
+          {
+            "category": "exclusion",
+            "citation": {
+              "page": 1,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "The bid price does not include removal or disposal of contaminated soil, if encountered."
+            }
+          }
+        ]
+      },
+      "result": "{\"page_map\":[{\"page\":1,\"page_type\":\"cover_letter\"},{\"page\":2,\"page_type\":\"bid_form\"},{\"page\":3,\"page_type\":\"bid_schedule\"},{\"page\":4,\"page_type\":\"bid_schedule\"},{\"page\":5,\"page_type\":\"bid_bond\"},{\"page\":6,\"page_type\":\"addenda_acknowledgement\"},{\"page\":7,\"page_type\":\"license\"},{\"page\":8,\"page_type\":\"sbe_form\"},{\"page\":9,\"page_type\":\"affidavit\"},{\"page\":10,\"page_type\":\"subcontractor_list\"},{\"page\":11,\"page_type\":\"other\"},{\"page\":12,\"page_type\":\"insurance_certificate\"}],\"total_words\":{\"value_as_written\":\"Four Hundred Fifty-Five Thousand Nine Hundred Seven Dollars and 68/100\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":26,\"line_end\":26,\"quote\":\"TOTAL BASE BID (in words): Four Hundred Fifty-Five Thousand Nine Hundred Seven Dollars and 68/100\"}},\"total_figures\":{\"value_as_written\":\"$455,907.68\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":27,\"line_end\":27,\"quote\":\"TOTAL BASE BID (in figures): $455,907.68\"}},\"line_items\":[{\"item_no\":\"1\",\"quantity\":{\"value_as_written\":\"1\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"  1  Mobilization                                   LS           1      $29,359.12        $29,359.12\"}},\"unit_price\":{\"value_as_written\":\"$29,359.12\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"  1  Mobilization                                   LS           1      $29,359.12        $29,359.12\"}},\"extension\":{\"value_as_written\":\"$29,359.12\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"  1  Mobilization                                   LS           1      $29,359.12        $29,359.12\"}}},{\"item_no\":\"2\",\"quantity\":{\"value_as_written\":\"1\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"  2  Site demolition                                LS           1      $19,482.45        $19,482.45\"}},\"unit_price\":{\"value_as_written\":\"$19,482.45\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"  2  Site demolition                                LS           1      $19,482.45        $19,482.45\"}},\"extension\":{\"value_as_written\":\"$19,482.45\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"  2  Site demolition                                LS           1      $19,482.45        $19,482.45\"}}},{\"item_no\":\"3\",\"quantity\":{\"value_as_written\":\"64\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\"  3  Concrete foundation and slab                   CY          64       $1,173.84        $75,125.76\"}},\"unit_price\":{\"value_as_written\":\"$1,173.84\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\"  3  Concrete foundation and slab                   CY          64       $1,173.84        $75,125.76\"}},\"extension\":{\"value_as_written\":\"$75,125.76\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\"  3  Concrete foundation and slab                   CY          64       $1,173.84        $75,125.76\"}}},{\"item_no\":\"4\",\"quantity\":{\"value_as_written\":\"2,240\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":15,\"line_end\":15,\"quote\":\"  4  CMU walls, split-face                          SF       2,240          $47.71       $106,870.40\"}},\"unit_price\":{\"value_as_written\":\"$47.71\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":15,\"line_end\":15,\"quote\":\"  4  CMU walls, split-face                          SF       2,240          $47.71       $106,870.40\"}},\"extension\":{\"value_as_written\":\"$106,870.40\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":15,\"line_end\":15,\"quote\":\"  4  CMU walls, split-face                          SF       2,240          $47.71       $106,870.40\"}}},{\"item_no\":\"5\",\"quantity\":{\"value_as_written\":\"1,180\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":16,\"line_end\":16,\"quote\":\"  5  Standing-seam metal roof                       SF       1,180          $31.99        $37,748.20\"}},\"unit_price\":{\"value_as_written\":\"$31.99\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":16,\"line_end\":16,\"quote\":\"  5  Standing-seam metal roof                       SF       1,180          $31.99        $37,748.20\"}},\"extension\":{\"value_as_written\":\"$37,748.20\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":16,\"line_end\":16,\"quote\":\"  5  Standing-seam metal roof                       SF       1,180          $31.99        $37,748.20\"}}},{\"item_no\":\"6\",\"quantity\":{\"value_as_written\":\"14\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":17,\"line_end\":17,\"quote\":\"  6  Plumbing fixtures, vandal-resistant            EA          14       $2,795.01        $39,130.14\"}},\"unit_price\":{\"value_as_written\":\"$2,795.01\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":17,\"line_end\":17,\"quote\":\"  6  Plumbing fixtures, vandal-resistant            EA          14       $2,795.01        $39,130.14\"}},\"extension\":{\"value_as_written\":\"$39,130.14\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":17,\"line_end\":17,\"quote\":\"  6  Plumbing fixtures, vandal-resistant            EA          14       $2,795.01        $39,130.14\"}}},{\"item_no\":\"7\",\"quantity\":{\"value_as_written\":\"1\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":18,\"line_end\":18,\"quote\":\"  7  Electrical and lighting                        LS           1      $49,390.56        $49,390.56\"}},\"unit_price\":{\"value_as_written\":\"$49,390.56\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":18,\"line_end\":18,\"quote\":\"  7  Electrical and lighting                        LS           1      $49,390.56        $49,390.56\"}},\"extension\":{\"value_as_written\":\"$49,390.56\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":18,\"line_end\":18,\"quote\":\"  7  Electrical and lighting                        LS           1      $49,390.56        $49,390.56\"}}},{\"item_no\":\"8\",\"quantity\":{\"value_as_written\":\"3,100\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":12,\"line_end\":12,\"quote\":\"  8  Accessible path of travel, concrete            SF       3,100          $14.59        $45,229.00\"}},\"unit_price\":{\"value_as_written\":\"$14.59\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":12,\"line_end\":12,\"quote\":\"  8  Accessible path of travel, concrete            SF       3,100          $14.59        $45,229.00\"}},\"extension\":{\"value_as_written\":\"$45,229.00\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":12,\"line_end\":12,\"quote\":\"  8  Accessible path of travel, concrete            SF       3,100          $14.59        $45,229.00\"}}},{\"item_no\":\"9\",\"quantity\":{\"value_as_written\":\"180\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":13,\"line_end\":13,\"quote\":\"  9  Sanitary sewer lateral                         LF         180         $166.04        $29,887.20\"}},\"unit_price\":{\"value_as_written\":\"$166.04\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":13,\"line_end\":13,\"quote\":\"  9  Sanitary sewer lateral                         LF         180         $166.04        $29,887.20\"}},\"extension\":{\"value_as_written\":\"$29,887.20\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":13,\"line_end\":13,\"quote\":\"  9  Sanitary sewer lateral                         LF         180         $166.04        $29,887.20\"}}},{\"item_no\":\"10\",\"quantity\":{\"value_as_written\":\"1\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":14,\"line_end\":14,\"quote\":\" 10  Toilet partitions and accessories              LS           1      $23,684.85        $23,684.85\"}},\"unit_price\":{\"value_as_written\":\"$23,684.85\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":14,\"line_end\":14,\"quote\":\" 10  Toilet partitions and accessories              LS           1      $23,684.85        $23,684.85\"}},\"extension\":{\"value_as_written\":\"$23,684.85\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":14,\"line_end\":14,\"quote\":\" 10  Toilet partitions and accessories              LS           1      $23,684.85        $23,684.85\"}}}],\"bond_amount\":{\"value_as_written\":\"Ten percent (10%) of the total amount bid\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":14,\"line_end\":14,\"quote\":\"Penal sum: Ten percent (10%) of the total amount bid\"}},\"surety_name\":{\"value_as_written\":\"Granite Ledger Surety Company\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":9,\"line_end\":9,\"quote\":\"Surety: Granite Ledger Surety Company\"}},\"bond_principal\":{\"value_as_written\":\"Marrow Creek Builders Inc.\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":6,\"line_end\":6,\"quote\":\"Principal: Marrow Creek Builders Inc.\"}},\"addenda_refs\":[{\"value_as_written\":\"[X] Addendum No. 1\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":10,\"line_end\":10,\"quote\":\"[X] Addendum No. 1\"}}],\"license_number\":{\"value_as_written\":\"1082563\",\"status\":\"FOUND\",\"citation\":{\"page\":7,\"line_start\":6,\"line_end\":6,\"quote\":\"Contractor's License No.: 1082563\"}},\"license_class\":{\"value_as_written\":\"B (General Building Contractor)\",\"status\":\"FOUND\",\"citation\":{\"page\":7,\"line_start\":7,\"line_end\":7,\"quote\":\"License Classification: B (General Building Contractor)\"}},\"sbe_pct\":{\"value_as_written\":\"9.0%\",\"status\":\"FOUND\",\"citation\":{\"page\":8,\"line_start\":10,\"line_end\":10,\"quote\":\"Total SBE participation committed: 9.0%\"}},\"gfe_docs_present\":{\"value_as_written\":null,\"status\":\"NOT_FOUND\",\"citation\":null},\"affidavit_signed\":{\"value_as_written\":\"Signature: /s/ Tobias Marrow\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":16,\"line_end\":16,\"quote\":\"Signature: /s/ Tobias Marrow\"}},\"notary_present\":{\"value_as_written\":\"Notary Public: ____________\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":20,\"line_end\":20,\"quote\":\"Notary Public: ____________\"}},\"subcontractors\":[{\"name\":{\"value_as_written\":\"Wendmoor Landscape Co.\",\"status\":\"FOUND\",\"citation\":{\"page\":10,\"line_start\":10,\"line_end\":10,\"quote\":\"1. Wendmoor Landscape Co. | Landscape restoration | $13,700.00\"}},\"work\":{\"value_as_written\":\"Landscape restoration\",\"status\":\"FOUND\",\"citation\":{\"page\":10,\"line_start\":10,\"line_end\":10,\"quote\":\"1. Wendmoor Landscape Co. | Landscape restoration | $13,700.00\"}},\"amount\":{\"value_as_written\":\"$13,700.00\",\"status\":\"FOUND\",\"citation\":{\"page\":10,\"line_start\":10,\"line_end\":10,\"quote\":\"1. Wendmoor Landscape Co. | Landscape restoration | $13,700.00\"}}},{\"name\":{\"value_as_written\":\"Coastline Traffic Control Inc.\",\"status\":\"FOUND\",\"citation\":{\"page\":10,\"line_start\":11,\"line_end\":11,\"quote\":\"2. Coastline Traffic Control Inc. | Traffic control | $18,300.00\"}},\"work\":{\"value_as_written\":\"Traffic control\",\"status\":\"FOUND\",\"citation\":{\"page\":10,\"line_start\":11,\"line_end\":11,\"quote\":\"2. Coastline Traffic Control Inc. | Traffic control | $18,300.00\"}},\"amount\":{\"value_as_written\":\"$18,300.00\",\"status\":\"FOUND\",\"citation\":{\"page\":10,\"line_start\":11,\"line_end\":11,\"quote\":\"2. Coastline Traffic Control Inc. | Traffic control | $18,300.00\"}}},{\"name\":{\"value_as_written\":\"Holloway Saw Cutting\",\"status\":\"FOUND\",\"citation\":{\"page\":10,\"line_start\":12,\"line_end\":12,\"quote\":\"3. Holloway Saw Cutting | Saw cutting | $22,800.00\"}},\"work\":{\"value_as_written\":\"Saw cutting\",\"status\":\"FOUND\",\"citation\":{\"page\":10,\"line_start\":12,\"line_end\":12,\"quote\":\"3. Holloway Saw Cutting | Saw cutting | $22,800.00\"}},\"amount\":{\"value_as_written\":\"$22,800.00\",\"status\":\"FOUND\",\"citation\":{\"page\":10,\"line_start\":12,\"line_end\":12,\"quote\":\"3. Holloway Saw Cutting | Saw cutting | $22,800.00\"}}}],\"validity_days\":{\"value_as_written\":\"ninety (90) calendar days\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":29,\"line_end\":29,\"quote\":\"This bid shall remain open for acceptance for ninety (90) calendar days after the bid opening.\"}},\"corrections_marked\":[],\"qualifications\":[{\"category\":\"exclusion\",\"citation\":{\"page\":1,\"line_start\":14,\"line_end\":14,\"quote\":\"The bid price does not include removal or disposal of contaminated soil, if encountered.\"}}]}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 8792,
+      "cache_creation_input_tokens": 9034,
+      "cache_read_input_tokens": 9332
+    },
+    "cost_usd": 0.006296319999999999,
+    "cost_basis": "list",
+    "duration_api_ms": 28117,
+    "wall_ms": 28291,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 2
+  }
+}

@@ -1,0 +1,1279 @@
+{
+  "key": "d8f78d0b3d4f3a3ce76e7f81e6108dd79db2b5502b9d058d2b16878b79cf6964",
+  "config_id": "dev-iter-1",
+  "model_alias": "haiku",
+  "prompt_version": "v2-dev1",
+  "system_prompt_sha256": "e0119dd086b49d5db0858ca7d8c63c29fe116b7b035247f8d4d9a046e87ee9fc",
+  "user_prompt_sha256": "b82b19f5c495539ea3703ff1bc32e25b14188f39c4bed04f11ca5b7c381240e9",
+  "json_schema_sha256": "f475e625f849e5b7cdb63909c2b0271ebacf791cee9a75b17cf305c7dc085134",
+  "packet_id": "Q-2026-019-B05",
+  "packet_sha256": "76a76a742bc086474a13d842658339a72a01be7ed0c03e566a016f8cb28068b6",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T08:10:36.168969Z",
+  "result": {
+    "structured": {
+      "page_map": [
+        {
+          "page": 1,
+          "page_type": "bid_form"
+        },
+        {
+          "page": 2,
+          "page_type": "bid_schedule"
+        },
+        {
+          "page": 3,
+          "page_type": "bid_schedule"
+        },
+        {
+          "page": 4,
+          "page_type": "bid_bond"
+        },
+        {
+          "page": 5,
+          "page_type": "addenda_acknowledgement"
+        },
+        {
+          "page": 6,
+          "page_type": "license"
+        },
+        {
+          "page": 7,
+          "page_type": "sbe_form"
+        },
+        {
+          "page": 8,
+          "page_type": "affidavit"
+        },
+        {
+          "page": 9,
+          "page_type": "subcontractor_list"
+        },
+        {
+          "page": 10,
+          "page_type": "other"
+        },
+        {
+          "page": 11,
+          "page_type": "insurance_certificate"
+        }
+      ],
+      "total_words": {
+        "status": "FOUND",
+        "value_as_written": "Four Hundred Seventy Thousand Seven Hundred Four Dollars and 01/100",
+        "citation": {
+          "page": 1,
+          "line_start": 26,
+          "line_end": 26,
+          "quote": "TOTAL BASE BID (in words): Four Hundred Seventy Thousand Seven Hundred Four Dollars and 01/100"
+        }
+      },
+      "total_figures": {
+        "status": "FOUND",
+        "value_as_written": "$470,704.01",
+        "citation": {
+          "page": 1,
+          "line_start": 27,
+          "line_end": 27,
+          "quote": "TOTAL BASE BID (in figures): $470,704.01"
+        }
+      },
+      "line_items": [
+        {
+          "item_no": "1",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "1",
+            "citation": {
+              "page": 2,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  1  Mobilization                                   LS           1      $29,383.20        $29,383.20"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$29,383.20",
+            "citation": {
+              "page": 2,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  1  Mobilization                                   LS           1      $29,383.20        $29,383.20"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$29,383.20",
+            "citation": {
+              "page": 2,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  1  Mobilization                                   LS           1      $29,383.20        $29,383.20"
+            }
+          }
+        },
+        {
+          "item_no": "2",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "1",
+            "citation": {
+              "page": 2,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  2  Site demolition                                LS           1      $20,173.92        $20,173.92"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$20,173.92",
+            "citation": {
+              "page": 2,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  2  Site demolition                                LS           1      $20,173.92        $20,173.92"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$20,173.92",
+            "citation": {
+              "page": 2,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  2  Site demolition                                LS           1      $20,173.92        $20,173.92"
+            }
+          }
+        },
+        {
+          "item_no": "3",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "64",
+            "citation": {
+              "page": 2,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "  3  Concrete foundation and slab                   CY          64       $1,219.00        $78,016.00"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$1,219.00",
+            "citation": {
+              "page": 2,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "  3  Concrete foundation and slab                   CY          64       $1,219.00        $78,016.00"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$78,016.00",
+            "citation": {
+              "page": 2,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "  3  Concrete foundation and slab                   CY          64       $1,219.00        $78,016.00"
+            }
+          }
+        },
+        {
+          "item_no": "4",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "2,240",
+            "citation": {
+              "page": 2,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "  4  CMU walls, split-face                          SF       2,240          $47.64       $115,713.60"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$47.64",
+            "citation": {
+              "page": 2,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "  4  CMU walls, split-face                          SF       2,240          $47.64       $115,713.60"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$115,713.60",
+            "citation": {
+              "page": 2,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "  4  CMU walls, split-face                          SF       2,240          $47.64       $115,713.60"
+            }
+          }
+        },
+        {
+          "item_no": "5",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "1,180",
+            "citation": {
+              "page": 2,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "  5  Standing-seam metal roof                       SF       1,180          $32.01        $37,771.80"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$32.01",
+            "citation": {
+              "page": 2,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "  5  Standing-seam metal roof                       SF       1,180          $32.01        $37,771.80"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$37,771.80",
+            "citation": {
+              "page": 2,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "  5  Standing-seam metal roof                       SF       1,180          $32.01        $37,771.80"
+            }
+          }
+        },
+        {
+          "item_no": "6",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "14",
+            "citation": {
+              "page": 2,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "  6  Plumbing fixtures, vandal-resistant            EA          14       $2,730.35        $38,224.90"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$2,730.35",
+            "citation": {
+              "page": 2,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "  6  Plumbing fixtures, vandal-resistant            EA          14       $2,730.35        $38,224.90"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$38,224.90",
+            "citation": {
+              "page": 2,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "  6  Plumbing fixtures, vandal-resistant            EA          14       $2,730.35        $38,224.90"
+            }
+          }
+        },
+        {
+          "item_no": "7",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "1",
+            "citation": {
+              "page": 2,
+              "line_start": 18,
+              "line_end": 18,
+              "quote": "  7  Electrical and lighting                        LS           1      $50,523.84        $50,523.84"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$50,523.84",
+            "citation": {
+              "page": 2,
+              "line_start": 18,
+              "line_end": 18,
+              "quote": "  7  Electrical and lighting                        LS           1      $50,523.84        $50,523.84"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$50,523.84",
+            "citation": {
+              "page": 2,
+              "line_start": 18,
+              "line_end": 18,
+              "quote": "  7  Electrical and lighting                        LS           1      $50,523.84        $50,523.84"
+            }
+          }
+        },
+        {
+          "item_no": "8",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "3,100",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  8  Accessible path of travel, concrete            SF       3,100          $14.94        $46,314.00"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$14.94",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  8  Accessible path of travel, concrete            SF       3,100          $14.94        $46,314.00"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$46,314.00",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  8  Accessible path of travel, concrete            SF       3,100          $14.94        $46,314.00"
+            }
+          }
+        },
+        {
+          "item_no": "9",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "180",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  9  Sanitary sewer lateral                         LF         180         $171.40        $30,852.00"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$171.40",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  9  Sanitary sewer lateral                         LF         180         $171.40        $30,852.00"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$30,852.00",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  9  Sanitary sewer lateral                         LF         180         $171.40        $30,852.00"
+            }
+          }
+        },
+        {
+          "item_no": "10",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "1",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": " 10  Toilet partitions and accessories              LS           1      $23,730.75        $23,730.75"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$23,730.75",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": " 10  Toilet partitions and accessories              LS           1      $23,730.75        $23,730.75"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$23,730.75",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": " 10  Toilet partitions and accessories              LS           1      $23,730.75        $23,730.75"
+            }
+          }
+        }
+      ],
+      "bond_amount": {
+        "status": "FOUND",
+        "value_as_written": "Ten percent (10%) of the total amount bid",
+        "citation": {
+          "page": 4,
+          "line_start": 14,
+          "line_end": 14,
+          "quote": "Penal sum: Ten percent (10%) of the total amount bid"
+        }
+      },
+      "surety_name": {
+        "status": "FOUND",
+        "value_as_written": "Lantern Bay Casualty & Surety Company",
+        "citation": {
+          "page": 4,
+          "line_start": 9,
+          "line_end": 9,
+          "quote": "Surety: Lantern Bay Casualty & Surety Company"
+        }
+      },
+      "bond_principal": {
+        "status": "FOUND",
+        "value_as_written": "Kingsfold General Contractors, Inc.",
+        "citation": {
+          "page": 4,
+          "line_start": 6,
+          "line_end": 6,
+          "quote": "Principal: Kingsfold General Contractors, Inc."
+        }
+      },
+      "addenda_refs": [
+        {
+          "value_as_written": "[X] Addendum No. 1",
+          "status": "FOUND",
+          "citation": {
+            "page": 5,
+            "line_start": 10,
+            "line_end": 10,
+            "quote": "[X] Addendum No. 1"
+          }
+        }
+      ],
+      "license_number": {
+        "status": "FOUND",
+        "value_as_written": "1085309",
+        "citation": {
+          "page": 6,
+          "line_start": 6,
+          "line_end": 6,
+          "quote": "Contractor's License No.: 1085309"
+        }
+      },
+      "license_class": {
+        "status": "FOUND",
+        "value_as_written": "B (General Building Contractor)",
+        "citation": {
+          "page": 6,
+          "line_start": 7,
+          "line_end": 7,
+          "quote": "License Classification: B (General Building Contractor)"
+        }
+      },
+      "sbe_pct": {
+        "status": "FOUND",
+        "value_as_written": "9.0%",
+        "citation": {
+          "page": 7,
+          "line_start": 10,
+          "line_end": 10,
+          "quote": "Total SBE participation committed: 9.0%"
+        }
+      },
+      "gfe_docs_present": {
+        "status": "NOT_FOUND",
+        "value_as_written": null,
+        "citation": null
+      },
+      "affidavit_signed": {
+        "status": "FOUND",
+        "value_as_written": "Signature: /s/ Desmond King",
+        "citation": {
+          "page": 8,
+          "line_start": 16,
+          "line_end": 16,
+          "quote": "Signature: /s/ Desmond King"
+        }
+      },
+      "notary_present": {
+        "status": "FOUND",
+        "value_as_written": "Notary Public: /s/ M. Duarte, Commission No. 2296963",
+        "citation": {
+          "page": 8,
+          "line_start": 20,
+          "line_end": 20,
+          "quote": "Notary Public: /s/ M. Duarte, Commission No. 2296963"
+        }
+      },
+      "subcontractors": [
+        {
+          "name": {
+            "status": "FOUND",
+            "value_as_written": "Greyfield Hauling LLC",
+            "citation": {
+              "page": 9,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "1. Greyfield Hauling LLC | Trucking and hauling | $9,300.00"
+            }
+          },
+          "work": {
+            "status": "FOUND",
+            "value_as_written": "Trucking and hauling",
+            "citation": {
+              "page": 9,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "1. Greyfield Hauling LLC | Trucking and hauling | $9,300.00"
+            }
+          },
+          "amount": {
+            "status": "FOUND",
+            "value_as_written": "$9,300.00",
+            "citation": {
+              "page": 9,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "1. Greyfield Hauling LLC | Trucking and hauling | $9,300.00"
+            }
+          }
+        },
+        {
+          "name": {
+            "status": "FOUND",
+            "value_as_written": "Quillpoint Controls LLC",
+            "citation": {
+              "page": 9,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "2. Quillpoint Controls LLC | Building controls | $18,500.00"
+            }
+          },
+          "work": {
+            "status": "FOUND",
+            "value_as_written": "Building controls",
+            "citation": {
+              "page": 9,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "2. Quillpoint Controls LLC | Building controls | $18,500.00"
+            }
+          },
+          "amount": {
+            "status": "FOUND",
+            "value_as_written": "$18,500.00",
+            "citation": {
+              "page": 9,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "2. Quillpoint Controls LLC | Building controls | $18,500.00"
+            }
+          }
+        },
+        {
+          "name": {
+            "status": "FOUND",
+            "value_as_written": "TBD",
+            "citation": {
+              "page": 9,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "3. TBD | Roofing | $9,500.00"
+            }
+          },
+          "work": {
+            "status": "FOUND",
+            "value_as_written": "Roofing",
+            "citation": {
+              "page": 9,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "3. TBD | Roofing | $9,500.00"
+            }
+          },
+          "amount": {
+            "status": "FOUND",
+            "value_as_written": "$9,500.00",
+            "citation": {
+              "page": 9,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "3. TBD | Roofing | $9,500.00"
+            }
+          }
+        }
+      ],
+      "validity_days": {
+        "status": "FOUND",
+        "value_as_written": "ninety (90) calendar days",
+        "citation": {
+          "page": 1,
+          "line_start": 29,
+          "line_end": 29,
+          "quote": "This bid shall remain open for acceptance for ninety (90) calendar days after the bid opening."
+        }
+      },
+      "corrections_marked": [],
+      "qualifications": []
+    },
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 2,
+      "stop_reason": "tool_use",
+      "terminal_reason": "completed",
+      "duration_ms": 26108,
+      "duration_api_ms": 26087,
+      "ttft_ms": 11983,
+      "total_cost_usd": 0.0059037199999999995,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 8268,
+        "cache_creation_input_tokens": 8381,
+        "cache_read_input_tokens": 9332,
+        "output_tokens_details": {
+          "thinking_tokens": 2991
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 8268,
+          "cacheReadInputTokens": 9332,
+          "cacheCreationInputTokens": 8381,
+          "thinkingTokens": 2991,
+          "costUSD": 0.0059037199999999995,
+          "costBasis": "list"
+        }
+      },
+      "structured_output": {
+        "page_map": [
+          {
+            "page": 1,
+            "page_type": "bid_form"
+          },
+          {
+            "page": 2,
+            "page_type": "bid_schedule"
+          },
+          {
+            "page": 3,
+            "page_type": "bid_schedule"
+          },
+          {
+            "page": 4,
+            "page_type": "bid_bond"
+          },
+          {
+            "page": 5,
+            "page_type": "addenda_acknowledgement"
+          },
+          {
+            "page": 6,
+            "page_type": "license"
+          },
+          {
+            "page": 7,
+            "page_type": "sbe_form"
+          },
+          {
+            "page": 8,
+            "page_type": "affidavit"
+          },
+          {
+            "page": 9,
+            "page_type": "subcontractor_list"
+          },
+          {
+            "page": 10,
+            "page_type": "other"
+          },
+          {
+            "page": 11,
+            "page_type": "insurance_certificate"
+          }
+        ],
+        "total_words": {
+          "status": "FOUND",
+          "value_as_written": "Four Hundred Seventy Thousand Seven Hundred Four Dollars and 01/100",
+          "citation": {
+            "page": 1,
+            "line_start": 26,
+            "line_end": 26,
+            "quote": "TOTAL BASE BID (in words): Four Hundred Seventy Thousand Seven Hundred Four Dollars and 01/100"
+          }
+        },
+        "total_figures": {
+          "status": "FOUND",
+          "value_as_written": "$470,704.01",
+          "citation": {
+            "page": 1,
+            "line_start": 27,
+            "line_end": 27,
+            "quote": "TOTAL BASE BID (in figures): $470,704.01"
+          }
+        },
+        "line_items": [
+          {
+            "item_no": "1",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "1",
+              "citation": {
+                "page": 2,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  1  Mobilization                                   LS           1      $29,383.20        $29,383.20"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$29,383.20",
+              "citation": {
+                "page": 2,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  1  Mobilization                                   LS           1      $29,383.20        $29,383.20"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$29,383.20",
+              "citation": {
+                "page": 2,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  1  Mobilization                                   LS           1      $29,383.20        $29,383.20"
+              }
+            }
+          },
+          {
+            "item_no": "2",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "1",
+              "citation": {
+                "page": 2,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  2  Site demolition                                LS           1      $20,173.92        $20,173.92"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$20,173.92",
+              "citation": {
+                "page": 2,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  2  Site demolition                                LS           1      $20,173.92        $20,173.92"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$20,173.92",
+              "citation": {
+                "page": 2,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  2  Site demolition                                LS           1      $20,173.92        $20,173.92"
+              }
+            }
+          },
+          {
+            "item_no": "3",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "64",
+              "citation": {
+                "page": 2,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "  3  Concrete foundation and slab                   CY          64       $1,219.00        $78,016.00"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$1,219.00",
+              "citation": {
+                "page": 2,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "  3  Concrete foundation and slab                   CY          64       $1,219.00        $78,016.00"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$78,016.00",
+              "citation": {
+                "page": 2,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "  3  Concrete foundation and slab                   CY          64       $1,219.00        $78,016.00"
+              }
+            }
+          },
+          {
+            "item_no": "4",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "2,240",
+              "citation": {
+                "page": 2,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "  4  CMU walls, split-face                          SF       2,240          $47.64       $115,713.60"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$47.64",
+              "citation": {
+                "page": 2,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "  4  CMU walls, split-face                          SF       2,240          $47.64       $115,713.60"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$115,713.60",
+              "citation": {
+                "page": 2,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "  4  CMU walls, split-face                          SF       2,240          $47.64       $115,713.60"
+              }
+            }
+          },
+          {
+            "item_no": "5",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "1,180",
+              "citation": {
+                "page": 2,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "  5  Standing-seam metal roof                       SF       1,180          $32.01        $37,771.80"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$32.01",
+              "citation": {
+                "page": 2,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "  5  Standing-seam metal roof                       SF       1,180          $32.01        $37,771.80"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$37,771.80",
+              "citation": {
+                "page": 2,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "  5  Standing-seam metal roof                       SF       1,180          $32.01        $37,771.80"
+              }
+            }
+          },
+          {
+            "item_no": "6",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "14",
+              "citation": {
+                "page": 2,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "  6  Plumbing fixtures, vandal-resistant            EA          14       $2,730.35        $38,224.90"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$2,730.35",
+              "citation": {
+                "page": 2,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "  6  Plumbing fixtures, vandal-resistant            EA          14       $2,730.35        $38,224.90"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$38,224.90",
+              "citation": {
+                "page": 2,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "  6  Plumbing fixtures, vandal-resistant            EA          14       $2,730.35        $38,224.90"
+              }
+            }
+          },
+          {
+            "item_no": "7",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "1",
+              "citation": {
+                "page": 2,
+                "line_start": 18,
+                "line_end": 18,
+                "quote": "  7  Electrical and lighting                        LS           1      $50,523.84        $50,523.84"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$50,523.84",
+              "citation": {
+                "page": 2,
+                "line_start": 18,
+                "line_end": 18,
+                "quote": "  7  Electrical and lighting                        LS           1      $50,523.84        $50,523.84"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$50,523.84",
+              "citation": {
+                "page": 2,
+                "line_start": 18,
+                "line_end": 18,
+                "quote": "  7  Electrical and lighting                        LS           1      $50,523.84        $50,523.84"
+              }
+            }
+          },
+          {
+            "item_no": "8",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "3,100",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  8  Accessible path of travel, concrete            SF       3,100          $14.94        $46,314.00"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$14.94",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  8  Accessible path of travel, concrete            SF       3,100          $14.94        $46,314.00"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$46,314.00",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  8  Accessible path of travel, concrete            SF       3,100          $14.94        $46,314.00"
+              }
+            }
+          },
+          {
+            "item_no": "9",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "180",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  9  Sanitary sewer lateral                         LF         180         $171.40        $30,852.00"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$171.40",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  9  Sanitary sewer lateral                         LF         180         $171.40        $30,852.00"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$30,852.00",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  9  Sanitary sewer lateral                         LF         180         $171.40        $30,852.00"
+              }
+            }
+          },
+          {
+            "item_no": "10",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "1",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": " 10  Toilet partitions and accessories              LS           1      $23,730.75        $23,730.75"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$23,730.75",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": " 10  Toilet partitions and accessories              LS           1      $23,730.75        $23,730.75"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$23,730.75",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": " 10  Toilet partitions and accessories              LS           1      $23,730.75        $23,730.75"
+              }
+            }
+          }
+        ],
+        "bond_amount": {
+          "status": "FOUND",
+          "value_as_written": "Ten percent (10%) of the total amount bid",
+          "citation": {
+            "page": 4,
+            "line_start": 14,
+            "line_end": 14,
+            "quote": "Penal sum: Ten percent (10%) of the total amount bid"
+          }
+        },
+        "surety_name": {
+          "status": "FOUND",
+          "value_as_written": "Lantern Bay Casualty & Surety Company",
+          "citation": {
+            "page": 4,
+            "line_start": 9,
+            "line_end": 9,
+            "quote": "Surety: Lantern Bay Casualty & Surety Company"
+          }
+        },
+        "bond_principal": {
+          "status": "FOUND",
+          "value_as_written": "Kingsfold General Contractors, Inc.",
+          "citation": {
+            "page": 4,
+            "line_start": 6,
+            "line_end": 6,
+            "quote": "Principal: Kingsfold General Contractors, Inc."
+          }
+        },
+        "addenda_refs": [
+          {
+            "value_as_written": "[X] Addendum No. 1",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "[X] Addendum No. 1"
+            }
+          }
+        ],
+        "license_number": {
+          "status": "FOUND",
+          "value_as_written": "1085309",
+          "citation": {
+            "page": 6,
+            "line_start": 6,
+            "line_end": 6,
+            "quote": "Contractor's License No.: 1085309"
+          }
+        },
+        "license_class": {
+          "status": "FOUND",
+          "value_as_written": "B (General Building Contractor)",
+          "citation": {
+            "page": 6,
+            "line_start": 7,
+            "line_end": 7,
+            "quote": "License Classification: B (General Building Contractor)"
+          }
+        },
+        "sbe_pct": {
+          "status": "FOUND",
+          "value_as_written": "9.0%",
+          "citation": {
+            "page": 7,
+            "line_start": 10,
+            "line_end": 10,
+            "quote": "Total SBE participation committed: 9.0%"
+          }
+        },
+        "gfe_docs_present": {
+          "status": "NOT_FOUND",
+          "value_as_written": null,
+          "citation": null
+        },
+        "affidavit_signed": {
+          "status": "FOUND",
+          "value_as_written": "Signature: /s/ Desmond King",
+          "citation": {
+            "page": 8,
+            "line_start": 16,
+            "line_end": 16,
+            "quote": "Signature: /s/ Desmond King"
+          }
+        },
+        "notary_present": {
+          "status": "FOUND",
+          "value_as_written": "Notary Public: /s/ M. Duarte, Commission No. 2296963",
+          "citation": {
+            "page": 8,
+            "line_start": 20,
+            "line_end": 20,
+            "quote": "Notary Public: /s/ M. Duarte, Commission No. 2296963"
+          }
+        },
+        "subcontractors": [
+          {
+            "name": {
+              "status": "FOUND",
+              "value_as_written": "Greyfield Hauling LLC",
+              "citation": {
+                "page": 9,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "1. Greyfield Hauling LLC | Trucking and hauling | $9,300.00"
+              }
+            },
+            "work": {
+              "status": "FOUND",
+              "value_as_written": "Trucking and hauling",
+              "citation": {
+                "page": 9,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "1. Greyfield Hauling LLC | Trucking and hauling | $9,300.00"
+              }
+            },
+            "amount": {
+              "status": "FOUND",
+              "value_as_written": "$9,300.00",
+              "citation": {
+                "page": 9,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "1. Greyfield Hauling LLC | Trucking and hauling | $9,300.00"
+              }
+            }
+          },
+          {
+            "name": {
+              "status": "FOUND",
+              "value_as_written": "Quillpoint Controls LLC",
+              "citation": {
+                "page": 9,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "2. Quillpoint Controls LLC | Building controls | $18,500.00"
+              }
+            },
+            "work": {
+              "status": "FOUND",
+              "value_as_written": "Building controls",
+              "citation": {
+                "page": 9,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "2. Quillpoint Controls LLC | Building controls | $18,500.00"
+              }
+            },
+            "amount": {
+              "status": "FOUND",
+              "value_as_written": "$18,500.00",
+              "citation": {
+                "page": 9,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "2. Quillpoint Controls LLC | Building controls | $18,500.00"
+              }
+            }
+          },
+          {
+            "name": {
+              "status": "FOUND",
+              "value_as_written": "TBD",
+              "citation": {
+                "page": 9,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "3. TBD | Roofing | $9,500.00"
+              }
+            },
+            "work": {
+              "status": "FOUND",
+              "value_as_written": "Roofing",
+              "citation": {
+                "page": 9,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "3. TBD | Roofing | $9,500.00"
+              }
+            },
+            "amount": {
+              "status": "FOUND",
+              "value_as_written": "$9,500.00",
+              "citation": {
+                "page": 9,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "3. TBD | Roofing | $9,500.00"
+              }
+            }
+          }
+        ],
+        "validity_days": {
+          "status": "FOUND",
+          "value_as_written": "ninety (90) calendar days",
+          "citation": {
+            "page": 1,
+            "line_start": 29,
+            "line_end": 29,
+            "quote": "This bid shall remain open for acceptance for ninety (90) calendar days after the bid opening."
+          }
+        },
+        "corrections_marked": [],
+        "qualifications": []
+      },
+      "result": "{\"page_map\":[{\"page\":1,\"page_type\":\"bid_form\"},{\"page\":2,\"page_type\":\"bid_schedule\"},{\"page\":3,\"page_type\":\"bid_schedule\"},{\"page\":4,\"page_type\":\"bid_bond\"},{\"page\":5,\"page_type\":\"addenda_acknowledgement\"},{\"page\":6,\"page_type\":\"license\"},{\"page\":7,\"page_type\":\"sbe_form\"},{\"page\":8,\"page_type\":\"affidavit\"},{\"page\":9,\"page_type\":\"subcontractor_list\"},{\"page\":10,\"page_type\":\"other\"},{\"page\":11,\"page_type\":\"insurance_certificate\"}],\"total_words\":{\"status\":\"FOUND\",\"value_as_written\":\"Four Hundred Seventy Thousand Seven Hundred Four Dollars and 01/100\",\"citation\":{\"page\":1,\"line_start\":26,\"line_end\":26,\"quote\":\"TOTAL BASE BID (in words): Four Hundred Seventy Thousand Seven Hundred Four Dollars and 01/100\"}},\"total_figures\":{\"status\":\"FOUND\",\"value_as_written\":\"$470,704.01\",\"citation\":{\"page\":1,\"line_start\":27,\"line_end\":27,\"quote\":\"TOTAL BASE BID (in figures): $470,704.01\"}},\"line_items\":[{\"item_no\":\"1\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"1\",\"citation\":{\"page\":2,\"line_start\":12,\"line_end\":12,\"quote\":\"  1  Mobilization                                   LS           1      $29,383.20        $29,383.20\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$29,383.20\",\"citation\":{\"page\":2,\"line_start\":12,\"line_end\":12,\"quote\":\"  1  Mobilization                                   LS           1      $29,383.20        $29,383.20\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$29,383.20\",\"citation\":{\"page\":2,\"line_start\":12,\"line_end\":12,\"quote\":\"  1  Mobilization                                   LS           1      $29,383.20        $29,383.20\"}}},{\"item_no\":\"2\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"1\",\"citation\":{\"page\":2,\"line_start\":13,\"line_end\":13,\"quote\":\"  2  Site demolition                                LS           1      $20,173.92        $20,173.92\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$20,173.92\",\"citation\":{\"page\":2,\"line_start\":13,\"line_end\":13,\"quote\":\"  2  Site demolition                                LS           1      $20,173.92        $20,173.92\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$20,173.92\",\"citation\":{\"page\":2,\"line_start\":13,\"line_end\":13,\"quote\":\"  2  Site demolition                                LS           1      $20,173.92        $20,173.92\"}}},{\"item_no\":\"3\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"64\",\"citation\":{\"page\":2,\"line_start\":14,\"line_end\":14,\"quote\":\"  3  Concrete foundation and slab                   CY          64       $1,219.00        $78,016.00\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$1,219.00\",\"citation\":{\"page\":2,\"line_start\":14,\"line_end\":14,\"quote\":\"  3  Concrete foundation and slab                   CY          64       $1,219.00        $78,016.00\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$78,016.00\",\"citation\":{\"page\":2,\"line_start\":14,\"line_end\":14,\"quote\":\"  3  Concrete foundation and slab                   CY          64       $1,219.00        $78,016.00\"}}},{\"item_no\":\"4\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"2,240\",\"citation\":{\"page\":2,\"line_start\":15,\"line_end\":15,\"quote\":\"  4  CMU walls, split-face                          SF       2,240          $47.64       $115,713.60\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$47.64\",\"citation\":{\"page\":2,\"line_start\":15,\"line_end\":15,\"quote\":\"  4  CMU walls, split-face                          SF       2,240          $47.64       $115,713.60\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$115,713.60\",\"citation\":{\"page\":2,\"line_start\":15,\"line_end\":15,\"quote\":\"  4  CMU walls, split-face                          SF       2,240          $47.64       $115,713.60\"}}},{\"item_no\":\"5\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"1,180\",\"citation\":{\"page\":2,\"line_start\":16,\"line_end\":16,\"quote\":\"  5  Standing-seam metal roof                       SF       1,180          $32.01        $37,771.80\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$32.01\",\"citation\":{\"page\":2,\"line_start\":16,\"line_end\":16,\"quote\":\"  5  Standing-seam metal roof                       SF       1,180          $32.01        $37,771.80\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$37,771.80\",\"citation\":{\"page\":2,\"line_start\":16,\"line_end\":16,\"quote\":\"  5  Standing-seam metal roof                       SF       1,180          $32.01        $37,771.80\"}}},{\"item_no\":\"6\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"14\",\"citation\":{\"page\":2,\"line_start\":17,\"line_end\":17,\"quote\":\"  6  Plumbing fixtures, vandal-resistant            EA          14       $2,730.35        $38,224.90\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$2,730.35\",\"citation\":{\"page\":2,\"line_start\":17,\"line_end\":17,\"quote\":\"  6  Plumbing fixtures, vandal-resistant            EA          14       $2,730.35        $38,224.90\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$38,224.90\",\"citation\":{\"page\":2,\"line_start\":17,\"line_end\":17,\"quote\":\"  6  Plumbing fixtures, vandal-resistant            EA          14       $2,730.35        $38,224.90\"}}},{\"item_no\":\"7\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"1\",\"citation\":{\"page\":2,\"line_start\":18,\"line_end\":18,\"quote\":\"  7  Electrical and lighting                        LS           1      $50,523.84        $50,523.84\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$50,523.84\",\"citation\":{\"page\":2,\"line_start\":18,\"line_end\":18,\"quote\":\"  7  Electrical and lighting                        LS           1      $50,523.84        $50,523.84\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$50,523.84\",\"citation\":{\"page\":2,\"line_start\":18,\"line_end\":18,\"quote\":\"  7  Electrical and lighting                        LS           1      $50,523.84        $50,523.84\"}}},{\"item_no\":\"8\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"3,100\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"  8  Accessible path of travel, concrete            SF       3,100          $14.94        $46,314.00\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$14.94\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"  8  Accessible path of travel, concrete            SF       3,100          $14.94        $46,314.00\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$46,314.00\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"  8  Accessible path of travel, concrete            SF       3,100          $14.94        $46,314.00\"}}},{\"item_no\":\"9\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"180\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"  9  Sanitary sewer lateral                         LF         180         $171.40        $30,852.00\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$171.40\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"  9  Sanitary sewer lateral                         LF         180         $171.40        $30,852.00\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$30,852.00\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"  9  Sanitary sewer lateral                         LF         180         $171.40        $30,852.00\"}}},{\"item_no\":\"10\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"1\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\" 10  Toilet partitions and accessories              LS           1      $23,730.75        $23,730.75\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$23,730.75\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\" 10  Toilet partitions and accessories              LS           1      $23,730.75        $23,730.75\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$23,730.75\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\" 10  Toilet partitions and accessories              LS           1      $23,730.75        $23,730.75\"}}}],\"bond_amount\":{\"status\":\"FOUND\",\"value_as_written\":\"Ten percent (10%) of the total amount bid\",\"citation\":{\"page\":4,\"line_start\":14,\"line_end\":14,\"quote\":\"Penal sum: Ten percent (10%) of the total amount bid\"}},\"surety_name\":{\"status\":\"FOUND\",\"value_as_written\":\"Lantern Bay Casualty & Surety Company\",\"citation\":{\"page\":4,\"line_start\":9,\"line_end\":9,\"quote\":\"Surety: Lantern Bay Casualty & Surety Company\"}},\"bond_principal\":{\"status\":\"FOUND\",\"value_as_written\":\"Kingsfold General Contractors, Inc.\",\"citation\":{\"page\":4,\"line_start\":6,\"line_end\":6,\"quote\":\"Principal: Kingsfold General Contractors, Inc.\"}},\"addenda_refs\":[{\"value_as_written\":\"[X] Addendum No. 1\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":10,\"line_end\":10,\"quote\":\"[X] Addendum No. 1\"}}],\"license_number\":{\"status\":\"FOUND\",\"value_as_written\":\"1085309\",\"citation\":{\"page\":6,\"line_start\":6,\"line_end\":6,\"quote\":\"Contractor's License No.: 1085309\"}},\"license_class\":{\"status\":\"FOUND\",\"value_as_written\":\"B (General Building Contractor)\",\"citation\":{\"page\":6,\"line_start\":7,\"line_end\":7,\"quote\":\"License Classification: B (General Building Contractor)\"}},\"sbe_pct\":{\"status\":\"FOUND\",\"value_as_written\":\"9.0%\",\"citation\":{\"page\":7,\"line_start\":10,\"line_end\":10,\"quote\":\"Total SBE participation committed: 9.0%\"}},\"gfe_docs_present\":{\"status\":\"NOT_FOUND\",\"value_as_written\":null,\"citation\":null},\"affidavit_signed\":{\"status\":\"FOUND\",\"value_as_written\":\"Signature: /s/ Desmond King\",\"citation\":{\"page\":8,\"line_start\":16,\"line_end\":16,\"quote\":\"Signature: /s/ Desmond King\"}},\"notary_present\":{\"status\":\"FOUND\",\"value_as_written\":\"Notary Public: /s/ M. Duarte, Commission No. 2296963\",\"citation\":{\"page\":8,\"line_start\":20,\"line_end\":20,\"quote\":\"Notary Public: /s/ M. Duarte, Commission No. 2296963\"}},\"subcontractors\":[{\"name\":{\"status\":\"FOUND\",\"value_as_written\":\"Greyfield Hauling LLC\",\"citation\":{\"page\":9,\"line_start\":10,\"line_end\":10,\"quote\":\"1. Greyfield Hauling LLC | Trucking and hauling | $9,300.00\"}},\"work\":{\"status\":\"FOUND\",\"value_as_written\":\"Trucking and hauling\",\"citation\":{\"page\":9,\"line_start\":10,\"line_end\":10,\"quote\":\"1. Greyfield Hauling LLC | Trucking and hauling | $9,300.00\"}},\"amount\":{\"status\":\"FOUND\",\"value_as_written\":\"$9,300.00\",\"citation\":{\"page\":9,\"line_start\":10,\"line_end\":10,\"quote\":\"1. Greyfield Hauling LLC | Trucking and hauling | $9,300.00\"}}},{\"name\":{\"status\":\"FOUND\",\"value_as_written\":\"Quillpoint Controls LLC\",\"citation\":{\"page\":9,\"line_start\":11,\"line_end\":11,\"quote\":\"2. Quillpoint Controls LLC | Building controls | $18,500.00\"}},\"work\":{\"status\":\"FOUND\",\"value_as_written\":\"Building controls\",\"citation\":{\"page\":9,\"line_start\":11,\"line_end\":11,\"quote\":\"2. Quillpoint Controls LLC | Building controls | $18,500.00\"}},\"amount\":{\"status\":\"FOUND\",\"value_as_written\":\"$18,500.00\",\"citation\":{\"page\":9,\"line_start\":11,\"line_end\":11,\"quote\":\"2. Quillpoint Controls LLC | Building controls | $18,500.00\"}}},{\"name\":{\"status\":\"FOUND\",\"value_as_written\":\"TBD\",\"citation\":{\"page\":9,\"line_start\":12,\"line_end\":12,\"quote\":\"3. TBD | Roofing | $9,500.00\"}},\"work\":{\"status\":\"FOUND\",\"value_as_written\":\"Roofing\",\"citation\":{\"page\":9,\"line_start\":12,\"line_end\":12,\"quote\":\"3. TBD | Roofing | $9,500.00\"}},\"amount\":{\"status\":\"FOUND\",\"value_as_written\":\"$9,500.00\",\"citation\":{\"page\":9,\"line_start\":12,\"line_end\":12,\"quote\":\"3. TBD | Roofing | $9,500.00\"}}}],\"validity_days\":{\"status\":\"FOUND\",\"value_as_written\":\"ninety (90) calendar days\",\"citation\":{\"page\":1,\"line_start\":29,\"line_end\":29,\"quote\":\"This bid shall remain open for acceptance for ninety (90) calendar days after the bid opening.\"}},\"corrections_marked\":[],\"qualifications\":[]}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 8268,
+      "cache_creation_input_tokens": 8381,
+      "cache_read_input_tokens": 9332
+    },
+    "cost_usd": 0.0059037199999999995,
+    "cost_basis": "list",
+    "duration_api_ms": 26087,
+    "wall_ms": 26262,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 2
+  }
+}

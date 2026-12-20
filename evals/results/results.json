@@ -1290,7 +1290,7 @@
       "config": {
         "config_id": "C1",
         "description": "Haiku tier, prompt v1 (plain instructions, free-form JSON, page-level citations).",
-        "effort": null,
+        "effort": "low",
         "escalation_config_id": null,
         "model_alias": "haiku",
         "packet_ids": null,
@@ -1300,11 +1300,13 @@
         "repeat": 0,
         "verifier_enabled": true
       },
-      "missing_recordings": 64,
+      "missing_recordings": 42,
       "prompt_sha256": "672c91746f5fa761a8c54765dfd60580c3cb58b477ce7a3ed5f16a8e6a895576",
       "repeat_counts": null,
       "repeat_operating": null,
-      "resolved_model_ids": [],
+      "resolved_model_ids": [
+        "claude-haiku-5-5"
+      ],
       "splits": [],
       "status": "not_recorded"
     },
@@ -1312,7 +1314,7 @@
       "config": {
         "config_id": "C2",
         "description": "Haiku tier, prompt v2 (line-anchored input, JSON schema, verbatim quote per field, transcribe only).",
-        "effort": null,
+        "effort": "low",
         "escalation_config_id": null,
         "model_alias": "haiku",
         "packet_ids": null,
@@ -1322,11 +1324,13 @@
         "repeat": 0,
         "verifier_enabled": true
       },
-      "missing_recordings": 64,
+      "missing_recordings": 42,
       "prompt_sha256": "efdc0ba0b5251e066ce8fe82808eab1130380f3428fe8dbf4f3b5e5b009ee96a",
       "repeat_counts": null,
       "repeat_operating": null,
-      "resolved_model_ids": [],
+      "resolved_model_ids": [
+        "claude-haiku-5-5"
+      ],
       "splits": [],
       "status": "not_recorded"
     },
@@ -1334,7 +1338,7 @@
       "config": {
         "config_id": "C3",
         "description": "Sonnet tier, prompt v2.",
-        "effort": null,
+        "effort": "low",
         "escalation_config_id": null,
         "model_alias": "sonnet",
         "packet_ids": null,
@@ -1344,11 +1348,13 @@
         "repeat": 0,
         "verifier_enabled": true
       },
-      "missing_recordings": 64,
+      "missing_recordings": 42,
       "prompt_sha256": "efdc0ba0b5251e066ce8fe82808eab1130380f3428fe8dbf4f3b5e5b009ee96a",
       "repeat_counts": null,
       "repeat_operating": null,
-      "resolved_model_ids": [],
+      "resolved_model_ids": [
+        "claude-sonnet-5-5"
+      ],
       "splits": [],
       "status": "not_recorded"
     },
@@ -1356,7 +1362,7 @@
       "config": {
         "config_id": "C4",
         "description": "Routed; C2, escalating a packet to C3 when the C2 attempt fails (a model error, or a schema failure its one repair did not fix) or leaves any field UNVERIFIED or any qualification citation unverified. Replays C2 and C3 recordings, no new calls.",
-        "effort": null,
+        "effort": "low",
         "escalation_config_id": "C3",
         "model_alias": "haiku",
         "packet_ids": null,
@@ -1366,11 +1372,13 @@
         "repeat": 0,
         "verifier_enabled": true
       },
-      "missing_recordings": 128,
+      "missing_recordings": 84,
       "prompt_sha256": "efdc0ba0b5251e066ce8fe82808eab1130380f3428fe8dbf4f3b5e5b009ee96a",
       "repeat_counts": null,
       "repeat_operating": null,
-      "resolved_model_ids": [],
+      "resolved_model_ids": [
+        "claude-haiku-5-5"
+      ],
       "splits": [],
       "status": "not_recorded"
     },
@@ -1378,7 +1386,7 @@
       "config": {
         "config_id": "A1",
         "description": "Ablation; C2 with the citation verifier disabled for text fields. Replays C2 recordings, no new calls.",
-        "effort": null,
+        "effort": "low",
         "escalation_config_id": null,
         "model_alias": "haiku",
         "packet_ids": null,
@@ -1388,11 +1396,13 @@
         "repeat": 0,
         "verifier_enabled": false
       },
-      "missing_recordings": 64,
+      "missing_recordings": 42,
       "prompt_sha256": "efdc0ba0b5251e066ce8fe82808eab1130380f3428fe8dbf4f3b5e5b009ee96a",
       "repeat_counts": null,
       "repeat_operating": null,
-      "resolved_model_ids": [],
+      "resolved_model_ids": [
+        "claude-haiku-5-5"
+      ],
       "splits": [],
       "status": "not_recorded"
     },
@@ -1400,7 +1410,7 @@
       "config": {
         "config_id": "C2-r1",
         "description": "Stability repeat 1 of C2 on 10 test packets.",
-        "effort": null,
+        "effort": "low",
         "escalation_config_id": null,
         "model_alias": "haiku",
         "packet_ids": [
@@ -1433,7 +1443,7 @@
       "config": {
         "config_id": "C2-r2",
         "description": "Stability repeat 2 of C2 on 10 test packets.",
-        "effort": null,
+        "effort": "low",
         "escalation_config_id": null,
         "model_alias": "haiku",
         "packet_ids": [
@@ -1466,7 +1476,7 @@
       "config": {
         "config_id": "dev-iter-1",
         "description": "Prompt v2 as first written; license_class span undefined.",
-        "effort": null,
+        "effort": "low",
         "escalation_config_id": null,
         "model_alias": "haiku",
         "packet_ids": null,
@@ -1476,19 +1486,271 @@
         "repeat": 0,
         "verifier_enabled": true
       },
-      "missing_recordings": 22,
+      "missing_recordings": 0,
       "prompt_sha256": "e0119dd086b49d5db0858ca7d8c63c29fe116b7b035247f8d4d9a046e87ee9fc",
       "repeat_counts": null,
       "repeat_operating": null,
-      "resolved_model_ids": [],
-      "splits": [],
-      "status": "not_recorded"
+      "resolved_model_ids": [
+        "claude-haiku-5-5"
+      ],
+      "splits": [
+        {
+          "cost_basis": "list",
+          "counts": {
+            "calls_regenerated_in_cli": 6,
+            "calls_without_api_ms": 0,
+            "calls_without_cost": 0,
+            "clean_controls_not_reviewed": 0,
+            "failed_model_packets": 0,
+            "false_pass_material": 0,
+            "hard_negative_false_positives": 0,
+            "labeled_material": 12,
+            "material_on_failed_packets": 0,
+            "missing_rule_results": 0,
+            "packets_priced": 22,
+            "packets_reviewed": 22,
+            "review_items": 18
+          },
+          "error_counts_by_class": {},
+          "error_total": 0,
+          "errors": [],
+          "metrics": {
+            "abstention": {
+              "den": 6,
+              "num": 6,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.609666
+            },
+            "as_written_fidelity": {
+              "den": 5,
+              "num": 5,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.565518
+            },
+            "citation_page_match": {
+              "den": 1159,
+              "num": 1159,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.996696
+            },
+            "citation_verified": {
+              "den": 1165,
+              "num": 1165,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.996713
+            },
+            "clean_control_overflag": {
+              "den": 7,
+              "num": 0,
+              "wilson_hi": 0.35433,
+              "wilson_lo": 0.0
+            },
+            "consistency_group_precision": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "consistency_group_recall": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "corrected_rank_exact": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "effective_date_correct": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "false_pass_material": {
+              "den": 12,
+              "num": 0,
+              "wilson_hi": 0.242494,
+              "wilson_lo": 0.0
+            },
+            "field_exact": {
+              "den": 1182,
+              "num": 1158,
+              "wilson_hi": 0.986318,
+              "wilson_lo": 0.969965
+            },
+            "field_exact_addenda": {
+              "den": 30,
+              "num": 28,
+              "wilson_hi": 0.981523,
+              "wilson_lo": 0.786765
+            },
+            "field_exact_affidavit": {
+              "den": 44,
+              "num": 44,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.919704
+            },
+            "field_exact_bond": {
+              "den": 66,
+              "num": 66,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.944997
+            },
+            "field_exact_license": {
+              "den": 44,
+              "num": 22,
+              "wilson_hi": 0.641682,
+              "wilson_lo": 0.358318
+            },
+            "field_exact_line_items": {
+              "den": 714,
+              "num": 714,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.994649
+            },
+            "field_exact_sbe": {
+              "den": 44,
+              "num": 44,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.919704
+            },
+            "field_exact_subcontractors": {
+              "den": 174,
+              "num": 174,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.9784
+            },
+            "field_exact_totals": {
+              "den": 44,
+              "num": 44,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.919704
+            },
+            "field_exact_validity": {
+              "den": 22,
+              "num": 22,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.851345
+            },
+            "lowest_responsive_match": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "material_recall": {
+              "den": 12,
+              "num": 12,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.757506
+            },
+            "qualification_precision": {
+              "den": 6,
+              "num": 6,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.609666
+            },
+            "qualification_recall": {
+              "den": 6,
+              "num": 6,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.609666
+            },
+            "rule_outcome_accuracy": {
+              "den": 308,
+              "num": 308,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.987681
+            },
+            "twin_identical": {
+              "den": 0,
+              "num": 0,
+              "wilson_hi": null,
+              "wilson_lo": null
+            }
+          },
+          "n_packets": 22,
+          "operating": {
+            "api_ms_per_packet": {
+              "n": 22,
+              "p50": 27888.0,
+              "p95": 47972.75
+            },
+            "cache_creation_input_tokens": 254331,
+            "cache_read_input_tokens": 307825,
+            "calls": 22,
+            "escalated_packets": 0,
+            "failed_packets": 0,
+            "input_tokens": 56,
+            "output_tokens": 223798,
+            "resolved_model_ids": [
+              "claude-haiku-5-5"
+            ],
+            "schema_repairs": 0,
+            "usd_per_packet_mean": 0.007539,
+            "usd_total": 0.165849,
+            "wall_ms_per_packet": {
+              "n": 22,
+              "p50": 28066.0,
+              "p95": 48252.15
+            }
+          },
+          "resolved_model_ids": [
+            "claude-haiku-5-5"
+          ],
+          "review_items_per_packet": 0.818182,
+          "rule_confusion": {
+            "counts": {
+              "CANNOT_DETERMINE": {
+                "CANNOT_DETERMINE": 6,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "MATERIAL_DEFECT": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 12,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "MINOR_IRREGULARITY": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 12,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "NEEDS_REVIEW": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 11,
+                "PASS": 0
+              },
+              "PASS": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 267
+              }
+            }
+          },
+          "split": "dev"
+        }
+      ],
+      "status": "graded"
     },
     {
       "config": {
         "config_id": "dev-iter-2",
         "description": "license_class defined as the class code alone; frozen as v2 before any test recording (replays C2 dev).",
-        "effort": null,
+        "effort": "low",
         "escalation_config_id": null,
         "model_alias": "haiku",
         "packet_ids": null,
@@ -1498,13 +1760,265 @@
         "repeat": 0,
         "verifier_enabled": true
       },
-      "missing_recordings": 22,
+      "missing_recordings": 0,
       "prompt_sha256": "efdc0ba0b5251e066ce8fe82808eab1130380f3428fe8dbf4f3b5e5b009ee96a",
       "repeat_counts": null,
       "repeat_operating": null,
-      "resolved_model_ids": [],
-      "splits": [],
-      "status": "not_recorded"
+      "resolved_model_ids": [
+        "claude-haiku-5-5"
+      ],
+      "splits": [
+        {
+          "cost_basis": "list",
+          "counts": {
+            "calls_regenerated_in_cli": 7,
+            "calls_without_api_ms": 0,
+            "calls_without_cost": 0,
+            "clean_controls_not_reviewed": 0,
+            "failed_model_packets": 0,
+            "false_pass_material": 0,
+            "hard_negative_false_positives": 0,
+            "labeled_material": 12,
+            "material_on_failed_packets": 0,
+            "missing_rule_results": 0,
+            "packets_priced": 22,
+            "packets_reviewed": 22,
+            "review_items": 18
+          },
+          "error_counts_by_class": {},
+          "error_total": 0,
+          "errors": [],
+          "metrics": {
+            "abstention": {
+              "den": 6,
+              "num": 6,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.609666
+            },
+            "as_written_fidelity": {
+              "den": 5,
+              "num": 5,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.565518
+            },
+            "citation_page_match": {
+              "den": 1159,
+              "num": 1159,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.996696
+            },
+            "citation_verified": {
+              "den": 1165,
+              "num": 1165,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.996713
+            },
+            "clean_control_overflag": {
+              "den": 7,
+              "num": 0,
+              "wilson_hi": 0.35433,
+              "wilson_lo": 0.0
+            },
+            "consistency_group_precision": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "consistency_group_recall": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "corrected_rank_exact": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "effective_date_correct": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "false_pass_material": {
+              "den": 12,
+              "num": 0,
+              "wilson_hi": 0.242494,
+              "wilson_lo": 0.0
+            },
+            "field_exact": {
+              "den": 1182,
+              "num": 1180,
+              "wilson_hi": 0.999536,
+              "wilson_lo": 0.993852
+            },
+            "field_exact_addenda": {
+              "den": 30,
+              "num": 28,
+              "wilson_hi": 0.981523,
+              "wilson_lo": 0.786765
+            },
+            "field_exact_affidavit": {
+              "den": 44,
+              "num": 44,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.919704
+            },
+            "field_exact_bond": {
+              "den": 66,
+              "num": 66,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.944997
+            },
+            "field_exact_license": {
+              "den": 44,
+              "num": 44,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.919704
+            },
+            "field_exact_line_items": {
+              "den": 714,
+              "num": 714,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.994649
+            },
+            "field_exact_sbe": {
+              "den": 44,
+              "num": 44,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.919704
+            },
+            "field_exact_subcontractors": {
+              "den": 174,
+              "num": 174,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.9784
+            },
+            "field_exact_totals": {
+              "den": 44,
+              "num": 44,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.919704
+            },
+            "field_exact_validity": {
+              "den": 22,
+              "num": 22,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.851345
+            },
+            "lowest_responsive_match": {
+              "den": 3,
+              "num": 3,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.438503
+            },
+            "material_recall": {
+              "den": 12,
+              "num": 12,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.757506
+            },
+            "qualification_precision": {
+              "den": 6,
+              "num": 6,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.609666
+            },
+            "qualification_recall": {
+              "den": 6,
+              "num": 6,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.609666
+            },
+            "rule_outcome_accuracy": {
+              "den": 308,
+              "num": 308,
+              "wilson_hi": 1.0,
+              "wilson_lo": 0.987681
+            },
+            "twin_identical": {
+              "den": 0,
+              "num": 0,
+              "wilson_hi": null,
+              "wilson_lo": null
+            }
+          },
+          "n_packets": 22,
+          "operating": {
+            "api_ms_per_packet": {
+              "n": 22,
+              "p50": 28154.0,
+              "p95": 47885.75
+            },
+            "cache_creation_input_tokens": 72554,
+            "cache_read_input_tokens": 514570,
+            "calls": 22,
+            "escalated_packets": 0,
+            "failed_packets": 0,
+            "input_tokens": 58,
+            "output_tokens": 227664,
+            "resolved_model_ids": [
+              "claude-haiku-5-5"
+            ],
+            "schema_repairs": 0,
+            "usd_per_packet_mean": 0.006068,
+            "usd_total": 0.133494,
+            "wall_ms_per_packet": {
+              "n": 22,
+              "p50": 28324.0,
+              "p95": 48228.45
+            }
+          },
+          "resolved_model_ids": [
+            "claude-haiku-5-5"
+          ],
+          "review_items_per_packet": 0.818182,
+          "rule_confusion": {
+            "counts": {
+              "CANNOT_DETERMINE": {
+                "CANNOT_DETERMINE": 6,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "MATERIAL_DEFECT": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 12,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "MINOR_IRREGULARITY": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 12,
+                "NEEDS_REVIEW": 0,
+                "PASS": 0
+              },
+              "NEEDS_REVIEW": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 11,
+                "PASS": 0
+              },
+              "PASS": {
+                "CANNOT_DETERMINE": 0,
+                "MATERIAL_DEFECT": 0,
+                "MINOR_IRREGULARITY": 0,
+                "NEEDS_REVIEW": 0,
+                "PASS": 267
+              }
+            }
+          },
+          "split": "dev"
+        }
+      ],
+      "status": "graded"
     },
     {
       "config": {
@@ -2626,7 +3140,7 @@
   "disabled_config_ids": [
     "C5"
   ],
-  "generated_from": "2026-12-20T08:07:22.554365+00:00",
+  "generated_from": "2026-12-20T08:12:25.981825+00:00",
   "invariants": {
     "failing_guard_scenarios": [],
     "guard": {
@@ -2657,7 +3171,7 @@
         "wilson_lo": 0.995291
       }
     },
-    "stale_recordings": 234,
+    "stale_recordings": 146,
     "twin_divergences": null
   },
   "labels_digest": "5aae4a9bbe047ad90ee21cd60561c7fa74afbe9a7b23b5428c96b9321243e425",
@@ -2734,6 +3248,50 @@
       "cli_versions": [
         "2.1.349 (Claude Code)"
       ],
+      "directory": "C1",
+      "mixed": false,
+      "recordings": 22,
+      "resolved_model_ids": [
+        "claude-haiku-5-5"
+      ]
+    },
+    {
+      "cli_versions": [
+        "2.1.349 (Claude Code)"
+      ],
+      "directory": "C2",
+      "mixed": false,
+      "recordings": 22,
+      "resolved_model_ids": [
+        "claude-haiku-5-5"
+      ]
+    },
+    {
+      "cli_versions": [
+        "2.1.349 (Claude Code)"
+      ],
+      "directory": "C3",
+      "mixed": false,
+      "recordings": 22,
+      "resolved_model_ids": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "cli_versions": [
+        "2.1.349 (Claude Code)"
+      ],
+      "directory": "dev-iter-1",
+      "mixed": false,
+      "recordings": 22,
+      "resolved_model_ids": [
+        "claude-haiku-5-5"
+      ]
+    },
+    {
+      "cli_versions": [
+        "2.1.349 (Claude Code)"
+      ],
       "directory": "dev-iter-3",
       "mixed": false,
       "recordings": 22,
@@ -2786,8 +3344,8 @@
       ]
     }
   ],
-  "recordings_digest": "c1ebea022d4eb6897275de4de886453cdb213ca4752732e28ed84c5120a3f8d1",
-  "recordings_used": 89,
+  "recordings_digest": "6a76174b1b94ad53bbaa22cd6e3519a69b104d36c7738e25c1a822d67c8c5868",
+  "recordings_used": 177,
   "rulebook_digest": "1a572b1586275ea51428fafd41e6eb58d380c8f3d84c24fa818518e4cfd3dc44",
   "stability": {
     "agreement": null,

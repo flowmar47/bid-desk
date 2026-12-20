@@ -1,0 +1,66 @@
+{
+  "key": "b6231f51fd3d5dbb8ebb97cebd2b4b4586d81ca37fc958b8bbf06e37dccfc6a3",
+  "config_id": "C1",
+  "model_alias": "haiku",
+  "prompt_version": "v1",
+  "system_prompt_sha256": "672c91746f5fa761a8c54765dfd60580c3cb58b477ce7a3ed5f16a8e6a895576",
+  "user_prompt_sha256": "f1725f74263093c78514e3e0d79a7ed359fee773576bf9814e28116ccb064a97",
+  "json_schema_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "packet_id": "Q-2026-019-B08",
+  "packet_sha256": "577cbe963ac969cad7ba33e0c14bddb142383fc43c7a11f62ce48df807d8009b",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T08:09:20.043160Z",
+  "result": {
+    "structured": null,
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 1,
+      "stop_reason": "end_turn",
+      "terminal_reason": "completed",
+      "duration_ms": 10365,
+      "duration_api_ms": 10348,
+      "ttft_ms": 5961,
+      "total_cost_usd": 0.0028442,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 2975,
+        "cache_creation_input_tokens": 6750,
+        "cache_read_input_tokens": 650,
+        "output_tokens_details": {
+          "thinking_tokens": 1348
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 2975,
+          "cacheReadInputTokens": 650,
+          "cacheCreationInputTokens": 6750,
+          "thinkingTokens": 1348,
+          "costUSD": 0.0028442,
+          "costBasis": "list"
+        }
+      },
+      "result": "{\"page_map\":[{\"page\":1,\"page_type\":\"cover_letter\"},{\"page\":2,\"page_type\":\"bid_form\"},{\"page\":3,\"page_type\":\"bid_schedule\"},{\"page\":4,\"page_type\":\"bid_schedule\"},{\"page\":5,\"page_type\":\"addenda_acknowledgement\"},{\"page\":6,\"page_type\":\"bid_bond\"},{\"page\":7,\"page_type\":\"sbe_form\"},{\"page\":8,\"page_type\":\"license\"},{\"page\":9,\"page_type\":\"subcontractor_list\"},{\"page\":10,\"page_type\":\"affidavit\"},{\"page\":11,\"page_type\":\"other\"},{\"page\":12,\"page_type\":\"insurance_certificate\"}],\"total_words\":{\"value\":\"FOUR HUNDRED SIXTY THOUSAND THREE HUNDRED SIXTY-TWO DOLLARS AND 68/100\",\"page\":2},\"total_figures\":{\"value\":\"460,362.68\",\"page\":2},\"bond_amount\":{\"value\":\"10% of the total amount bid\",\"page\":6},\"surety_name\":{\"value\":\"Wexford Hollow Insurance Company\",\"page\":6},\"bond_principal\":{\"value\":\"Easterly Construction Co.\",\"page\":6},\"license_number\":{\"value\":\"1090801\",\"page\":8},\"license_class\":{\"value\":\"B (General Building Contractor)\",\"page\":8},\"sbe_pct\":{\"value\":\"11.0 %\",\"page\":7},\"gfe_docs_present\":null,\"affidavit_signed\":{\"value\":\"/s/ Frank Easterly\",\"page\":10},\"notary_present\":{\"value\":\"Notary Public: /s/ L. Fairbanks, Commission No. 2297807\",\"page\":10},\"validity_days\":{\"value\":\"90 calendar days after the bid opening\",\"page\":2},\"line_items\":[{\"item_no\":{\"value\":\"1\",\"page\":4},\"quantity\":{\"value\":\"1 LS\",\"page\":4},\"unit_price\":{\"value\":\"28,741.44\",\"page\":4},\"extension\":{\"value\":\"28,741.44\",\"page\":4}},{\"item_no\":{\"value\":\"2\",\"page\":4},\"quantity\":{\"value\":\"1 LS\",\"page\":4},\"unit_price\":{\"value\":\"19,712.16\",\"page\":4},\"extension\":{\"value\":\"19,712.16\",\"page\":4}},{\"item_no\":{\"value\":\"3\",\"page\":4},\"quantity\":{\"value\":\"64 CY\",\"page\":4},\"unit_price\":{\"value\":\"1,206.76\",\"page\":4},\"extension\":{\"value\":\"77,232.64\",\"page\":4}},{\"item_no\":{\"value\":\"4\",\"page\":4},\"quantity\":{\"value\":\"2,240 SF\",\"page\":4},\"unit_price\":{\"value\":\"49.04\",\"page\":4},\"extension\":{\"value\":\"109,849.60\",\"page\":4}},{\"item_no\":{\"value\":\"5\",\"page\":4},\"quantity\":{\"value\":\"1,180 SF\",\"page\":4},\"unit_price\":{\"value\":\"32.05\",\"page\":4},\"extension\":{\"value\":\"37,819.00\",\"page\":4}},{\"item_no\":{\"value\":\"6\",\"page\":4},\"quantity\":{\"value\":\"14 EA\",\"page\":4},\"unit_price\":{\"value\":\"2,673.32\",\"page\":4},\"extension\":{\"value\":\"37,426.48\",\"page\":4}},{\"item_no\":{\"value\":\"7\",\"page\":4},\"quantity\":{\"value\":\"1 LS\",\"page\":4},\"unit_price\":{\"value\":\"48,821.76\",\"page\":4},\"extension\":{\"value\":\"48,821.76\",\"page\":4}},{\"item_no\":{\"value\":\"8\",\"page\":3},\"quantity\":{\"value\":\"3,100 SF\",\"page\":3},\"unit_price\":{\"value\":\"15.19\",\"page\":3},\"extension\":{\"value\":\"47,089.00\",\"page\":3}},{\"item_no\":{\"value\":\"9\",\"page\":3},\"quantity\":{\"value\":\"180 LF\",\"page\":3},\"unit_price\":{\"value\":\"167.65\",\"page\":3},\"extension\":{\"value\":\"30,177.00\",\"page\":3}},{\"item_no\":{\"value\":\"10\",\"page\":3},\"quantity\":{\"value\":\"1 LS\",\"page\":3},\"unit_price\":{\"value\":\"23,493.60\",\"page\":3},\"extension\":{\"value\":\"23,493.60\",\"page\":3}}],\"addenda_refs\":[{\"value\":\"Addendum No. 1 dated 2026-04-07\",\"page\":5}],\"subcontractors\":[{\"name\":{\"value\":\"Quillpoint Controls LLC\",\"page\":9},\"work\":{\"value\":\"Building controls\",\"page\":9},\"amount\":{\"value\":\"23,100.00\",\"page\":9}},{\"name\":{\"value\":\"Ridgeway Survey Associates\",\"page\":9},\"work\":{\"value\":\"Construction surveying\",\"page\":9},\"amount\":{\"value\":\"13,900.00\",\"page\":9}},{\"name\":{\"value\":\"Underhill Hydro-Vac Services\",\"page\":9},\"work\":{\"value\":\"Hydro-excavation\",\"page\":9},\"amount\":{\"value\":\"9,300.00\",\"page\":9}}],\"corrections_marked\":[],\"qualifications\":[]}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 2975,
+      "cache_creation_input_tokens": 6750,
+      "cache_read_input_tokens": 650
+    },
+    "cost_usd": 0.0028442,
+    "cost_basis": "list",
+    "duration_api_ms": 10348,
+    "wall_ms": 10513,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 1
+  }
+}

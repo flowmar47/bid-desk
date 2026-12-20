@@ -1,0 +1,66 @@
+{
+  "key": "e1792b8449dc66411de36279e95aab35a5b1287aeb742f08571fae51cd2918b0",
+  "config_id": "C1",
+  "model_alias": "haiku",
+  "prompt_version": "v1",
+  "system_prompt_sha256": "672c91746f5fa761a8c54765dfd60580c3cb58b477ce7a3ed5f16a8e6a895576",
+  "user_prompt_sha256": "6e12e77b60e8cfcac36f39c1985586d7f6ffc870a295910d790e78831791062f",
+  "json_schema_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "packet_id": "Q-2026-027-B04",
+  "packet_sha256": "ff26a68fc561863527c77c54e76bf80bd1cb43ab24c73b3b1546ef512a037231",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T08:09:41.960555Z",
+  "result": {
+    "structured": null,
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 1,
+      "stop_reason": "end_turn",
+      "terminal_reason": "completed",
+      "duration_ms": 14337,
+      "duration_api_ms": 14319,
+      "ttft_ms": 8841,
+      "total_cost_usd": 0.0033975000000000003,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 4040,
+        "cache_creation_input_tokens": 6854,
+        "cache_read_input_tokens": 650,
+        "output_tokens_details": {
+          "thinking_tokens": 2000
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 4040,
+          "cacheReadInputTokens": 650,
+          "cacheCreationInputTokens": 6854,
+          "thinkingTokens": 2000,
+          "costUSD": 0.0033975000000000003,
+          "costBasis": "list"
+        }
+      },
+      "result": "{\n  \"page_map\": [\n    {\"page\": 1, \"page_type\": \"cover_letter\"},\n    {\"page\": 2, \"page_type\": \"bid_form\"},\n    {\"page\": 3, \"page_type\": \"bid_schedule\"},\n    {\"page\": 4, \"page_type\": \"bid_schedule\"},\n    {\"page\": 5, \"page_type\": \"addenda_acknowledgement\"},\n    {\"page\": 6, \"page_type\": \"bid_bond\"},\n    {\"page\": 7, \"page_type\": \"sbe_form\"},\n    {\"page\": 8, \"page_type\": \"license\"},\n    {\"page\": 9, \"page_type\": \"subcontractor_list\"},\n    {\"page\": 10, \"page_type\": \"affidavit\"},\n    {\"page\": 11, \"page_type\": \"other\"},\n    {\"page\": 12, \"page_type\": \"insurance_certificate\"}\n  ],\n  \"total_words\": {\"value\": \"FIVE HUNDRED THIRTY THOUSAND SIX HUNDRED SIXTY-ONE DOLLARS AND 22/100\", \"page\": 2},\n  \"total_figures\": {\"value\": \"530,661.22\", \"page\": 2},\n  \"bond_amount\": {\"value\": \"10% of the total amount bid\", \"page\": 6},\n  \"surety_name\": {\"value\": \"Pemberton Fidelity and Guaranty Company\", \"page\": 6},\n  \"bond_principal\": {\"value\": \"Overcast Roof Systems LLC\", \"page\": 6},\n  \"license_number\": {\"value\": \"1099039\", \"page\": 8},\n  \"license_class\": {\"value\": \"C-39 (Roofing Contractor)\", \"page\": 8},\n  \"sbe_pct\": {\"value\": \"9.0%\", \"page\": 7},\n  \"gfe_docs_present\": null,\n  \"affidavit_signed\": {\"value\": \"/s/ Nils Overgaard\", \"page\": 10},\n  \"notary_present\": {\"value\": \"N. Yilmaz, Commission No. 2299073\", \"page\": 10},\n  \"validity_days\": {\"value\": \"90 calendar days after the bid opening\", \"page\": 2},\n  \"line_items\": [\n    {\n      \"item_no\": {\"value\": \"1\", \"page\": 3},\n      \"quantity\": {\"value\": \"1\", \"page\": 3},\n      \"unit_price\": {\"value\": \"23,976.00\", \"page\": 3},\n      \"extension\": {\"value\": \"23,976.00\", \"page\": 3}\n    },\n    {\n      \"item_no\": {\"value\": \"2\", \"page\": 3},\n      \"quantity\": {\"value\": \"18,600\", \"page\": 3},\n      \"unit_price\": {\"value\": \"3.11\", \"page\": 3},\n      \"extension\": {\"value\": \"57,846.00\", \"page\": 3}\n    },\n    {\n      \"item_no\": {\"value\": \"3\", \"page\": 3},\n      \"quantity\": {\"value\": \"2,400\", \"page\": 3},\n      \"unit_price\": {\"value\": \"13.58\", \"page\": 3},\n      \"extension\": {\"value\": \"32,592.00\", \"page\": 3}\n    },\n    {\n      \"item_no\": {\"value\": \"4\", \"page\": 3},\n      \"quantity\": {\"value\": \"18,600\", \"page\": 3},\n      \"unit_price\": {\"value\": \"5.44\", \"page\": 3},\n      \"extension\": {\"value\": \"101,184.00\", \"page\": 3}\n    },\n    {\n      \"item_no\": {\"value\": \"5\", \"page\": 3},\n      \"quantity\": {\"value\": \"18,600\", \"page\": 3},\n      \"unit_price\": {\"value\": \"9.81\", \"page\": 3},\n      \"extension\": {\"value\": \"182,466.00\", \"page\": 3}\n    },\n    {\n      \"item_no\": {\"value\": \"6\", \"page\": 3},\n      \"quantity\": {\"value\": \"1,240\", \"page\": 3},\n      \"unit_price\": {\"value\": \"37.51\", \"page\": 3},\n      \"extension\": {\"value\": \"46,512.40\", \"page\": 3}\n    },\n    {\n      \"item_no\": {\"value\": \"7\", \"page\": 3},\n      \"quantity\": {\"value\": \"14\", \"page\": 3},\n      \"unit_price\": {\"value\": \"1,671.45\", \"page\": 3},\n      \"extension\": {\"value\": \"23,400.30\", \"page\": 3}\n    },\n    {\n      \"item_no\": {\"value\": \"8\", \"page\": 4},\n      \"quantity\": {\"value\": \"6\", \"page\": 4},\n      \"unit_price\": {\"value\": \"2,357.50\", \"page\": 4},\n      \"extension\": {\"value\": \"14,145.00\", \"page\": 4}\n    },\n    {\n      \"item_no\": {\"value\": \"9\", \"page\": 4},\n      \"quantity\": {\"value\": \"22\", \"page\": 4},\n      \"unit_price\": {\"value\": \"9O2.46\", \"page\": 4},\n      \"extension\": {\"value\": \"19,854.12\", \"page\": 4}\n    },\n    {\n      \"item_no\": {\"value\": \"10\", \"page\": 4},\n      \"quantity\": {\"value\": \"9\", \"page\": 4},\n      \"unit_price\": {\"value\": \"1,432.60\", \"page\": 4},\n      \"extension\": {\"value\": \"12,893.40\", \"page\": 4}\n    },\n    {\n      \"item_no\": {\"value\": \"11\", \"page\": 4},\n      \"quantity\": {\"value\": \"1\", \"page\": 4},\n      \"unit_price\": {\"value\": \"15,792.00\", \"page\": 4},\n      \"extension\": {\"value\": \"15,792.00\", \"page\": 4}\n    }\n  ],\n  \"addenda_refs\": [\n    {\"value\": \"Addenda 1 and 2\", \"page\": 5}\n  ],\n  \"subcontractors\": [\n    {\n      \"name\": {\"value\": \"Brightline Striping Co.\", \"page\": 9},\n      \"work\": {\"value\": \"Pavement striping\", \"page\": 9},\n      \"amount\": {\"value\": \"26,600.00\", \"page\": 9}\n    },\n    {\n      \"name\": {\"value\": \"Greyfield Hauling LLC\", \"page\": 9},\n      \"work\": {\"value\": \"Trucking and hauling\", \"page\": 9},\n      \"amount\": {\"value\": \"16,000.00\", \"page\": 9}\n    },\n    {\n      \"name\": {\"value\": \"Quillpoint Controls LLC\", \"page\": 9},\n      \"work\": {\"value\": \"Building controls\", \"page\": 9},\n      \"amount\": {\"value\": \"10,700.00\", \"page\": 9}\n    }\n  ],\n  \"corrections_marked\": [],\n  \"qualifications\": []\n}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 4040,
+      "cache_creation_input_tokens": 6854,
+      "cache_read_input_tokens": 650
+    },
+    "cost_usd": 0.0033975000000000003,
+    "cost_basis": "list",
+    "duration_api_ms": 14319,
+    "wall_ms": 14483,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 1
+  }
+}

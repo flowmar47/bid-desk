@@ -1,0 +1,66 @@
+{
+  "key": "21432dd40b8d49d2579b2064e7810db76826a3cbafef1a33e90f7dd66c7bcd16",
+  "config_id": "C1",
+  "model_alias": "haiku",
+  "prompt_version": "v1",
+  "system_prompt_sha256": "672c91746f5fa761a8c54765dfd60580c3cb58b477ce7a3ed5f16a8e6a895576",
+  "user_prompt_sha256": "1b6a191d69b83a7ca993335cea4def04fa0bd40b3d444832fb8719253a4c88bb",
+  "json_schema_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "packet_id": "Q-2026-003-B07",
+  "packet_sha256": "bba72d3665ca4d105cb056b2b0d04ad21d24c37166beb539ef667751341d1e16",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T08:08:56.294313Z",
+  "result": {
+    "structured": null,
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 1,
+      "stop_reason": "end_turn",
+      "terminal_reason": "completed",
+      "duration_ms": 14166,
+      "duration_api_ms": 14148,
+      "ttft_ms": 9309,
+      "total_cost_usd": 0.0031551,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 3604,
+        "cache_creation_input_tokens": 6732,
+        "cache_read_input_tokens": 650,
+        "output_tokens_details": {
+          "thinking_tokens": 1819
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 3604,
+          "cacheReadInputTokens": 650,
+          "cacheCreationInputTokens": 6732,
+          "thinkingTokens": 1819,
+          "costUSD": 0.0031551,
+          "costBasis": "list"
+        }
+      },
+      "result": "{\"page_map\":[{\"page\":1,\"page_type\":\"bid_form\"},{\"page\":2,\"page_type\":\"bid_schedule\"},{\"page\":3,\"page_type\":\"bid_schedule\"},{\"page\":4,\"page_type\":\"bid_bond\"},{\"page\":5,\"page_type\":\"addenda_acknowledgement\"},{\"page\":6,\"page_type\":\"license\"},{\"page\":7,\"page_type\":\"sbe_form\"},{\"page\":8,\"page_type\":\"affidavit\"},{\"page\":9,\"page_type\":\"subcontractor_list\"},{\"page\":10,\"page_type\":\"other\"},{\"page\":11,\"page_type\":\"insurance_certificate\"}],\"total_words\":{\"value\":\"One Million Three Hundred Eighty-Nine Thousand Nine Hundred Sixty-Seven Dollars and No Cents\",\"page\":1},\"total_figures\":{\"value\":\"$1,389,976.00\",\"page\":1},\"bond_amount\":{\"value\":\"Five percent (5%) of the total amount bid\",\"page\":4},\"surety_name\":{\"value\":\"Lantern Bay Casualty & Surety Co.\",\"page\":4},\"bond_principal\":{\"value\":\"Tamarind Heavy Civil LLC\",\"page\":4},\"license_number\":{\"value\":\"1057849\",\"page\":6},\"license_class\":{\"value\":\"A (General Engineering Contractor)\",\"page\":6},\"sbe_pct\":{\"value\":\"13.0%\",\"page\":7},\"gfe_docs_present\":null,\"affidavit_signed\":{\"value\":\"/s/ Jonah Pell\",\"page\":8},\"notary_present\":{\"value\":\"/s/ E. Sorensen, Commission No. 2292743\",\"page\":8},\"validity_days\":{\"value\":\"90 calendar days after the bid opening\",\"page\":1},\"line_items\":[{\"item_no\":{\"value\":\"1\",\"page\":2},\"quantity\":{\"value\":\"1 LS\",\"page\":2},\"unit_price\":{\"value\":\"$85,836.40\",\"page\":2},\"extension\":{\"value\":\"$85,836.40\",\"page\":2}},{\"item_no\":{\"value\":\"2\",\"page\":2},\"quantity\":{\"value\":\"1 LS\",\"page\":2},\"unit_price\":{\"value\":\"$65,963.04\",\"page\":2},\"extension\":{\"value\":\"$65,963.04\",\"page\":2}},{\"item_no\":{\"value\":\"3\",\"page\":2},\"quantity\":{\"value\":\"48,500 SY\",\"page\":2},\"unit_price\":{\"value\":\"$3.14\",\"page\":2},\"extension\":{\"value\":\"$152,290.00\",\"page\":2}},{\"item_no\":{\"value\":\"4\",\"page\":2},\"quantity\":{\"value\":\"5,950 TON\",\"page\":2},\"unit_price\":{\"value\":\"$124.19\",\"page\":2},\"extension\":{\"value\":\"$738,930.50\",\"page\":2}},{\"item_no\":{\"value\":\"5\",\"page\":2},\"quantity\":{\"value\":\"2,150 SY\",\"page\":2},\"unit_price\":{\"value\":\"$64.63\",\"page\":2},\"extension\":{\"value\":\"$138,954.50\",\"page\":2}},{\"item_no\":{\"value\":\"6\",\"page\":2},\"quantity\":{\"value\":\"18,400 LF\",\"page\":2},\"unit_price\":{\"value\":\"$1.98\",\"page\":2},\"extension\":{\"value\":\"$36,432.00\",\"page\":2}},{\"item_no\":{\"value\":\"7\",\"page\":2},\"quantity\":{\"value\":\"46 EA\",\"page\":2},\"unit_price\":{\"value\":\"$822.56\",\"page\":2},\"extension\":{\"value\":\"$37,837.76\",\"page\":2}},{\"item_no\":{\"value\":\"8\",\"page\":3},\"quantity\":{\"value\":\"38 EA\",\"page\":3},\"unit_price\":{\"value\":\"$424.27\",\"page\":3},\"extension\":{\"value\":\"$16,122.26\",\"page\":3}},{\"item_no\":{\"value\":\"9\",\"page\":3},\"quantity\":{\"value\":\"31,200 LF\",\"page\":3},\"unit_price\":{\"value\":\"$1.01\",\"page\":3},\"extension\":{\"value\":\"$31,5l2.00\",\"page\":3}},{\"item_no\":{\"value\":\"10\",\"page\":3},\"quantity\":{\"value\":\"6,400 SF\",\"page\":3},\"unit_price\":{\"value\":\"$6.85\",\"page\":3},\"extension\":{\"value\":\"$43,840.00\",\"page\":3}},{\"item_no\":{\"value\":\"11\",\"page\":3},\"quantity\":{\"value\":\"1,150 EA\",\"page\":3},\"unit_price\":{\"value\":\"$7.73\",\"page\":3},\"extension\":{\"value\":\"$8,889.50\",\"page\":3}},{\"item_no\":{\"value\":\"12\",\"page\":3},\"quantity\":{\"value\":\"24 EA\",\"page\":3},\"unit_price\":{\"value\":\"$1,389.96\",\"page\":3},\"extension\":{\"value\":\"$33,359.04\",\"page\":3}}],\"addenda_refs\":[{\"value\":\"Addendum No. 1 (issued 2026-01-27), acknowledgement box unchecked\",\"page\":5},{\"value\":\"Addendum No. 2 (issued 2026-02-02), acknowledgement box unchecked\",\"page\":5}],\"subcontractors\":[{\"name\":{\"value\":\"Ridgeway Survey Associates\",\"page\":9},\"work\":{\"value\":\"Construction surveying\",\"page\":9},\"amount\":{\"value\":\"$55,600.00\",\"page\":9}},{\"name\":{\"value\":\"Underhill Hydro-Vac Services\",\"page\":9},\"work\":{\"value\":\"Hydro-excavation\",\"page\":9},\"amount\":{\"value\":\"$41,700.00\",\"page\":9}}],\"corrections_marked\":[],\"qualifications\":[]}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 3604,
+      "cache_creation_input_tokens": 6732,
+      "cache_read_input_tokens": 650
+    },
+    "cost_usd": 0.0031551,
+    "cost_basis": "list",
+    "duration_api_ms": 14148,
+    "wall_ms": 14316,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 1
+  }
+}

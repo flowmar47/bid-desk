@@ -1,0 +1,66 @@
+{
+  "key": "c3429efade09163a5b729f5c8f718bfee0ac4e0296adda201086c8717299d2e4",
+  "config_id": "C1",
+  "model_alias": "haiku",
+  "prompt_version": "v1",
+  "system_prompt_sha256": "672c91746f5fa761a8c54765dfd60580c3cb58b477ce7a3ed5f16a8e6a895576",
+  "user_prompt_sha256": "193ccf051611ed9c11d6889da04341bda9463dac594cbb71e0d5b38138ed6a6b",
+  "json_schema_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "packet_id": "Q-2026-027-B06",
+  "packet_sha256": "fc1e14e10a0ea4d902910cf795c7ce7aab9d0c7ac3b098fce0a21921984e4c0b",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T08:09:46.257207Z",
+  "result": {
+    "structured": null,
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 1,
+      "stop_reason": "end_turn",
+      "terminal_reason": "completed",
+      "duration_ms": 13308,
+      "duration_api_ms": 13290,
+      "ttft_ms": 7871,
+      "total_cost_usd": 0.0033907000000000004,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 3902,
+        "cache_creation_input_tokens": 7165,
+        "cache_read_input_tokens": 650,
+        "output_tokens_details": {
+          "thinking_tokens": 1891
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 3902,
+          "cacheReadInputTokens": 650,
+          "cacheCreationInputTokens": 7165,
+          "thinkingTokens": 1891,
+          "costUSD": 0.0033907000000000004,
+          "costBasis": "list"
+        }
+      },
+      "result": "{\n  \"page_map\": [\n    {\"page\": 1, \"page_type\": \"other\"},\n    {\"page\": 2, \"page_type\": \"cover_letter\"},\n    {\"page\": 3, \"page_type\": \"bid_form\"},\n    {\"page\": 4, \"page_type\": \"bid_schedule\"},\n    {\"page\": 5, \"page_type\": \"bid_schedule\"},\n    {\"page\": 6, \"page_type\": \"addenda_acknowledgement\"},\n    {\"page\": 7, \"page_type\": \"bid_bond\"},\n    {\"page\": 8, \"page_type\": \"sbe_form\"},\n    {\"page\": 9, \"page_type\": \"license\"},\n    {\"page\": 10, \"page_type\": \"subcontractor_list\"},\n    {\"page\": 11, \"page_type\": \"affidavit\"},\n    {\"page\": 12, \"page_type\": \"other\"},\n    {\"page\": 13, \"page_type\": \"insurance_certificate\"}\n  ],\n  \"total_words\": {\"value\": \"FIVE HUNDRED TWENTY-NINE THOUSAND SEVEN HUNDRED EIGHTY-FIVE DOLLARS AND 69/100\", \"page\": 3},\n  \"total_figures\": {\"value\": \"529,785.69\", \"page\": 3},\n  \"bond_amount\": {\"value\": \"10% of the total amount bid\", \"page\": 7},\n  \"surety_name\": {\"value\": \"Harbor Crest Surety Group\", \"page\": 7},\n  \"bond_principal\": {\"value\": \"Corvane Roofing Inc.\", \"page\": 7},\n  \"license_number\": {\"value\": \"1101785\", \"page\": 9},\n  \"license_class\": {\"value\": \"C-39 (Roofing Contractor)\", \"page\": 9},\n  \"sbe_pct\": {\"value\": \"6.5%\", \"page\": 8},\n  \"gfe_docs_present\": null,\n  \"affidavit_signed\": {\"value\": \"/s/ Quinn Weathers\", \"page\": 11},\n  \"notary_present\": {\"value\": \"/s/ B. Achebe, Commission No. 2299495\", \"page\": 11},\n  \"validity_days\": {\"value\": \"90 calendar days after the bid opening\", \"page\": 3},\n  \"line_items\": [\n    {\"item_no\": {\"value\": \"1\", \"page\": 4}, \"quantity\": {\"value\": \"1 LS\", \"page\": 4}, \"unit_price\": {\"value\": \"23,878.80\", \"page\": 4}, \"extension\": {\"value\": \"23,878.80\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"2\", \"page\": 4}, \"quantity\": {\"value\": \"18,600 SF\", \"page\": 4}, \"unit_price\": {\"value\": \"3.17\", \"page\": 4}, \"extension\": {\"value\": \"58,962.00\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"3\", \"page\": 4}, \"quantity\": {\"value\": \"2,400 SF\", \"page\": 4}, \"unit_price\": {\"value\": \"14.03\", \"page\": 4}, \"extension\": {\"value\": \"33,672.00\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"4\", \"page\": 4}, \"quantity\": {\"value\": \"18,600 SF\", \"page\": 4}, \"unit_price\": {\"value\": \"5.22\", \"page\": 4}, \"extension\": {\"value\": \"97,092.00\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"5\", \"page\": 4}, \"quantity\": {\"value\": \"18,600 SF\", \"page\": 4}, \"unit_price\": {\"value\": \"9.93\", \"page\": 4}, \"extension\": {\"value\": \"184,698.00\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"6\", \"page\": 4}, \"quantity\": {\"value\": \"1,240 LF\", \"page\": 4}, \"unit_price\": {\"value\": \"37.32\", \"page\": 4}, \"extension\": {\"value\": \"46,276.80\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"7\", \"page\": 4}, \"quantity\": {\"value\": \"14 EA\", \"page\": 4}, \"unit_price\": {\"value\": \"1,661.27\", \"page\": 4}, \"extension\": {\"value\": \"23,257.78\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"8\", \"page\": 5}, \"quantity\": {\"value\": \"6 EA\", \"page\": 5}, \"unit_price\": {\"value\": \"2,306.60\", \"page\": 5}, \"extension\": {\"value\": \"13,839.60\", \"page\": 5}},\n    {\"item_no\": {\"value\": \"9\", \"page\": 5}, \"quantity\": {\"value\": \"22 EA\", \"page\": 5}, \"unit_price\": {\"value\": \"870.53\", \"page\": 5}, \"extension\": {\"value\": \"19,151.66\", \"page\": 5}},\n    {\"item_no\": {\"value\": \"10\", \"page\": 5}, \"quantity\": {\"value\": \"9 EA\", \"page\": 5}, \"unit_price\": {\"value\": \"1,478.57\", \"page\": 5}, \"extension\": {\"value\": \"13,307.13\", \"page\": 5}},\n    {\"item_no\": {\"value\": \"11\", \"page\": 5}, \"quantity\": {\"value\": \"1 LS\", \"page\": 5}, \"unit_price\": {\"value\": \"15,649.92\", \"page\": 5}, \"extension\": {\"value\": \"15,649.92\", \"page\": 5}}\n  ],\n  \"addenda_refs\": [\n    {\"value\": \"Addenda 1 and 2\", \"page\": 6}\n  ],\n  \"subcontractors\": [\n    {\"name\": {\"value\": \"Greyfield Hauling LLC\", \"page\": 10}, \"work\": {\"value\": \"Trucking and hauling\", \"page\": 10}, \"amount\": {\"value\": \"10,600.00\", \"page\": 10}},\n    {\"name\": {\"value\": \"Quillpoint Controls LLC\", \"page\": 10}, \"work\": {\"value\": \"Building controls\", \"page\": 10}, \"amount\": {\"value\": \"21,200.00\", \"page\": 10}}\n  ],\n  \"corrections_marked\": [],\n  \"qualifications\": [\n    {\"category\": \"short_validity\", \"page\": 2, \"text\": \"Material pricing in this bid is valid for 45 days only.\"},\n    {\"category\": \"condition\", \"page\": 1, \"text\": \"The portal upload is the official submission; this copy is for the project file.\"}\n  ]\n}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 3902,
+      "cache_creation_input_tokens": 7165,
+      "cache_read_input_tokens": 650
+    },
+    "cost_usd": 0.0033907000000000004,
+    "cost_basis": "list",
+    "duration_api_ms": 13290,
+    "wall_ms": 13457,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 1
+  }
+}

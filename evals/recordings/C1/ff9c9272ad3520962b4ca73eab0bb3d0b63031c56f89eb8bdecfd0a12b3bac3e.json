@@ -1,0 +1,66 @@
+{
+  "key": "ff9c9272ad3520962b4ca73eab0bb3d0b63031c56f89eb8bdecfd0a12b3bac3e",
+  "config_id": "C1",
+  "model_alias": "haiku",
+  "prompt_version": "v1",
+  "system_prompt_sha256": "672c91746f5fa761a8c54765dfd60580c3cb58b477ce7a3ed5f16a8e6a895576",
+  "user_prompt_sha256": "042b01542d966baa5d71c9c5f94f41f8ee9af5afa38119400ec8ab5a896f08ca",
+  "json_schema_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "packet_id": "Q-2026-027-B01",
+  "packet_sha256": "ca0f731bdbe1a6185da20b4408d8872500c9ef10c575e1991074e0298cb88881",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T08:09:27.467648Z",
+  "result": {
+    "structured": null,
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 1,
+      "stop_reason": "end_turn",
+      "terminal_reason": "completed",
+      "duration_ms": 11707,
+      "duration_api_ms": 11691,
+      "ttft_ms": 6233,
+      "total_cost_usd": 0.0031529,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 3434,
+        "cache_creation_input_tokens": 7146,
+        "cache_read_input_tokens": 650,
+        "output_tokens_details": {
+          "thinking_tokens": 1412
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 3434,
+          "cacheReadInputTokens": 650,
+          "cacheCreationInputTokens": 7146,
+          "thinkingTokens": 1412,
+          "costUSD": 0.0031529,
+          "costBasis": "list"
+        }
+      },
+      "result": "{\n  \"page_map\": [\n    {\"page\": 1, \"page_type\": \"cover_letter\"},\n    {\"page\": 2, \"page_type\": \"bid_form\"},\n    {\"page\": 3, \"page_type\": \"bid_schedule\"},\n    {\"page\": 4, \"page_type\": \"bid_schedule\"},\n    {\"page\": 5, \"page_type\": \"bid_bond\"},\n    {\"page\": 6, \"page_type\": \"addenda_acknowledgement\"},\n    {\"page\": 7, \"page_type\": \"license\"},\n    {\"page\": 8, \"page_type\": \"sbe_form\"},\n    {\"page\": 9, \"page_type\": \"affidavit\"},\n    {\"page\": 10, \"page_type\": \"subcontractor_list\"},\n    {\"page\": 11, \"page_type\": \"other\"},\n    {\"page\": 12, \"page_type\": \"insurance_certificate\"}\n  ],\n  \"total_words\": {\"value\": \"Five Hundred Sixteen Thousand One Hundred Eighty-Two Dollars and 50/100\", \"page\": 2},\n  \"total_figures\": {\"value\": \"$516,182.50\", \"page\": 2},\n  \"bond_amount\": {\"value\": \"Ten percent (10%) of the total amount bid\", \"page\": 5},\n  \"surety_name\": {\"value\": \"Granite Ledger Surety Company\", \"page\": 5},\n  \"bond_principal\": {\"value\": \"Saltmarsh Roofing & Sheet Metal\", \"page\": 5},\n  \"license_number\": {\"value\": \"1094920\", \"page\": 7},\n  \"license_class\": {\"value\": \"C-39 (Roofing Contractor)\", \"page\": 7},\n  \"sbe_pct\": {\"value\": \"11.0%\", \"page\": 8},\n  \"gfe_docs_present\": null,\n  \"affidavit_signed\": {\"value\": \"/s/ Greta Salt\", \"page\": 9},\n  \"notary_present\": {\"value\": \"/s/ D. Whitcombe, Commission No. 2298440\", \"page\": 9},\n  \"validity_days\": {\"value\": \"ninety (90) calendar days after the bid opening\", \"page\": 2},\n  \"line_items\": [\n    {\"item_no\": {\"value\": \"1\", \"page\": 3}, \"quantity\": {\"value\": \"1 (LS)\", \"page\": 3}, \"unit_price\": {\"value\": \"$23,908.56\", \"page\": 3}, \"extension\": {\"value\": \"$23,908.56\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"2\", \"page\": 3}, \"quantity\": {\"value\": \"18,600 SF\", \"page\": 3}, \"unit_price\": {\"value\": \"$3.16\", \"page\": 3}, \"extension\": {\"value\": \"$58,776.00\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"3\", \"page\": 3}, \"quantity\": {\"value\": \"2,400 SF\", \"page\": 3}, \"unit_price\": {\"value\": \"$13.63\", \"page\": 3}, \"extension\": {\"value\": \"$32,712.00\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"4\", \"page\": 3}, \"quantity\": {\"value\": \"18,600 SF\", \"page\": 3}, \"unit_price\": {\"value\": \"$5.14\", \"page\": 3}, \"extension\": {\"value\": \"$95,604.00\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"5\", \"page\": 3}, \"quantity\": {\"value\": \"18,600 SF\", \"page\": 3}, \"unit_price\": {\"value\": \"$9.48\", \"page\": 3}, \"extension\": {\"value\": \"$176,328.00\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"6\", \"page\": 3}, \"quantity\": {\"value\": \"1,240 LF\", \"page\": 3}, \"unit_price\": {\"value\": \"$36.60\", \"page\": 3}, \"extension\": {\"value\": \"$45,384.00\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"7\", \"page\": 3}, \"quantity\": {\"value\": \"14 EA\", \"page\": 3}, \"unit_price\": {\"value\": \"$1,610.10\", \"page\": 3}, \"extension\": {\"value\": \"$22,541.40\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"8\", \"page\": 4}, \"quantity\": {\"value\": \"6 EA\", \"page\": 4}, \"unit_price\": {\"value\": \"$2,193.07\", \"page\": 4}, \"extension\": {\"value\": \"$13,158.42\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"9\", \"page\": 4}, \"quantity\": {\"value\": \"22 EA\", \"page\": 4}, \"unit_price\": {\"value\": \"$872.80\", \"page\": 4}, \"extension\": {\"value\": \"$19,201.60\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"10\", \"page\": 4}, \"quantity\": {\"value\": \"9 EA\", \"page\": 4}, \"unit_price\": {\"value\": \"$1,436.04\", \"page\": 4}, \"extension\": {\"value\": \"$12,924.36\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"11\", \"page\": 4}, \"quantity\": {\"value\": \"1 (LS)\", \"page\": 4}, \"unit_price\": {\"value\": \"$15,644.16\", \"page\": 4}, \"extension\": {\"value\": \"$15,644.16\", \"page\": 4}}\n  ],\n  \"addenda_refs\": [\n    {\"value\": \"Addendum No. 1\", \"page\": 6},\n    {\"value\": \"Addendum No. 2\", \"page\": 6}\n  ],\n  \"subcontractors\": [\n    {\"name\": {\"value\": \"Marlstone Testing Lab\", \"page\": 10}, \"work\": {\"value\": \"Materials testing\", \"page\": 10}, \"amount\": {\"value\": \"$25,900.00\", \"page\": 10}},\n    {\"name\": {\"value\": \"Pallister Electric Co.\", \"page\": 10}, \"work\": {\"value\": \"Electrical\", \"page\": 10}, \"amount\": {\"value\": \"$15,500.00\", \"page\": 10}},\n    {\"name\": {\"value\": \"Wendmoor Landscape Co.\", \"page\": 10}, \"work\": {\"value\": \"Landscape restoration\", \"page\": 10}, \"amount\": {\"value\": \"$20,700.00\", \"page\": 10}}\n  ],\n  \"corrections_marked\": [],\n  \"qualifications\": []\n}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 3434,
+      "cache_creation_input_tokens": 7146,
+      "cache_read_input_tokens": 650
+    },
+    "cost_usd": 0.0031529,
+    "cost_basis": "list",
+    "duration_api_ms": 11691,
+    "wall_ms": 11858,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 1
+  }
+}
