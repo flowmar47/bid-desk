@@ -1,0 +1,66 @@
+{
+  "key": "ed378ced80e2da2979d4749e6204ab4623610fe3a07cee5db6c4aa6d4175161c",
+  "config_id": "C1",
+  "model_alias": "haiku",
+  "prompt_version": "v1",
+  "system_prompt_sha256": "672c91746f5fa761a8c54765dfd60580c3cb58b477ce7a3ed5f16a8e6a895576",
+  "user_prompt_sha256": "0e19c6712fdcbaf28181431bf0654bf22bf8a7e5933748a19113a779fb58069a",
+  "json_schema_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "packet_id": "Q-2026-014-B04",
+  "packet_sha256": "21a762616b4d7fbfce0488af5490bc391f5a5df7c1d20ce970e94c045c03549d",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T22:49:23.085073Z",
+  "result": {
+    "structured": null,
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 1,
+      "stop_reason": "end_turn",
+      "terminal_reason": "completed",
+      "duration_ms": 19891,
+      "duration_api_ms": 19879,
+      "ttft_ms": 11860,
+      "total_cost_usd": 0.0040772000000000004,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 5273,
+        "cache_creation_input_tokens": 7170,
+        "cache_read_input_tokens": 650,
+        "output_tokens_details": {
+          "thinking_tokens": 2386
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 5273,
+          "cacheReadInputTokens": 650,
+          "cacheCreationInputTokens": 7170,
+          "thinkingTokens": 2386,
+          "costUSD": 0.0040772000000000004,
+          "costBasis": "list"
+        }
+      },
+      "result": "{\"page_map\":[{\"page\":1,\"page_type\":\"bid_bond\"},{\"page\":2,\"page_type\":\"bid_form\"},{\"page\":3,\"page_type\":\"bid_schedule\"},{\"page\":4,\"page_type\":\"bid_schedule\"},{\"page\":5,\"page_type\":\"bid_schedule\"},{\"page\":6,\"page_type\":\"addenda_acknowledgement\"},{\"page\":7,\"page_type\":\"license\"},{\"page\":8,\"page_type\":\"subcontractor_list\"},{\"page\":9,\"page_type\":\"sbe_form\"},{\"page\":10,\"page_type\":\"affidavit\"},{\"page\":11,\"page_type\":\"other\"},{\"page\":12,\"page_type\":\"other\"},{\"page\":13,\"page_type\":\"insurance_certificate\"}],\"total_words\":{\"value\":\"Two Million Three Hundred Ninety-Seven Thousand Three Hundred Seventy-Five Dollars and Twelve Cents\",\"page\":2},\"total_figures\":{\"value\":\"$2397375.12\",\"page\":2},\"bond_amount\":{\"value\":\"ten percent (10%) of the bid\",\"page\":1},\"surety_name\":{\"value\":\"Granite Ledger Surety Co.\",\"page\":1},\"bond_principal\":{\"value\":\"Quarry Hill Excavation LLC\",\"page\":1},\"license_number\":{\"value\":\"1047683\",\"page\":7},\"license_class\":{\"value\":\"A (General Engineering Contractor)\",\"page\":7},\"sbe_pct\":{\"value\":\"11 percent\",\"page\":9},\"gfe_docs_present\":null,\"affidavit_signed\":{\"value\":\"/s/ Priya Raman\",\"page\":10},\"notary_present\":{\"value\":\"/s/ S. Novak, Commission No. 2291055\",\"page\":10},\"validity_days\":null,\"line_items\":[{\"item_no\":{\"value\":\"Item 1: Mobilization\",\"page\":3},\"quantity\":{\"value\":\"1 LS\",\"page\":3},\"unit_price\":{\"value\":\"$116186.40\",\"page\":3},\"extension\":{\"value\":\"$116186.40\",\"page\":3}},{\"item_no\":{\"value\":\"Item 2: Traffic control\",\"page\":3},\"quantity\":{\"value\":\"1 LS\",\"page\":3},\"unit_price\":{\"value\":\"$89449.92\",\"page\":3},\"extension\":{\"value\":\"$89449.92\",\"page\":3}},{\"item_no\":{\"value\":\"Item 3: Bypass pumping\",\"page\":3},\"quantity\":{\"value\":\"1 LS\",\"page\":3},\"unit_price\":{\"value\":\"$79159.68\",\"page\":3},\"extension\":{\"value\":\"$79159.68\",\"page\":3}},{\"item_no\":{\"value\":\"Item 4: CCTV inspection, pre- and post-construction\",\"page\":3},\"quantity\":{\"value\":\"9,800 LF\",\"page\":3},\"unit_price\":{\"value\":\"$3.68\",\"page\":3},\"extension\":{\"value\":\"$36064.00\",\"page\":3}},{\"item_no\":{\"value\":\"Item 5: Cured-in-place pipe lining, 12-inch\",\"page\":3},\"quantity\":{\"value\":\"3,600 LF\",\"page\":3},\"unit_price\":{\"value\":\"$128.20\",\"page\":3},\"extension\":{\"value\":\"$461520.00\",\"page\":3}},{\"item_no\":{\"value\":\"Item 6: Cured-in-place pipe lining, 18-inch\",\"page\":3},\"quantity\":{\"value\":\"2,450 LF\",\"page\":3},\"unit_price\":{\"value\":\"$175.70\",\"page\":3},\"extension\":{\"value\":\"$462465.00\",\"page\":3}},{\"item_no\":{\"value\":\"Item 7: Cured-in-place pipe lining, 24-inch\",\"page\":3},\"quantity\":{\"value\":\"1,250 LF\",\"page\":3},\"unit_price\":{\"value\":\"$223.92\",\"page\":3},\"extension\":{\"value\":\"$279900.00\",\"page\":3}},{\"item_no\":{\"value\":\"Item 8: Reinstate lateral connection\",\"page\":4},\"quantity\":{\"value\":\"64 EA\",\"page\":4},\"unit_price\":{\"value\":\"$700.88\",\"page\":4},\"extension\":{\"value\":\"$44856.32\",\"page\":4}},{\"item_no\":{\"value\":\"Item 9: Remove and replace 18-inch RCP, Class III\",\"page\":4},\"quantity\":{\"value\":\"380 LF\",\"page\":4},\"unit_price\":{\"value\":\"$421.48\",\"page\":4},\"extension\":{\"value\":\"$160162.40\",\"page\":4}},{\"item_no\":{\"value\":\"Item 10: Remove and replace 24-inch RCP, Class III\",\"page\":4},\"quantity\":{\"value\":\"210 LF\",\"page\":4},\"unit_price\":{\"value\":\"$501.70\",\"page\":4},\"extension\":{\"value\":\"$105357.00\",\"page\":4}},{\"item_no\":{\"value\":\"Item 11: Manhole rehabilitation, cementitious lining\",\"page\":4},\"quantity\":{\"value\":\"420 VF\",\"page\":4},\"unit_price\":{\"value\":\"$334.80\",\"page\":4},\"extension\":{\"value\":\"$140616.00\",\"page\":4}},{\"item_no\":{\"value\":\"Item 12: Replace catch basin, Type C\",\"page\":4},\"quantity\":{\"value\":\"12 EA\",\"page\":4},\"unit_price\":{\"value\":\"$7351.34\",\"page\":4},\"extension\":{\"value\":\"$88216.08\",\"page\":4}},{\"item_no\":{\"value\":\"Item 13: Point repair, open cut\",\"page\":4},\"quantity\":{\"value\":\"18 EA\",\"page\":4},\"unit_price\":{\"value\":\"$5286.71\",\"page\":4},\"extension\":{\"value\":\"$95160.78\",\"page\":4}},{\"item_no\":{\"value\":\"Item 14: Root and grease removal\",\"page\":4},\"quantity\":{\"value\":\"4,200 LF\",\"page\":4},\"unit_price\":{\"value\":\"$5.19\",\"page\":4},\"extension\":{\"value\":\"$21798.00\",\"page\":4}},{\"item_no\":{\"value\":\"Item 15: Trench resurfacing\",\"page\":5},\"quantity\":{\"value\":\"1,150 SY\",\"page\":5},\"unit_price\":{\"value\":\"$77.92\",\"page\":5},\"extension\":{\"value\":\"$89608.00\",\"page\":5}},{\"item_no\":{\"value\":\"Item 16: Erosion and sediment control\",\"page\":5},\"quantity\":{\"value\":\"1 LS\",\"page\":5},\"unit_price\":{\"value\":\"$19520.46\",\"page\":5},\"extension\":{\"value\":\"$19520.46\",\"page\":5}},{\"item_no\":{\"value\":\"Item 17: Storm drain cleaning, heavy\",\"page\":5},\"quantity\":{\"value\":\"2,600 LF\",\"page\":5},\"unit_price\":{\"value\":\"$6.64\",\"page\":5},\"extension\":{\"value\":\"$17264.00\",\"page\":5}},{\"item_no\":{\"value\":\"Item 18: Construction surveying\",\"page\":5},\"quantity\":{\"value\":\"1 LS\",\"page\":5},\"unit_price\":{\"value\":\"$24258.96\",\"page\":5},\"extension\":{\"value\":\"$24258.96\",\"page\":5}},{\"item_no\":{\"value\":\"Item 19: Outfall headwall repair\",\"page\":5},\"quantity\":{\"value\":\"2 EA\",\"page\":5},\"unit_price\":{\"value\":\"$20119.86\",\"page\":5},\"extension\":{\"value\":\"$40239.72\",\"page\":5}},{\"item_no\":{\"value\":\"Item 20: Riprap outlet protection\",\"page\":5},\"quantity\":{\"value\":\"140 TON\",\"page\":5},\"unit_price\":{\"value\":\"$182.66\",\"page\":5},\"extension\":{\"value\":\"$25572.40\",\"page\":5}}],\"addenda_refs\":[{\"value\":\"Addenda 1 through 3\",\"page\":6}],\"subcontractors\":[{\"name\":{\"value\":\"Wendmoor Landscape Co.\",\"page\":8},\"work\":{\"value\":\"Landscape restoration\",\"page\":8},\"amount\":{\"value\":\"$118300.00\",\"page\":8}},{\"name\":{\"value\":\"Coastline Traffic Control Inc.\",\"page\":8},\"work\":{\"value\":\"Traffic control\",\"page\":8},\"amount\":{\"value\":\"$118300.00\",\"page\":8}},{\"name\":{\"value\":\"Holloway Saw Cutting\",\"page\":8},\"work\":{\"value\":\"Saw cutting\",\"page\":8},\"amount\":{\"value\":\"$71000.00\",\"page\":8}}],\"corrections_marked\":[],\"qualifications\":[],\"review_notes\":[{\"page\":3,\"text\":\"Item 6 extension is stated as $462465.00, but 2,450 LF × $175.70 = $430465.00. Per the schedule, the unit price governs the extension. The line-item sum with the stated extension equals the bid total of $2397375.12; with the computed extension, the sum would be $2365375.12, a difference of $32000.00.\"},{\"page\":8,\"text\":\"Coastline Traffic Control Inc. subcontract amount ($118300.00) exceeds the bid's Item 2 Traffic control price ($89449.92).\"}]}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 5273,
+      "cache_creation_input_tokens": 7170,
+      "cache_read_input_tokens": 650
+    },
+    "cost_usd": 0.0040772000000000004,
+    "cost_basis": "list",
+    "duration_api_ms": 19879,
+    "wall_ms": 20183,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 1
+  }
+}

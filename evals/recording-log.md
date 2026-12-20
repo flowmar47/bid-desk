@@ -31,3 +31,18 @@ To see whether the limit still applied, one null-probe-shaped call per tier was 
 
 | When (UTC) | Config | Split | Exit | New calls | Reused | Failed | List-price spend | Notes |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-20 22:30 | null probe | - | 0 | 1 | - | 0 | $0.0001 | Canary: login, CLI version and resolved model match the C2 recordings; saved |
+| 2026-12-20 22:31 to 22:40 | C2 | test, 36 packets and 6 twins | 0 | 42 | 0 | 0 | $0.3376 | No stop |
+| 2026-12-20 22:40 to 22:47 | C3 | test, 36 packets and 6 twins | 0 | 42 | 0 | 0 | $4.5170 | No stop |
+| 2026-12-20 22:47 to 22:50 | C1 | test, 36 packets and 6 twins | 0 | 42 | 0 | 0 | $0.1480 | No stop |
+| 2026-12-20 22:50 to 22:53 | C2-r1 | test, 10 packets | 0 | 10 | 0 | 0 | $0.0747 | Stability repeat 1; no stop |
+| 2026-12-20 22:53 to 22:55 | C2-r2 | test, 10 packets | 0 | 10 | 0 | 0 | $0.0683 | Stability repeat 2; no stop |
+
+## Result of the protocol
+
+- **Code state.** Every test call was made from commit `9c02740`, the last commit before recording. No file under `src/` changed between that commit and the first eval of the test split.
+- **Order and settings.** As written: the probe, then C2, C3, C1 and the two stability repeats, at concurrency 3, with no other agent work on the account.
+- **Stops and unsaved calls.** None. Every run exited 0 on its first attempt, so nothing was resumed, deleted or recorded twice.
+- **Failures, classified before any grading.** None to classify. All 146 recordings carry `subtype: success`, `is_error: false`, no API error status and `terminal_reason: completed`; none timed out (the longest call took 61 seconds); each names one resolved model and CLI 2.1.349.
+- **Spend.** $5.1456 at list price for the 146 test calls, plus the probe and the two unsaved diagnostic calls above.
+- **One step done more strictly than written.** Step 5 says the recordings are committed together with the first eval. They were committed first, ungraded, in their own commit, so the history shows the recordings existed before any grade did.

@@ -1,0 +1,66 @@
+{
+  "key": "3f560f8eaf45d9274eca7de8150072773b8c42f061548738fbca82f336f5fecc",
+  "config_id": "C1",
+  "model_alias": "haiku",
+  "prompt_version": "v1",
+  "system_prompt_sha256": "672c91746f5fa761a8c54765dfd60580c3cb58b477ce7a3ed5f16a8e6a895576",
+  "user_prompt_sha256": "8f19a039b05cc98068e28ad6d04d0ba2bbc8b981a538982bb538ae074717a6df",
+  "json_schema_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "packet_id": "Q-2026-006-B05",
+  "packet_sha256": "df834f5f86a09cef77f56cc81f90ebd333e0effc259f7e798dd8c44a3af71e48",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T22:47:48.980838Z",
+  "result": {
+    "structured": null,
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 1,
+      "stop_reason": "end_turn",
+      "terminal_reason": "completed",
+      "duration_ms": 14956,
+      "duration_api_ms": 14945,
+      "ttft_ms": 9799,
+      "total_cost_usd": 0.0031928,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 3787,
+        "cache_creation_input_tokens": 6463,
+        "cache_read_input_tokens": 650,
+        "output_tokens_details": {
+          "thinking_tokens": 1863
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 3787,
+          "cacheReadInputTokens": 650,
+          "cacheCreationInputTokens": 6463,
+          "thinkingTokens": 1863,
+          "costUSD": 0.0031928,
+          "costBasis": "list"
+        }
+      },
+      "result": "{\"page_map\":[{\"page\":1,\"page_type\":\"bid_form\"},{\"page\":2,\"page_type\":\"bid_schedule\"},{\"page\":3,\"page_type\":\"bid_schedule\"},{\"page\":4,\"page_type\":\"bid_bond\"},{\"page\":5,\"page_type\":\"addenda_acknowledgement\"},{\"page\":6,\"page_type\":\"sbe_form\"},{\"page\":7,\"page_type\":\"affidavit\"},{\"page\":8,\"page_type\":\"subcontractor_list\"},{\"page\":9,\"page_type\":\"other\"},{\"page\":10,\"page_type\":\"insurance_certificate\"}],\"total_words\":{\"value\":\"One Million Sixty-Seven Thousand Nine Hundred Fifty-Two Dollars and 98/100\",\"page\":1},\"total_figures\":{\"value\":\"$1,067,925.98\",\"page\":1},\"bond_amount\":{\"value\":\"Five percent (5%) of the total amount bid\",\"page\":4},\"surety_name\":{\"value\":\"Bellhaven Indemnity Company\",\"page\":4},\"bond_principal\":{\"value\":\"Bluefern Electric Company\",\"page\":4},\"license_number\":null,\"license_class\":null,\"sbe_pct\":{\"value\":\"13.0%\",\"page\":6},\"gfe_docs_present\":null,\"affidavit_signed\":{\"value\":\"/s/ Sam Okonjo\",\"page\":7},\"notary_present\":{\"value\":\"/s/ R. Kowalczyk, Commission No. 2294220\",\"page\":7},\"validity_days\":{\"value\":\"ninety (90) calendar days after the bid opening\",\"page\":1},\"line_items\":[{\"item_no\":{\"value\":\"1\",\"page\":2},\"quantity\":{\"value\":\"1\",\"page\":2},\"unit_price\":{\"value\":\"$46,740.00\",\"page\":2},\"extension\":{\"value\":\"$46,740.00\",\"page\":2}},{\"item_no\":{\"value\":\"2\",\"page\":2},\"quantity\":{\"value\":\"1\",\"page\":2},\"unit_price\":{\"value\":\"$51,100.50\",\"page\":2},\"extension\":{\"value\":\"$51,100.50\",\"page\":2}},{\"item_no\":{\"value\":\"3\",\"page\":2},\"quantity\":{\"value\":\"1\",\"page\":2},\"unit_price\":{\"value\":\"$33,960.60\",\"page\":2},\"extension\":{\"value\":\"$33,960.60\",\"page\":2}},{\"item_no\":{\"value\":\"4\",\"page\":2},\"quantity\":{\"value\":\"12\",\"page\":2},\"unit_price\":{\"value\":\"$23,437.93\",\"page\":2},\"extension\":{\"value\":\"$281,255.16\",\"page\":2}},{\"item_no\":{\"value\":\"5\",\"page\":2},\"quantity\":{\"value\":\"16\",\"page\":2},\"unit_price\":{\"value\":\"$2,685.84\",\"page\":2},\"extension\":{\"value\":\"$42,973.44\",\"page\":2}},{\"item_no\":{\"value\":\"6\",\"page\":2},\"quantity\":{\"value\":\"4\",\"page\":2},\"unit_price\":{\"value\":\"$37,416.23\",\"page\":2},\"extension\":{\"value\":\"$149,664.92\",\"page\":2}},{\"item_no\":{\"value\":\"7\",\"page\":2},\"quantity\":{\"value\":\"4\",\"page\":2},\"unit_price\":{\"value\":\"$20,492.64\",\"page\":2},\"extension\":{\"value\":\"$81,970.56\",\"page\":2}},{\"item_no\":{\"value\":\"8\",\"page\":3},\"quantity\":{\"value\":\"2,800\",\"page\":3},\"unit_price\":{\"value\":\"$40.54\",\"page\":3},\"extension\":{\"value\":\"$113,512.00\",\"page\":3}},{\"item_no\":{\"value\":\"9\",\"page\":3},\"quantity\":{\"value\":\"36\",\"page\":3},\"unit_price\":{\"value\":\"$1,090.32\",\"page\":3},\"extension\":{\"value\":\"$39,251.52\",\"page\":3}},{\"item_no\":{\"value\":\"10\",\"page\":3},\"quantity\":{\"value\":\"6,400\",\"page\":3},\"unit_price\":{\"value\":\"$6.60\",\"page\":3},\"extension\":{\"value\":\"$42,240.00\",\"page\":3}},{\"item_no\":{\"value\":\"11\",\"page\":3},\"quantity\":{\"value\":\"44\",\"page\":3},\"unit_price\":{\"value\":\"$1,413.03\",\"page\":3},\"extension\":{\"value\":\"$62,173.32\",\"page\":3}},{\"item_no\":{\"value\":\"12\",\"page\":3},\"quantity\":{\"value\":\"16\",\"page\":3},\"unit_price\":{\"value\":\"$1,842.24\",\"page\":3},\"extension\":{\"value\":\"$29,475.84\",\"page\":3}},{\"item_no\":{\"value\":\"13\",\"page\":3},\"quantity\":{\"value\":\"4\",\"page\":3},\"unit_price\":{\"value\":\"$9,095.78\",\"page\":3},\"extension\":{\"value\":\"$36,383.12\",\"page\":3}},{\"item_no\":{\"value\":\"14\",\"page\":3},\"quantity\":{\"value\":\"5,200\",\"page\":3},\"unit_price\":{\"value\":\"$11.01\",\"page\":3},\"extension\":{\"value\":\"$57,252.00\",\"page\":3}}],\"addenda_refs\":[{\"value\":\"Addendum No. 1 - checked\",\"page\":5},{\"value\":\"Addendum No. 2 - not checked\",\"page\":5}],\"subcontractors\":[{\"name\":{\"value\":\"Marlstone Testing Lab\",\"page\":8},\"work\":{\"value\":\"Materials testing\",\"page\":8},\"amount\":{\"value\":\"$32,100.00\",\"page\":8}},{\"name\":{\"value\":\"Pallister Electric Co.\",\"page\":8},\"work\":{\"value\":\"Electrical\",\"page\":8},\"amount\":{\"value\":\"$42,800.00\",\"page\":8}},{\"name\":{\"value\":\"Wendmoor Landscape Co.\",\"page\":8},\"work\":{\"value\":\"Landscape restoration\",\"page\":8},\"amount\":{\"value\":\"$53,400.00\",\"page\":8}},{\"name\":{\"value\":\"TBD\",\"page\":8},\"work\":{\"value\":\"Electrical service\",\"page\":8},\"amount\":{\"value\":\"$45,000.00\",\"page\":8}}],\"corrections_marked\":[],\"qualifications\":[]}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 3787,
+      "cache_creation_input_tokens": 6463,
+      "cache_read_input_tokens": 650
+    },
+    "cost_usd": 0.0031928,
+    "cost_basis": "list",
+    "duration_api_ms": 14945,
+    "wall_ms": 15104,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 1
+  }
+}

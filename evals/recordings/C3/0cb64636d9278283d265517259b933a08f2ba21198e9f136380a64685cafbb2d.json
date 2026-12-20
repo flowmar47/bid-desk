@@ -1,0 +1,2009 @@
+{
+  "key": "0cb64636d9278283d265517259b933a08f2ba21198e9f136380a64685cafbb2d",
+  "config_id": "C3",
+  "model_alias": "sonnet",
+  "prompt_version": "v2",
+  "system_prompt_sha256": "efdc0ba0b5251e066ce8fe82808eab1130380f3428fe8dbf4f3b5e5b009ee96a",
+  "user_prompt_sha256": "1bd740f9508f02473574fe0e8281715fdd7cd76a1791daedd2038ee14eeda663",
+  "json_schema_sha256": "f475e625f849e5b7cdb63909c2b0271ebacf791cee9a75b17cf305c7dc085134",
+  "packet_id": "Q-2026-014-B06",
+  "packet_sha256": "91ea8f6d8f473cd120e176e225ffb5c12afb5a099787df90f58196e4a36a16a4",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T22:44:55.050060Z",
+  "result": {
+    "structured": {
+      "page_map": [
+        {
+          "page": 1,
+          "page_type": "bid_bond"
+        },
+        {
+          "page": 2,
+          "page_type": "cover_letter"
+        },
+        {
+          "page": 3,
+          "page_type": "bid_form"
+        },
+        {
+          "page": 4,
+          "page_type": "bid_schedule"
+        },
+        {
+          "page": 5,
+          "page_type": "bid_schedule"
+        },
+        {
+          "page": 6,
+          "page_type": "bid_schedule"
+        },
+        {
+          "page": 7,
+          "page_type": "addenda_acknowledgement"
+        },
+        {
+          "page": 8,
+          "page_type": "license"
+        },
+        {
+          "page": 9,
+          "page_type": "subcontractor_list"
+        },
+        {
+          "page": 10,
+          "page_type": "affidavit"
+        },
+        {
+          "page": 11,
+          "page_type": "other"
+        },
+        {
+          "page": 12,
+          "page_type": "other"
+        },
+        {
+          "page": 13,
+          "page_type": "insurance_certificate"
+        }
+      ],
+      "total_words": {
+        "value_as_written": "Two Million Three Hundred Fifty-Four Thousand Five Hundred Fifty-Five Dollars and Ninety-Five Cents",
+        "status": "FOUND",
+        "citation": {
+          "page": 3,
+          "line_start": 24,
+          "line_end": 24,
+          "quote": "Total Bid Amount (Words): Two Million Three Hundred Fifty-Four Thousand Five Hundred Fifty-Five Dollars and Ninety-Five Cents"
+        }
+      },
+      "total_figures": {
+        "value_as_written": "$2354555.95",
+        "status": "FOUND",
+        "citation": {
+          "page": 3,
+          "line_start": 25,
+          "line_end": 25,
+          "quote": "Total Bid Amount (Numerals): $2354555.95"
+        }
+      },
+      "line_items": [
+        {
+          "item_no": "1",
+          "quantity": {
+            "value_as_written": "1 LS",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "Item 1: Mobilization; 1 LS @ $118877.00 = $118877.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$118877.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "Item 1: Mobilization; 1 LS @ $118877.00 = $118877.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$118877.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "Item 1: Mobilization; 1 LS @ $118877.00 = $118877.00"
+            }
+          }
+        },
+        {
+          "item_no": "2",
+          "quantity": {
+            "value_as_written": "1 LS",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "Item 2: Traffic control; 1 LS @ $92127.00 = $92127.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$92127.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "Item 2: Traffic control; 1 LS @ $92127.00 = $92127.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$92127.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "Item 2: Traffic control; 1 LS @ $92127.00 = $92127.00"
+            }
+          }
+        },
+        {
+          "item_no": "3",
+          "quantity": {
+            "value_as_written": "1 LS",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "Item 3: Bypass pumping; 1 LS @ $75268.08 = $75268.08"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$75268.08",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "Item 3: Bypass pumping; 1 LS @ $75268.08 = $75268.08"
+            }
+          },
+          "extension": {
+            "value_as_written": "$75268.08",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "Item 3: Bypass pumping; 1 LS @ $75268.08 = $75268.08"
+            }
+          }
+        },
+        {
+          "item_no": "4",
+          "quantity": {
+            "value_as_written": "9,800 LF",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "Item 4: CCTV inspection, pre- and post-construction; 9,800 LF @ $3.69 = $36162.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$3.69",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "Item 4: CCTV inspection, pre- and post-construction; 9,800 LF @ $3.69 = $36162.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$36162.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "Item 4: CCTV inspection, pre- and post-construction; 9,800 LF @ $3.69 = $36162.00"
+            }
+          }
+        },
+        {
+          "item_no": "5",
+          "quantity": {
+            "value_as_written": "3,600 LF",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "Item 5: Cured-in-place pipe lining, 12-inch; 3,600 LF @ $127.40 = $458640.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$127.40",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "Item 5: Cured-in-place pipe lining, 12-inch; 3,600 LF @ $127.40 = $458640.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$458640.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "Item 5: Cured-in-place pipe lining, 12-inch; 3,600 LF @ $127.40 = $458640.00"
+            }
+          }
+        },
+        {
+          "item_no": "6",
+          "quantity": {
+            "value_as_written": "2,450 LF",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "Item 6: Cured-in-place pipe lining, 18-inch; 2,450 LF @ $172.67 = $423041.50"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$172.67",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "Item 6: Cured-in-place pipe lining, 18-inch; 2,450 LF @ $172.67 = $423041.50"
+            }
+          },
+          "extension": {
+            "value_as_written": "$423041.50",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "Item 6: Cured-in-place pipe lining, 18-inch; 2,450 LF @ $172.67 = $423041.50"
+            }
+          }
+        },
+        {
+          "item_no": "7",
+          "quantity": {
+            "value_as_written": "1,250 LF",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "Item 7: Cured-in-place pipe lining, 24-inch; 1,250 LF @ $231.60 = $289500.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$231.60",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "Item 7: Cured-in-place pipe lining, 24-inch; 1,250 LF @ $231.60 = $289500.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$289500.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "Item 7: Cured-in-place pipe lining, 24-inch; 1,250 LF @ $231.60 = $289500.00"
+            }
+          }
+        },
+        {
+          "item_no": "8",
+          "quantity": {
+            "value_as_written": "64 EA",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "Item 8: Reinstate lateral connection; 64 EA @ $680.69 = $43564.16"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$680.69",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "Item 8: Reinstate lateral connection; 64 EA @ $680.69 = $43564.16"
+            }
+          },
+          "extension": {
+            "value_as_written": "$43564.16",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "Item 8: Reinstate lateral connection; 64 EA @ $680.69 = $43564.16"
+            }
+          }
+        },
+        {
+          "item_no": "9",
+          "quantity": {
+            "value_as_written": "380 LF",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "Item 9: Remove and replace 18-inch RCP, Class III; 380 LF @ $418.42 = $158999.60"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$418.42",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "Item 9: Remove and replace 18-inch RCP, Class III; 380 LF @ $418.42 = $158999.60"
+            }
+          },
+          "extension": {
+            "value_as_written": "$158999.60",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "Item 9: Remove and replace 18-inch RCP, Class III; 380 LF @ $418.42 = $158999.60"
+            }
+          }
+        },
+        {
+          "item_no": "10",
+          "quantity": {
+            "value_as_written": "210 LF",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "Item 10: Remove and replace 24-inch RCP, Class III; 210 LF @ $493.57 = $103649.70"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$493.57",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "Item 10: Remove and replace 24-inch RCP, Class III; 210 LF @ $493.57 = $103649.70"
+            }
+          },
+          "extension": {
+            "value_as_written": "$103649.70",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "Item 10: Remove and replace 24-inch RCP, Class III; 210 LF @ $493.57 = $103649.70"
+            }
+          }
+        },
+        {
+          "item_no": "11",
+          "quantity": {
+            "value_as_written": "420 VF",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "Item 11: Manhole rehabilitation, cementitious lining; 420 VF @ $327.72 = $137642.40"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$327.72",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "Item 11: Manhole rehabilitation, cementitious lining; 420 VF @ $327.72 = $137642.40"
+            }
+          },
+          "extension": {
+            "value_as_written": "$137642.40",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "Item 11: Manhole rehabilitation, cementitious lining; 420 VF @ $327.72 = $137642.40"
+            }
+          }
+        },
+        {
+          "item_no": "12",
+          "quantity": {
+            "value_as_written": "12 EA",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "Item 12: Replace catch basin, Type C; 12 EA @ $7101.38 = $85216.56"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$7101.38",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "Item 12: Replace catch basin, Type C; 12 EA @ $7101.38 = $85216.56"
+            }
+          },
+          "extension": {
+            "value_as_written": "$85216.56",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "Item 12: Replace catch basin, Type C; 12 EA @ $7101.38 = $85216.56"
+            }
+          }
+        },
+        {
+          "item_no": "13",
+          "quantity": {
+            "value_as_written": "18 EA",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "Item 13: Point repair, open cut; 18 EA @ $5300.67 = $95412.06"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$5300.67",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "Item 13: Point repair, open cut; 18 EA @ $5300.67 = $95412.06"
+            }
+          },
+          "extension": {
+            "value_as_written": "$95412.06",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "Item 13: Point repair, open cut; 18 EA @ $5300.67 = $95412.06"
+            }
+          }
+        },
+        {
+          "item_no": "14",
+          "quantity": {
+            "value_as_written": "4,200 LF",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "Item 14: Root and grease removal; 4,200 LF @ $5.06 = $21252.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$5.06",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "Item 14: Root and grease removal; 4,200 LF @ $5.06 = $21252.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$21252.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "Item 14: Root and grease removal; 4,200 LF @ $5.06 = $21252.00"
+            }
+          }
+        },
+        {
+          "item_no": "15",
+          "quantity": {
+            "value_as_written": "1,150 SY",
+            "status": "FOUND",
+            "citation": {
+              "page": 6,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "Item 15: Trench resurfacing; 1,150 SY @ $79.27 = $91160.50"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$79.27",
+            "status": "FOUND",
+            "citation": {
+              "page": 6,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "Item 15: Trench resurfacing; 1,150 SY @ $79.27 = $91160.50"
+            }
+          },
+          "extension": {
+            "value_as_written": "$91160.50",
+            "status": "FOUND",
+            "citation": {
+              "page": 6,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "Item 15: Trench resurfacing; 1,150 SY @ $79.27 = $91160.50"
+            }
+          }
+        },
+        {
+          "item_no": "16",
+          "quantity": {
+            "value_as_written": "1 LS",
+            "status": "FOUND",
+            "citation": {
+              "page": 6,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "Item 16: Erosion and sediment control; 1 LS @ $20230.49 = $20230.49"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$20230.49",
+            "status": "FOUND",
+            "citation": {
+              "page": 6,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "Item 16: Erosion and sediment control; 1 LS @ $20230.49 = $20230.49"
+            }
+          },
+          "extension": {
+            "value_as_written": "$20230.49",
+            "status": "FOUND",
+            "citation": {
+              "page": 6,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "Item 16: Erosion and sediment control; 1 LS @ $20230.49 = $20230.49"
+            }
+          }
+        },
+        {
+          "item_no": "17",
+          "quantity": {
+            "value_as_written": "2,600 LF",
+            "status": "FOUND",
+            "citation": {
+              "page": 6,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "Item 17: Storm drain cleaning, heavy; 2,600 LF @ $6.77 = $17602.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$6.77",
+            "status": "FOUND",
+            "citation": {
+              "page": 6,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "Item 17: Storm drain cleaning, heavy; 2,600 LF @ $6.77 = $17602.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$17602.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 6,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "Item 17: Storm drain cleaning, heavy; 2,600 LF @ $6.77 = $17602.00"
+            }
+          }
+        },
+        {
+          "item_no": "18",
+          "quantity": {
+            "value_as_written": "1 LS",
+            "status": "FOUND",
+            "citation": {
+              "page": 6,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "Item 18: Construction surveying; 1 LS @ $23022.12 = $23022.12"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$23022.12",
+            "status": "FOUND",
+            "citation": {
+              "page": 6,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "Item 18: Construction surveying; 1 LS @ $23022.12 = $23022.12"
+            }
+          },
+          "extension": {
+            "value_as_written": "$23022.12",
+            "status": "FOUND",
+            "citation": {
+              "page": 6,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "Item 18: Construction surveying; 1 LS @ $23022.12 = $23022.12"
+            }
+          }
+        },
+        {
+          "item_no": "19",
+          "quantity": {
+            "value_as_written": "2 EA",
+            "status": "FOUND",
+            "citation": {
+              "page": 6,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "Item 19: Outfall headwall repair; 2 EA @ $19458.49 = $38916.98"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$19458.49",
+            "status": "FOUND",
+            "citation": {
+              "page": 6,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "Item 19: Outfall headwall repair; 2 EA @ $19458.49 = $38916.98"
+            }
+          },
+          "extension": {
+            "value_as_written": "$38916.98",
+            "status": "FOUND",
+            "citation": {
+              "page": 6,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "Item 19: Outfall headwall repair; 2 EA @ $19458.49 = $38916.98"
+            }
+          }
+        },
+        {
+          "item_no": "20",
+          "quantity": {
+            "value_as_written": "140 TON",
+            "status": "FOUND",
+            "citation": {
+              "page": 6,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "Item 20: Riprap outlet protection; 140 TON @ $173.37 = $24271.80"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$173.37",
+            "status": "FOUND",
+            "citation": {
+              "page": 6,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "Item 20: Riprap outlet protection; 140 TON @ $173.37 = $24271.80"
+            }
+          },
+          "extension": {
+            "value_as_written": "$24271.80",
+            "status": "FOUND",
+            "citation": {
+              "page": 6,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "Item 20: Riprap outlet protection; 140 TON @ $173.37 = $24271.80"
+            }
+          }
+        }
+      ],
+      "bond_amount": {
+        "value_as_written": "ten percent (10%) of the bid",
+        "status": "FOUND",
+        "citation": {
+          "page": 1,
+          "line_start": 12,
+          "line_end": 12,
+          "quote": "Penal sum: ten percent (10%) of the bid"
+        }
+      },
+      "surety_name": {
+        "value_as_written": "Lantern Bay Casualty & Surety Company",
+        "status": "FOUND",
+        "citation": {
+          "page": 1,
+          "line_start": 7,
+          "line_end": 7,
+          "quote": "Surety: Lantern Bay Casualty & Surety Company"
+        }
+      },
+      "bond_principal": {
+        "value_as_written": "Ironmere Utility Constructors",
+        "status": "FOUND",
+        "citation": {
+          "page": 1,
+          "line_start": 4,
+          "line_end": 4,
+          "quote": "Principal: Ironmere Utility Constructors"
+        }
+      },
+      "addenda_refs": [
+        {
+          "value_as_written": "Receipt acknowledged: Addenda 2 and 3",
+          "status": "FOUND",
+          "citation": {
+            "page": 7,
+            "line_start": 8,
+            "line_end": 8,
+            "quote": "Receipt acknowledged: Addenda 2 and 3"
+          }
+        }
+      ],
+      "license_number": {
+        "value_as_written": "1048238",
+        "status": "FOUND",
+        "citation": {
+          "page": 8,
+          "line_start": 4,
+          "line_end": 4,
+          "quote": "Contractor's License No.: 1048238"
+        }
+      },
+      "license_class": {
+        "value_as_written": "A",
+        "status": "FOUND",
+        "citation": {
+          "page": 8,
+          "line_start": 5,
+          "line_end": 5,
+          "quote": "License Classification: A (General Engineering Contractor)"
+        }
+      },
+      "sbe_pct": {
+        "value_as_written": null,
+        "status": "NOT_FOUND",
+        "citation": null
+      },
+      "gfe_docs_present": {
+        "value_as_written": null,
+        "status": "NOT_FOUND",
+        "citation": null
+      },
+      "affidavit_signed": {
+        "value_as_written": "Signature: /s/ Gil Haddad",
+        "status": "FOUND",
+        "citation": {
+          "page": 10,
+          "line_start": 14,
+          "line_end": 14,
+          "quote": "Signature: /s/ Gil Haddad"
+        }
+      },
+      "notary_present": {
+        "value_as_written": "Notary Public: ____________",
+        "status": "FOUND",
+        "citation": {
+          "page": 10,
+          "line_start": 18,
+          "line_end": 18,
+          "quote": "Notary Public: ____________"
+        }
+      },
+      "subcontractors": [
+        {
+          "name": {
+            "value_as_written": "Holloway Saw Cutting",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 8,
+              "line_end": 8,
+              "quote": "1. Holloway Saw Cutting | Saw cutting | $70700.00"
+            }
+          },
+          "work": {
+            "value_as_written": "Saw cutting",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 8,
+              "line_end": 8,
+              "quote": "1. Holloway Saw Cutting | Saw cutting | $70700.00"
+            }
+          },
+          "amount": {
+            "value_as_written": "$70700.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 8,
+              "line_end": 8,
+              "quote": "1. Holloway Saw Cutting | Saw cutting | $70700.00"
+            }
+          }
+        },
+        {
+          "name": {
+            "value_as_written": "Fallowmere Insulation Inc.",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 9,
+              "line_end": 9,
+              "quote": "2. Fallowmere Insulation Inc. | Insulation | $47100.00"
+            }
+          },
+          "work": {
+            "value_as_written": "Insulation",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 9,
+              "line_end": 9,
+              "quote": "2. Fallowmere Insulation Inc. | Insulation | $47100.00"
+            }
+          },
+          "amount": {
+            "value_as_written": "$47100.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 9,
+              "line_end": 9,
+              "quote": "2. Fallowmere Insulation Inc. | Insulation | $47100.00"
+            }
+          }
+        },
+        {
+          "name": {
+            "value_as_written": "Brightline Striping Co.",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "3. Brightline Striping Co. | Pavement striping | $94200.00"
+            }
+          },
+          "work": {
+            "value_as_written": "Pavement striping",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "3. Brightline Striping Co. | Pavement striping | $94200.00"
+            }
+          },
+          "amount": {
+            "value_as_written": "$94200.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "3. Brightline Striping Co. | Pavement striping | $94200.00"
+            }
+          }
+        },
+        {
+          "name": {
+            "value_as_written": "TBD",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "4. TBD | Bypass pumping | $40000.00"
+            }
+          },
+          "work": {
+            "value_as_written": "Bypass pumping",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "4. TBD | Bypass pumping | $40000.00"
+            }
+          },
+          "amount": {
+            "value_as_written": "$40000.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "4. TBD | Bypass pumping | $40000.00"
+            }
+          }
+        }
+      ],
+      "validity_days": {
+        "value_as_written": "ninety (90) days after the bid opening",
+        "status": "FOUND",
+        "citation": {
+          "page": 3,
+          "line_start": 27,
+          "line_end": 27,
+          "quote": "This bid shall remain open for acceptance for ninety (90) days after the bid opening."
+        }
+      },
+      "corrections_marked": [],
+      "qualifications": []
+    },
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 2,
+      "stop_reason": "tool_use",
+      "terminal_reason": "completed",
+      "duration_ms": 37208,
+      "duration_api_ms": 37196,
+      "ttft_ms": 37203,
+      "total_cost_usd": 0.12422620000000001,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 8607,
+        "cache_creation_input_tokens": 9304,
+        "cache_read_input_tokens": 9362,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        }
+      },
+      "modelUsage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 8607,
+          "cacheReadInputTokens": 9362,
+          "cacheCreationInputTokens": 9304,
+          "thinkingTokens": 0,
+          "costUSD": 0.12422620000000001,
+          "costBasis": "list"
+        }
+      },
+      "structured_output": {
+        "page_map": [
+          {
+            "page": 1,
+            "page_type": "bid_bond"
+          },
+          {
+            "page": 2,
+            "page_type": "cover_letter"
+          },
+          {
+            "page": 3,
+            "page_type": "bid_form"
+          },
+          {
+            "page": 4,
+            "page_type": "bid_schedule"
+          },
+          {
+            "page": 5,
+            "page_type": "bid_schedule"
+          },
+          {
+            "page": 6,
+            "page_type": "bid_schedule"
+          },
+          {
+            "page": 7,
+            "page_type": "addenda_acknowledgement"
+          },
+          {
+            "page": 8,
+            "page_type": "license"
+          },
+          {
+            "page": 9,
+            "page_type": "subcontractor_list"
+          },
+          {
+            "page": 10,
+            "page_type": "affidavit"
+          },
+          {
+            "page": 11,
+            "page_type": "other"
+          },
+          {
+            "page": 12,
+            "page_type": "other"
+          },
+          {
+            "page": 13,
+            "page_type": "insurance_certificate"
+          }
+        ],
+        "total_words": {
+          "value_as_written": "Two Million Three Hundred Fifty-Four Thousand Five Hundred Fifty-Five Dollars and Ninety-Five Cents",
+          "status": "FOUND",
+          "citation": {
+            "page": 3,
+            "line_start": 24,
+            "line_end": 24,
+            "quote": "Total Bid Amount (Words): Two Million Three Hundred Fifty-Four Thousand Five Hundred Fifty-Five Dollars and Ninety-Five Cents"
+          }
+        },
+        "total_figures": {
+          "value_as_written": "$2354555.95",
+          "status": "FOUND",
+          "citation": {
+            "page": 3,
+            "line_start": 25,
+            "line_end": 25,
+            "quote": "Total Bid Amount (Numerals): $2354555.95"
+          }
+        },
+        "line_items": [
+          {
+            "item_no": "1",
+            "quantity": {
+              "value_as_written": "1 LS",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "Item 1: Mobilization; 1 LS @ $118877.00 = $118877.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$118877.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "Item 1: Mobilization; 1 LS @ $118877.00 = $118877.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$118877.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "Item 1: Mobilization; 1 LS @ $118877.00 = $118877.00"
+              }
+            }
+          },
+          {
+            "item_no": "2",
+            "quantity": {
+              "value_as_written": "1 LS",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "Item 2: Traffic control; 1 LS @ $92127.00 = $92127.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$92127.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "Item 2: Traffic control; 1 LS @ $92127.00 = $92127.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$92127.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "Item 2: Traffic control; 1 LS @ $92127.00 = $92127.00"
+              }
+            }
+          },
+          {
+            "item_no": "3",
+            "quantity": {
+              "value_as_written": "1 LS",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "Item 3: Bypass pumping; 1 LS @ $75268.08 = $75268.08"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$75268.08",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "Item 3: Bypass pumping; 1 LS @ $75268.08 = $75268.08"
+              }
+            },
+            "extension": {
+              "value_as_written": "$75268.08",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "Item 3: Bypass pumping; 1 LS @ $75268.08 = $75268.08"
+              }
+            }
+          },
+          {
+            "item_no": "4",
+            "quantity": {
+              "value_as_written": "9,800 LF",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "Item 4: CCTV inspection, pre- and post-construction; 9,800 LF @ $3.69 = $36162.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$3.69",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "Item 4: CCTV inspection, pre- and post-construction; 9,800 LF @ $3.69 = $36162.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$36162.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "Item 4: CCTV inspection, pre- and post-construction; 9,800 LF @ $3.69 = $36162.00"
+              }
+            }
+          },
+          {
+            "item_no": "5",
+            "quantity": {
+              "value_as_written": "3,600 LF",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "Item 5: Cured-in-place pipe lining, 12-inch; 3,600 LF @ $127.40 = $458640.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$127.40",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "Item 5: Cured-in-place pipe lining, 12-inch; 3,600 LF @ $127.40 = $458640.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$458640.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "Item 5: Cured-in-place pipe lining, 12-inch; 3,600 LF @ $127.40 = $458640.00"
+              }
+            }
+          },
+          {
+            "item_no": "6",
+            "quantity": {
+              "value_as_written": "2,450 LF",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "Item 6: Cured-in-place pipe lining, 18-inch; 2,450 LF @ $172.67 = $423041.50"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$172.67",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "Item 6: Cured-in-place pipe lining, 18-inch; 2,450 LF @ $172.67 = $423041.50"
+              }
+            },
+            "extension": {
+              "value_as_written": "$423041.50",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "Item 6: Cured-in-place pipe lining, 18-inch; 2,450 LF @ $172.67 = $423041.50"
+              }
+            }
+          },
+          {
+            "item_no": "7",
+            "quantity": {
+              "value_as_written": "1,250 LF",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "Item 7: Cured-in-place pipe lining, 24-inch; 1,250 LF @ $231.60 = $289500.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$231.60",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "Item 7: Cured-in-place pipe lining, 24-inch; 1,250 LF @ $231.60 = $289500.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$289500.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "Item 7: Cured-in-place pipe lining, 24-inch; 1,250 LF @ $231.60 = $289500.00"
+              }
+            }
+          },
+          {
+            "item_no": "8",
+            "quantity": {
+              "value_as_written": "64 EA",
+              "status": "FOUND",
+              "citation": {
+                "page": 5,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "Item 8: Reinstate lateral connection; 64 EA @ $680.69 = $43564.16"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$680.69",
+              "status": "FOUND",
+              "citation": {
+                "page": 5,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "Item 8: Reinstate lateral connection; 64 EA @ $680.69 = $43564.16"
+              }
+            },
+            "extension": {
+              "value_as_written": "$43564.16",
+              "status": "FOUND",
+              "citation": {
+                "page": 5,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "Item 8: Reinstate lateral connection; 64 EA @ $680.69 = $43564.16"
+              }
+            }
+          },
+          {
+            "item_no": "9",
+            "quantity": {
+              "value_as_written": "380 LF",
+              "status": "FOUND",
+              "citation": {
+                "page": 5,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "Item 9: Remove and replace 18-inch RCP, Class III; 380 LF @ $418.42 = $158999.60"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$418.42",
+              "status": "FOUND",
+              "citation": {
+                "page": 5,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "Item 9: Remove and replace 18-inch RCP, Class III; 380 LF @ $418.42 = $158999.60"
+              }
+            },
+            "extension": {
+              "value_as_written": "$158999.60",
+              "status": "FOUND",
+              "citation": {
+                "page": 5,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "Item 9: Remove and replace 18-inch RCP, Class III; 380 LF @ $418.42 = $158999.60"
+              }
+            }
+          },
+          {
+            "item_no": "10",
+            "quantity": {
+              "value_as_written": "210 LF",
+              "status": "FOUND",
+              "citation": {
+                "page": 5,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "Item 10: Remove and replace 24-inch RCP, Class III; 210 LF @ $493.57 = $103649.70"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$493.57",
+              "status": "FOUND",
+              "citation": {
+                "page": 5,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "Item 10: Remove and replace 24-inch RCP, Class III; 210 LF @ $493.57 = $103649.70"
+              }
+            },
+            "extension": {
+              "value_as_written": "$103649.70",
+              "status": "FOUND",
+              "citation": {
+                "page": 5,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "Item 10: Remove and replace 24-inch RCP, Class III; 210 LF @ $493.57 = $103649.70"
+              }
+            }
+          },
+          {
+            "item_no": "11",
+            "quantity": {
+              "value_as_written": "420 VF",
+              "status": "FOUND",
+              "citation": {
+                "page": 5,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "Item 11: Manhole rehabilitation, cementitious lining; 420 VF @ $327.72 = $137642.40"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$327.72",
+              "status": "FOUND",
+              "citation": {
+                "page": 5,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "Item 11: Manhole rehabilitation, cementitious lining; 420 VF @ $327.72 = $137642.40"
+              }
+            },
+            "extension": {
+              "value_as_written": "$137642.40",
+              "status": "FOUND",
+              "citation": {
+                "page": 5,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "Item 11: Manhole rehabilitation, cementitious lining; 420 VF @ $327.72 = $137642.40"
+              }
+            }
+          },
+          {
+            "item_no": "12",
+            "quantity": {
+              "value_as_written": "12 EA",
+              "status": "FOUND",
+              "citation": {
+                "page": 5,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "Item 12: Replace catch basin, Type C; 12 EA @ $7101.38 = $85216.56"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$7101.38",
+              "status": "FOUND",
+              "citation": {
+                "page": 5,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "Item 12: Replace catch basin, Type C; 12 EA @ $7101.38 = $85216.56"
+              }
+            },
+            "extension": {
+              "value_as_written": "$85216.56",
+              "status": "FOUND",
+              "citation": {
+                "page": 5,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "Item 12: Replace catch basin, Type C; 12 EA @ $7101.38 = $85216.56"
+              }
+            }
+          },
+          {
+            "item_no": "13",
+            "quantity": {
+              "value_as_written": "18 EA",
+              "status": "FOUND",
+              "citation": {
+                "page": 5,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "Item 13: Point repair, open cut; 18 EA @ $5300.67 = $95412.06"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$5300.67",
+              "status": "FOUND",
+              "citation": {
+                "page": 5,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "Item 13: Point repair, open cut; 18 EA @ $5300.67 = $95412.06"
+              }
+            },
+            "extension": {
+              "value_as_written": "$95412.06",
+              "status": "FOUND",
+              "citation": {
+                "page": 5,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "Item 13: Point repair, open cut; 18 EA @ $5300.67 = $95412.06"
+              }
+            }
+          },
+          {
+            "item_no": "14",
+            "quantity": {
+              "value_as_written": "4,200 LF",
+              "status": "FOUND",
+              "citation": {
+                "page": 5,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "Item 14: Root and grease removal; 4,200 LF @ $5.06 = $21252.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$5.06",
+              "status": "FOUND",
+              "citation": {
+                "page": 5,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "Item 14: Root and grease removal; 4,200 LF @ $5.06 = $21252.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$21252.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 5,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "Item 14: Root and grease removal; 4,200 LF @ $5.06 = $21252.00"
+              }
+            }
+          },
+          {
+            "item_no": "15",
+            "quantity": {
+              "value_as_written": "1,150 SY",
+              "status": "FOUND",
+              "citation": {
+                "page": 6,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "Item 15: Trench resurfacing; 1,150 SY @ $79.27 = $91160.50"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$79.27",
+              "status": "FOUND",
+              "citation": {
+                "page": 6,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "Item 15: Trench resurfacing; 1,150 SY @ $79.27 = $91160.50"
+              }
+            },
+            "extension": {
+              "value_as_written": "$91160.50",
+              "status": "FOUND",
+              "citation": {
+                "page": 6,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "Item 15: Trench resurfacing; 1,150 SY @ $79.27 = $91160.50"
+              }
+            }
+          },
+          {
+            "item_no": "16",
+            "quantity": {
+              "value_as_written": "1 LS",
+              "status": "FOUND",
+              "citation": {
+                "page": 6,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "Item 16: Erosion and sediment control; 1 LS @ $20230.49 = $20230.49"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$20230.49",
+              "status": "FOUND",
+              "citation": {
+                "page": 6,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "Item 16: Erosion and sediment control; 1 LS @ $20230.49 = $20230.49"
+              }
+            },
+            "extension": {
+              "value_as_written": "$20230.49",
+              "status": "FOUND",
+              "citation": {
+                "page": 6,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "Item 16: Erosion and sediment control; 1 LS @ $20230.49 = $20230.49"
+              }
+            }
+          },
+          {
+            "item_no": "17",
+            "quantity": {
+              "value_as_written": "2,600 LF",
+              "status": "FOUND",
+              "citation": {
+                "page": 6,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "Item 17: Storm drain cleaning, heavy; 2,600 LF @ $6.77 = $17602.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$6.77",
+              "status": "FOUND",
+              "citation": {
+                "page": 6,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "Item 17: Storm drain cleaning, heavy; 2,600 LF @ $6.77 = $17602.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$17602.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 6,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "Item 17: Storm drain cleaning, heavy; 2,600 LF @ $6.77 = $17602.00"
+              }
+            }
+          },
+          {
+            "item_no": "18",
+            "quantity": {
+              "value_as_written": "1 LS",
+              "status": "FOUND",
+              "citation": {
+                "page": 6,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "Item 18: Construction surveying; 1 LS @ $23022.12 = $23022.12"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$23022.12",
+              "status": "FOUND",
+              "citation": {
+                "page": 6,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "Item 18: Construction surveying; 1 LS @ $23022.12 = $23022.12"
+              }
+            },
+            "extension": {
+              "value_as_written": "$23022.12",
+              "status": "FOUND",
+              "citation": {
+                "page": 6,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "Item 18: Construction surveying; 1 LS @ $23022.12 = $23022.12"
+              }
+            }
+          },
+          {
+            "item_no": "19",
+            "quantity": {
+              "value_as_written": "2 EA",
+              "status": "FOUND",
+              "citation": {
+                "page": 6,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "Item 19: Outfall headwall repair; 2 EA @ $19458.49 = $38916.98"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$19458.49",
+              "status": "FOUND",
+              "citation": {
+                "page": 6,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "Item 19: Outfall headwall repair; 2 EA @ $19458.49 = $38916.98"
+              }
+            },
+            "extension": {
+              "value_as_written": "$38916.98",
+              "status": "FOUND",
+              "citation": {
+                "page": 6,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "Item 19: Outfall headwall repair; 2 EA @ $19458.49 = $38916.98"
+              }
+            }
+          },
+          {
+            "item_no": "20",
+            "quantity": {
+              "value_as_written": "140 TON",
+              "status": "FOUND",
+              "citation": {
+                "page": 6,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "Item 20: Riprap outlet protection; 140 TON @ $173.37 = $24271.80"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$173.37",
+              "status": "FOUND",
+              "citation": {
+                "page": 6,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "Item 20: Riprap outlet protection; 140 TON @ $173.37 = $24271.80"
+              }
+            },
+            "extension": {
+              "value_as_written": "$24271.80",
+              "status": "FOUND",
+              "citation": {
+                "page": 6,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "Item 20: Riprap outlet protection; 140 TON @ $173.37 = $24271.80"
+              }
+            }
+          }
+        ],
+        "bond_amount": {
+          "value_as_written": "ten percent (10%) of the bid",
+          "status": "FOUND",
+          "citation": {
+            "page": 1,
+            "line_start": 12,
+            "line_end": 12,
+            "quote": "Penal sum: ten percent (10%) of the bid"
+          }
+        },
+        "surety_name": {
+          "value_as_written": "Lantern Bay Casualty & Surety Company",
+          "status": "FOUND",
+          "citation": {
+            "page": 1,
+            "line_start": 7,
+            "line_end": 7,
+            "quote": "Surety: Lantern Bay Casualty & Surety Company"
+          }
+        },
+        "bond_principal": {
+          "value_as_written": "Ironmere Utility Constructors",
+          "status": "FOUND",
+          "citation": {
+            "page": 1,
+            "line_start": 4,
+            "line_end": 4,
+            "quote": "Principal: Ironmere Utility Constructors"
+          }
+        },
+        "addenda_refs": [
+          {
+            "value_as_written": "Receipt acknowledged: Addenda 2 and 3",
+            "status": "FOUND",
+            "citation": {
+              "page": 7,
+              "line_start": 8,
+              "line_end": 8,
+              "quote": "Receipt acknowledged: Addenda 2 and 3"
+            }
+          }
+        ],
+        "license_number": {
+          "value_as_written": "1048238",
+          "status": "FOUND",
+          "citation": {
+            "page": 8,
+            "line_start": 4,
+            "line_end": 4,
+            "quote": "Contractor's License No.: 1048238"
+          }
+        },
+        "license_class": {
+          "value_as_written": "A",
+          "status": "FOUND",
+          "citation": {
+            "page": 8,
+            "line_start": 5,
+            "line_end": 5,
+            "quote": "License Classification: A (General Engineering Contractor)"
+          }
+        },
+        "sbe_pct": {
+          "value_as_written": null,
+          "status": "NOT_FOUND",
+          "citation": null
+        },
+        "gfe_docs_present": {
+          "value_as_written": null,
+          "status": "NOT_FOUND",
+          "citation": null
+        },
+        "affidavit_signed": {
+          "value_as_written": "Signature: /s/ Gil Haddad",
+          "status": "FOUND",
+          "citation": {
+            "page": 10,
+            "line_start": 14,
+            "line_end": 14,
+            "quote": "Signature: /s/ Gil Haddad"
+          }
+        },
+        "notary_present": {
+          "value_as_written": "Notary Public: ____________",
+          "status": "FOUND",
+          "citation": {
+            "page": 10,
+            "line_start": 18,
+            "line_end": 18,
+            "quote": "Notary Public: ____________"
+          }
+        },
+        "subcontractors": [
+          {
+            "name": {
+              "value_as_written": "Holloway Saw Cutting",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 8,
+                "line_end": 8,
+                "quote": "1. Holloway Saw Cutting | Saw cutting | $70700.00"
+              }
+            },
+            "work": {
+              "value_as_written": "Saw cutting",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 8,
+                "line_end": 8,
+                "quote": "1. Holloway Saw Cutting | Saw cutting | $70700.00"
+              }
+            },
+            "amount": {
+              "value_as_written": "$70700.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 8,
+                "line_end": 8,
+                "quote": "1. Holloway Saw Cutting | Saw cutting | $70700.00"
+              }
+            }
+          },
+          {
+            "name": {
+              "value_as_written": "Fallowmere Insulation Inc.",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 9,
+                "line_end": 9,
+                "quote": "2. Fallowmere Insulation Inc. | Insulation | $47100.00"
+              }
+            },
+            "work": {
+              "value_as_written": "Insulation",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 9,
+                "line_end": 9,
+                "quote": "2. Fallowmere Insulation Inc. | Insulation | $47100.00"
+              }
+            },
+            "amount": {
+              "value_as_written": "$47100.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 9,
+                "line_end": 9,
+                "quote": "2. Fallowmere Insulation Inc. | Insulation | $47100.00"
+              }
+            }
+          },
+          {
+            "name": {
+              "value_as_written": "Brightline Striping Co.",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "3. Brightline Striping Co. | Pavement striping | $94200.00"
+              }
+            },
+            "work": {
+              "value_as_written": "Pavement striping",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "3. Brightline Striping Co. | Pavement striping | $94200.00"
+              }
+            },
+            "amount": {
+              "value_as_written": "$94200.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "3. Brightline Striping Co. | Pavement striping | $94200.00"
+              }
+            }
+          },
+          {
+            "name": {
+              "value_as_written": "TBD",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "4. TBD | Bypass pumping | $40000.00"
+              }
+            },
+            "work": {
+              "value_as_written": "Bypass pumping",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "4. TBD | Bypass pumping | $40000.00"
+              }
+            },
+            "amount": {
+              "value_as_written": "$40000.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "4. TBD | Bypass pumping | $40000.00"
+              }
+            }
+          }
+        ],
+        "validity_days": {
+          "value_as_written": "ninety (90) days after the bid opening",
+          "status": "FOUND",
+          "citation": {
+            "page": 3,
+            "line_start": 27,
+            "line_end": 27,
+            "quote": "This bid shall remain open for acceptance for ninety (90) days after the bid opening."
+          }
+        },
+        "corrections_marked": [],
+        "qualifications": []
+      },
+      "result": "{\"page_map\":[{\"page\":1,\"page_type\":\"bid_bond\"},{\"page\":2,\"page_type\":\"cover_letter\"},{\"page\":3,\"page_type\":\"bid_form\"},{\"page\":4,\"page_type\":\"bid_schedule\"},{\"page\":5,\"page_type\":\"bid_schedule\"},{\"page\":6,\"page_type\":\"bid_schedule\"},{\"page\":7,\"page_type\":\"addenda_acknowledgement\"},{\"page\":8,\"page_type\":\"license\"},{\"page\":9,\"page_type\":\"subcontractor_list\"},{\"page\":10,\"page_type\":\"affidavit\"},{\"page\":11,\"page_type\":\"other\"},{\"page\":12,\"page_type\":\"other\"},{\"page\":13,\"page_type\":\"insurance_certificate\"}],\"total_words\":{\"value_as_written\":\"Two Million Three Hundred Fifty-Four Thousand Five Hundred Fifty-Five Dollars and Ninety-Five Cents\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":24,\"line_end\":24,\"quote\":\"Total Bid Amount (Words): Two Million Three Hundred Fifty-Four Thousand Five Hundred Fifty-Five Dollars and Ninety-Five Cents\"}},\"total_figures\":{\"value_as_written\":\"$2354555.95\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":25,\"line_end\":25,\"quote\":\"Total Bid Amount (Numerals): $2354555.95\"}},\"line_items\":[{\"item_no\":\"1\",\"quantity\":{\"value_as_written\":\"1 LS\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":10,\"line_end\":10,\"quote\":\"Item 1: Mobilization; 1 LS @ $118877.00 = $118877.00\"}},\"unit_price\":{\"value_as_written\":\"$118877.00\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":10,\"line_end\":10,\"quote\":\"Item 1: Mobilization; 1 LS @ $118877.00 = $118877.00\"}},\"extension\":{\"value_as_written\":\"$118877.00\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":10,\"line_end\":10,\"quote\":\"Item 1: Mobilization; 1 LS @ $118877.00 = $118877.00\"}}},{\"item_no\":\"2\",\"quantity\":{\"value_as_written\":\"1 LS\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":11,\"line_end\":11,\"quote\":\"Item 2: Traffic control; 1 LS @ $92127.00 = $92127.00\"}},\"unit_price\":{\"value_as_written\":\"$92127.00\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":11,\"line_end\":11,\"quote\":\"Item 2: Traffic control; 1 LS @ $92127.00 = $92127.00\"}},\"extension\":{\"value_as_written\":\"$92127.00\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":11,\"line_end\":11,\"quote\":\"Item 2: Traffic control; 1 LS @ $92127.00 = $92127.00\"}}},{\"item_no\":\"3\",\"quantity\":{\"value_as_written\":\"1 LS\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":12,\"line_end\":12,\"quote\":\"Item 3: Bypass pumping; 1 LS @ $75268.08 = $75268.08\"}},\"unit_price\":{\"value_as_written\":\"$75268.08\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":12,\"line_end\":12,\"quote\":\"Item 3: Bypass pumping; 1 LS @ $75268.08 = $75268.08\"}},\"extension\":{\"value_as_written\":\"$75268.08\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":12,\"line_end\":12,\"quote\":\"Item 3: Bypass pumping; 1 LS @ $75268.08 = $75268.08\"}}},{\"item_no\":\"4\",\"quantity\":{\"value_as_written\":\"9,800 LF\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":13,\"line_end\":13,\"quote\":\"Item 4: CCTV inspection, pre- and post-construction; 9,800 LF @ $3.69 = $36162.00\"}},\"unit_price\":{\"value_as_written\":\"$3.69\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":13,\"line_end\":13,\"quote\":\"Item 4: CCTV inspection, pre- and post-construction; 9,800 LF @ $3.69 = $36162.00\"}},\"extension\":{\"value_as_written\":\"$36162.00\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":13,\"line_end\":13,\"quote\":\"Item 4: CCTV inspection, pre- and post-construction; 9,800 LF @ $3.69 = $36162.00\"}}},{\"item_no\":\"5\",\"quantity\":{\"value_as_written\":\"3,600 LF\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":14,\"line_end\":14,\"quote\":\"Item 5: Cured-in-place pipe lining, 12-inch; 3,600 LF @ $127.40 = $458640.00\"}},\"unit_price\":{\"value_as_written\":\"$127.40\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":14,\"line_end\":14,\"quote\":\"Item 5: Cured-in-place pipe lining, 12-inch; 3,600 LF @ $127.40 = $458640.00\"}},\"extension\":{\"value_as_written\":\"$458640.00\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":14,\"line_end\":14,\"quote\":\"Item 5: Cured-in-place pipe lining, 12-inch; 3,600 LF @ $127.40 = $458640.00\"}}},{\"item_no\":\"6\",\"quantity\":{\"value_as_written\":\"2,450 LF\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":15,\"line_end\":15,\"quote\":\"Item 6: Cured-in-place pipe lining, 18-inch; 2,450 LF @ $172.67 = $423041.50\"}},\"unit_price\":{\"value_as_written\":\"$172.67\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":15,\"line_end\":15,\"quote\":\"Item 6: Cured-in-place pipe lining, 18-inch; 2,450 LF @ $172.67 = $423041.50\"}},\"extension\":{\"value_as_written\":\"$423041.50\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":15,\"line_end\":15,\"quote\":\"Item 6: Cured-in-place pipe lining, 18-inch; 2,450 LF @ $172.67 = $423041.50\"}}},{\"item_no\":\"7\",\"quantity\":{\"value_as_written\":\"1,250 LF\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":16,\"line_end\":16,\"quote\":\"Item 7: Cured-in-place pipe lining, 24-inch; 1,250 LF @ $231.60 = $289500.00\"}},\"unit_price\":{\"value_as_written\":\"$231.60\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":16,\"line_end\":16,\"quote\":\"Item 7: Cured-in-place pipe lining, 24-inch; 1,250 LF @ $231.60 = $289500.00\"}},\"extension\":{\"value_as_written\":\"$289500.00\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":16,\"line_end\":16,\"quote\":\"Item 7: Cured-in-place pipe lining, 24-inch; 1,250 LF @ $231.60 = $289500.00\"}}},{\"item_no\":\"8\",\"quantity\":{\"value_as_written\":\"64 EA\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":10,\"line_end\":10,\"quote\":\"Item 8: Reinstate lateral connection; 64 EA @ $680.69 = $43564.16\"}},\"unit_price\":{\"value_as_written\":\"$680.69\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":10,\"line_end\":10,\"quote\":\"Item 8: Reinstate lateral connection; 64 EA @ $680.69 = $43564.16\"}},\"extension\":{\"value_as_written\":\"$43564.16\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":10,\"line_end\":10,\"quote\":\"Item 8: Reinstate lateral connection; 64 EA @ $680.69 = $43564.16\"}}},{\"item_no\":\"9\",\"quantity\":{\"value_as_written\":\"380 LF\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":11,\"line_end\":11,\"quote\":\"Item 9: Remove and replace 18-inch RCP, Class III; 380 LF @ $418.42 = $158999.60\"}},\"unit_price\":{\"value_as_written\":\"$418.42\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":11,\"line_end\":11,\"quote\":\"Item 9: Remove and replace 18-inch RCP, Class III; 380 LF @ $418.42 = $158999.60\"}},\"extension\":{\"value_as_written\":\"$158999.60\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":11,\"line_end\":11,\"quote\":\"Item 9: Remove and replace 18-inch RCP, Class III; 380 LF @ $418.42 = $158999.60\"}}},{\"item_no\":\"10\",\"quantity\":{\"value_as_written\":\"210 LF\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":12,\"line_end\":12,\"quote\":\"Item 10: Remove and replace 24-inch RCP, Class III; 210 LF @ $493.57 = $103649.70\"}},\"unit_price\":{\"value_as_written\":\"$493.57\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":12,\"line_end\":12,\"quote\":\"Item 10: Remove and replace 24-inch RCP, Class III; 210 LF @ $493.57 = $103649.70\"}},\"extension\":{\"value_as_written\":\"$103649.70\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":12,\"line_end\":12,\"quote\":\"Item 10: Remove and replace 24-inch RCP, Class III; 210 LF @ $493.57 = $103649.70\"}}},{\"item_no\":\"11\",\"quantity\":{\"value_as_written\":\"420 VF\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":13,\"line_end\":13,\"quote\":\"Item 11: Manhole rehabilitation, cementitious lining; 420 VF @ $327.72 = $137642.40\"}},\"unit_price\":{\"value_as_written\":\"$327.72\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":13,\"line_end\":13,\"quote\":\"Item 11: Manhole rehabilitation, cementitious lining; 420 VF @ $327.72 = $137642.40\"}},\"extension\":{\"value_as_written\":\"$137642.40\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":13,\"line_end\":13,\"quote\":\"Item 11: Manhole rehabilitation, cementitious lining; 420 VF @ $327.72 = $137642.40\"}}},{\"item_no\":\"12\",\"quantity\":{\"value_as_written\":\"12 EA\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":14,\"line_end\":14,\"quote\":\"Item 12: Replace catch basin, Type C; 12 EA @ $7101.38 = $85216.56\"}},\"unit_price\":{\"value_as_written\":\"$7101.38\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":14,\"line_end\":14,\"quote\":\"Item 12: Replace catch basin, Type C; 12 EA @ $7101.38 = $85216.56\"}},\"extension\":{\"value_as_written\":\"$85216.56\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":14,\"line_end\":14,\"quote\":\"Item 12: Replace catch basin, Type C; 12 EA @ $7101.38 = $85216.56\"}}},{\"item_no\":\"13\",\"quantity\":{\"value_as_written\":\"18 EA\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":15,\"line_end\":15,\"quote\":\"Item 13: Point repair, open cut; 18 EA @ $5300.67 = $95412.06\"}},\"unit_price\":{\"value_as_written\":\"$5300.67\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":15,\"line_end\":15,\"quote\":\"Item 13: Point repair, open cut; 18 EA @ $5300.67 = $95412.06\"}},\"extension\":{\"value_as_written\":\"$95412.06\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":15,\"line_end\":15,\"quote\":\"Item 13: Point repair, open cut; 18 EA @ $5300.67 = $95412.06\"}}},{\"item_no\":\"14\",\"quantity\":{\"value_as_written\":\"4,200 LF\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":16,\"line_end\":16,\"quote\":\"Item 14: Root and grease removal; 4,200 LF @ $5.06 = $21252.00\"}},\"unit_price\":{\"value_as_written\":\"$5.06\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":16,\"line_end\":16,\"quote\":\"Item 14: Root and grease removal; 4,200 LF @ $5.06 = $21252.00\"}},\"extension\":{\"value_as_written\":\"$21252.00\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":16,\"line_end\":16,\"quote\":\"Item 14: Root and grease removal; 4,200 LF @ $5.06 = $21252.00\"}}},{\"item_no\":\"15\",\"quantity\":{\"value_as_written\":\"1,150 SY\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":10,\"line_end\":10,\"quote\":\"Item 15: Trench resurfacing; 1,150 SY @ $79.27 = $91160.50\"}},\"unit_price\":{\"value_as_written\":\"$79.27\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":10,\"line_end\":10,\"quote\":\"Item 15: Trench resurfacing; 1,150 SY @ $79.27 = $91160.50\"}},\"extension\":{\"value_as_written\":\"$91160.50\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":10,\"line_end\":10,\"quote\":\"Item 15: Trench resurfacing; 1,150 SY @ $79.27 = $91160.50\"}}},{\"item_no\":\"16\",\"quantity\":{\"value_as_written\":\"1 LS\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":11,\"line_end\":11,\"quote\":\"Item 16: Erosion and sediment control; 1 LS @ $20230.49 = $20230.49\"}},\"unit_price\":{\"value_as_written\":\"$20230.49\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":11,\"line_end\":11,\"quote\":\"Item 16: Erosion and sediment control; 1 LS @ $20230.49 = $20230.49\"}},\"extension\":{\"value_as_written\":\"$20230.49\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":11,\"line_end\":11,\"quote\":\"Item 16: Erosion and sediment control; 1 LS @ $20230.49 = $20230.49\"}}},{\"item_no\":\"17\",\"quantity\":{\"value_as_written\":\"2,600 LF\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":12,\"line_end\":12,\"quote\":\"Item 17: Storm drain cleaning, heavy; 2,600 LF @ $6.77 = $17602.00\"}},\"unit_price\":{\"value_as_written\":\"$6.77\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":12,\"line_end\":12,\"quote\":\"Item 17: Storm drain cleaning, heavy; 2,600 LF @ $6.77 = $17602.00\"}},\"extension\":{\"value_as_written\":\"$17602.00\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":12,\"line_end\":12,\"quote\":\"Item 17: Storm drain cleaning, heavy; 2,600 LF @ $6.77 = $17602.00\"}}},{\"item_no\":\"18\",\"quantity\":{\"value_as_written\":\"1 LS\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":13,\"line_end\":13,\"quote\":\"Item 18: Construction surveying; 1 LS @ $23022.12 = $23022.12\"}},\"unit_price\":{\"value_as_written\":\"$23022.12\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":13,\"line_end\":13,\"quote\":\"Item 18: Construction surveying; 1 LS @ $23022.12 = $23022.12\"}},\"extension\":{\"value_as_written\":\"$23022.12\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":13,\"line_end\":13,\"quote\":\"Item 18: Construction surveying; 1 LS @ $23022.12 = $23022.12\"}}},{\"item_no\":\"19\",\"quantity\":{\"value_as_written\":\"2 EA\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":14,\"line_end\":14,\"quote\":\"Item 19: Outfall headwall repair; 2 EA @ $19458.49 = $38916.98\"}},\"unit_price\":{\"value_as_written\":\"$19458.49\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":14,\"line_end\":14,\"quote\":\"Item 19: Outfall headwall repair; 2 EA @ $19458.49 = $38916.98\"}},\"extension\":{\"value_as_written\":\"$38916.98\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":14,\"line_end\":14,\"quote\":\"Item 19: Outfall headwall repair; 2 EA @ $19458.49 = $38916.98\"}}},{\"item_no\":\"20\",\"quantity\":{\"value_as_written\":\"140 TON\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":15,\"line_end\":15,\"quote\":\"Item 20: Riprap outlet protection; 140 TON @ $173.37 = $24271.80\"}},\"unit_price\":{\"value_as_written\":\"$173.37\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":15,\"line_end\":15,\"quote\":\"Item 20: Riprap outlet protection; 140 TON @ $173.37 = $24271.80\"}},\"extension\":{\"value_as_written\":\"$24271.80\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":15,\"line_end\":15,\"quote\":\"Item 20: Riprap outlet protection; 140 TON @ $173.37 = $24271.80\"}}}],\"bond_amount\":{\"value_as_written\":\"ten percent (10%) of the bid\",\"status\":\"FOUND\",\"citation\":{\"page\":1,\"line_start\":12,\"line_end\":12,\"quote\":\"Penal sum: ten percent (10%) of the bid\"}},\"surety_name\":{\"value_as_written\":\"Lantern Bay Casualty & Surety Company\",\"status\":\"FOUND\",\"citation\":{\"page\":1,\"line_start\":7,\"line_end\":7,\"quote\":\"Surety: Lantern Bay Casualty & Surety Company\"}},\"bond_principal\":{\"value_as_written\":\"Ironmere Utility Constructors\",\"status\":\"FOUND\",\"citation\":{\"page\":1,\"line_start\":4,\"line_end\":4,\"quote\":\"Principal: Ironmere Utility Constructors\"}},\"addenda_refs\":[{\"value_as_written\":\"Receipt acknowledged: Addenda 2 and 3\",\"status\":\"FOUND\",\"citation\":{\"page\":7,\"line_start\":8,\"line_end\":8,\"quote\":\"Receipt acknowledged: Addenda 2 and 3\"}}],\"license_number\":{\"value_as_written\":\"1048238\",\"status\":\"FOUND\",\"citation\":{\"page\":8,\"line_start\":4,\"line_end\":4,\"quote\":\"Contractor's License No.: 1048238\"}},\"license_class\":{\"value_as_written\":\"A\",\"status\":\"FOUND\",\"citation\":{\"page\":8,\"line_start\":5,\"line_end\":5,\"quote\":\"License Classification: A (General Engineering Contractor)\"}},\"sbe_pct\":{\"value_as_written\":null,\"status\":\"NOT_FOUND\",\"citation\":null},\"gfe_docs_present\":{\"value_as_written\":null,\"status\":\"NOT_FOUND\",\"citation\":null},\"affidavit_signed\":{\"value_as_written\":\"Signature: /s/ Gil Haddad\",\"status\":\"FOUND\",\"citation\":{\"page\":10,\"line_start\":14,\"line_end\":14,\"quote\":\"Signature: /s/ Gil Haddad\"}},\"notary_present\":{\"value_as_written\":\"Notary Public: ____________\",\"status\":\"FOUND\",\"citation\":{\"page\":10,\"line_start\":18,\"line_end\":18,\"quote\":\"Notary Public: ____________\"}},\"subcontractors\":[{\"name\":{\"value_as_written\":\"Holloway Saw Cutting\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":8,\"line_end\":8,\"quote\":\"1. Holloway Saw Cutting | Saw cutting | $70700.00\"}},\"work\":{\"value_as_written\":\"Saw cutting\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":8,\"line_end\":8,\"quote\":\"1. Holloway Saw Cutting | Saw cutting | $70700.00\"}},\"amount\":{\"value_as_written\":\"$70700.00\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":8,\"line_end\":8,\"quote\":\"1. Holloway Saw Cutting | Saw cutting | $70700.00\"}}},{\"name\":{\"value_as_written\":\"Fallowmere Insulation Inc.\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":9,\"line_end\":9,\"quote\":\"2. Fallowmere Insulation Inc. | Insulation | $47100.00\"}},\"work\":{\"value_as_written\":\"Insulation\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":9,\"line_end\":9,\"quote\":\"2. Fallowmere Insulation Inc. | Insulation | $47100.00\"}},\"amount\":{\"value_as_written\":\"$47100.00\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":9,\"line_end\":9,\"quote\":\"2. Fallowmere Insulation Inc. | Insulation | $47100.00\"}}},{\"name\":{\"value_as_written\":\"Brightline Striping Co.\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":10,\"line_end\":10,\"quote\":\"3. Brightline Striping Co. | Pavement striping | $94200.00\"}},\"work\":{\"value_as_written\":\"Pavement striping\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":10,\"line_end\":10,\"quote\":\"3. Brightline Striping Co. | Pavement striping | $94200.00\"}},\"amount\":{\"value_as_written\":\"$94200.00\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":10,\"line_end\":10,\"quote\":\"3. Brightline Striping Co. | Pavement striping | $94200.00\"}}},{\"name\":{\"value_as_written\":\"TBD\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":11,\"line_end\":11,\"quote\":\"4. TBD | Bypass pumping | $40000.00\"}},\"work\":{\"value_as_written\":\"Bypass pumping\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":11,\"line_end\":11,\"quote\":\"4. TBD | Bypass pumping | $40000.00\"}},\"amount\":{\"value_as_written\":\"$40000.00\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":11,\"line_end\":11,\"quote\":\"4. TBD | Bypass pumping | $40000.00\"}}}],\"validity_days\":{\"value_as_written\":\"ninety (90) days after the bid opening\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":27,\"line_end\":27,\"quote\":\"This bid shall remain open for acceptance for ninety (90) days after the bid opening.\"}},\"corrections_marked\":[],\"qualifications\":[]}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-sonnet-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 8607,
+      "cache_creation_input_tokens": 9304,
+      "cache_read_input_tokens": 9362
+    },
+    "cost_usd": 0.12422620000000001,
+    "cost_basis": "list",
+    "duration_api_ms": 37196,
+    "wall_ms": 37351,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 2
+  }
+}

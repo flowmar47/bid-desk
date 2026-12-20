@@ -1,0 +1,66 @@
+{
+  "key": "76de5ad9d6707539b959d669331288ad1a9547540e5638a65ec9b4ff9437c6d3",
+  "config_id": "C1",
+  "model_alias": "haiku",
+  "prompt_version": "v1",
+  "system_prompt_sha256": "672c91746f5fa761a8c54765dfd60580c3cb58b477ce7a3ed5f16a8e6a895576",
+  "user_prompt_sha256": "befdc68f5bcaba20ec2cc9fc093951f74ff8a3a7e904a608b5ed19d446975dff",
+  "json_schema_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "packet_id": "Q-2026-006-B07",
+  "packet_sha256": "2fb67e330bc5ea06cf4793de8dff0a1ca6aed5c7a59fdd17d33dfac751b4a6ed",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T22:47:52.544094Z",
+  "result": {
+    "structured": null,
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 1,
+      "stop_reason": "end_turn",
+      "terminal_reason": "completed",
+      "duration_ms": 6788,
+      "duration_api_ms": 6770,
+      "ttft_ms": 6782,
+      "total_cost_usd": 0.0023477999999999997,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 2031,
+        "cache_creation_input_tokens": 6628,
+        "cache_read_input_tokens": 650,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 2031,
+          "cacheReadInputTokens": 650,
+          "cacheCreationInputTokens": 6628,
+          "thinkingTokens": 0,
+          "costUSD": 0.0023477999999999997,
+          "costBasis": "list"
+        }
+      },
+      "result": "{\"page_map\":[{\"page\":1,\"page_type\":\"bid_bond\"},{\"page\":2,\"page_type\":\"bid_form\"},{\"page\":3,\"page_type\":\"bid_schedule\"},{\"page\":4,\"page_type\":\"bid_schedule\"},{\"page\":5,\"page_type\":\"addenda_acknowledgement\"},{\"page\":6,\"page_type\":\"license\"},{\"page\":7,\"page_type\":\"subcontractor_list\"},{\"page\":8,\"page_type\":\"sbe_form\"},{\"page\":9,\"page_type\":\"affidavit\"},{\"page\":10,\"page_type\":\"other\"},{\"page\":11,\"page_type\":\"other\"},{\"page\":12,\"page_type\":\"insurance_certificate\"}],\"total_words\":{\"value\":\"One Million Ninety-Three Thousand Two Hundred Eighty-Eight Dollars and Eighteen Cents\",\"page\":2},\"total_figures\":{\"value\":\"$1093288.18\",\"page\":2},\"bond_amount\":{\"value\":\"5% of the bid\",\"page\":1},\"surety_name\":{\"value\":\"Bellhaven Indemnity Company\",\"page\":1},\"bond_principal\":{\"value\":\"Penrose Electric & Controls LLC\",\"page\":1},\"license_number\":{\"value\":\"1075698\",\"page\":6},\"license_class\":{\"value\":\"C-10 (Electrical Contractor)\",\"page\":6},\"sbe_pct\":{\"value\":\"11 percent\",\"page\":8},\"gfe_docs_present\":null,\"affidavit_signed\":{\"value\":\"/s/ Malik Penrose, Member\",\"page\":9},\"notary_present\":{\"value\":\"Z. Kaminski, Commission No. 2295486\",\"page\":9},\"validity_days\":{\"value\":\"ninety (90) days after the bid opening\",\"page\":2},\"line_items\":[{\"item_no\":{\"value\":\"1\",\"page\":3},\"quantity\":{\"value\":\"1 LS\",\"page\":3},\"unit_price\":{\"value\":\"$47234.88\",\"page\":3},\"extension\":{\"value\":\"$47234.88\",\"page\":3}},{\"item_no\":{\"value\":\"2\",\"page\":3},\"quantity\":{\"value\":\"1 LS\",\"page\":3},\"unit_price\":{\"value\":\"$53469.90\",\"page\":3},\"extension\":{\"value\":\"$53469.90\",\"page\":3}},{\"item_no\":{\"value\":\"3\",\"page\":3},\"quantity\":{\"value\":\"1 LS\",\"page\":3},\"unit_price\":{\"value\":\"$35996.40\",\"page\":3},\"extension\":{\"value\":\"$35996.40\",\"page\":3}},{\"item_no\":{\"value\":\"4\",\"page\":3},\"quantity\":{\"value\":\"12 EA\",\"page\":3},\"unit_price\":{\"value\":\"$23794.16\",\"page\":3},\"extension\":{\"value\":\"$285529.92\",\"page\":3}},{\"item_no\":{\"value\":\"5\",\"page\":3},\"quantity\":{\"value\":\"16 EA\",\"page\":3},\"unit_price\":{\"value\":\"$2855.36\",\"page\":3},\"extension\":{\"value\":\"$45685.76\",\"page\":3}},{\"item_no\":{\"value\":\"6\",\"page\":3},\"quantity\":{\"value\":\"4 EA\",\"page\":3},\"unit_price\":{\"value\":\"$37314.59\",\"page\":3},\"extension\":{\"value\":\"$149258.36\",\"page\":3}},{\"item_no\":{\"value\":\"7\",\"page\":3},\"quantity\":{\"value\":\"4 EA\",\"page\":3},\"unit_price\":{\"value\":\"$20847.02\",\"page\":3},\"extension\":{\"value\":\"$83388.08\",\"page\":3}},{\"item_no\":{\"value\":\"8\",\"page\":4},\"quantity\":{\"value\":\"2,800 LF\",\"page\":4},\"unit_price\":{\"value\":\"$41.95\",\"page\":4},\"extension\":{\"value\":\"$117460.00\",\"page\":4}},{\"item_no\":{\"value\":\"9\",\"page\":4},\"quantity\":{\"value\":\"36 EA\",\"page\":4},\"unit_price\":{\"value\":\"$1172.66\",\"page\":4},\"extension\":{\"value\":\"$42215.76\",\"page\":4}},{\"item_no\":{\"value\":\"10\",\"page\":4},\"quantity\":{\"value\":\"6,400 LF\",\"page\":4},\"unit_price\":{\"value\":\"$6.55\",\"page\":4},\"extension\":{\"value\":\"$41920.00\",\"page\":4}},{\"item_no\":{\"value\":\"11\",\"page\":4},\"quantity\":{\"value\":\"44 EA\",\"page\":4},\"unit_price\":{\"value\":\"$1454.94\",\"page\":4},\"extension\":{\"value\":\"$64017.36\",\"page\":4}},{\"item_no\":{\"value\":\"12\",\"page\":4},\"quantity\":{\"value\":\"16 EA\",\"page\":4},\"unit_price\":{\"value\":\"$19l4.11\",\"page\":4},\"extension\":{\"value\":\"$30625.76\",\"page\":4}},{\"item_no\":{\"value\":\"13\",\"page\":4},\"quantity\":{\"value\":\"4 EA\",\"page\":4},\"unit_price\":{\"value\":\"$9652.50\",\"page\":4},\"extension\":{\"value\":\"$38610.00\",\"page\":4}},{\"item_no\":{\"value\":\"14\",\"page\":4},\"quantity\":{\"value\":\"5,200 LF\",\"page\":4},\"unit_price\":{\"value\":\"$11.13\",\"page\":4},\"extension\":{\"value\":\"$57876.00\",\"page\":4}}],\"addenda_refs\":[{\"value\":\"Addenda 1 and 2\",\"page\":5}],\"subcontractors\":[{\"name\":{\"value\":\"Underhill Hydro-Vac Services\",\"page\":7},\"work\":{\"value\":\"Hydro-excavation\",\"page\":7},\"amount\":{\"value\":\"$54700.00\",\"page\":7}},{\"name\":{\"value\":\"Harrowell Crane Service\",\"page\":7},\"work\":{\"value\":\"Crane and rigging\",\"page\":7},\"amount\":{\"value\":\"$54700.00\",\"page\":7}},{\"name\":{\"value\":\"Kettle Creek Concrete Inc.\",\"page\":7},\"work\":{\"value\":\"Concrete flatwork\",\"page\":7},\"amount\":{\"value\":\"$32800.00\",\"page\":7}}],\"corrections_marked\":[{\"page\":4,\"text\":\"Item 9: Pull box, No. 6; 36 EA @ $1172.66 = $42215.76  (hand-corrected, initialed MP)\"}],\"qualifications\":[{\"category\":\"short_validity\",\"page\":2,\"text\":\"This bid shall remain open for acceptance for ninety (90) days after the bid opening.\"}]}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 2031,
+      "cache_creation_input_tokens": 6628,
+      "cache_read_input_tokens": 650
+    },
+    "cost_usd": 0.0023477999999999997,
+    "cost_basis": "list",
+    "duration_api_ms": 6770,
+    "wall_ms": 6931,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 1
+  }
+}

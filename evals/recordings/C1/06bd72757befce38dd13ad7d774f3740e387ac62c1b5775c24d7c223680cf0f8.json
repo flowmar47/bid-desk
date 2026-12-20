@@ -1,0 +1,66 @@
+{
+  "key": "06bd72757befce38dd13ad7d774f3740e387ac62c1b5775c24d7c223680cf0f8",
+  "config_id": "C1",
+  "model_alias": "haiku",
+  "prompt_version": "v1",
+  "system_prompt_sha256": "672c91746f5fa761a8c54765dfd60580c3cb58b477ce7a3ed5f16a8e6a895576",
+  "user_prompt_sha256": "57d5674be853937d9438aaa3276483cfb5df8ea9acbdd105b28dd11c5620fd55",
+  "json_schema_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "packet_id": "Q-2026-009-B04",
+  "packet_sha256": "73b8a592f3ddc98cbe7c08e85cbde5be5072ee6c8153768fed55437f0c8c7d81",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T22:48:31.563704Z",
+  "result": {
+    "structured": null,
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 1,
+      "stop_reason": "end_turn",
+      "terminal_reason": "completed",
+      "duration_ms": 23243,
+      "duration_api_ms": 23229,
+      "ttft_ms": 13826,
+      "total_cost_usd": 0.0047261000000000004,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 6484,
+        "cache_creation_input_tokens": 7387,
+        "cache_read_input_tokens": 650,
+        "output_tokens_details": {
+          "thinking_tokens": 3271
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 6484,
+          "cacheReadInputTokens": 650,
+          "cacheCreationInputTokens": 7387,
+          "thinkingTokens": 3271,
+          "costUSD": 0.0047261000000000004,
+          "costBasis": "list"
+        }
+      },
+      "result": "{\n  \"page_map\": [\n    {\"page\": 1, \"page_type\": \"cover_letter\"},\n    {\"page\": 2, \"page_type\": \"bid_form\"},\n    {\"page\": 3, \"page_type\": \"bid_schedule\"},\n    {\"page\": 4, \"page_type\": \"bid_schedule\"},\n    {\"page\": 5, \"page_type\": \"bid_schedule\"},\n    {\"page\": 6, \"page_type\": \"bid_bond\"},\n    {\"page\": 7, \"page_type\": \"addenda_acknowledgement\"},\n    {\"page\": 8, \"page_type\": \"sbe_form\"},\n    {\"page\": 9, \"page_type\": \"affidavit\"},\n    {\"page\": 10, \"page_type\": \"subcontractor_list\"},\n    {\"page\": 11, \"page_type\": \"other\"},\n    {\"page\": 12, \"page_type\": \"insurance_certificate\"}\n  ],\n  \"total_words\": {\"value\": \"Three Million Two Hundred Ninety-Six Thousand One Hundred One Dollars and 57/100\", \"page\": 2},\n  \"total_figures\": {\"value\": \"$3,296,101.57\", \"page\": 2},\n  \"bond_amount\": {\"value\": \"Ten percent (10%) of the total amount bid\", \"page\": 6},\n  \"surety_name\": {\"value\": \"Lantern Bay Casualty & Surety Company\", \"page\": 6},\n  \"bond_principal\": {\"value\": \"Ironmere Utility Constructors\", \"page\": 6},\n  \"license_number\": null,\n  \"license_class\": null,\n  \"sbe_pct\": {\"value\": \"14.0%\", \"page\": 8},\n  \"gfe_docs_present\": null,\n  \"affidavit_signed\": {\"value\": \"/s/ Gil Haddad, Chief Estimator\", \"page\": 9},\n  \"notary_present\": {\"value\": \"/s/ K. Brennan, Commission No. 2291266\", \"page\": 9},\n  \"validity_days\": {\"value\": \"90 calendar days after the bid opening\", \"page\": 2},\n  \"line_items\": [\n    {\"item_no\": {\"value\": \"1\", \"page\": 3}, \"quantity\": {\"value\": \"1 LS\", \"page\": 3}, \"unit_price\": {\"value\": \"$123,858.00\", \"page\": 3}, \"extension\": {\"value\": \"$123,858.00\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"2\", \"page\": 3}, \"quantity\": {\"value\": \"1 LS\", \"page\": 3}, \"unit_price\": {\"value\": \"$98,652.75\", \"page\": 3}, \"extension\": {\"value\": \"$98,652.75\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"3\", \"page\": 3}, \"quantity\": {\"value\": \"3,400 LF\", \"page\": 3}, \"unit_price\": {\"value\": \"$219.84\", \"page\": 3}, \"extension\": {\"value\": \"$747,456.00\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"4\", \"page\": 3}, \"quantity\": {\"value\": \"2,150 LF\", \"page\": 3}, \"unit_price\": {\"value\": \"$306.43\", \"page\": 3}, \"extension\": {\"value\": \"$703,824.50\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"5\", \"page\": 3}, \"quantity\": {\"value\": \"18 EA\", \"page\": 3}, \"unit_price\": {\"value\": \"$3,619.98\", \"page\": 3}, \"extension\": {\"value\": \"$65,159.64\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"6\", \"page\": 3}, \"quantity\": {\"value\": \"8 EA\", \"page\": 3}, \"unit_price\": {\"value\": \"$7,121.84\", \"page\": 3}, \"extension\": {\"value\": \"$56,974.72\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"7\", \"page\": 3}, \"quantity\": {\"value\": \"14 EA\", \"page\": 3}, \"unit_price\": {\"value\": \"$8,808.03\", \"page\": 3}, \"extension\": {\"value\": \"$123,312.42\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"8\", \"page\": 4}, \"quantity\": {\"value\": \"96 EA\", \"page\": 4}, \"unit_price\": {\"value\": \"$2,413.22\", \"page\": 4}, \"extension\": {\"value\": \"$231,669.12\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"9\", \"page\": 4}, \"quantity\": {\"value\": \"12 EA\", \"page\": 4}, \"unit_price\": {\"value\": \"$4,892.79\", \"page\": 4}, \"extension\": {\"value\": \"$58,713.48\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"10\", \"page\": 4}, \"quantity\": {\"value\": \"9 EA\", \"page\": 4}, \"unit_price\": {\"value\": \"$8,058.96\", \"page\": 4}, \"extension\": {\"value\": \"$72,530.64\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"11\", \"page\": 4}, \"quantity\": {\"value\": \"5,550 LF\", \"page\": 4}, \"unit_price\": {\"value\": \"$9.89\", \"page\": 4}, \"extension\": {\"value\": \"$54,889.50\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"12\", \"page\": 4}, \"quantity\": {\"value\": \"640 CY\", \"page\": 4}, \"unit_price\": {\"value\": \"$192.31\", \"page\": 4}, \"extension\": {\"value\": \"$123,078.40\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"13\", \"page\": 4}, \"quantity\": {\"value\": \"4,800 TON\", \"page\": 4}, \"unit_price\": {\"value\": \"$40.26\", \"page\": 4}, \"extension\": {\"value\": \"$193,248.00\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"14\", \"page\": 4}, \"quantity\": {\"value\": \"6,300 SY\", \"page\": 4}, \"unit_price\": {\"value\": \"$69.90\", \"page\": 4}, \"extension\": {\"value\": \"$440,370.00\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"15\", \"page\": 5}, \"quantity\": {\"value\": \"1 LS\", \"page\": 5}, \"unit_price\": {\"value\": \"$68,678.40\", \"page\": 5}, \"extension\": {\"value\": \"$68,678.40\", \"page\": 5}},\n    {\"item_no\": {\"value\": \"16\", \"page\": 5}, \"quantity\": {\"value\": \"1 LS\", \"page\": 5}, \"unit_price\": {\"value\": \"$29,870.40\", \"page\": 5}, \"extension\": {\"value\": \"$29,870.40\", \"page\": 5}},\n    {\"item_no\": {\"value\": \"17\", \"page\": 5}, \"quantity\": {\"value\": \"420 LF\", \"page\": 5}, \"unit_price\": {\"value\": \"$169.96\", \"page\": 5}, \"extension\": {\"value\": \"$71,383.20\", \"page\": 5}},\n    {\"item_no\": {\"value\": \"18\", \"page\": 5}, \"quantity\": {\"value\": \"6 EA\", \"page\": 5}, \"unit_price\": {\"value\": \"$5,405.40\", \"page\": 5}, \"extension\": {\"value\": \"$32,432.40\", \"page\": 5}}\n  ],\n  \"addenda_refs\": [\n    {\"value\": \"Addendum No. 1: not checked (no acknowledgement)\", \"page\": 7},\n    {\"value\": \"Addendum No. 2: checked\", \"page\": 7},\n    {\"value\": \"Addendum No. 3: checked\", \"page\": 7}\n  ],\n  \"subcontractors\": [\n    {\"name\": {\"value\": \"Pallister Electric Co.\", \"page\": 10}, \"work\": {\"value\": \"Electrical\", \"page\": 10}, \"amount\": {\"value\": \"$130,100.00\", \"page\": 10}},\n    {\"name\": {\"value\": \"Wendmoor Landscape Co.\", \"page\": 10}, \"work\": {\"value\": \"Landscape restoration\", \"page\": 10}, \"amount\": {\"value\": \"$97,600.00\", \"page\": 10}},\n    {\"name\": {\"value\": \"TBD\", \"page\": 10}, \"work\": {\"value\": \"Paving\", \"page\": 10}, \"amount\": {\"value\": \"$33,000.00\", \"page\": 10}}\n  ],\n  \"corrections_marked\": [],\n  \"qualifications\": [\n    {\"category\": \"alternate_as_base\", \"page\": 1, \"text\": \"Our base bid reflects Additive Alternate A, valve vault upgrades, in place of the base valve boxes.\"}\n  ],\n  \"review_notes\": [\n    \"Arithmetic discrepancy, Item 4 (page 3): 2,150 LF x $306.43 = $658,824.50, but the extension shown is $703,824.50 (a $45,000.00 difference). The schedule states the unit price governs any extension. The stated total of $3,296,101.57 (page 2) equals the sum of the stated extensions, so it carries this error. Using the corrected extension, the total would be $3,251,101.57. All other line extensions and the sheet and bid-form totals check arithmetically.\",\n    \"Addendum 1 is not acknowledged (page 7), although Addendum 1 added bid items 17 and 18, which the bidder priced (page 5). Page 7 warns that failure to confirm receipt may make a bid nonresponsive. The bid form representation that every change was received (page 2, item 3) is also inconsistent with the unchecked box.\",\n    \"Subcontractor No. 3 on the list (page 10) is unnamed ('TBD', Paving, $33,000.00).\",\n    \"No contractor license number or class appears anywhere in the packet, although page 10 states that each listed subcontractor holds the required license. No good-faith-effort documentation is present.\",\n    \"The cover letter (page 1) refers to Additive Alternate A as the basis of the base bid. The schedule (pages 3-5) contains no separate alternate pricing, so the alternate's price is not identifiable from the packet.\"\n  ]\n}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 6484,
+      "cache_creation_input_tokens": 7387,
+      "cache_read_input_tokens": 650
+    },
+    "cost_usd": 0.0047261000000000004,
+    "cost_basis": "list",
+    "duration_api_ms": 23229,
+    "wall_ms": 23428,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 1
+  }
+}

@@ -1,0 +1,1109 @@
+{
+  "key": "842f0314f5e17bb78cf76aea77cdc4e5ec762306af718bf9ee1e2f706a03497f",
+  "config_id": "C2",
+  "model_alias": "haiku",
+  "prompt_version": "v2",
+  "system_prompt_sha256": "efdc0ba0b5251e066ce8fe82808eab1130380f3428fe8dbf4f3b5e5b009ee96a",
+  "user_prompt_sha256": "b1e8bf263943e7d246f6c330201aa70cdf6420c17132990f254ed792a093052e",
+  "json_schema_sha256": "f475e625f849e5b7cdb63909c2b0271ebacf791cee9a75b17cf305c7dc085134",
+  "packet_id": "Q-2026-006-B06",
+  "packet_sha256": "065c7babdd6a964e2fa226e4d3416479311b969de9e64d8ca5706f5ea94f8d1d",
+  "repeat": 1,
+  "recorded_at": "2026-12-20T22:52:30.289202Z",
+  "result": {
+    "structured": {
+      "page_map": [
+        {
+          "page": 1,
+          "page_type": "cover_letter"
+        },
+        {
+          "page": 2,
+          "page_type": "cover_letter"
+        },
+        {
+          "page": 3,
+          "page_type": "bid_form"
+        },
+        {
+          "page": 4,
+          "page_type": "bid_schedule"
+        },
+        {
+          "page": 5,
+          "page_type": "addenda_acknowledgement"
+        },
+        {
+          "page": 6,
+          "page_type": "bid_bond"
+        },
+        {
+          "page": 7,
+          "page_type": "sbe_form"
+        },
+        {
+          "page": 8,
+          "page_type": "license"
+        },
+        {
+          "page": 9,
+          "page_type": "subcontractor_list"
+        },
+        {
+          "page": 10,
+          "page_type": "affidavit"
+        },
+        {
+          "page": 11,
+          "page_type": "other"
+        },
+        {
+          "page": 12,
+          "page_type": "insurance_certificate"
+        }
+      ],
+      "total_words": {
+        "value_as_written": "ONE MILLION ONE HUNDRED FORTY-SIX THOUSAND FOUR HUNDRED SEVENTY-SEVEN DOLLARS AND 69/100",
+        "status": "FOUND",
+        "citation": {
+          "page": 3,
+          "line_start": 25,
+          "line_end": 25,
+          "quote": "TOTAL BID IN WORDS: ONE MILLION ONE HUNDRED FORTY-SIX THOUSAND FOUR HUNDRED SEVENTY-SEVEN DOLLARS AND 69/100"
+        }
+      },
+      "total_figures": {
+        "value_as_written": "1,146,477.69",
+        "status": "FOUND",
+        "citation": {
+          "page": 3,
+          "line_start": 26,
+          "line_end": 26,
+          "quote": "TOTAL BID IN FIGURES: 1,146,477.69"
+        }
+      },
+      "line_items": [
+        {
+          "item_no": "1",
+          "quantity": {
+            "value_as_written": "1",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "1 | Mobilization | LS | 1 | 48,105.12 | 48,105.12"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "48,105.12",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "1 | Mobilization | LS | 1 | 48,105.12 | 48,105.12"
+            }
+          },
+          "extension": {
+            "value_as_written": "48,105.12",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "1 | Mobilization | LS | 1 | 48,105.12 | 48,105.12"
+            }
+          }
+        },
+        {
+          "item_no": "2",
+          "quantity": {
+            "value_as_written": "1",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "2 | Traffic control | LS | 1 | 58,066.25 | 58,066.25"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "58,066.25",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "2 | Traffic control | LS | 1 | 58,066.25 | 58,066.25"
+            }
+          },
+          "extension": {
+            "value_as_written": "58,066.25",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "2 | Traffic control | LS | 1 | 58,066.25 | 58,066.25"
+            }
+          }
+        },
+        {
+          "item_no": "3",
+          "quantity": {
+            "value_as_written": "1",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "3 | Remove existing signal equipment | LS | 1 | 36,672.12 | 36,672.12"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "36,672.12",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "3 | Remove existing signal equipment | LS | 1 | 36,672.12 | 36,672.12"
+            }
+          },
+          "extension": {
+            "value_as_written": "36,672.12",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "3 | Remove existing signal equipment | LS | 1 | 36,672.12 | 36,672.12"
+            }
+          }
+        },
+        {
+          "item_no": "4",
+          "quantity": {
+            "value_as_written": "12",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "4 | Signal pole with mast arm, 40-foot | EA | 12 | 25,310.71 | 303,728.52"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "25,310.71",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "4 | Signal pole with mast arm, 40-foot | EA | 12 | 25,310.71 | 303,728.52"
+            }
+          },
+          "extension": {
+            "value_as_written": "303,728.52",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "4 | Signal pole with mast arm, 40-foot | EA | 12 | 25,310.71 | 303,728.52"
+            }
+          }
+        },
+        {
+          "item_no": "5",
+          "quantity": {
+            "value_as_written": "16",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "5 | Pedestrian push-button pole | EA | 16 | 2,909.08 | 46,545.28"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "2,909.08",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "5 | Pedestrian push-button pole | EA | 16 | 2,909.08 | 46,545.28"
+            }
+          },
+          "extension": {
+            "value_as_written": "46,545.28",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "5 | Pedestrian push-button pole | EA | 16 | 2,909.08 | 46,545.28"
+            }
+          }
+        },
+        {
+          "item_no": "6",
+          "quantity": {
+            "value_as_written": "4",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "6 | Traffic signal controller cabinet, Type 332 | EA | 4 | 39,892.93 | 159,571.72"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "39,892.93",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "6 | Traffic signal controller cabinet, Type 332 | EA | 4 | 39,892.93 | 159,571.72"
+            }
+          },
+          "extension": {
+            "value_as_written": "159,571.72",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "6 | Traffic signal controller cabinet, Type 332 | EA | 4 | 39,892.93 | 159,571.72"
+            }
+          }
+        },
+        {
+          "item_no": "7",
+          "quantity": {
+            "value_as_written": "4",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "7 | Video detection system | EA | 4 | 22,174.25 | 88,697.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "22,174.25",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "7 | Video detection system | EA | 4 | 22,174.25 | 88,697.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "88,697.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "7 | Video detection system | EA | 4 | 22,174.25 | 88,697.00"
+            }
+          }
+        }
+      ],
+      "bond_amount": {
+        "value_as_written": "63,000.00",
+        "status": "FOUND",
+        "citation": {
+          "page": 6,
+          "line_start": 13,
+          "line_end": 13,
+          "quote": "Penal sum: 63,000.00"
+        }
+      },
+      "surety_name": {
+        "value_as_written": "Pemberton Fidelity and Guaranty Company",
+        "status": "FOUND",
+        "citation": {
+          "page": 6,
+          "line_start": 8,
+          "line_end": 8,
+          "quote": "Surety: Pemberton Fidelity and Guaranty Company"
+        }
+      },
+      "bond_principal": {
+        "value_as_written": "Halvorsen Signal Works Inc.",
+        "status": "FOUND",
+        "citation": {
+          "page": 6,
+          "line_start": 5,
+          "line_end": 5,
+          "quote": "Principal: Halvorsen Signal Works Inc."
+        }
+      },
+      "addenda_refs": [
+        {
+          "value_as_written": "Addendum No. 1 dated 2026-02-09",
+          "status": "FOUND",
+          "citation": {
+            "page": 5,
+            "line_start": 9,
+            "line_end": 9,
+            "quote": "Receipt acknowledged: Addendum No. 1 dated 2026-02-09"
+          }
+        }
+      ],
+      "license_number": {
+        "value_as_written": "1074325",
+        "status": "FOUND",
+        "citation": {
+          "page": 8,
+          "line_start": 5,
+          "line_end": 5,
+          "quote": "Contractor's License No.: 1074325"
+        }
+      },
+      "license_class": {
+        "value_as_written": "C-10",
+        "status": "FOUND",
+        "citation": {
+          "page": 8,
+          "line_start": 6,
+          "line_end": 6,
+          "quote": "License Classification: C-10 (Electrical Contractor)"
+        }
+      },
+      "sbe_pct": {
+        "value_as_written": "13.0 %",
+        "status": "FOUND",
+        "citation": {
+          "page": 7,
+          "line_start": 9,
+          "line_end": 9,
+          "quote": "Total SBE participation committed: 13.0 %"
+        }
+      },
+      "gfe_docs_present": {
+        "value_as_written": null,
+        "status": "NOT_FOUND",
+        "citation": null
+      },
+      "affidavit_signed": {
+        "value_as_written": "Signature: ____________",
+        "status": "FOUND",
+        "citation": {
+          "page": 10,
+          "line_start": 15,
+          "line_end": 15,
+          "quote": "Signature: ____________"
+        }
+      },
+      "notary_present": {
+        "value_as_written": "Notary Public: ____________",
+        "status": "FOUND",
+        "citation": {
+          "page": 10,
+          "line_start": 19,
+          "line_end": 19,
+          "quote": "Notary Public: ____________"
+        }
+      },
+      "subcontractors": [
+        {
+          "name": {
+            "value_as_written": "Pallister Electric Co.",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 9,
+              "line_end": 9,
+              "quote": "1. Pallister Electric Co. | Electrical | 23,000.00"
+            }
+          },
+          "work": {
+            "value_as_written": "Electrical",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 9,
+              "line_end": 9,
+              "quote": "1. Pallister Electric Co. | Electrical | 23,000.00"
+            }
+          },
+          "amount": {
+            "value_as_written": "23,000.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 9,
+              "line_end": 9,
+              "quote": "1. Pallister Electric Co. | Electrical | 23,000.00"
+            }
+          }
+        },
+        {
+          "name": {
+            "value_as_written": "Wendmoor Landscape Co.",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "2. Wendmoor Landscape Co. | Landscape restoration | 23,000.00"
+            }
+          },
+          "work": {
+            "value_as_written": "Landscape restoration",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "2. Wendmoor Landscape Co. | Landscape restoration | 23,000.00"
+            }
+          },
+          "amount": {
+            "value_as_written": "23,000.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "2. Wendmoor Landscape Co. | Landscape restoration | 23,000.00"
+            }
+          }
+        },
+        {
+          "name": {
+            "value_as_written": "TBD",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "3. TBD | Boring and jacking | 15,000.00"
+            }
+          },
+          "work": {
+            "value_as_written": "Boring and jacking",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "3. TBD | Boring and jacking | 15,000.00"
+            }
+          },
+          "amount": {
+            "value_as_written": "15,000.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "3. TBD | Boring and jacking | 15,000.00"
+            }
+          }
+        }
+      ],
+      "validity_days": {
+        "value_as_written": "90 calendar days",
+        "status": "FOUND",
+        "citation": {
+          "page": 3,
+          "line_start": 28,
+          "line_end": 28,
+          "quote": "This bid shall remain open for acceptance for 90 calendar days after the bid opening."
+        }
+      },
+      "corrections_marked": [],
+      "qualifications": [
+        {
+          "category": "exclusion",
+          "citation": {
+            "page": 2,
+            "line_start": 12,
+            "line_end": 12,
+            "quote": "Our bid excludes relocation of utility poles and any work required by the utility owner."
+          }
+        }
+      ]
+    },
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 3,
+      "stop_reason": "tool_use",
+      "terminal_reason": "completed",
+      "duration_ms": 39771,
+      "duration_api_ms": 39740,
+      "ttft_ms": 12825,
+      "total_cost_usd": 0.00820342,
+      "usage": {
+        "input_tokens": 4,
+        "output_tokens": 12352,
+        "cache_creation_input_tokens": 8351,
+        "cache_read_input_tokens": 35682,
+        "output_tokens_details": {
+          "thinking_tokens": 2843
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 4,
+          "outputTokens": 12352,
+          "cacheReadInputTokens": 35682,
+          "cacheCreationInputTokens": 8351,
+          "thinkingTokens": 2843,
+          "costUSD": 0.00820342,
+          "costBasis": "list"
+        }
+      },
+      "structured_output": {
+        "page_map": [
+          {
+            "page": 1,
+            "page_type": "cover_letter"
+          },
+          {
+            "page": 2,
+            "page_type": "cover_letter"
+          },
+          {
+            "page": 3,
+            "page_type": "bid_form"
+          },
+          {
+            "page": 4,
+            "page_type": "bid_schedule"
+          },
+          {
+            "page": 5,
+            "page_type": "addenda_acknowledgement"
+          },
+          {
+            "page": 6,
+            "page_type": "bid_bond"
+          },
+          {
+            "page": 7,
+            "page_type": "sbe_form"
+          },
+          {
+            "page": 8,
+            "page_type": "license"
+          },
+          {
+            "page": 9,
+            "page_type": "subcontractor_list"
+          },
+          {
+            "page": 10,
+            "page_type": "affidavit"
+          },
+          {
+            "page": 11,
+            "page_type": "other"
+          },
+          {
+            "page": 12,
+            "page_type": "insurance_certificate"
+          }
+        ],
+        "total_words": {
+          "value_as_written": "ONE MILLION ONE HUNDRED FORTY-SIX THOUSAND FOUR HUNDRED SEVENTY-SEVEN DOLLARS AND 69/100",
+          "status": "FOUND",
+          "citation": {
+            "page": 3,
+            "line_start": 25,
+            "line_end": 25,
+            "quote": "TOTAL BID IN WORDS: ONE MILLION ONE HUNDRED FORTY-SIX THOUSAND FOUR HUNDRED SEVENTY-SEVEN DOLLARS AND 69/100"
+          }
+        },
+        "total_figures": {
+          "value_as_written": "1,146,477.69",
+          "status": "FOUND",
+          "citation": {
+            "page": 3,
+            "line_start": 26,
+            "line_end": 26,
+            "quote": "TOTAL BID IN FIGURES: 1,146,477.69"
+          }
+        },
+        "line_items": [
+          {
+            "item_no": "1",
+            "quantity": {
+              "value_as_written": "1",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "1 | Mobilization | LS | 1 | 48,105.12 | 48,105.12"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "48,105.12",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "1 | Mobilization | LS | 1 | 48,105.12 | 48,105.12"
+              }
+            },
+            "extension": {
+              "value_as_written": "48,105.12",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "1 | Mobilization | LS | 1 | 48,105.12 | 48,105.12"
+              }
+            }
+          },
+          {
+            "item_no": "2",
+            "quantity": {
+              "value_as_written": "1",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "2 | Traffic control | LS | 1 | 58,066.25 | 58,066.25"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "58,066.25",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "2 | Traffic control | LS | 1 | 58,066.25 | 58,066.25"
+              }
+            },
+            "extension": {
+              "value_as_written": "58,066.25",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "2 | Traffic control | LS | 1 | 58,066.25 | 58,066.25"
+              }
+            }
+          },
+          {
+            "item_no": "3",
+            "quantity": {
+              "value_as_written": "1",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "3 | Remove existing signal equipment | LS | 1 | 36,672.12 | 36,672.12"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "36,672.12",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "3 | Remove existing signal equipment | LS | 1 | 36,672.12 | 36,672.12"
+              }
+            },
+            "extension": {
+              "value_as_written": "36,672.12",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "3 | Remove existing signal equipment | LS | 1 | 36,672.12 | 36,672.12"
+              }
+            }
+          },
+          {
+            "item_no": "4",
+            "quantity": {
+              "value_as_written": "12",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "4 | Signal pole with mast arm, 40-foot | EA | 12 | 25,310.71 | 303,728.52"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "25,310.71",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "4 | Signal pole with mast arm, 40-foot | EA | 12 | 25,310.71 | 303,728.52"
+              }
+            },
+            "extension": {
+              "value_as_written": "303,728.52",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "4 | Signal pole with mast arm, 40-foot | EA | 12 | 25,310.71 | 303,728.52"
+              }
+            }
+          },
+          {
+            "item_no": "5",
+            "quantity": {
+              "value_as_written": "16",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "5 | Pedestrian push-button pole | EA | 16 | 2,909.08 | 46,545.28"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "2,909.08",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "5 | Pedestrian push-button pole | EA | 16 | 2,909.08 | 46,545.28"
+              }
+            },
+            "extension": {
+              "value_as_written": "46,545.28",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "5 | Pedestrian push-button pole | EA | 16 | 2,909.08 | 46,545.28"
+              }
+            }
+          },
+          {
+            "item_no": "6",
+            "quantity": {
+              "value_as_written": "4",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "6 | Traffic signal controller cabinet, Type 332 | EA | 4 | 39,892.93 | 159,571.72"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "39,892.93",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "6 | Traffic signal controller cabinet, Type 332 | EA | 4 | 39,892.93 | 159,571.72"
+              }
+            },
+            "extension": {
+              "value_as_written": "159,571.72",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "6 | Traffic signal controller cabinet, Type 332 | EA | 4 | 39,892.93 | 159,571.72"
+              }
+            }
+          },
+          {
+            "item_no": "7",
+            "quantity": {
+              "value_as_written": "4",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "7 | Video detection system | EA | 4 | 22,174.25 | 88,697.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "22,174.25",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "7 | Video detection system | EA | 4 | 22,174.25 | 88,697.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "88,697.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "7 | Video detection system | EA | 4 | 22,174.25 | 88,697.00"
+              }
+            }
+          }
+        ],
+        "bond_amount": {
+          "value_as_written": "63,000.00",
+          "status": "FOUND",
+          "citation": {
+            "page": 6,
+            "line_start": 13,
+            "line_end": 13,
+            "quote": "Penal sum: 63,000.00"
+          }
+        },
+        "surety_name": {
+          "value_as_written": "Pemberton Fidelity and Guaranty Company",
+          "status": "FOUND",
+          "citation": {
+            "page": 6,
+            "line_start": 8,
+            "line_end": 8,
+            "quote": "Surety: Pemberton Fidelity and Guaranty Company"
+          }
+        },
+        "bond_principal": {
+          "value_as_written": "Halvorsen Signal Works Inc.",
+          "status": "FOUND",
+          "citation": {
+            "page": 6,
+            "line_start": 5,
+            "line_end": 5,
+            "quote": "Principal: Halvorsen Signal Works Inc."
+          }
+        },
+        "addenda_refs": [
+          {
+            "value_as_written": "Addendum No. 1 dated 2026-02-09",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 9,
+              "line_end": 9,
+              "quote": "Receipt acknowledged: Addendum No. 1 dated 2026-02-09"
+            }
+          }
+        ],
+        "license_number": {
+          "value_as_written": "1074325",
+          "status": "FOUND",
+          "citation": {
+            "page": 8,
+            "line_start": 5,
+            "line_end": 5,
+            "quote": "Contractor's License No.: 1074325"
+          }
+        },
+        "license_class": {
+          "value_as_written": "C-10",
+          "status": "FOUND",
+          "citation": {
+            "page": 8,
+            "line_start": 6,
+            "line_end": 6,
+            "quote": "License Classification: C-10 (Electrical Contractor)"
+          }
+        },
+        "sbe_pct": {
+          "value_as_written": "13.0 %",
+          "status": "FOUND",
+          "citation": {
+            "page": 7,
+            "line_start": 9,
+            "line_end": 9,
+            "quote": "Total SBE participation committed: 13.0 %"
+          }
+        },
+        "gfe_docs_present": {
+          "value_as_written": null,
+          "status": "NOT_FOUND",
+          "citation": null
+        },
+        "affidavit_signed": {
+          "value_as_written": "Signature: ____________",
+          "status": "FOUND",
+          "citation": {
+            "page": 10,
+            "line_start": 15,
+            "line_end": 15,
+            "quote": "Signature: ____________"
+          }
+        },
+        "notary_present": {
+          "value_as_written": "Notary Public: ____________",
+          "status": "FOUND",
+          "citation": {
+            "page": 10,
+            "line_start": 19,
+            "line_end": 19,
+            "quote": "Notary Public: ____________"
+          }
+        },
+        "subcontractors": [
+          {
+            "name": {
+              "value_as_written": "Pallister Electric Co.",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 9,
+                "line_end": 9,
+                "quote": "1. Pallister Electric Co. | Electrical | 23,000.00"
+              }
+            },
+            "work": {
+              "value_as_written": "Electrical",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 9,
+                "line_end": 9,
+                "quote": "1. Pallister Electric Co. | Electrical | 23,000.00"
+              }
+            },
+            "amount": {
+              "value_as_written": "23,000.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 9,
+                "line_end": 9,
+                "quote": "1. Pallister Electric Co. | Electrical | 23,000.00"
+              }
+            }
+          },
+          {
+            "name": {
+              "value_as_written": "Wendmoor Landscape Co.",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "2. Wendmoor Landscape Co. | Landscape restoration | 23,000.00"
+              }
+            },
+            "work": {
+              "value_as_written": "Landscape restoration",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "2. Wendmoor Landscape Co. | Landscape restoration | 23,000.00"
+              }
+            },
+            "amount": {
+              "value_as_written": "23,000.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "2. Wendmoor Landscape Co. | Landscape restoration | 23,000.00"
+              }
+            }
+          },
+          {
+            "name": {
+              "value_as_written": "TBD",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "3. TBD | Boring and jacking | 15,000.00"
+              }
+            },
+            "work": {
+              "value_as_written": "Boring and jacking",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "3. TBD | Boring and jacking | 15,000.00"
+              }
+            },
+            "amount": {
+              "value_as_written": "15,000.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "3. TBD | Boring and jacking | 15,000.00"
+              }
+            }
+          }
+        ],
+        "validity_days": {
+          "value_as_written": "90 calendar days",
+          "status": "FOUND",
+          "citation": {
+            "page": 3,
+            "line_start": 28,
+            "line_end": 28,
+            "quote": "This bid shall remain open for acceptance for 90 calendar days after the bid opening."
+          }
+        },
+        "corrections_marked": [],
+        "qualifications": [
+          {
+            "category": "exclusion",
+            "citation": {
+              "page": 2,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "Our bid excludes relocation of utility poles and any work required by the utility owner."
+            }
+          }
+        ]
+      },
+      "result": "{\"page_map\":[{\"page\":1,\"page_type\":\"cover_letter\"},{\"page\":2,\"page_type\":\"cover_letter\"},{\"page\":3,\"page_type\":\"bid_form\"},{\"page\":4,\"page_type\":\"bid_schedule\"},{\"page\":5,\"page_type\":\"addenda_acknowledgement\"},{\"page\":6,\"page_type\":\"bid_bond\"},{\"page\":7,\"page_type\":\"sbe_form\"},{\"page\":8,\"page_type\":\"license\"},{\"page\":9,\"page_type\":\"subcontractor_list\"},{\"page\":10,\"page_type\":\"affidavit\"},{\"page\":11,\"page_type\":\"other\"},{\"page\":12,\"page_type\":\"insurance_certificate\"}],\"total_words\":{\"value_as_written\":\"ONE MILLION ONE HUNDRED FORTY-SIX THOUSAND FOUR HUNDRED SEVENTY-SEVEN DOLLARS AND 69/100\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":25,\"line_end\":25,\"quote\":\"TOTAL BID IN WORDS: ONE MILLION ONE HUNDRED FORTY-SIX THOUSAND FOUR HUNDRED SEVENTY-SEVEN DOLLARS AND 69/100\"}},\"total_figures\":{\"value_as_written\":\"1,146,477.69\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":26,\"line_end\":26,\"quote\":\"TOTAL BID IN FIGURES: 1,146,477.69\"}},\"line_items\":[{\"item_no\":\"1\",\"quantity\":{\"value_as_written\":\"1\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":11,\"line_end\":11,\"quote\":\"1 | Mobilization | LS | 1 | 48,105.12 | 48,105.12\"}},\"unit_price\":{\"value_as_written\":\"48,105.12\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":11,\"line_end\":11,\"quote\":\"1 | Mobilization | LS | 1 | 48,105.12 | 48,105.12\"}},\"extension\":{\"value_as_written\":\"48,105.12\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":11,\"line_end\":11,\"quote\":\"1 | Mobilization | LS | 1 | 48,105.12 | 48,105.12\"}}},{\"item_no\":\"2\",\"quantity\":{\"value_as_written\":\"1\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":12,\"line_end\":12,\"quote\":\"2 | Traffic control | LS | 1 | 58,066.25 | 58,066.25\"}},\"unit_price\":{\"value_as_written\":\"58,066.25\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":12,\"line_end\":12,\"quote\":\"2 | Traffic control | LS | 1 | 58,066.25 | 58,066.25\"}},\"extension\":{\"value_as_written\":\"58,066.25\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":12,\"line_end\":12,\"quote\":\"2 | Traffic control | LS | 1 | 58,066.25 | 58,066.25\"}}},{\"item_no\":\"3\",\"quantity\":{\"value_as_written\":\"1\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":13,\"line_end\":13,\"quote\":\"3 | Remove existing signal equipment | LS | 1 | 36,672.12 | 36,672.12\"}},\"unit_price\":{\"value_as_written\":\"36,672.12\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":13,\"line_end\":13,\"quote\":\"3 | Remove existing signal equipment | LS | 1 | 36,672.12 | 36,672.12\"}},\"extension\":{\"value_as_written\":\"36,672.12\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":13,\"line_end\":13,\"quote\":\"3 | Remove existing signal equipment | LS | 1 | 36,672.12 | 36,672.12\"}}},{\"item_no\":\"4\",\"quantity\":{\"value_as_written\":\"12\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":14,\"line_end\":14,\"quote\":\"4 | Signal pole with mast arm, 40-foot | EA | 12 | 25,310.71 | 303,728.52\"}},\"unit_price\":{\"value_as_written\":\"25,310.71\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":14,\"line_end\":14,\"quote\":\"4 | Signal pole with mast arm, 40-foot | EA | 12 | 25,310.71 | 303,728.52\"}},\"extension\":{\"value_as_written\":\"303,728.52\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":14,\"line_end\":14,\"quote\":\"4 | Signal pole with mast arm, 40-foot | EA | 12 | 25,310.71 | 303,728.52\"}}},{\"item_no\":\"5\",\"quantity\":{\"value_as_written\":\"16\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":15,\"line_end\":15,\"quote\":\"5 | Pedestrian push-button pole | EA | 16 | 2,909.08 | 46,545.28\"}},\"unit_price\":{\"value_as_written\":\"2,909.08\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":15,\"line_end\":15,\"quote\":\"5 | Pedestrian push-button pole | EA | 16 | 2,909.08 | 46,545.28\"}},\"extension\":{\"value_as_written\":\"46,545.28\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":15,\"line_end\":15,\"quote\":\"5 | Pedestrian push-button pole | EA | 16 | 2,909.08 | 46,545.28\"}}},{\"item_no\":\"6\",\"quantity\":{\"value_as_written\":\"4\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":16,\"line_end\":16,\"quote\":\"6 | Traffic signal controller cabinet, Type 332 | EA | 4 | 39,892.93 | 159,571.72\"}},\"unit_price\":{\"value_as_written\":\"39,892.93\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":16,\"line_end\":16,\"quote\":\"6 | Traffic signal controller cabinet, Type 332 | EA | 4 | 39,892.93 | 159,571.72\"}},\"extension\":{\"value_as_written\":\"159,571.72\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":16,\"line_end\":16,\"quote\":\"6 | Traffic signal controller cabinet, Type 332 | EA | 4 | 39,892.93 | 159,571.72\"}}},{\"item_no\":\"7\",\"quantity\":{\"value_as_written\":\"4\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":17,\"line_end\":17,\"quote\":\"7 | Video detection system | EA | 4 | 22,174.25 | 88,697.00\"}},\"unit_price\":{\"value_as_written\":\"22,174.25\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":17,\"line_end\":17,\"quote\":\"7 | Video detection system | EA | 4 | 22,174.25 | 88,697.00\"}},\"extension\":{\"value_as_written\":\"88,697.00\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":17,\"line_end\":17,\"quote\":\"7 | Video detection system | EA | 4 | 22,174.25 | 88,697.00\"}}}],\"bond_amount\":{\"value_as_written\":\"63,000.00\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":13,\"line_end\":13,\"quote\":\"Penal sum: 63,000.00\"}},\"surety_name\":{\"value_as_written\":\"Pemberton Fidelity and Guaranty Company\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":8,\"line_end\":8,\"quote\":\"Surety: Pemberton Fidelity and Guaranty Company\"}},\"bond_principal\":{\"value_as_written\":\"Halvorsen Signal Works Inc.\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":5,\"line_end\":5,\"quote\":\"Principal: Halvorsen Signal Works Inc.\"}},\"addenda_refs\":[{\"value_as_written\":\"Addendum No. 1 dated 2026-02-09\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":9,\"line_end\":9,\"quote\":\"Receipt acknowledged: Addendum No. 1 dated 2026-02-09\"}}],\"license_number\":{\"value_as_written\":\"1074325\",\"status\":\"FOUND\",\"citation\":{\"page\":8,\"line_start\":5,\"line_end\":5,\"quote\":\"Contractor's License No.: 1074325\"}},\"license_class\":{\"value_as_written\":\"C-10\",\"status\":\"FOUND\",\"citation\":{\"page\":8,\"line_start\":6,\"line_end\":6,\"quote\":\"License Classification: C-10 (Electrical Contractor)\"}},\"sbe_pct\":{\"value_as_written\":\"13.0 %\",\"status\":\"FOUND\",\"citation\":{\"page\":7,\"line_start\":9,\"line_end\":9,\"quote\":\"Total SBE participation committed: 13.0 %\"}},\"gfe_docs_present\":{\"value_as_written\":null,\"status\":\"NOT_FOUND\",\"citation\":null},\"affidavit_signed\":{\"value_as_written\":\"Signature: ____________\",\"status\":\"FOUND\",\"citation\":{\"page\":10,\"line_start\":15,\"line_end\":15,\"quote\":\"Signature: ____________\"}},\"notary_present\":{\"value_as_written\":\"Notary Public: ____________\",\"status\":\"FOUND\",\"citation\":{\"page\":10,\"line_start\":19,\"line_end\":19,\"quote\":\"Notary Public: ____________\"}},\"subcontractors\":[{\"name\":{\"value_as_written\":\"Pallister Electric Co.\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":9,\"line_end\":9,\"quote\":\"1. Pallister Electric Co. | Electrical | 23,000.00\"}},\"work\":{\"value_as_written\":\"Electrical\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":9,\"line_end\":9,\"quote\":\"1. Pallister Electric Co. | Electrical | 23,000.00\"}},\"amount\":{\"value_as_written\":\"23,000.00\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":9,\"line_end\":9,\"quote\":\"1. Pallister Electric Co. | Electrical | 23,000.00\"}}},{\"name\":{\"value_as_written\":\"Wendmoor Landscape Co.\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":10,\"line_end\":10,\"quote\":\"2. Wendmoor Landscape Co. | Landscape restoration | 23,000.00\"}},\"work\":{\"value_as_written\":\"Landscape restoration\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":10,\"line_end\":10,\"quote\":\"2. Wendmoor Landscape Co. | Landscape restoration | 23,000.00\"}},\"amount\":{\"value_as_written\":\"23,000.00\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":10,\"line_end\":10,\"quote\":\"2. Wendmoor Landscape Co. | Landscape restoration | 23,000.00\"}}},{\"name\":{\"value_as_written\":\"TBD\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":11,\"line_end\":11,\"quote\":\"3. TBD | Boring and jacking | 15,000.00\"}},\"work\":{\"value_as_written\":\"Boring and jacking\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":11,\"line_end\":11,\"quote\":\"3. TBD | Boring and jacking | 15,000.00\"}},\"amount\":{\"value_as_written\":\"15,000.00\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":11,\"line_end\":11,\"quote\":\"3. TBD | Boring and jacking | 15,000.00\"}}}],\"validity_days\":{\"value_as_written\":\"90 calendar days\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":28,\"line_end\":28,\"quote\":\"This bid shall remain open for acceptance for 90 calendar days after the bid opening.\"}},\"corrections_marked\":[],\"qualifications\":[{\"category\":\"exclusion\",\"citation\":{\"page\":2,\"line_start\":12,\"line_end\":12,\"quote\":\"Our bid excludes relocation of utility poles and any work required by the utility owner.\"}}]}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 4,
+      "output_tokens": 12352,
+      "cache_creation_input_tokens": 8351,
+      "cache_read_input_tokens": 35682
+    },
+    "cost_usd": 0.00820342,
+    "cost_basis": "list",
+    "duration_api_ms": 39740,
+    "wall_ms": 39990,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 3
+  }
+}

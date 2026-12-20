@@ -1,0 +1,1299 @@
+{
+  "key": "eeffb162a72a03a35beb5857a06cfcb7a72ca92954f74a9c08198d09fb528e99",
+  "config_id": "C2",
+  "model_alias": "haiku",
+  "prompt_version": "v2",
+  "system_prompt_sha256": "efdc0ba0b5251e066ce8fe82808eab1130380f3428fe8dbf4f3b5e5b009ee96a",
+  "user_prompt_sha256": "bd45a42e9add59c66f6b21d365ea8d5f3299f12c4dfa8d622ad9905ded8a65ea",
+  "json_schema_sha256": "f475e625f849e5b7cdb63909c2b0271ebacf791cee9a75b17cf305c7dc085134",
+  "packet_id": "Q-2026-022-B06",
+  "packet_sha256": "6923dafc41e715c1a8a778f2a2ebc437267e3bd000e71d1c517c1260875c20e2",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T22:38:08.775063Z",
+  "result": {
+    "structured": {
+      "page_map": [
+        {
+          "page": 1,
+          "page_type": "bid_form"
+        },
+        {
+          "page": 2,
+          "page_type": "bid_schedule"
+        },
+        {
+          "page": 3,
+          "page_type": "bid_schedule"
+        },
+        {
+          "page": 4,
+          "page_type": "bid_bond"
+        },
+        {
+          "page": 5,
+          "page_type": "addenda_acknowledgement"
+        },
+        {
+          "page": 6,
+          "page_type": "license"
+        },
+        {
+          "page": 7,
+          "page_type": "sbe_form"
+        },
+        {
+          "page": 8,
+          "page_type": "affidavit"
+        },
+        {
+          "page": 9,
+          "page_type": "subcontractor_list"
+        },
+        {
+          "page": 10,
+          "page_type": "other"
+        },
+        {
+          "page": 11,
+          "page_type": "insurance_certificate"
+        }
+      ],
+      "total_words": {
+        "status": "FOUND",
+        "value_as_written": "Four Hundred Sixty-Seven Thousand Three Hundred Fifty-Three Dollars and 70/100",
+        "citation": {
+          "page": 1,
+          "line_start": 26,
+          "line_end": 26,
+          "quote": "TOTAL BASE BID (in words): Four Hundred Sixty-Seven Thousand Three Hundred Fifty-Three Dollars and 70/100"
+        }
+      },
+      "total_figures": {
+        "status": "FOUND",
+        "value_as_written": "$467,353.70",
+        "citation": {
+          "page": 1,
+          "line_start": 27,
+          "line_end": 27,
+          "quote": "TOTAL BASE BID (in figures): $467,353.70"
+        }
+      },
+      "line_items": [
+        {
+          "item_no": "1",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "1",
+            "citation": {
+              "page": 2,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  1  Mobilization                                   LS           1      $22,842.16        $22,842.16"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$22,842.16",
+            "citation": {
+              "page": 2,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  1  Mobilization                                   LS           1      $22,842.16        $22,842.16"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$22,842.16",
+            "citation": {
+              "page": 2,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  1  Mobilization                                   LS           1      $22,842.16        $22,842.16"
+            }
+          }
+        },
+        {
+          "item_no": "2",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "1",
+            "citation": {
+              "page": 2,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  2  Traffic control                                LS           1      $25,524.72        $25,524.72"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$25,524.72",
+            "citation": {
+              "page": 2,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  2  Traffic control                                LS           1      $25,524.72        $25,524.72"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$25,524.72",
+            "citation": {
+              "page": 2,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  2  Traffic control                                LS           1      $25,524.72        $25,524.72"
+            }
+          }
+        },
+        {
+          "item_no": "3",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "48",
+            "citation": {
+              "page": 2,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "  3  Remove concrete curb ramp                      EA          48         $744.65        $35,743.20"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$744.65",
+            "citation": {
+              "page": 2,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "  3  Remove concrete curb ramp                      EA          48         $744.65        $35,743.20"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$35,743.20",
+            "citation": {
+              "page": 2,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "  3  Remove concrete curb ramp                      EA          48         $744.65        $35,743.20"
+            }
+          }
+        },
+        {
+          "item_no": "4",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "30",
+            "citation": {
+              "page": 2,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "  4  Construct concrete curb ramp, Case A           EA          30       $3,818.51       $114,555.30"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$3,818.51",
+            "citation": {
+              "page": 2,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "  4  Construct concrete curb ramp, Case A           EA          30       $3,818.51       $114,555.30"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$114,555.30",
+            "citation": {
+              "page": 2,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "  4  Construct concrete curb ramp, Case A           EA          30       $3,818.51       $114,555.30"
+            }
+          }
+        },
+        {
+          "item_no": "5",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "18",
+            "citation": {
+              "page": 2,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "  5  Construct concrete curb ramp, Case C           EA          18       $4,646.00        $83,628.00"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$4,646.00",
+            "citation": {
+              "page": 2,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "  5  Construct concrete curb ramp, Case C           EA          18       $4,646.00        $83,628.00"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$83,628.00",
+            "citation": {
+              "page": 2,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "  5  Construct concrete curb ramp, Case C           EA          18       $4,646.00        $83,628.00"
+            }
+          }
+        },
+        {
+          "item_no": "6",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "760",
+            "citation": {
+              "page": 2,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "  6  Detectable warning surface                     SF         760          $38.03        $28,902.80"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$38.03",
+            "citation": {
+              "page": 2,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "  6  Detectable warning surface                     SF         760          $38.03        $28,902.80"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$28,902.80",
+            "citation": {
+              "page": 2,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "  6  Detectable warning surface                     SF         760          $38.03        $28,902.80"
+            }
+          }
+        },
+        {
+          "item_no": "7",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "1,120",
+            "citation": {
+              "page": 2,
+              "line_start": 18,
+              "line_end": 18,
+              "quote": "  7  Remove and replace curb and gutter             LF       1,120          $57.64        $64,556.80"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$57.64",
+            "citation": {
+              "page": 2,
+              "line_start": 18,
+              "line_end": 18,
+              "quote": "  7  Remove and replace curb and gutter             LF       1,120          $57.64        $64,556.80"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$64,556.80",
+            "citation": {
+              "page": 2,
+              "line_start": 18,
+              "line_end": 18,
+              "quote": "  7  Remove and replace curb and gutter             LF       1,120          $57.64        $64,556.80"
+            }
+          }
+        },
+        {
+          "item_no": "8",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "410",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  8  Asphalt patch at gutter lip                    SY         410          $93.46        $38,318.60"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$93.46",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  8  Asphalt patch at gutter lip                    SY         410          $93.46        $38,318.60"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$38,318.60",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  8  Asphalt patch at gutter lip                    SY         410          $93.46        $38,318.60"
+            }
+          }
+        },
+        {
+          "item_no": "9",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "12",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  9  Relocate pedestrian push button                EA          12       $2,541.31        $30,495.72"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$2,541.31",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  9  Relocate pedestrian push button                EA          12       $2,541.31        $30,495.72"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$30,495.72",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  9  Relocate pedestrian push button                EA          12       $2,541.31        $30,495.72"
+            }
+          }
+        },
+        {
+          "item_no": "10",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "260",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": " 10  Retaining curb at sloped ramp                  LF         260          $87.64        $22,786.40"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$87.64",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": " 10  Retaining curb at sloped ramp                  LF         260          $87.64        $22,786.40"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$22,786.40",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": " 10  Retaining curb at sloped ramp                  LF         260          $87.64        $22,786.40"
+            }
+          }
+        }
+      ],
+      "bond_amount": {
+        "status": "FOUND",
+        "value_as_written": "Ten percent (10%) of the total amount bid",
+        "citation": {
+          "page": 4,
+          "line_start": 14,
+          "line_end": 14,
+          "quote": "Penal sum: Ten percent (10%) of the total amount bid"
+        }
+      },
+      "surety_name": {
+        "status": "FOUND",
+        "value_as_written": "Granite Ledger Surety Company",
+        "citation": {
+          "page": 4,
+          "line_start": 9,
+          "line_end": 9,
+          "quote": "Surety: Granite Ledger Surety Company"
+        }
+      },
+      "bond_principal": {
+        "status": "FOUND",
+        "value_as_written": "Dunmore Earthworks Co.",
+        "citation": {
+          "page": 4,
+          "line_start": 6,
+          "line_end": 6,
+          "quote": "Principal: Dunmore Earthworks Co."
+        }
+      },
+      "addenda_refs": [
+        {
+          "value_as_written": "[X] Addendum No. 1",
+          "status": "FOUND",
+          "citation": {
+            "page": 5,
+            "line_start": 10,
+            "line_end": 10,
+            "quote": "[X] Addendum No. 1"
+          }
+        },
+        {
+          "value_as_written": "[X] Addendum No. 2",
+          "status": "FOUND",
+          "citation": {
+            "page": 5,
+            "line_start": 11,
+            "line_end": 11,
+            "quote": "[X] Addendum No. 2"
+          }
+        }
+      ],
+      "license_number": {
+        "status": "FOUND",
+        "value_as_written": "1049611",
+        "citation": {
+          "page": 6,
+          "line_start": 6,
+          "line_end": 6,
+          "quote": "Contractor's License No.: 1049611"
+        }
+      },
+      "license_class": {
+        "status": "FOUND",
+        "value_as_written": "A",
+        "citation": {
+          "page": 6,
+          "line_start": 7,
+          "line_end": 7,
+          "quote": "License Classification: A (General Engineering Contractor)"
+        }
+      },
+      "sbe_pct": {
+        "status": "FOUND",
+        "value_as_written": "13.0%",
+        "citation": {
+          "page": 7,
+          "line_start": 10,
+          "line_end": 10,
+          "quote": "Total SBE participation committed: 13.0%"
+        }
+      },
+      "gfe_docs_present": {
+        "status": "NOT_FOUND",
+        "value_as_written": null,
+        "citation": null
+      },
+      "affidavit_signed": {
+        "status": "FOUND",
+        "value_as_written": "Signature: /s/ Ruth Calder",
+        "citation": {
+          "page": 8,
+          "line_start": 16,
+          "line_end": 16,
+          "quote": "Signature: /s/ Ruth Calder"
+        }
+      },
+      "notary_present": {
+        "status": "FOUND",
+        "value_as_written": "Notary Public: /s/ A. Mensah, Commission No. 2291477",
+        "citation": {
+          "page": 8,
+          "line_start": 20,
+          "line_end": 20,
+          "quote": "Notary Public: /s/ A. Mensah, Commission No. 2291477"
+        }
+      },
+      "subcontractors": [
+        {
+          "name": {
+            "status": "FOUND",
+            "value_as_written": "Brightline Striping Co.",
+            "citation": {
+              "page": 9,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "1. Brightline Striping Co. | Pavement striping | $23,400.00"
+            }
+          },
+          "work": {
+            "status": "FOUND",
+            "value_as_written": "Pavement striping",
+            "citation": {
+              "page": 9,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "1. Brightline Striping Co. | Pavement striping | $23,400.00"
+            }
+          },
+          "amount": {
+            "status": "FOUND",
+            "value_as_written": "$23,400.00",
+            "citation": {
+              "page": 9,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "1. Brightline Striping Co. | Pavement striping | $23,400.00"
+            }
+          }
+        },
+        {
+          "name": {
+            "status": "FOUND",
+            "value_as_written": "Greyfield Hauling LLC",
+            "citation": {
+              "page": 9,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "2. Greyfield Hauling LLC | Trucking and hauling | $14,100.00"
+            }
+          },
+          "work": {
+            "status": "FOUND",
+            "value_as_written": "Trucking and hauling",
+            "citation": {
+              "page": 9,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "2. Greyfield Hauling LLC | Trucking and hauling | $14,100.00"
+            }
+          },
+          "amount": {
+            "status": "FOUND",
+            "value_as_written": "$14,100.00",
+            "citation": {
+              "page": 9,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "2. Greyfield Hauling LLC | Trucking and hauling | $14,100.00"
+            }
+          }
+        },
+        {
+          "name": {
+            "status": "FOUND",
+            "value_as_written": "Quillpoint Controls LLC",
+            "citation": {
+              "page": 9,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "3. Quillpoint Controls LLC | Building controls | $18,700.00"
+            }
+          },
+          "work": {
+            "status": "FOUND",
+            "value_as_written": "Building controls",
+            "citation": {
+              "page": 9,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "3. Quillpoint Controls LLC | Building controls | $18,700.00"
+            }
+          },
+          "amount": {
+            "status": "FOUND",
+            "value_as_written": "$18,700.00",
+            "citation": {
+              "page": 9,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "3. Quillpoint Controls LLC | Building controls | $18,700.00"
+            }
+          }
+        }
+      ],
+      "validity_days": {
+        "status": "FOUND",
+        "value_as_written": "ninety (90) calendar days",
+        "citation": {
+          "page": 1,
+          "line_start": 29,
+          "line_end": 29,
+          "quote": "This bid shall remain open for acceptance for ninety (90) calendar days after the bid opening."
+        }
+      },
+      "corrections_marked": [],
+      "qualifications": []
+    },
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 2,
+      "stop_reason": "tool_use",
+      "terminal_reason": "completed",
+      "duration_ms": 25398,
+      "duration_api_ms": 25381,
+      "ttft_ms": 10926,
+      "total_cost_usd": 0.005822819999999999,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 8022,
+        "cache_creation_input_tokens": 8590,
+        "cache_read_input_tokens": 9362,
+        "output_tokens_details": {
+          "thinking_tokens": 2638
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 8022,
+          "cacheReadInputTokens": 9362,
+          "cacheCreationInputTokens": 8590,
+          "thinkingTokens": 2638,
+          "costUSD": 0.005822819999999999,
+          "costBasis": "list"
+        }
+      },
+      "structured_output": {
+        "page_map": [
+          {
+            "page": 1,
+            "page_type": "bid_form"
+          },
+          {
+            "page": 2,
+            "page_type": "bid_schedule"
+          },
+          {
+            "page": 3,
+            "page_type": "bid_schedule"
+          },
+          {
+            "page": 4,
+            "page_type": "bid_bond"
+          },
+          {
+            "page": 5,
+            "page_type": "addenda_acknowledgement"
+          },
+          {
+            "page": 6,
+            "page_type": "license"
+          },
+          {
+            "page": 7,
+            "page_type": "sbe_form"
+          },
+          {
+            "page": 8,
+            "page_type": "affidavit"
+          },
+          {
+            "page": 9,
+            "page_type": "subcontractor_list"
+          },
+          {
+            "page": 10,
+            "page_type": "other"
+          },
+          {
+            "page": 11,
+            "page_type": "insurance_certificate"
+          }
+        ],
+        "total_words": {
+          "status": "FOUND",
+          "value_as_written": "Four Hundred Sixty-Seven Thousand Three Hundred Fifty-Three Dollars and 70/100",
+          "citation": {
+            "page": 1,
+            "line_start": 26,
+            "line_end": 26,
+            "quote": "TOTAL BASE BID (in words): Four Hundred Sixty-Seven Thousand Three Hundred Fifty-Three Dollars and 70/100"
+          }
+        },
+        "total_figures": {
+          "status": "FOUND",
+          "value_as_written": "$467,353.70",
+          "citation": {
+            "page": 1,
+            "line_start": 27,
+            "line_end": 27,
+            "quote": "TOTAL BASE BID (in figures): $467,353.70"
+          }
+        },
+        "line_items": [
+          {
+            "item_no": "1",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "1",
+              "citation": {
+                "page": 2,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  1  Mobilization                                   LS           1      $22,842.16        $22,842.16"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$22,842.16",
+              "citation": {
+                "page": 2,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  1  Mobilization                                   LS           1      $22,842.16        $22,842.16"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$22,842.16",
+              "citation": {
+                "page": 2,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  1  Mobilization                                   LS           1      $22,842.16        $22,842.16"
+              }
+            }
+          },
+          {
+            "item_no": "2",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "1",
+              "citation": {
+                "page": 2,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  2  Traffic control                                LS           1      $25,524.72        $25,524.72"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$25,524.72",
+              "citation": {
+                "page": 2,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  2  Traffic control                                LS           1      $25,524.72        $25,524.72"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$25,524.72",
+              "citation": {
+                "page": 2,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  2  Traffic control                                LS           1      $25,524.72        $25,524.72"
+              }
+            }
+          },
+          {
+            "item_no": "3",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "48",
+              "citation": {
+                "page": 2,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "  3  Remove concrete curb ramp                      EA          48         $744.65        $35,743.20"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$744.65",
+              "citation": {
+                "page": 2,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "  3  Remove concrete curb ramp                      EA          48         $744.65        $35,743.20"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$35,743.20",
+              "citation": {
+                "page": 2,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "  3  Remove concrete curb ramp                      EA          48         $744.65        $35,743.20"
+              }
+            }
+          },
+          {
+            "item_no": "4",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "30",
+              "citation": {
+                "page": 2,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "  4  Construct concrete curb ramp, Case A           EA          30       $3,818.51       $114,555.30"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$3,818.51",
+              "citation": {
+                "page": 2,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "  4  Construct concrete curb ramp, Case A           EA          30       $3,818.51       $114,555.30"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$114,555.30",
+              "citation": {
+                "page": 2,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "  4  Construct concrete curb ramp, Case A           EA          30       $3,818.51       $114,555.30"
+              }
+            }
+          },
+          {
+            "item_no": "5",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "18",
+              "citation": {
+                "page": 2,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "  5  Construct concrete curb ramp, Case C           EA          18       $4,646.00        $83,628.00"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$4,646.00",
+              "citation": {
+                "page": 2,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "  5  Construct concrete curb ramp, Case C           EA          18       $4,646.00        $83,628.00"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$83,628.00",
+              "citation": {
+                "page": 2,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "  5  Construct concrete curb ramp, Case C           EA          18       $4,646.00        $83,628.00"
+              }
+            }
+          },
+          {
+            "item_no": "6",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "760",
+              "citation": {
+                "page": 2,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "  6  Detectable warning surface                     SF         760          $38.03        $28,902.80"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$38.03",
+              "citation": {
+                "page": 2,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "  6  Detectable warning surface                     SF         760          $38.03        $28,902.80"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$28,902.80",
+              "citation": {
+                "page": 2,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "  6  Detectable warning surface                     SF         760          $38.03        $28,902.80"
+              }
+            }
+          },
+          {
+            "item_no": "7",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "1,120",
+              "citation": {
+                "page": 2,
+                "line_start": 18,
+                "line_end": 18,
+                "quote": "  7  Remove and replace curb and gutter             LF       1,120          $57.64        $64,556.80"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$57.64",
+              "citation": {
+                "page": 2,
+                "line_start": 18,
+                "line_end": 18,
+                "quote": "  7  Remove and replace curb and gutter             LF       1,120          $57.64        $64,556.80"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$64,556.80",
+              "citation": {
+                "page": 2,
+                "line_start": 18,
+                "line_end": 18,
+                "quote": "  7  Remove and replace curb and gutter             LF       1,120          $57.64        $64,556.80"
+              }
+            }
+          },
+          {
+            "item_no": "8",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "410",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  8  Asphalt patch at gutter lip                    SY         410          $93.46        $38,318.60"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$93.46",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  8  Asphalt patch at gutter lip                    SY         410          $93.46        $38,318.60"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$38,318.60",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  8  Asphalt patch at gutter lip                    SY         410          $93.46        $38,318.60"
+              }
+            }
+          },
+          {
+            "item_no": "9",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "12",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  9  Relocate pedestrian push button                EA          12       $2,541.31        $30,495.72"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$2,541.31",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  9  Relocate pedestrian push button                EA          12       $2,541.31        $30,495.72"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$30,495.72",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  9  Relocate pedestrian push button                EA          12       $2,541.31        $30,495.72"
+              }
+            }
+          },
+          {
+            "item_no": "10",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "260",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": " 10  Retaining curb at sloped ramp                  LF         260          $87.64        $22,786.40"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$87.64",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": " 10  Retaining curb at sloped ramp                  LF         260          $87.64        $22,786.40"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$22,786.40",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": " 10  Retaining curb at sloped ramp                  LF         260          $87.64        $22,786.40"
+              }
+            }
+          }
+        ],
+        "bond_amount": {
+          "status": "FOUND",
+          "value_as_written": "Ten percent (10%) of the total amount bid",
+          "citation": {
+            "page": 4,
+            "line_start": 14,
+            "line_end": 14,
+            "quote": "Penal sum: Ten percent (10%) of the total amount bid"
+          }
+        },
+        "surety_name": {
+          "status": "FOUND",
+          "value_as_written": "Granite Ledger Surety Company",
+          "citation": {
+            "page": 4,
+            "line_start": 9,
+            "line_end": 9,
+            "quote": "Surety: Granite Ledger Surety Company"
+          }
+        },
+        "bond_principal": {
+          "status": "FOUND",
+          "value_as_written": "Dunmore Earthworks Co.",
+          "citation": {
+            "page": 4,
+            "line_start": 6,
+            "line_end": 6,
+            "quote": "Principal: Dunmore Earthworks Co."
+          }
+        },
+        "addenda_refs": [
+          {
+            "value_as_written": "[X] Addendum No. 1",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "[X] Addendum No. 1"
+            }
+          },
+          {
+            "value_as_written": "[X] Addendum No. 2",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "[X] Addendum No. 2"
+            }
+          }
+        ],
+        "license_number": {
+          "status": "FOUND",
+          "value_as_written": "1049611",
+          "citation": {
+            "page": 6,
+            "line_start": 6,
+            "line_end": 6,
+            "quote": "Contractor's License No.: 1049611"
+          }
+        },
+        "license_class": {
+          "status": "FOUND",
+          "value_as_written": "A",
+          "citation": {
+            "page": 6,
+            "line_start": 7,
+            "line_end": 7,
+            "quote": "License Classification: A (General Engineering Contractor)"
+          }
+        },
+        "sbe_pct": {
+          "status": "FOUND",
+          "value_as_written": "13.0%",
+          "citation": {
+            "page": 7,
+            "line_start": 10,
+            "line_end": 10,
+            "quote": "Total SBE participation committed: 13.0%"
+          }
+        },
+        "gfe_docs_present": {
+          "status": "NOT_FOUND",
+          "value_as_written": null,
+          "citation": null
+        },
+        "affidavit_signed": {
+          "status": "FOUND",
+          "value_as_written": "Signature: /s/ Ruth Calder",
+          "citation": {
+            "page": 8,
+            "line_start": 16,
+            "line_end": 16,
+            "quote": "Signature: /s/ Ruth Calder"
+          }
+        },
+        "notary_present": {
+          "status": "FOUND",
+          "value_as_written": "Notary Public: /s/ A. Mensah, Commission No. 2291477",
+          "citation": {
+            "page": 8,
+            "line_start": 20,
+            "line_end": 20,
+            "quote": "Notary Public: /s/ A. Mensah, Commission No. 2291477"
+          }
+        },
+        "subcontractors": [
+          {
+            "name": {
+              "status": "FOUND",
+              "value_as_written": "Brightline Striping Co.",
+              "citation": {
+                "page": 9,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "1. Brightline Striping Co. | Pavement striping | $23,400.00"
+              }
+            },
+            "work": {
+              "status": "FOUND",
+              "value_as_written": "Pavement striping",
+              "citation": {
+                "page": 9,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "1. Brightline Striping Co. | Pavement striping | $23,400.00"
+              }
+            },
+            "amount": {
+              "status": "FOUND",
+              "value_as_written": "$23,400.00",
+              "citation": {
+                "page": 9,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "1. Brightline Striping Co. | Pavement striping | $23,400.00"
+              }
+            }
+          },
+          {
+            "name": {
+              "status": "FOUND",
+              "value_as_written": "Greyfield Hauling LLC",
+              "citation": {
+                "page": 9,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "2. Greyfield Hauling LLC | Trucking and hauling | $14,100.00"
+              }
+            },
+            "work": {
+              "status": "FOUND",
+              "value_as_written": "Trucking and hauling",
+              "citation": {
+                "page": 9,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "2. Greyfield Hauling LLC | Trucking and hauling | $14,100.00"
+              }
+            },
+            "amount": {
+              "status": "FOUND",
+              "value_as_written": "$14,100.00",
+              "citation": {
+                "page": 9,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "2. Greyfield Hauling LLC | Trucking and hauling | $14,100.00"
+              }
+            }
+          },
+          {
+            "name": {
+              "status": "FOUND",
+              "value_as_written": "Quillpoint Controls LLC",
+              "citation": {
+                "page": 9,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "3. Quillpoint Controls LLC | Building controls | $18,700.00"
+              }
+            },
+            "work": {
+              "status": "FOUND",
+              "value_as_written": "Building controls",
+              "citation": {
+                "page": 9,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "3. Quillpoint Controls LLC | Building controls | $18,700.00"
+              }
+            },
+            "amount": {
+              "status": "FOUND",
+              "value_as_written": "$18,700.00",
+              "citation": {
+                "page": 9,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "3. Quillpoint Controls LLC | Building controls | $18,700.00"
+              }
+            }
+          }
+        ],
+        "validity_days": {
+          "status": "FOUND",
+          "value_as_written": "ninety (90) calendar days",
+          "citation": {
+            "page": 1,
+            "line_start": 29,
+            "line_end": 29,
+            "quote": "This bid shall remain open for acceptance for ninety (90) calendar days after the bid opening."
+          }
+        },
+        "corrections_marked": [],
+        "qualifications": []
+      },
+      "result": "{\"page_map\":[{\"page\":1,\"page_type\":\"bid_form\"},{\"page\":2,\"page_type\":\"bid_schedule\"},{\"page\":3,\"page_type\":\"bid_schedule\"},{\"page\":4,\"page_type\":\"bid_bond\"},{\"page\":5,\"page_type\":\"addenda_acknowledgement\"},{\"page\":6,\"page_type\":\"license\"},{\"page\":7,\"page_type\":\"sbe_form\"},{\"page\":8,\"page_type\":\"affidavit\"},{\"page\":9,\"page_type\":\"subcontractor_list\"},{\"page\":10,\"page_type\":\"other\"},{\"page\":11,\"page_type\":\"insurance_certificate\"}],\"total_words\":{\"status\":\"FOUND\",\"value_as_written\":\"Four Hundred Sixty-Seven Thousand Three Hundred Fifty-Three Dollars and 70/100\",\"citation\":{\"page\":1,\"line_start\":26,\"line_end\":26,\"quote\":\"TOTAL BASE BID (in words): Four Hundred Sixty-Seven Thousand Three Hundred Fifty-Three Dollars and 70/100\"}},\"total_figures\":{\"status\":\"FOUND\",\"value_as_written\":\"$467,353.70\",\"citation\":{\"page\":1,\"line_start\":27,\"line_end\":27,\"quote\":\"TOTAL BASE BID (in figures): $467,353.70\"}},\"line_items\":[{\"item_no\":\"1\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"1\",\"citation\":{\"page\":2,\"line_start\":12,\"line_end\":12,\"quote\":\"  1  Mobilization                                   LS           1      $22,842.16        $22,842.16\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$22,842.16\",\"citation\":{\"page\":2,\"line_start\":12,\"line_end\":12,\"quote\":\"  1  Mobilization                                   LS           1      $22,842.16        $22,842.16\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$22,842.16\",\"citation\":{\"page\":2,\"line_start\":12,\"line_end\":12,\"quote\":\"  1  Mobilization                                   LS           1      $22,842.16        $22,842.16\"}}},{\"item_no\":\"2\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"1\",\"citation\":{\"page\":2,\"line_start\":13,\"line_end\":13,\"quote\":\"  2  Traffic control                                LS           1      $25,524.72        $25,524.72\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$25,524.72\",\"citation\":{\"page\":2,\"line_start\":13,\"line_end\":13,\"quote\":\"  2  Traffic control                                LS           1      $25,524.72        $25,524.72\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$25,524.72\",\"citation\":{\"page\":2,\"line_start\":13,\"line_end\":13,\"quote\":\"  2  Traffic control                                LS           1      $25,524.72        $25,524.72\"}}},{\"item_no\":\"3\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"48\",\"citation\":{\"page\":2,\"line_start\":14,\"line_end\":14,\"quote\":\"  3  Remove concrete curb ramp                      EA          48         $744.65        $35,743.20\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$744.65\",\"citation\":{\"page\":2,\"line_start\":14,\"line_end\":14,\"quote\":\"  3  Remove concrete curb ramp                      EA          48         $744.65        $35,743.20\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$35,743.20\",\"citation\":{\"page\":2,\"line_start\":14,\"line_end\":14,\"quote\":\"  3  Remove concrete curb ramp                      EA          48         $744.65        $35,743.20\"}}},{\"item_no\":\"4\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"30\",\"citation\":{\"page\":2,\"line_start\":15,\"line_end\":15,\"quote\":\"  4  Construct concrete curb ramp, Case A           EA          30       $3,818.51       $114,555.30\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$3,818.51\",\"citation\":{\"page\":2,\"line_start\":15,\"line_end\":15,\"quote\":\"  4  Construct concrete curb ramp, Case A           EA          30       $3,818.51       $114,555.30\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$114,555.30\",\"citation\":{\"page\":2,\"line_start\":15,\"line_end\":15,\"quote\":\"  4  Construct concrete curb ramp, Case A           EA          30       $3,818.51       $114,555.30\"}}},{\"item_no\":\"5\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"18\",\"citation\":{\"page\":2,\"line_start\":16,\"line_end\":16,\"quote\":\"  5  Construct concrete curb ramp, Case C           EA          18       $4,646.00        $83,628.00\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$4,646.00\",\"citation\":{\"page\":2,\"line_start\":16,\"line_end\":16,\"quote\":\"  5  Construct concrete curb ramp, Case C           EA          18       $4,646.00        $83,628.00\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$83,628.00\",\"citation\":{\"page\":2,\"line_start\":16,\"line_end\":16,\"quote\":\"  5  Construct concrete curb ramp, Case C           EA          18       $4,646.00        $83,628.00\"}}},{\"item_no\":\"6\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"760\",\"citation\":{\"page\":2,\"line_start\":17,\"line_end\":17,\"quote\":\"  6  Detectable warning surface                     SF         760          $38.03        $28,902.80\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$38.03\",\"citation\":{\"page\":2,\"line_start\":17,\"line_end\":17,\"quote\":\"  6  Detectable warning surface                     SF         760          $38.03        $28,902.80\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$28,902.80\",\"citation\":{\"page\":2,\"line_start\":17,\"line_end\":17,\"quote\":\"  6  Detectable warning surface                     SF         760          $38.03        $28,902.80\"}}},{\"item_no\":\"7\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"1,120\",\"citation\":{\"page\":2,\"line_start\":18,\"line_end\":18,\"quote\":\"  7  Remove and replace curb and gutter             LF       1,120          $57.64        $64,556.80\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$57.64\",\"citation\":{\"page\":2,\"line_start\":18,\"line_end\":18,\"quote\":\"  7  Remove and replace curb and gutter             LF       1,120          $57.64        $64,556.80\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$64,556.80\",\"citation\":{\"page\":2,\"line_start\":18,\"line_end\":18,\"quote\":\"  7  Remove and replace curb and gutter             LF       1,120          $57.64        $64,556.80\"}}},{\"item_no\":\"8\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"410\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"  8  Asphalt patch at gutter lip                    SY         410          $93.46        $38,318.60\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$93.46\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"  8  Asphalt patch at gutter lip                    SY         410          $93.46        $38,318.60\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$38,318.60\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"  8  Asphalt patch at gutter lip                    SY         410          $93.46        $38,318.60\"}}},{\"item_no\":\"9\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"12\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"  9  Relocate pedestrian push button                EA          12       $2,541.31        $30,495.72\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$2,541.31\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"  9  Relocate pedestrian push button                EA          12       $2,541.31        $30,495.72\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$30,495.72\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"  9  Relocate pedestrian push button                EA          12       $2,541.31        $30,495.72\"}}},{\"item_no\":\"10\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"260\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\" 10  Retaining curb at sloped ramp                  LF         260          $87.64        $22,786.40\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$87.64\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\" 10  Retaining curb at sloped ramp                  LF         260          $87.64        $22,786.40\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$22,786.40\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\" 10  Retaining curb at sloped ramp                  LF         260          $87.64        $22,786.40\"}}}],\"bond_amount\":{\"status\":\"FOUND\",\"value_as_written\":\"Ten percent (10%) of the total amount bid\",\"citation\":{\"page\":4,\"line_start\":14,\"line_end\":14,\"quote\":\"Penal sum: Ten percent (10%) of the total amount bid\"}},\"surety_name\":{\"status\":\"FOUND\",\"value_as_written\":\"Granite Ledger Surety Company\",\"citation\":{\"page\":4,\"line_start\":9,\"line_end\":9,\"quote\":\"Surety: Granite Ledger Surety Company\"}},\"bond_principal\":{\"status\":\"FOUND\",\"value_as_written\":\"Dunmore Earthworks Co.\",\"citation\":{\"page\":4,\"line_start\":6,\"line_end\":6,\"quote\":\"Principal: Dunmore Earthworks Co.\"}},\"addenda_refs\":[{\"value_as_written\":\"[X] Addendum No. 1\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":10,\"line_end\":10,\"quote\":\"[X] Addendum No. 1\"}},{\"value_as_written\":\"[X] Addendum No. 2\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":11,\"line_end\":11,\"quote\":\"[X] Addendum No. 2\"}}],\"license_number\":{\"status\":\"FOUND\",\"value_as_written\":\"1049611\",\"citation\":{\"page\":6,\"line_start\":6,\"line_end\":6,\"quote\":\"Contractor's License No.: 1049611\"}},\"license_class\":{\"status\":\"FOUND\",\"value_as_written\":\"A\",\"citation\":{\"page\":6,\"line_start\":7,\"line_end\":7,\"quote\":\"License Classification: A (General Engineering Contractor)\"}},\"sbe_pct\":{\"status\":\"FOUND\",\"value_as_written\":\"13.0%\",\"citation\":{\"page\":7,\"line_start\":10,\"line_end\":10,\"quote\":\"Total SBE participation committed: 13.0%\"}},\"gfe_docs_present\":{\"status\":\"NOT_FOUND\",\"value_as_written\":null,\"citation\":null},\"affidavit_signed\":{\"status\":\"FOUND\",\"value_as_written\":\"Signature: /s/ Ruth Calder\",\"citation\":{\"page\":8,\"line_start\":16,\"line_end\":16,\"quote\":\"Signature: /s/ Ruth Calder\"}},\"notary_present\":{\"status\":\"FOUND\",\"value_as_written\":\"Notary Public: /s/ A. Mensah, Commission No. 2291477\",\"citation\":{\"page\":8,\"line_start\":20,\"line_end\":20,\"quote\":\"Notary Public: /s/ A. Mensah, Commission No. 2291477\"}},\"subcontractors\":[{\"name\":{\"status\":\"FOUND\",\"value_as_written\":\"Brightline Striping Co.\",\"citation\":{\"page\":9,\"line_start\":10,\"line_end\":10,\"quote\":\"1. Brightline Striping Co. | Pavement striping | $23,400.00\"}},\"work\":{\"status\":\"FOUND\",\"value_as_written\":\"Pavement striping\",\"citation\":{\"page\":9,\"line_start\":10,\"line_end\":10,\"quote\":\"1. Brightline Striping Co. | Pavement striping | $23,400.00\"}},\"amount\":{\"status\":\"FOUND\",\"value_as_written\":\"$23,400.00\",\"citation\":{\"page\":9,\"line_start\":10,\"line_end\":10,\"quote\":\"1. Brightline Striping Co. | Pavement striping | $23,400.00\"}}},{\"name\":{\"status\":\"FOUND\",\"value_as_written\":\"Greyfield Hauling LLC\",\"citation\":{\"page\":9,\"line_start\":11,\"line_end\":11,\"quote\":\"2. Greyfield Hauling LLC | Trucking and hauling | $14,100.00\"}},\"work\":{\"status\":\"FOUND\",\"value_as_written\":\"Trucking and hauling\",\"citation\":{\"page\":9,\"line_start\":11,\"line_end\":11,\"quote\":\"2. Greyfield Hauling LLC | Trucking and hauling | $14,100.00\"}},\"amount\":{\"status\":\"FOUND\",\"value_as_written\":\"$14,100.00\",\"citation\":{\"page\":9,\"line_start\":11,\"line_end\":11,\"quote\":\"2. Greyfield Hauling LLC | Trucking and hauling | $14,100.00\"}}},{\"name\":{\"status\":\"FOUND\",\"value_as_written\":\"Quillpoint Controls LLC\",\"citation\":{\"page\":9,\"line_start\":12,\"line_end\":12,\"quote\":\"3. Quillpoint Controls LLC | Building controls | $18,700.00\"}},\"work\":{\"status\":\"FOUND\",\"value_as_written\":\"Building controls\",\"citation\":{\"page\":9,\"line_start\":12,\"line_end\":12,\"quote\":\"3. Quillpoint Controls LLC | Building controls | $18,700.00\"}},\"amount\":{\"status\":\"FOUND\",\"value_as_written\":\"$18,700.00\",\"citation\":{\"page\":9,\"line_start\":12,\"line_end\":12,\"quote\":\"3. Quillpoint Controls LLC | Building controls | $18,700.00\"}}}],\"validity_days\":{\"status\":\"FOUND\",\"value_as_written\":\"ninety (90) calendar days\",\"citation\":{\"page\":1,\"line_start\":29,\"line_end\":29,\"quote\":\"This bid shall remain open for acceptance for ninety (90) calendar days after the bid opening.\"}},\"corrections_marked\":[],\"qualifications\":[]}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 8022,
+      "cache_creation_input_tokens": 8590,
+      "cache_read_input_tokens": 9362
+    },
+    "cost_usd": 0.005822819999999999,
+    "cost_basis": "list",
+    "duration_api_ms": 25381,
+    "wall_ms": 25576,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 2
+  }
+}

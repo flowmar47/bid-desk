@@ -1,0 +1,66 @@
+{
+  "key": "da7d977e9c10de148aca4ae7b39ea4e3f6ce97d6a1b6662d3354f75edca0a6b2",
+  "config_id": "C1",
+  "model_alias": "haiku",
+  "prompt_version": "v1",
+  "system_prompt_sha256": "672c91746f5fa761a8c54765dfd60580c3cb58b477ce7a3ed5f16a8e6a895576",
+  "user_prompt_sha256": "ede09f3a46d39826e6505f87a420318aac2a20b3e0b4de3c279f1356c8fd2a95",
+  "json_schema_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "packet_id": "Q-2026-031-B08",
+  "packet_sha256": "50d553ccfafcad017dcddd89613d0fd8cbd2407bd275b23c89a4c223afce8fc8",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T22:50:59.205156Z",
+  "result": {
+    "structured": null,
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 1,
+      "stop_reason": "end_turn",
+      "terminal_reason": "completed",
+      "duration_ms": 15890,
+      "duration_api_ms": 15872,
+      "ttft_ms": 10523,
+      "total_cost_usd": 0.0035158999999999998,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 4272,
+        "cache_creation_input_tokens": 6866,
+        "cache_read_input_tokens": 650,
+        "output_tokens_details": {
+          "thinking_tokens": 2283
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 4272,
+          "cacheReadInputTokens": 650,
+          "cacheCreationInputTokens": 6866,
+          "thinkingTokens": 2283,
+          "costUSD": 0.0035158999999999998,
+          "costBasis": "list"
+        }
+      },
+      "result": "{\"page_map\":[{\"page\":1,\"page_type\":\"cover_letter\"},{\"page\":2,\"page_type\":\"bid_form\"},{\"page\":3,\"page_type\":\"bid_schedule\"},{\"page\":4,\"page_type\":\"bid_schedule\"},{\"page\":5,\"page_type\":\"addenda_acknowledgement\"},{\"page\":6,\"page_type\":\"bid_bond\"},{\"page\":7,\"page_type\":\"sbe_form\"},{\"page\":8,\"page_type\":\"other\"},{\"page\":9,\"page_type\":\"license\"},{\"page\":10,\"page_type\":\"subcontractor_list\"},{\"page\":11,\"page_type\":\"other\"},{\"page\":12,\"page_type\":\"insurance_certificate\"}],\"total_words\":{\"value\":\"SIX HUNDRED TWENTY-SIX THOUSAND TWO HUNDRED THIRTY DOLLARS AND 42/100\",\"page\":2},\"total_figures\":{\"value\":\"626,230.42\",\"page\":2},\"bond_amount\":{\"value\":\"10% of the total amount bid\",\"page\":6},\"surety_name\":{\"value\":\"Ashgrove Bonding Company\",\"page\":6},\"bond_principal\":{\"value\":\"Oriel Mechanical Contractors\",\"page\":6},\"license_number\":{\"value\":\"1118261\",\"page\":9},\"license_class\":{\"value\":\"C-20 (Heating, Ventilating and Air-Conditioning Contractor)\",\"page\":9},\"sbe_pct\":{\"value\":\"8.0 %\",\"page\":7},\"sbe_pct_check\":null,\"gfe_docs_present\":{\"value\":\"GOOD FAITH EFFORT DOCUMENTATION\",\"page\":8},\"affidavit_signed\":null,\"notary_present\":null,\"validity_days\":{\"value\":\"90 calendar days after the bid opening\",\"page\":2},\"line_items\":[{\"item_no\":{\"value\":\"1\",\"page\":3},\"quantity\":{\"value\":\"1\",\"page\":3},\"unit_price\":{\"value\":\"27,430.52\",\"page\":3},\"extension\":{\"value\":\"27,430.52\",\"page\":3}},{\"item_no\":{\"value\":\"2\",\"page\":3},\"quantity\":{\"value\":\"1\",\"page\":3},\"unit_price\":{\"value\":\"35,797.92\",\"page\":3},\"extension\":{\"value\":\"35,797.92\",\"page\":3}},{\"item_no\":{\"value\":\"3\",\"page\":3},\"quantity\":{\"value\":\"2\",\"page\":3},\"unit_price\":{\"value\":\"50,909.00\",\"page\":3},\"extension\":{\"value\":\"101,818.00\",\"page\":3}},{\"item_no\":{\"value\":\"4\",\"page\":3},\"quantity\":{\"value\":\"2\",\"page\":3},\"unit_price\":{\"value\":\"31,088.85\",\"page\":3},\"extension\":{\"value\":\"62,177.70\",\"page\":3}},{\"item_no\":{\"value\":\"5\",\"page\":3},\"quantity\":{\"value\":\"1\",\"page\":3},\"unit_price\":{\"value\":\"71,741.36\",\"page\":3},\"extension\":{\"value\":\"71,741.36\",\"page\":3}},{\"item_no\":{\"value\":\"6\",\"page\":3},\"quantity\":{\"value\":\"4\",\"page\":3},\"unit_price\":{\"value\":\"8,996.99\",\"page\":3},\"extension\":{\"value\":\"35,987.96\",\"page\":3}},{\"item_no\":{\"value\":\"7\",\"page\":3},\"quantity\":{\"value\":\"6,800\",\"page\":3},\"unit_price\":{\"value\":\"15.13\",\"page\":3},\"extension\":{\"value\":\"102,884.00\",\"page\":3}},{\"item_no\":{\"value\":\"8\",\"page\":4},\"quantity\":{\"value\":\"4,200\",\"page\":4},\"unit_price\":{\"value\":\"7.45\",\"page\":4},\"extension\":{\"value\":\"31,290.00\",\"page\":4}},{\"item_no\":{\"value\":\"9\",\"page\":4},\"quantity\":{\"value\":\"1\",\"page\":4},\"unit_price\":{\"value\":\"53,970.80\",\"page\":4},\"extension\":{\"value\":\"53,970.80\",\"page\":4}},{\"item_no\":{\"value\":\"10\",\"page\":4},\"quantity\":{\"value\":\"4\",\"page\":4},\"unit_price\":{\"value\":\"3,468.24\",\"page\":4},\"extension\":{\"value\":\"13,872.96\",\"page\":4}},{\"item_no\":{\"value\":\"11\",\"page\":4},\"quantity\":{\"value\":\"240\",\"page\":4},\"unit_price\":{\"value\":\"74.81\",\"page\":4},\"extension\":{\"value\":\"17,954.40\",\"page\":4}},{\"item_no\":{\"value\":\"12\",\"page\":4},\"quantity\":{\"value\":\"1\",\"page\":4},\"unit_price\":{\"value\":\"15,639.12\",\"page\":4},\"extension\":{\"value\":\"15,639.12\",\"page\":4}},{\"item_no\":{\"value\":\"13\",\"page\":4},\"quantity\":{\"value\":\"1\",\"page\":4},\"unit_price\":{\"value\":\"12,673.08\",\"page\":4},\"extension\":{\"value\":\"12,673.08\",\"page\":4}},{\"item_no\":{\"value\":\"14\",\"page\":4},\"quantity\":{\"value\":\"1\",\"page\":4},\"unit_price\":{\"value\":\"42,992.60\",\"page\":4},\"extension\":{\"value\":\"42,992.60\",\"page\":4}}],\"addenda_refs\":[{\"value\":\"Addenda 1 and 2\",\"page\":5}],\"subcontractors\":[{\"name\":{\"value\":\"Fallowmere Insulation Inc.\",\"page\":10},\"work\":{\"value\":\"Insulation\",\"page\":10},\"amount\":{\"value\":\"25,100.00\",\"page\":10}},{\"name\":{\"value\":\"Brightline Striping Co.\",\"page\":10},\"work\":{\"value\":\"Pavement striping\",\"page\":10},\"amount\":{\"value\":\"18,800.00\",\"page\":10}}],\"corrections_marked\":[],\"qualifications\":[{\"category\":\"condition\",\"page\":4,\"text\":\"NOTE: Price assumes City-furnished crane and rigging for rooftop equipment.\"},{\"category\":\"condition\",\"page\":1,\"text\":\"The portal upload is the official submission; this copy is for the project file.\"},{\"category\":\"condition\",\"page\":6,\"text\":\"The Surety waives notice of any extension of the time within which the Obligee may accept the bid.\"},{\"category\":\"condition\",\"page\":8,\"text\":\"Reason the goal was not met: certified firms did not quote the specialty work.\"}]}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 4272,
+      "cache_creation_input_tokens": 6866,
+      "cache_read_input_tokens": 650
+    },
+    "cost_usd": 0.0035158999999999998,
+    "cost_basis": "list",
+    "duration_api_ms": 15872,
+    "wall_ms": 16043,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 1
+  }
+}

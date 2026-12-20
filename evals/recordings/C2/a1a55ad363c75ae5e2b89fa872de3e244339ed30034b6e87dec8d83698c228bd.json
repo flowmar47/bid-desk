@@ -1,0 +1,1489 @@
+{
+  "key": "a1a55ad363c75ae5e2b89fa872de3e244339ed30034b6e87dec8d83698c228bd",
+  "config_id": "C2",
+  "model_alias": "haiku",
+  "prompt_version": "v2",
+  "system_prompt_sha256": "efdc0ba0b5251e066ce8fe82808eab1130380f3428fe8dbf4f3b5e5b009ee96a",
+  "user_prompt_sha256": "5a4252f21ba0518a1a31d8f087041a67fe1113e339a19bb712f5b216c123d121",
+  "json_schema_sha256": "f475e625f849e5b7cdb63909c2b0271ebacf791cee9a75b17cf305c7dc085134",
+  "packet_id": "Q-2026-006-B03",
+  "packet_sha256": "a9633066769da1ad52f54b8ce8518263b4855356f494e700c32b602e44aa04c2",
+  "repeat": 1,
+  "recorded_at": "2026-12-20T22:51:32.113039Z",
+  "result": {
+    "structured": {
+      "page_map": [
+        {
+          "page": 1,
+          "page_type": "bid_bond"
+        },
+        {
+          "page": 2,
+          "page_type": "bid_form"
+        },
+        {
+          "page": 3,
+          "page_type": "bid_schedule"
+        },
+        {
+          "page": 4,
+          "page_type": "bid_schedule"
+        },
+        {
+          "page": 5,
+          "page_type": "addenda_acknowledgement"
+        },
+        {
+          "page": 6,
+          "page_type": "license"
+        },
+        {
+          "page": 7,
+          "page_type": "subcontractor_list"
+        },
+        {
+          "page": 8,
+          "page_type": "affidavit"
+        },
+        {
+          "page": 9,
+          "page_type": "other"
+        },
+        {
+          "page": 10,
+          "page_type": "other"
+        },
+        {
+          "page": 11,
+          "page_type": "insurance_certificate"
+        }
+      ],
+      "total_words": {
+        "value_as_written": "One Million One Hundred Sixty-Two Thousand Seven Hundred Fifty-Nine Dollars and Eighty-Four Cents",
+        "status": "FOUND",
+        "citation": {
+          "page": 2,
+          "line_start": 24,
+          "line_end": 24,
+          "quote": "Total Bid Amount (Words): One Million One Hundred Sixty-Two Thousand Seven Hundred Fifty-Nine Dollars and Eighty-Four Cents"
+        }
+      },
+      "total_figures": {
+        "value_as_written": "$1162759.84",
+        "status": "FOUND",
+        "citation": {
+          "page": 2,
+          "line_start": 25,
+          "line_end": 25,
+          "quote": "Total Bid Amount (Numerals): $1162759.84"
+        }
+      },
+      "line_items": [
+        {
+          "item_no": "1",
+          "quantity": {
+            "value_as_written": "1 LS",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "Item 1: Mobilization; 1 LS @ $51317.76 = $51317.76"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$51317.76",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "Item 1: Mobilization; 1 LS @ $51317.76 = $51317.76"
+            }
+          },
+          "extension": {
+            "value_as_written": "$51317.76",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "Item 1: Mobilization; 1 LS @ $51317.76 = $51317.76"
+            }
+          }
+        },
+        {
+          "item_no": "2",
+          "quantity": {
+            "value_as_written": "1 LS",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "Item 2: Traffic control; 1 LS @ $58229.60 = $58229.60"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$58229.60",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "Item 2: Traffic control; 1 LS @ $58229.60 = $58229.60"
+            }
+          },
+          "extension": {
+            "value_as_written": "$58229.60",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "Item 2: Traffic control; 1 LS @ $58229.60 = $58229.60"
+            }
+          }
+        },
+        {
+          "item_no": "3",
+          "quantity": {
+            "value_as_written": "1 LS",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "Item 3: Remove existing signal equipment; 1 LS @ $37327.68 = $37327.68"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$37327.68",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "Item 3: Remove existing signal equipment; 1 LS @ $37327.68 = $37327.68"
+            }
+          },
+          "extension": {
+            "value_as_written": "$37327.68",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "Item 3: Remove existing signal equipment; 1 LS @ $37327.68 = $37327.68"
+            }
+          }
+        },
+        {
+          "item_no": "4",
+          "quantity": {
+            "value_as_written": "12 EA",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "Item 4: Signal pole with mast arm, 40-foot; 12 EA @ $25581.92 = $306983.04"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$25581.92",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "Item 4: Signal pole with mast arm, 40-foot; 12 EA @ $25581.92 = $306983.04"
+            }
+          },
+          "extension": {
+            "value_as_written": "$306983.04",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "Item 4: Signal pole with mast arm, 40-foot; 12 EA @ $25581.92 = $306983.04"
+            }
+          }
+        },
+        {
+          "item_no": "5",
+          "quantity": {
+            "value_as_written": "16 EA",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "Item 5: Pedestrian push-button pole; 16 EA @ $2966.96 = $47471.36"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$2966.96",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "Item 5: Pedestrian push-button pole; 16 EA @ $2966.96 = $47471.36"
+            }
+          },
+          "extension": {
+            "value_as_written": "$47471.36",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "Item 5: Pedestrian push-button pole; 16 EA @ $2966.96 = $47471.36"
+            }
+          }
+        },
+        {
+          "item_no": "6",
+          "quantity": {
+            "value_as_written": "4 EA",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "Item 6: Traffic signal controller cabinet, Type 332; 4 EA @ $40480.44 = $161921.76"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$40480.44",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "Item 6: Traffic signal controller cabinet, Type 332; 4 EA @ $40480.44 = $161921.76"
+            }
+          },
+          "extension": {
+            "value_as_written": "$161921.76",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "Item 6: Traffic signal controller cabinet, Type 332; 4 EA @ $40480.44 = $161921.76"
+            }
+          }
+        },
+        {
+          "item_no": "7",
+          "quantity": {
+            "value_as_written": "4 EA",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "Item 7: Video detection system; 4 EA @ $21588.32 = $86353.28"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$21588.32",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "Item 7: Video detection system; 4 EA @ $21588.32 = $86353.28"
+            }
+          },
+          "extension": {
+            "value_as_written": "$86353.28",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "Item 7: Video detection system; 4 EA @ $21588.32 = $86353.28"
+            }
+          }
+        },
+        {
+          "item_no": "8",
+          "quantity": {
+            "value_as_written": "2,800 LF",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "Item 8: Conduit, 3-inch PVC, trenched; 2,800 LF @ $43.94 = $123032.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$43.94",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "Item 8: Conduit, 3-inch PVC, trenched; 2,800 LF @ $43.94 = $123032.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$123032.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "Item 8: Conduit, 3-inch PVC, trenched; 2,800 LF @ $43.94 = $123032.00"
+            }
+          }
+        },
+        {
+          "item_no": "9",
+          "quantity": {
+            "value_as_written": "36 EA",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "Item 9: Pull box, No. 6; 36 EA @ $1168.49 = $42065.64"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$1168.49",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "Item 9: Pull box, No. 6; 36 EA @ $1168.49 = $42065.64"
+            }
+          },
+          "extension": {
+            "value_as_written": "$42065.64",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "Item 9: Pull box, No. 6; 36 EA @ $1168.49 = $42065.64"
+            }
+          }
+        },
+        {
+          "item_no": "10",
+          "quantity": {
+            "value_as_written": "6,400 LF",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "Item 10: Signal cable, 12-conductor; 6,400 LF @ $7.16 = $45824.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$7.16",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "Item 10: Signal cable, 12-conductor; 6,400 LF @ $7.16 = $45824.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$45824.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "Item 10: Signal cable, 12-conductor; 6,400 LF @ $7.16 = $45824.00"
+            }
+          }
+        },
+        {
+          "item_no": "11",
+          "quantity": {
+            "value_as_written": "44 EA",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "Item 11: LED signal head, 3-section; 44 EA @ $1560.75 = $68673.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$1560.75",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "Item 11: LED signal head, 3-section; 44 EA @ $1560.75 = $68673.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$68673.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "Item 11: LED signal head, 3-section; 44 EA @ $1560.75 = $68673.00"
+            }
+          }
+        },
+        {
+          "item_no": "12",
+          "quantity": {
+            "value_as_written": "16 EA",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "Item 12: Accessible pedestrian signal; 16 EA @ $1948.88 = $31182.08"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$1948.88",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "Item 12: Accessible pedestrian signal; 16 EA @ $1948.88 = $31182.08"
+            }
+          },
+          "extension": {
+            "value_as_written": "$31182.08",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "Item 12: Accessible pedestrian signal; 16 EA @ $1948.88 = $31182.08"
+            }
+          }
+        },
+        {
+          "item_no": "13",
+          "quantity": {
+            "value_as_written": "4 EA",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "Item 13: Emergency vehicle preemption system; 4 EA @ $10332.66 = $41330.64"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$10332.66",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "Item 13: Emergency vehicle preemption system; 4 EA @ $10332.66 = $41330.64"
+            }
+          },
+          "extension": {
+            "value_as_written": "$41330.64",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "Item 13: Emergency vehicle preemption system; 4 EA @ $10332.66 = $41330.64"
+            }
+          }
+        },
+        {
+          "item_no": "14",
+          "quantity": {
+            "value_as_written": "5,200 LF",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "Item 14: Fiber optic interconnect cable; 5,200 LF @ $11.74 = $61048.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$11.74",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "Item 14: Fiber optic interconnect cable; 5,200 LF @ $11.74 = $61048.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$61048.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "Item 14: Fiber optic interconnect cable; 5,200 LF @ $11.74 = $61048.00"
+            }
+          }
+        }
+      ],
+      "bond_amount": {
+        "value_as_written": "five percent (5%) of the bid",
+        "status": "FOUND",
+        "citation": {
+          "page": 1,
+          "line_start": 12,
+          "line_end": 12,
+          "quote": "Penal sum: five percent (5%) of the bid"
+        }
+      },
+      "surety_name": {
+        "value_as_written": "Stonecrop National Surety Inc.",
+        "status": "FOUND",
+        "citation": {
+          "page": 1,
+          "line_start": 7,
+          "line_end": 7,
+          "quote": "Surety: Stonecrop National Surety Inc."
+        }
+      },
+      "bond_principal": {
+        "value_as_written": "Brindlecote Electrical Contractors",
+        "status": "FOUND",
+        "citation": {
+          "page": 1,
+          "line_start": 4,
+          "line_end": 4,
+          "quote": "Principal: Brindlecote Electrical Contractors"
+        }
+      },
+      "addenda_refs": [
+        {
+          "value_as_written": "[ ] Addendum No. 1",
+          "status": "FOUND",
+          "citation": {
+            "page": 5,
+            "line_start": 8,
+            "line_end": 8,
+            "quote": "[ ] Addendum No. 1"
+          }
+        },
+        {
+          "value_as_written": "[ ] Addendum No. 2",
+          "status": "FOUND",
+          "citation": {
+            "page": 5,
+            "line_start": 9,
+            "line_end": 9,
+            "quote": "[ ] Addendum No. 2"
+          }
+        }
+      ],
+      "license_number": {
+        "value_as_written": "1071579",
+        "status": "FOUND",
+        "citation": {
+          "page": 6,
+          "line_start": 4,
+          "line_end": 4,
+          "quote": "Contractor's License No.: 1071579"
+        }
+      },
+      "license_class": {
+        "value_as_written": "C-10",
+        "status": "FOUND",
+        "citation": {
+          "page": 6,
+          "line_start": 5,
+          "line_end": 5,
+          "quote": "License Classification: C-10 (Electrical Contractor)"
+        }
+      },
+      "sbe_pct": {
+        "value_as_written": null,
+        "status": "NOT_FOUND",
+        "citation": null
+      },
+      "gfe_docs_present": {
+        "value_as_written": null,
+        "status": "NOT_FOUND",
+        "citation": null
+      },
+      "affidavit_signed": {
+        "value_as_written": "Signature: /s/ Paula Brindle",
+        "status": "FOUND",
+        "citation": {
+          "page": 8,
+          "line_start": 14,
+          "line_end": 14,
+          "quote": "Signature: /s/ Paula Brindle"
+        }
+      },
+      "notary_present": {
+        "value_as_written": "Notary Public: ____________",
+        "status": "FOUND",
+        "citation": {
+          "page": 8,
+          "line_start": 18,
+          "line_end": 18,
+          "quote": "Notary Public: ____________"
+        }
+      },
+      "subcontractors": [
+        {
+          "name": {
+            "value_as_written": "Coastline Traffic Control Inc.",
+            "status": "FOUND",
+            "citation": {
+              "page": 7,
+              "line_start": 8,
+              "line_end": 8,
+              "quote": "1. Coastline Traffic Control Inc. | Traffic control | $23300.00"
+            }
+          },
+          "work": {
+            "value_as_written": "Traffic control",
+            "status": "FOUND",
+            "citation": {
+              "page": 7,
+              "line_start": 8,
+              "line_end": 8,
+              "quote": "1. Coastline Traffic Control Inc. | Traffic control | $23300.00"
+            }
+          },
+          "amount": {
+            "value_as_written": "$23300.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 7,
+              "line_start": 8,
+              "line_end": 8,
+              "quote": "1. Coastline Traffic Control Inc. | Traffic control | $23300.00"
+            }
+          }
+        },
+        {
+          "name": {
+            "value_as_written": "Holloway Saw Cutting",
+            "status": "FOUND",
+            "citation": {
+              "page": 7,
+              "line_start": 9,
+              "line_end": 9,
+              "quote": "2. Holloway Saw Cutting | Saw cutting | $23300.00"
+            }
+          },
+          "work": {
+            "value_as_written": "Saw cutting",
+            "status": "FOUND",
+            "citation": {
+              "page": 7,
+              "line_start": 9,
+              "line_end": 9,
+              "quote": "2. Holloway Saw Cutting | Saw cutting | $23300.00"
+            }
+          },
+          "amount": {
+            "value_as_written": "$23300.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 7,
+              "line_start": 9,
+              "line_end": 9,
+              "quote": "2. Holloway Saw Cutting | Saw cutting | $23300.00"
+            }
+          }
+        }
+      ],
+      "validity_days": {
+        "value_as_written": "sixty (60) days",
+        "status": "FOUND",
+        "citation": {
+          "page": 2,
+          "line_start": 27,
+          "line_end": 27,
+          "quote": "This bid shall remain open for acceptance for sixty (60) days after the bid opening."
+        }
+      },
+      "corrections_marked": [],
+      "qualifications": []
+    },
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 2,
+      "stop_reason": "tool_use",
+      "terminal_reason": "completed",
+      "duration_ms": 31547,
+      "duration_api_ms": 31537,
+      "ttft_ms": 14572,
+      "total_cost_usd": 0.0052724899999999995,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 10038,
+        "cache_creation_input_tokens": 419,
+        "cache_read_input_tokens": 16949,
+        "output_tokens_details": {
+          "thinking_tokens": 3691
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 10038,
+          "cacheReadInputTokens": 16949,
+          "cacheCreationInputTokens": 419,
+          "thinkingTokens": 3691,
+          "costUSD": 0.0052724899999999995,
+          "costBasis": "list"
+        }
+      },
+      "structured_output": {
+        "page_map": [
+          {
+            "page": 1,
+            "page_type": "bid_bond"
+          },
+          {
+            "page": 2,
+            "page_type": "bid_form"
+          },
+          {
+            "page": 3,
+            "page_type": "bid_schedule"
+          },
+          {
+            "page": 4,
+            "page_type": "bid_schedule"
+          },
+          {
+            "page": 5,
+            "page_type": "addenda_acknowledgement"
+          },
+          {
+            "page": 6,
+            "page_type": "license"
+          },
+          {
+            "page": 7,
+            "page_type": "subcontractor_list"
+          },
+          {
+            "page": 8,
+            "page_type": "affidavit"
+          },
+          {
+            "page": 9,
+            "page_type": "other"
+          },
+          {
+            "page": 10,
+            "page_type": "other"
+          },
+          {
+            "page": 11,
+            "page_type": "insurance_certificate"
+          }
+        ],
+        "total_words": {
+          "value_as_written": "One Million One Hundred Sixty-Two Thousand Seven Hundred Fifty-Nine Dollars and Eighty-Four Cents",
+          "status": "FOUND",
+          "citation": {
+            "page": 2,
+            "line_start": 24,
+            "line_end": 24,
+            "quote": "Total Bid Amount (Words): One Million One Hundred Sixty-Two Thousand Seven Hundred Fifty-Nine Dollars and Eighty-Four Cents"
+          }
+        },
+        "total_figures": {
+          "value_as_written": "$1162759.84",
+          "status": "FOUND",
+          "citation": {
+            "page": 2,
+            "line_start": 25,
+            "line_end": 25,
+            "quote": "Total Bid Amount (Numerals): $1162759.84"
+          }
+        },
+        "line_items": [
+          {
+            "item_no": "1",
+            "quantity": {
+              "value_as_written": "1 LS",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "Item 1: Mobilization; 1 LS @ $51317.76 = $51317.76"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$51317.76",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "Item 1: Mobilization; 1 LS @ $51317.76 = $51317.76"
+              }
+            },
+            "extension": {
+              "value_as_written": "$51317.76",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "Item 1: Mobilization; 1 LS @ $51317.76 = $51317.76"
+              }
+            }
+          },
+          {
+            "item_no": "2",
+            "quantity": {
+              "value_as_written": "1 LS",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "Item 2: Traffic control; 1 LS @ $58229.60 = $58229.60"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$58229.60",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "Item 2: Traffic control; 1 LS @ $58229.60 = $58229.60"
+              }
+            },
+            "extension": {
+              "value_as_written": "$58229.60",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "Item 2: Traffic control; 1 LS @ $58229.60 = $58229.60"
+              }
+            }
+          },
+          {
+            "item_no": "3",
+            "quantity": {
+              "value_as_written": "1 LS",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "Item 3: Remove existing signal equipment; 1 LS @ $37327.68 = $37327.68"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$37327.68",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "Item 3: Remove existing signal equipment; 1 LS @ $37327.68 = $37327.68"
+              }
+            },
+            "extension": {
+              "value_as_written": "$37327.68",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "Item 3: Remove existing signal equipment; 1 LS @ $37327.68 = $37327.68"
+              }
+            }
+          },
+          {
+            "item_no": "4",
+            "quantity": {
+              "value_as_written": "12 EA",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "Item 4: Signal pole with mast arm, 40-foot; 12 EA @ $25581.92 = $306983.04"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$25581.92",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "Item 4: Signal pole with mast arm, 40-foot; 12 EA @ $25581.92 = $306983.04"
+              }
+            },
+            "extension": {
+              "value_as_written": "$306983.04",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "Item 4: Signal pole with mast arm, 40-foot; 12 EA @ $25581.92 = $306983.04"
+              }
+            }
+          },
+          {
+            "item_no": "5",
+            "quantity": {
+              "value_as_written": "16 EA",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "Item 5: Pedestrian push-button pole; 16 EA @ $2966.96 = $47471.36"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$2966.96",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "Item 5: Pedestrian push-button pole; 16 EA @ $2966.96 = $47471.36"
+              }
+            },
+            "extension": {
+              "value_as_written": "$47471.36",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "Item 5: Pedestrian push-button pole; 16 EA @ $2966.96 = $47471.36"
+              }
+            }
+          },
+          {
+            "item_no": "6",
+            "quantity": {
+              "value_as_written": "4 EA",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "Item 6: Traffic signal controller cabinet, Type 332; 4 EA @ $40480.44 = $161921.76"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$40480.44",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "Item 6: Traffic signal controller cabinet, Type 332; 4 EA @ $40480.44 = $161921.76"
+              }
+            },
+            "extension": {
+              "value_as_written": "$161921.76",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "Item 6: Traffic signal controller cabinet, Type 332; 4 EA @ $40480.44 = $161921.76"
+              }
+            }
+          },
+          {
+            "item_no": "7",
+            "quantity": {
+              "value_as_written": "4 EA",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "Item 7: Video detection system; 4 EA @ $21588.32 = $86353.28"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$21588.32",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "Item 7: Video detection system; 4 EA @ $21588.32 = $86353.28"
+              }
+            },
+            "extension": {
+              "value_as_written": "$86353.28",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "Item 7: Video detection system; 4 EA @ $21588.32 = $86353.28"
+              }
+            }
+          },
+          {
+            "item_no": "8",
+            "quantity": {
+              "value_as_written": "2,800 LF",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "Item 8: Conduit, 3-inch PVC, trenched; 2,800 LF @ $43.94 = $123032.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$43.94",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "Item 8: Conduit, 3-inch PVC, trenched; 2,800 LF @ $43.94 = $123032.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$123032.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "Item 8: Conduit, 3-inch PVC, trenched; 2,800 LF @ $43.94 = $123032.00"
+              }
+            }
+          },
+          {
+            "item_no": "9",
+            "quantity": {
+              "value_as_written": "36 EA",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "Item 9: Pull box, No. 6; 36 EA @ $1168.49 = $42065.64"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$1168.49",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "Item 9: Pull box, No. 6; 36 EA @ $1168.49 = $42065.64"
+              }
+            },
+            "extension": {
+              "value_as_written": "$42065.64",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "Item 9: Pull box, No. 6; 36 EA @ $1168.49 = $42065.64"
+              }
+            }
+          },
+          {
+            "item_no": "10",
+            "quantity": {
+              "value_as_written": "6,400 LF",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "Item 10: Signal cable, 12-conductor; 6,400 LF @ $7.16 = $45824.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$7.16",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "Item 10: Signal cable, 12-conductor; 6,400 LF @ $7.16 = $45824.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$45824.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "Item 10: Signal cable, 12-conductor; 6,400 LF @ $7.16 = $45824.00"
+              }
+            }
+          },
+          {
+            "item_no": "11",
+            "quantity": {
+              "value_as_written": "44 EA",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "Item 11: LED signal head, 3-section; 44 EA @ $1560.75 = $68673.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$1560.75",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "Item 11: LED signal head, 3-section; 44 EA @ $1560.75 = $68673.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$68673.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "Item 11: LED signal head, 3-section; 44 EA @ $1560.75 = $68673.00"
+              }
+            }
+          },
+          {
+            "item_no": "12",
+            "quantity": {
+              "value_as_written": "16 EA",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "Item 12: Accessible pedestrian signal; 16 EA @ $1948.88 = $31182.08"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$1948.88",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "Item 12: Accessible pedestrian signal; 16 EA @ $1948.88 = $31182.08"
+              }
+            },
+            "extension": {
+              "value_as_written": "$31182.08",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "Item 12: Accessible pedestrian signal; 16 EA @ $1948.88 = $31182.08"
+              }
+            }
+          },
+          {
+            "item_no": "13",
+            "quantity": {
+              "value_as_written": "4 EA",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "Item 13: Emergency vehicle preemption system; 4 EA @ $10332.66 = $41330.64"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$10332.66",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "Item 13: Emergency vehicle preemption system; 4 EA @ $10332.66 = $41330.64"
+              }
+            },
+            "extension": {
+              "value_as_written": "$41330.64",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "Item 13: Emergency vehicle preemption system; 4 EA @ $10332.66 = $41330.64"
+              }
+            }
+          },
+          {
+            "item_no": "14",
+            "quantity": {
+              "value_as_written": "5,200 LF",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "Item 14: Fiber optic interconnect cable; 5,200 LF @ $11.74 = $61048.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$11.74",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "Item 14: Fiber optic interconnect cable; 5,200 LF @ $11.74 = $61048.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$61048.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "Item 14: Fiber optic interconnect cable; 5,200 LF @ $11.74 = $61048.00"
+              }
+            }
+          }
+        ],
+        "bond_amount": {
+          "value_as_written": "five percent (5%) of the bid",
+          "status": "FOUND",
+          "citation": {
+            "page": 1,
+            "line_start": 12,
+            "line_end": 12,
+            "quote": "Penal sum: five percent (5%) of the bid"
+          }
+        },
+        "surety_name": {
+          "value_as_written": "Stonecrop National Surety Inc.",
+          "status": "FOUND",
+          "citation": {
+            "page": 1,
+            "line_start": 7,
+            "line_end": 7,
+            "quote": "Surety: Stonecrop National Surety Inc."
+          }
+        },
+        "bond_principal": {
+          "value_as_written": "Brindlecote Electrical Contractors",
+          "status": "FOUND",
+          "citation": {
+            "page": 1,
+            "line_start": 4,
+            "line_end": 4,
+            "quote": "Principal: Brindlecote Electrical Contractors"
+          }
+        },
+        "addenda_refs": [
+          {
+            "value_as_written": "[ ] Addendum No. 1",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 8,
+              "line_end": 8,
+              "quote": "[ ] Addendum No. 1"
+            }
+          },
+          {
+            "value_as_written": "[ ] Addendum No. 2",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 9,
+              "line_end": 9,
+              "quote": "[ ] Addendum No. 2"
+            }
+          }
+        ],
+        "license_number": {
+          "value_as_written": "1071579",
+          "status": "FOUND",
+          "citation": {
+            "page": 6,
+            "line_start": 4,
+            "line_end": 4,
+            "quote": "Contractor's License No.: 1071579"
+          }
+        },
+        "license_class": {
+          "value_as_written": "C-10",
+          "status": "FOUND",
+          "citation": {
+            "page": 6,
+            "line_start": 5,
+            "line_end": 5,
+            "quote": "License Classification: C-10 (Electrical Contractor)"
+          }
+        },
+        "sbe_pct": {
+          "value_as_written": null,
+          "status": "NOT_FOUND",
+          "citation": null
+        },
+        "gfe_docs_present": {
+          "value_as_written": null,
+          "status": "NOT_FOUND",
+          "citation": null
+        },
+        "affidavit_signed": {
+          "value_as_written": "Signature: /s/ Paula Brindle",
+          "status": "FOUND",
+          "citation": {
+            "page": 8,
+            "line_start": 14,
+            "line_end": 14,
+            "quote": "Signature: /s/ Paula Brindle"
+          }
+        },
+        "notary_present": {
+          "value_as_written": "Notary Public: ____________",
+          "status": "FOUND",
+          "citation": {
+            "page": 8,
+            "line_start": 18,
+            "line_end": 18,
+            "quote": "Notary Public: ____________"
+          }
+        },
+        "subcontractors": [
+          {
+            "name": {
+              "value_as_written": "Coastline Traffic Control Inc.",
+              "status": "FOUND",
+              "citation": {
+                "page": 7,
+                "line_start": 8,
+                "line_end": 8,
+                "quote": "1. Coastline Traffic Control Inc. | Traffic control | $23300.00"
+              }
+            },
+            "work": {
+              "value_as_written": "Traffic control",
+              "status": "FOUND",
+              "citation": {
+                "page": 7,
+                "line_start": 8,
+                "line_end": 8,
+                "quote": "1. Coastline Traffic Control Inc. | Traffic control | $23300.00"
+              }
+            },
+            "amount": {
+              "value_as_written": "$23300.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 7,
+                "line_start": 8,
+                "line_end": 8,
+                "quote": "1. Coastline Traffic Control Inc. | Traffic control | $23300.00"
+              }
+            }
+          },
+          {
+            "name": {
+              "value_as_written": "Holloway Saw Cutting",
+              "status": "FOUND",
+              "citation": {
+                "page": 7,
+                "line_start": 9,
+                "line_end": 9,
+                "quote": "2. Holloway Saw Cutting | Saw cutting | $23300.00"
+              }
+            },
+            "work": {
+              "value_as_written": "Saw cutting",
+              "status": "FOUND",
+              "citation": {
+                "page": 7,
+                "line_start": 9,
+                "line_end": 9,
+                "quote": "2. Holloway Saw Cutting | Saw cutting | $23300.00"
+              }
+            },
+            "amount": {
+              "value_as_written": "$23300.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 7,
+                "line_start": 9,
+                "line_end": 9,
+                "quote": "2. Holloway Saw Cutting | Saw cutting | $23300.00"
+              }
+            }
+          }
+        ],
+        "validity_days": {
+          "value_as_written": "sixty (60) days",
+          "status": "FOUND",
+          "citation": {
+            "page": 2,
+            "line_start": 27,
+            "line_end": 27,
+            "quote": "This bid shall remain open for acceptance for sixty (60) days after the bid opening."
+          }
+        },
+        "corrections_marked": [],
+        "qualifications": []
+      },
+      "result": "{\"page_map\":[{\"page\":1,\"page_type\":\"bid_bond\"},{\"page\":2,\"page_type\":\"bid_form\"},{\"page\":3,\"page_type\":\"bid_schedule\"},{\"page\":4,\"page_type\":\"bid_schedule\"},{\"page\":5,\"page_type\":\"addenda_acknowledgement\"},{\"page\":6,\"page_type\":\"license\"},{\"page\":7,\"page_type\":\"subcontractor_list\"},{\"page\":8,\"page_type\":\"affidavit\"},{\"page\":9,\"page_type\":\"other\"},{\"page\":10,\"page_type\":\"other\"},{\"page\":11,\"page_type\":\"insurance_certificate\"}],\"total_words\":{\"value_as_written\":\"One Million One Hundred Sixty-Two Thousand Seven Hundred Fifty-Nine Dollars and Eighty-Four Cents\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":24,\"line_end\":24,\"quote\":\"Total Bid Amount (Words): One Million One Hundred Sixty-Two Thousand Seven Hundred Fifty-Nine Dollars and Eighty-Four Cents\"}},\"total_figures\":{\"value_as_written\":\"$1162759.84\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":25,\"line_end\":25,\"quote\":\"Total Bid Amount (Numerals): $1162759.84\"}},\"line_items\":[{\"item_no\":\"1\",\"quantity\":{\"value_as_written\":\"1 LS\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":10,\"line_end\":10,\"quote\":\"Item 1: Mobilization; 1 LS @ $51317.76 = $51317.76\"}},\"unit_price\":{\"value_as_written\":\"$51317.76\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":10,\"line_end\":10,\"quote\":\"Item 1: Mobilization; 1 LS @ $51317.76 = $51317.76\"}},\"extension\":{\"value_as_written\":\"$51317.76\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":10,\"line_end\":10,\"quote\":\"Item 1: Mobilization; 1 LS @ $51317.76 = $51317.76\"}}},{\"item_no\":\"2\",\"quantity\":{\"value_as_written\":\"1 LS\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":11,\"line_end\":11,\"quote\":\"Item 2: Traffic control; 1 LS @ $58229.60 = $58229.60\"}},\"unit_price\":{\"value_as_written\":\"$58229.60\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":11,\"line_end\":11,\"quote\":\"Item 2: Traffic control; 1 LS @ $58229.60 = $58229.60\"}},\"extension\":{\"value_as_written\":\"$58229.60\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":11,\"line_end\":11,\"quote\":\"Item 2: Traffic control; 1 LS @ $58229.60 = $58229.60\"}}},{\"item_no\":\"3\",\"quantity\":{\"value_as_written\":\"1 LS\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"Item 3: Remove existing signal equipment; 1 LS @ $37327.68 = $37327.68\"}},\"unit_price\":{\"value_as_written\":\"$37327.68\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"Item 3: Remove existing signal equipment; 1 LS @ $37327.68 = $37327.68\"}},\"extension\":{\"value_as_written\":\"$37327.68\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"Item 3: Remove existing signal equipment; 1 LS @ $37327.68 = $37327.68\"}}},{\"item_no\":\"4\",\"quantity\":{\"value_as_written\":\"12 EA\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"Item 4: Signal pole with mast arm, 40-foot; 12 EA @ $25581.92 = $306983.04\"}},\"unit_price\":{\"value_as_written\":\"$25581.92\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"Item 4: Signal pole with mast arm, 40-foot; 12 EA @ $25581.92 = $306983.04\"}},\"extension\":{\"value_as_written\":\"$306983.04\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"Item 4: Signal pole with mast arm, 40-foot; 12 EA @ $25581.92 = $306983.04\"}}},{\"item_no\":\"5\",\"quantity\":{\"value_as_written\":\"16 EA\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\"Item 5: Pedestrian push-button pole; 16 EA @ $2966.96 = $47471.36\"}},\"unit_price\":{\"value_as_written\":\"$2966.96\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\"Item 5: Pedestrian push-button pole; 16 EA @ $2966.96 = $47471.36\"}},\"extension\":{\"value_as_written\":\"$47471.36\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\"Item 5: Pedestrian push-button pole; 16 EA @ $2966.96 = $47471.36\"}}},{\"item_no\":\"6\",\"quantity\":{\"value_as_written\":\"4 EA\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":15,\"line_end\":15,\"quote\":\"Item 6: Traffic signal controller cabinet, Type 332; 4 EA @ $40480.44 = $161921.76\"}},\"unit_price\":{\"value_as_written\":\"$40480.44\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":15,\"line_end\":15,\"quote\":\"Item 6: Traffic signal controller cabinet, Type 332; 4 EA @ $40480.44 = $161921.76\"}},\"extension\":{\"value_as_written\":\"$161921.76\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":15,\"line_end\":15,\"quote\":\"Item 6: Traffic signal controller cabinet, Type 332; 4 EA @ $40480.44 = $161921.76\"}}},{\"item_no\":\"7\",\"quantity\":{\"value_as_written\":\"4 EA\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":16,\"line_end\":16,\"quote\":\"Item 7: Video detection system; 4 EA @ $21588.32 = $86353.28\"}},\"unit_price\":{\"value_as_written\":\"$21588.32\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":16,\"line_end\":16,\"quote\":\"Item 7: Video detection system; 4 EA @ $21588.32 = $86353.28\"}},\"extension\":{\"value_as_written\":\"$86353.28\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":16,\"line_end\":16,\"quote\":\"Item 7: Video detection system; 4 EA @ $21588.32 = $86353.28\"}}},{\"item_no\":\"8\",\"quantity\":{\"value_as_written\":\"2,800 LF\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":10,\"line_end\":10,\"quote\":\"Item 8: Conduit, 3-inch PVC, trenched; 2,800 LF @ $43.94 = $123032.00\"}},\"unit_price\":{\"value_as_written\":\"$43.94\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":10,\"line_end\":10,\"quote\":\"Item 8: Conduit, 3-inch PVC, trenched; 2,800 LF @ $43.94 = $123032.00\"}},\"extension\":{\"value_as_written\":\"$123032.00\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":10,\"line_end\":10,\"quote\":\"Item 8: Conduit, 3-inch PVC, trenched; 2,800 LF @ $43.94 = $123032.00\"}}},{\"item_no\":\"9\",\"quantity\":{\"value_as_written\":\"36 EA\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":11,\"line_end\":11,\"quote\":\"Item 9: Pull box, No. 6; 36 EA @ $1168.49 = $42065.64\"}},\"unit_price\":{\"value_as_written\":\"$1168.49\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":11,\"line_end\":11,\"quote\":\"Item 9: Pull box, No. 6; 36 EA @ $1168.49 = $42065.64\"}},\"extension\":{\"value_as_written\":\"$42065.64\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":11,\"line_end\":11,\"quote\":\"Item 9: Pull box, No. 6; 36 EA @ $1168.49 = $42065.64\"}}},{\"item_no\":\"10\",\"quantity\":{\"value_as_written\":\"6,400 LF\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":12,\"line_end\":12,\"quote\":\"Item 10: Signal cable, 12-conductor; 6,400 LF @ $7.16 = $45824.00\"}},\"unit_price\":{\"value_as_written\":\"$7.16\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":12,\"line_end\":12,\"quote\":\"Item 10: Signal cable, 12-conductor; 6,400 LF @ $7.16 = $45824.00\"}},\"extension\":{\"value_as_written\":\"$45824.00\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":12,\"line_end\":12,\"quote\":\"Item 10: Signal cable, 12-conductor; 6,400 LF @ $7.16 = $45824.00\"}}},{\"item_no\":\"11\",\"quantity\":{\"value_as_written\":\"44 EA\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":13,\"line_end\":13,\"quote\":\"Item 11: LED signal head, 3-section; 44 EA @ $1560.75 = $68673.00\"}},\"unit_price\":{\"value_as_written\":\"$1560.75\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":13,\"line_end\":13,\"quote\":\"Item 11: LED signal head, 3-section; 44 EA @ $1560.75 = $68673.00\"}},\"extension\":{\"value_as_written\":\"$68673.00\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":13,\"line_end\":13,\"quote\":\"Item 11: LED signal head, 3-section; 44 EA @ $1560.75 = $68673.00\"}}},{\"item_no\":\"12\",\"quantity\":{\"value_as_written\":\"16 EA\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":14,\"line_end\":14,\"quote\":\"Item 12: Accessible pedestrian signal; 16 EA @ $1948.88 = $31182.08\"}},\"unit_price\":{\"value_as_written\":\"$1948.88\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":14,\"line_end\":14,\"quote\":\"Item 12: Accessible pedestrian signal; 16 EA @ $1948.88 = $31182.08\"}},\"extension\":{\"value_as_written\":\"$31182.08\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":14,\"line_end\":14,\"quote\":\"Item 12: Accessible pedestrian signal; 16 EA @ $1948.88 = $31182.08\"}}},{\"item_no\":\"13\",\"quantity\":{\"value_as_written\":\"4 EA\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":15,\"line_end\":15,\"quote\":\"Item 13: Emergency vehicle preemption system; 4 EA @ $10332.66 = $41330.64\"}},\"unit_price\":{\"value_as_written\":\"$10332.66\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":15,\"line_end\":15,\"quote\":\"Item 13: Emergency vehicle preemption system; 4 EA @ $10332.66 = $41330.64\"}},\"extension\":{\"value_as_written\":\"$41330.64\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":15,\"line_end\":15,\"quote\":\"Item 13: Emergency vehicle preemption system; 4 EA @ $10332.66 = $41330.64\"}}},{\"item_no\":\"14\",\"quantity\":{\"value_as_written\":\"5,200 LF\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":16,\"line_end\":16,\"quote\":\"Item 14: Fiber optic interconnect cable; 5,200 LF @ $11.74 = $61048.00\"}},\"unit_price\":{\"value_as_written\":\"$11.74\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":16,\"line_end\":16,\"quote\":\"Item 14: Fiber optic interconnect cable; 5,200 LF @ $11.74 = $61048.00\"}},\"extension\":{\"value_as_written\":\"$61048.00\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":16,\"line_end\":16,\"quote\":\"Item 14: Fiber optic interconnect cable; 5,200 LF @ $11.74 = $61048.00\"}}}],\"bond_amount\":{\"value_as_written\":\"five percent (5%) of the bid\",\"status\":\"FOUND\",\"citation\":{\"page\":1,\"line_start\":12,\"line_end\":12,\"quote\":\"Penal sum: five percent (5%) of the bid\"}},\"surety_name\":{\"value_as_written\":\"Stonecrop National Surety Inc.\",\"status\":\"FOUND\",\"citation\":{\"page\":1,\"line_start\":7,\"line_end\":7,\"quote\":\"Surety: Stonecrop National Surety Inc.\"}},\"bond_principal\":{\"value_as_written\":\"Brindlecote Electrical Contractors\",\"status\":\"FOUND\",\"citation\":{\"page\":1,\"line_start\":4,\"line_end\":4,\"quote\":\"Principal: Brindlecote Electrical Contractors\"}},\"addenda_refs\":[{\"value_as_written\":\"[ ] Addendum No. 1\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":8,\"line_end\":8,\"quote\":\"[ ] Addendum No. 1\"}},{\"value_as_written\":\"[ ] Addendum No. 2\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":9,\"line_end\":9,\"quote\":\"[ ] Addendum No. 2\"}}],\"license_number\":{\"value_as_written\":\"1071579\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":4,\"line_end\":4,\"quote\":\"Contractor's License No.: 1071579\"}},\"license_class\":{\"value_as_written\":\"C-10\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":5,\"line_end\":5,\"quote\":\"License Classification: C-10 (Electrical Contractor)\"}},\"sbe_pct\":{\"value_as_written\":null,\"status\":\"NOT_FOUND\",\"citation\":null},\"gfe_docs_present\":{\"value_as_written\":null,\"status\":\"NOT_FOUND\",\"citation\":null},\"affidavit_signed\":{\"value_as_written\":\"Signature: /s/ Paula Brindle\",\"status\":\"FOUND\",\"citation\":{\"page\":8,\"line_start\":14,\"line_end\":14,\"quote\":\"Signature: /s/ Paula Brindle\"}},\"notary_present\":{\"value_as_written\":\"Notary Public: ____________\",\"status\":\"FOUND\",\"citation\":{\"page\":8,\"line_start\":18,\"line_end\":18,\"quote\":\"Notary Public: ____________\"}},\"subcontractors\":[{\"name\":{\"value_as_written\":\"Coastline Traffic Control Inc.\",\"status\":\"FOUND\",\"citation\":{\"page\":7,\"line_start\":8,\"line_end\":8,\"quote\":\"1. Coastline Traffic Control Inc. | Traffic control | $23300.00\"}},\"work\":{\"value_as_written\":\"Traffic control\",\"status\":\"FOUND\",\"citation\":{\"page\":7,\"line_start\":8,\"line_end\":8,\"quote\":\"1. Coastline Traffic Control Inc. | Traffic control | $23300.00\"}},\"amount\":{\"value_as_written\":\"$23300.00\",\"status\":\"FOUND\",\"citation\":{\"page\":7,\"line_start\":8,\"line_end\":8,\"quote\":\"1. Coastline Traffic Control Inc. | Traffic control | $23300.00\"}}},{\"name\":{\"value_as_written\":\"Holloway Saw Cutting\",\"status\":\"FOUND\",\"citation\":{\"page\":7,\"line_start\":9,\"line_end\":9,\"quote\":\"2. Holloway Saw Cutting | Saw cutting | $23300.00\"}},\"work\":{\"value_as_written\":\"Saw cutting\",\"status\":\"FOUND\",\"citation\":{\"page\":7,\"line_start\":9,\"line_end\":9,\"quote\":\"2. Holloway Saw Cutting | Saw cutting | $23300.00\"}},\"amount\":{\"value_as_written\":\"$23300.00\",\"status\":\"FOUND\",\"citation\":{\"page\":7,\"line_start\":9,\"line_end\":9,\"quote\":\"2. Holloway Saw Cutting | Saw cutting | $23300.00\"}}}],\"validity_days\":{\"value_as_written\":\"sixty (60) days\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":27,\"line_end\":27,\"quote\":\"This bid shall remain open for acceptance for sixty (60) days after the bid opening.\"}},\"corrections_marked\":[],\"qualifications\":[]}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 10038,
+      "cache_creation_input_tokens": 419,
+      "cache_read_input_tokens": 16949
+    },
+    "cost_usd": 0.0052724899999999995,
+    "cost_basis": "list",
+    "duration_api_ms": 31537,
+    "wall_ms": 31705,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 2
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "key": "2e82cd7eff3949c154f6e1aac3c79efcc6995b7f46e12120865808c525282241",
+  "config_id": "C1",
+  "model_alias": "haiku",
+  "prompt_version": "v1",
+  "system_prompt_sha256": "672c91746f5fa761a8c54765dfd60580c3cb58b477ce7a3ed5f16a8e6a895576",
+  "user_prompt_sha256": "975ddda2d4d9282119a0baca79e74d19faec057665aaec9ecd3172b2f5276365",
+  "json_schema_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "packet_id": "Q-2026-031-B03",
+  "packet_sha256": "964f3a2e28929eb6e2e4fbc39e1a7c6007a0cb3702775022d93f5885cc2d7bef",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T22:50:29.915903Z",
+  "result": {
+    "structured": null,
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 1,
+      "stop_reason": "end_turn",
+      "terminal_reason": "completed",
+      "duration_ms": 13342,
+      "duration_api_ms": 13325,
+      "ttft_ms": 7973,
+      "total_cost_usd": 0.0032855999999999996,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 3817,
+        "cache_creation_input_tokens": 6852,
+        "cache_read_input_tokens": 650,
+        "output_tokens_details": {
+          "thinking_tokens": 1834
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 3817,
+          "cacheReadInputTokens": 650,
+          "cacheCreationInputTokens": 6852,
+          "thinkingTokens": 1834,
+          "costUSD": 0.0032855999999999996,
+          "costBasis": "list"
+        }
+      },
+      "result": "{\"page_map\":[{\"page\":1,\"page_type\":\"bid_form\"},{\"page\":2,\"page_type\":\"bid_schedule\"},{\"page\":3,\"page_type\":\"bid_schedule\"},{\"page\":4,\"page_type\":\"bid_bond\"},{\"page\":5,\"page_type\":\"addenda_acknowledgement\"},{\"page\":6,\"page_type\":\"license\"},{\"page\":7,\"page_type\":\"sbe_form\"},{\"page\":8,\"page_type\":\"affidavit\"},{\"page\":9,\"page_type\":\"subcontractor_list\"},{\"page\":10,\"page_type\":\"other\"},{\"page\":11,\"page_type\":\"insurance_certificate\"}],\"total_words\":{\"value\":\"Six Hundred Eleven Thousand Four Hundred Fifty-Nine Dollars and 36/100\",\"page\":1},\"total_figures\":{\"value\":\"$611,459.36\",\"page\":1},\"bond_amount\":{\"value\":\"Ten percent (10%) of the total amount bid\",\"page\":4},\"surety_name\":{\"value\":\"Lantern Bay Casualty & Surety Company\",\"page\":4},\"bond_principal\":{\"value\":\"Larkspur Air & Heating LLC\",\"page\":4},\"license_number\":{\"value\":\"1110023\",\"page\":6},\"license_class\":{\"value\":\"C-20 (Heating, Ventilating and Air-Conditioning Contractor)\",\"page\":6},\"sbe_pct\":{\"value\":\"11.0%\",\"page\":7},\"gfe_docs_present\":null,\"affidavit_signed\":{\"value\":\"/s/ Omar Larkin\",\"page\":8},\"notary_present\":{\"value\":\"/s/ R. Kowalczyk, Commission No. 2300761\",\"page\":8},\"validity_days\":{\"value\":\"90 calendar days after the bid opening\",\"page\":1},\"line_items\":[{\"item_no\":{\"value\":\"1\",\"page\":2},\"quantity\":{\"value\":\"1\",\"page\":2},\"unit_price\":{\"value\":\"$26,699.66\",\"page\":2},\"extension\":{\"value\":\"$26,699.66\",\"page\":2}},{\"item_no\":{\"value\":\"2\",\"page\":2},\"quantity\":{\"value\":\"1\",\"page\":2},\"unit_price\":{\"value\":\"$35,755.42\",\"page\":2},\"extension\":{\"value\":\"$35,755.42\",\"page\":2}},{\"item_no\":{\"value\":\"3\",\"page\":2},\"quantity\":{\"value\":\"2\",\"page\":2},\"unit_price\":{\"value\":\"$49,405.50\",\"page\":2},\"extension\":{\"value\":\"$98,811.00\",\"page\":2}},{\"item_no\":{\"value\":\"4\",\"page\":2},\"quantity\":{\"value\":\"2\",\"page\":2},\"unit_price\":{\"value\":\"$31,246.49\",\"page\":2},\"extension\":{\"value\":\"$62,492.98\",\"page\":2}},{\"item_no\":{\"value\":\"5\",\"page\":2},\"quantity\":{\"value\":\"1\",\"page\":2},\"unit_price\":{\"value\":\"$69,409.64\",\"page\":2},\"extension\":{\"value\":\"$69,409.64\",\"page\":2}},{\"item_no\":{\"value\":\"6\",\"page\":2},\"quantity\":{\"value\":\"4\",\"page\":2},\"unit_price\":{\"value\":\"$8,409.74\",\"page\":2},\"extension\":{\"value\":\"$33,638.96\",\"page\":2}},{\"item_no\":{\"value\":\"7\",\"page\":2},\"quantity\":{\"value\":\"6,800 LB\",\"page\":2},\"unit_price\":{\"value\":\"$14.77\",\"page\":2},\"extension\":{\"value\":\"$100,436.00\",\"page\":2}},{\"item_no\":{\"value\":\"8\",\"page\":3},\"quantity\":{\"value\":\"4,200 SF\",\"page\":3},\"unit_price\":{\"value\":\"$7.05\",\"page\":3},\"extension\":{\"value\":\"$29,610.00\",\"page\":3}},{\"item_no\":{\"value\":\"9\",\"page\":3},\"quantity\":{\"value\":\"1\",\"page\":3},\"unit_price\":{\"value\":\"$54,791.88\",\"page\":3},\"extension\":{\"value\":\"$54,791.88\",\"page\":3}},{\"item_no\":{\"value\":\"10\",\"page\":3},\"quantity\":{\"value\":\"4\",\"page\":3},\"unit_price\":{\"value\":\"$3,273.70\",\"page\":3},\"extension\":{\"value\":\"$13,094.80\",\"page\":3}},{\"item_no\":{\"value\":\"11\",\"page\":3},\"quantity\":{\"value\":\"240 LF\",\"page\":3},\"unit_price\":{\"value\":\"$72.97\",\"page\":3},\"extension\":{\"value\":\"$17,512.80\",\"page\":3}},{\"item_no\":{\"value\":\"12\",\"page\":3},\"quantity\":{\"value\":\"1\",\"page\":3},\"unit_price\":{\"value\":\"$14,591.50\",\"page\":3},\"extension\":{\"value\":\"$14,591.50\",\"page\":3}},{\"item_no\":{\"value\":\"13\",\"page\":3},\"quantity\":{\"value\":\"1\",\"page\":3},\"unit_price\":{\"value\":\"$12,384.72\",\"page\":3},\"extension\":{\"value\":\"$12,384.72\",\"page\":3}},{\"item_no\":{\"value\":\"14\",\"page\":3},\"quantity\":{\"value\":\"1\",\"page\":3},\"unit_price\":{\"value\":\"$42,230.00\",\"page\":3},\"extension\":{\"value\":\"$42,230.00\",\"page\":3}}],\"addenda_refs\":[{\"value\":\"Addendum No. 1\",\"page\":5},{\"value\":\"Addendum No. 2\",\"page\":5}],\"subcontractors\":[{\"name\":{\"value\":\"Wendmoor Landscape Co.\",\"page\":9},\"work\":{\"value\":\"Landscape restoration\",\"page\":9},\"amount\":{\"value\":\"$18,400.00\",\"page\":9}},{\"name\":{\"value\":\"Coastline Traffic Control Inc.\",\"page\":9},\"work\":{\"value\":\"Traffic control\",\"page\":9},\"amount\":{\"value\":\"$12,300.00\",\"page\":9}},{\"name\":{\"value\":\"Holloway Saw Cutting\",\"page\":9},\"work\":{\"value\":\"Saw cutting\",\"page\":9},\"amount\":{\"value\":\"$24,500.00\",\"page\":9}}],\"corrections_marked\":[],\"qualifications\":[{\"category\":\"condition\",\"page\":1,\"text\":\"Bidder's notes: \\\"Insurance certificates will be provided in the form required by the City.\\\"\"}]}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 3817,
+      "cache_creation_input_tokens": 6852,
+      "cache_read_input_tokens": 650
+    },
+    "cost_usd": 0.0032855999999999996,
+    "cost_basis": "list",
+    "duration_api_ms": 13325,
+    "wall_ms": 13491,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 1
+  }
+}

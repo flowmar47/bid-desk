@@ -1,0 +1,66 @@
+{
+  "key": "d6fd1128a17b2ad32043d317126eda49e011da3af04a74940917115bb83c5707",
+  "config_id": "C1",
+  "model_alias": "haiku",
+  "prompt_version": "v1",
+  "system_prompt_sha256": "672c91746f5fa761a8c54765dfd60580c3cb58b477ce7a3ed5f16a8e6a895576",
+  "user_prompt_sha256": "00c1086e9d0211c09fec6ca0e5fcf623e601aa39aa0cd4407450b3896caad45b",
+  "json_schema_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "packet_id": "Q-2026-014-B01",
+  "packet_sha256": "6c2c90a49648f690bf09ac9a10ff4ddc46fdabfb3e2410cb7093801a92cbaa20",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T22:49:04.484178Z",
+  "result": {
+    "structured": null,
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 1,
+      "stop_reason": "end_turn",
+      "terminal_reason": "completed",
+      "duration_ms": 18632,
+      "duration_api_ms": 18614,
+      "ttft_ms": 11093,
+      "total_cost_usd": 0.0041909,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 5344,
+        "cache_creation_input_tokens": 7561,
+        "cache_read_input_tokens": 650,
+        "output_tokens_details": {
+          "thinking_tokens": 2531
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 5344,
+          "cacheReadInputTokens": 650,
+          "cacheCreationInputTokens": 7561,
+          "thinkingTokens": 2531,
+          "costUSD": 0.0041909,
+          "costBasis": "list"
+        }
+      },
+      "result": "{\n  \"page_map\": [\n    {\"page\": 1, \"page_type\": \"bid_form\"},\n    {\"page\": 2, \"page_type\": \"bid_schedule\"},\n    {\"page\": 3, \"page_type\": \"bid_schedule\"},\n    {\"page\": 4, \"page_type\": \"bid_schedule\"},\n    {\"page\": 5, \"page_type\": \"bid_bond\"},\n    {\"page\": 6, \"page_type\": \"addenda_acknowledgement\"},\n    {\"page\": 7, \"page_type\": \"license\"},\n    {\"page\": 8, \"page_type\": \"sbe_form\"},\n    {\"page\": 9, \"page_type\": \"affidavit\"},\n    {\"page\": 10, \"page_type\": \"subcontractor_list\"},\n    {\"page\": 11, \"page_type\": \"other\"},\n    {\"page\": 12, \"page_type\": \"insurance_certificate\"}\n  ],\n  \"total_words\": {\"value\": \"Two Million Three Hundred Twenty-Three Thousand Four Hundred Forty-Two Dollars and 23/100\", \"page\": 1},\n  \"total_figures\": {\"value\": \"$2,323,442.23\", \"page\": 1},\n  \"bond_amount\": {\"value\": \"Ten percent (10%) of the total amount bid\", \"page\": 5},\n  \"surety_name\": {\"value\": \"Granite Ledger Surety Company\", \"page\": 5},\n  \"bond_principal\": {\"value\": \"Ridgeback Civil, Inc.\", \"page\": 5},\n  \"license_number\": {\"value\": \"1041373\", \"page\": 7},\n  \"license_class\": {\"value\": \"A (General Engineering Contractor)\", \"page\": 7},\n  \"sbe_pct\": {\"value\": \"9.8%\", \"page\": 8},\n  \"gfe_docs_present\": null,\n  \"affidavit_signed\": {\"value\": \"/s/ Dana Whitfield\", \"page\": 9},\n  \"notary_present\": {\"value\": \"Notary Public: ____________ (blank, unsigned)\", \"page\": 9},\n  \"validity_days\": {\"value\": \"ninety (90) calendar days after the bid opening\", \"page\": 1},\n  \"line_items\": [\n    {\"item_no\": {\"value\": \"1\", \"page\": 2}, \"quantity\": {\"value\": \"1\", \"page\": 2}, \"unit_price\": {\"value\": \"$115,200.80\", \"page\": 2}, \"extension\": {\"value\": \"$115,200.80\", \"page\": 2}},\n    {\"item_no\": {\"value\": \"2\", \"page\": 2}, \"quantity\": {\"value\": \"1\", \"page\": 2}, \"unit_price\": {\"value\": \"$86,903.04\", \"page\": 2}, \"extension\": {\"value\": \"$86,903.04\", \"page\": 2}},\n    {\"item_no\": {\"value\": \"3\", \"page\": 2}, \"quantity\": {\"value\": \"1\", \"page\": 2}, \"unit_price\": {\"value\": \"$77,388.48\", \"page\": 2}, \"extension\": {\"value\": \"$77,388.48\", \"page\": 2}},\n    {\"item_no\": {\"value\": \"4\", \"page\": 2}, \"quantity\": {\"value\": \"9,800\", \"page\": 2}, \"unit_price\": {\"value\": \"$3.62\", \"page\": 2}, \"extension\": {\"value\": \"$35,476.00\", \"page\": 2}},\n    {\"item_no\": {\"value\": \"5\", \"page\": 2}, \"quantity\": {\"value\": \"3,600\", \"page\": 2}, \"unit_price\": {\"value\": \"$124.58\", \"page\": 2}, \"extension\": {\"value\": \"$448,488.00\", \"page\": 2}},\n    {\"item_no\": {\"value\": \"6\", \"page\": 2}, \"quantity\": {\"value\": \"2,450\", \"page\": 2}, \"unit_price\": {\"value\": \"$169.32\", \"page\": 2}, \"extension\": {\"value\": \"$414,834.00\", \"page\": 2}},\n    {\"item_no\": {\"value\": \"7\", \"page\": 2}, \"quantity\": {\"value\": \"1,250\", \"page\": 2}, \"unit_price\": {\"value\": \"$231.46\", \"page\": 2}, \"extension\": {\"value\": \"$289,325.00\", \"page\": 2}},\n    {\"item_no\": {\"value\": \"8\", \"page\": 3}, \"quantity\": {\"value\": \"64\", \"page\": 3}, \"unit_price\": {\"value\": \"$683.15\", \"page\": 3}, \"extension\": {\"value\": \"$43,721.60\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"9\", \"page\": 3}, \"quantity\": {\"value\": \"380\", \"page\": 3}, \"unit_price\": {\"value\": \"$413.26\", \"page\": 3}, \"extension\": {\"value\": \"$157,038.80\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"10\", \"page\": 3}, \"quantity\": {\"value\": \"210\", \"page\": 3}, \"unit_price\": {\"value\": \"$500.79\", \"page\": 3}, \"extension\": {\"value\": \"$105,165.90\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"11\", \"page\": 3}, \"quantity\": {\"value\": \"420\", \"page\": 3}, \"unit_price\": {\"value\": \"$332.21\", \"page\": 3}, \"extension\": {\"value\": \"$139,528.20\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"12\", \"page\": 3}, \"quantity\": {\"value\": \"12\", \"page\": 3}, \"unit_price\": {\"value\": \"$7,301.70\", \"page\": 3}, \"extension\": {\"value\": \"$87,620.40\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"13\", \"page\": 3}, \"quantity\": {\"value\": \"18\", \"page\": 3}, \"unit_price\": {\"value\": \"$5,048.57\", \"page\": 3}, \"extension\": {\"value\": \"$90,874.26\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"14\", \"page\": 3}, \"quantity\": {\"value\": \"4,200\", \"page\": 3}, \"unit_price\": {\"value\": \"$5.02\", \"page\": 3}, \"extension\": {\"value\": \"$21,084.00\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"15\", \"page\": 4}, \"quantity\": {\"value\": \"1,150\", \"page\": 4}, \"unit_price\": {\"value\": \"$76.40\", \"page\": 4}, \"extension\": {\"value\": \"$87,860.00\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"16\", \"page\": 4}, \"quantity\": {\"value\": \"1\", \"page\": 4}, \"unit_price\": {\"value\": \"$19,825.71\", \"page\": 4}, \"extension\": {\"value\": \"$19,825.71\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"17\", \"page\": 4}, \"quantity\": {\"value\": \"2,600\", \"page\": 4}, \"unit_price\": {\"value\": \"$6.38\", \"page\": 4}, \"extension\": {\"value\": \"$16,588.00\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"18\", \"page\": 4}, \"quantity\": {\"value\": \"1\", \"page\": 4}, \"unit_price\": {\"value\": \"$22,667.04\", \"page\": 4}, \"extension\": {\"value\": \"$22,667.04\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"19\", \"page\": 4}, \"quantity\": {\"value\": \"2\", \"page\": 4}, \"unit_price\": {\"value\": \"$19,610.00\", \"page\": 4}, \"extension\": {\"value\": \"$39,220.00\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"20\", \"page\": 4}, \"quantity\": {\"value\": \"140\", \"page\": 4}, \"unit_price\": {\"value\": \"$175.95\", \"page\": 4}, \"extension\": {\"value\": \"$24,633.00\", \"page\": 4}}\n  ],\n  \"addenda_refs\": [\n    {\"value\": \"Addendum No. 1\", \"page\": 6},\n    {\"value\": \"Addendum No. 2\", \"page\": 6},\n    {\"value\": \"Addendum No. 3\", \"page\": 6}\n  ],\n  \"subcontractors\": [\n    {\"name\": {\"value\": \"Underhill Hydro-Vac Services\", \"page\": 10}, \"work\": {\"value\": \"Hydro-excavation\", \"page\": 10}, \"amount\": {\"value\": \"$116,200.00\", \"page\": 10}},\n    {\"name\": {\"value\": \"Harrowell Crane Service\", \"page\": 10}, \"work\": {\"value\": \"Crane and rigging\", \"page\": 10}, \"amount\": {\"value\": \"$116,200.00\", \"page\": 10}},\n    {\"name\": {\"value\": \"Kettle Creek Concrete Inc.\", \"page\": 10}, \"work\": {\"value\": \"Concrete flatwork\", \"page\": 10}, \"amount\": {\"value\": \"$116,200.00\", \"page\": 10}}\n  ],\n  \"corrections_marked\": [],\n  \"qualifications\": []\n}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 5344,
+      "cache_creation_input_tokens": 7561,
+      "cache_read_input_tokens": 650
+    },
+    "cost_usd": 0.0041909,
+    "cost_basis": "list",
+    "duration_api_ms": 18614,
+    "wall_ms": 18778,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 1
+  }
+}

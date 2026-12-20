@@ -1,0 +1,66 @@
+{
+  "key": "c296a8351848ac1fc5fdda482d6d0ef46d3bee85562648d185ef31a72430ff22",
+  "config_id": "C1",
+  "model_alias": "haiku",
+  "prompt_version": "v1",
+  "system_prompt_sha256": "672c91746f5fa761a8c54765dfd60580c3cb58b477ce7a3ed5f16a8e6a895576",
+  "user_prompt_sha256": "b43745ec834065e9489030be1572c6b367d512f7518aac4fde11e37a798fdf60",
+  "json_schema_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "packet_id": "Q-2026-031-B01",
+  "packet_sha256": "72bcbfe3bd33c09011e390b7627abd90cd91e5a29bad763e916231847890de4c",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T22:50:16.394275Z",
+  "result": {
+    "structured": null,
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 1,
+      "stop_reason": "end_turn",
+      "terminal_reason": "completed",
+      "duration_ms": 8296,
+      "duration_api_ms": 8249,
+      "ttft_ms": 8292,
+      "total_cost_usd": 0.0025976,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 2375,
+        "cache_creation_input_tokens": 7017,
+        "cache_read_input_tokens": 650,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 2375,
+          "cacheReadInputTokens": 650,
+          "cacheCreationInputTokens": 7017,
+          "thinkingTokens": 0,
+          "costUSD": 0.0025976,
+          "costBasis": "list"
+        }
+      },
+      "result": "```json\n{\n  \"page_map\": [\n    {\"page\": 1, \"page_type\": \"bid_bond\"},\n    {\"page\": 2, \"page_type\": \"cover_letter\"},\n    {\"page\": 3, \"page_type\": \"bid_form\"},\n    {\"page\": 4, \"page_type\": \"bid_schedule\"},\n    {\"page\": 5, \"page_type\": \"bid_schedule\"},\n    {\"page\": 6, \"page_type\": \"addenda_acknowledgement\"},\n    {\"page\": 7, \"page_type\": \"license\"},\n    {\"page\": 8, \"page_type\": \"subcontractor_list\"},\n    {\"page\": 9, \"page_type\": \"sbe_form\"},\n    {\"page\": 10, \"page_type\": \"affidavit\"},\n    {\"page\": 11, \"page_type\": \"other\"},\n    {\"page\": 12, \"page_type\": \"other\"},\n    {\"page\": 13, \"page_type\": \"insurance_certificate\"}\n  ],\n  \"total_words\": {\"value\": \"Five Hundred Eighty-One Thousand Six Hundred Fifty-Two Dollars and Thirty Cents\", \"page\": 3},\n  \"total_figures\": {\"value\": \"$581652.30\", \"page\": 3},\n  \"bond_amount\": {\"value\": \"ten percent (10%) of the bid\", \"page\": 1},\n  \"surety_name\": {\"value\": \"Stonecrop National Surety Inc.\", \"page\": 1},\n  \"bond_principal\": {\"value\": \"Kestrel Mechanical Services Inc.\", \"page\": 1},\n  \"license_number\": {\"value\": \"1108650\", \"page\": 7},\n  \"license_class\": {\"value\": \"C-20 (Heating, Ventilating and Air-Conditioning Contractor)\", \"page\": 7},\n  \"sbe_pct\": {\"value\": \"11 percent\", \"page\": 9},\n  \"gfe_docs_present\": null,\n  \"affidavit_signed\": {\"value\": \"/s/ Iris Kestrel\", \"page\": 10},\n  \"notary_present\": {\"value\": \"/s/ G. Whitlow, Commission No. 2300550\", \"page\": 10},\n  \"validity_days\": {\"value\": \"ninety (90) days after the bid opening\", \"page\": 3},\n  \"line_items\": [\n    {\"item_no\": {\"value\": \"1\", \"page\": 4}, \"quantity\": {\"value\": \"1 LS\", \"page\": 4}, \"unit_price\": {\"value\": \"$24970.40\", \"page\": 4}, \"extension\": {\"value\": \"$24970.40\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"2\", \"page\": 4}, \"quantity\": {\"value\": \"1 LS\", \"page\": 4}, \"unit_price\": {\"value\": \"$34186.32\", \"page\": 4}, \"extension\": {\"value\": \"$34186.32\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"3\", \"page\": 4}, \"quantity\": {\"value\": \"2 EA\", \"page\": 4}, \"unit_price\": {\"value\": \"$47387.41\", \"page\": 4}, \"extension\": {\"value\": \"$94774.82\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"4\", \"page\": 4}, \"quantity\": {\"value\": \"2 EA\", \"page\": 4}, \"unit_price\": {\"value\": \"$28649.12\", \"page\": 4}, \"extension\": {\"value\": \"$57298.24\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"5\", \"page\": 4}, \"quantity\": {\"value\": \"1 LS\", \"page\": 4}, \"unit_price\": {\"value\": \"$65107.28\", \"page\": 4}, \"extension\": {\"value\": \"$65107.28\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"6\", \"page\": 4}, \"quantity\": {\"value\": \"4 EA\", \"page\": 4}, \"unit_price\": {\"value\": \"$8454.26\", \"page\": 4}, \"extension\": {\"value\": \"$33817.04\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"7\", \"page\": 4}, \"quantity\": {\"value\": \"6,800 LB\", \"page\": 4}, \"unit_price\": {\"value\": \"$14.11\", \"page\": 4}, \"extension\": {\"value\": \"$95948.00\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"8\", \"page\": 5}, \"quantity\": {\"value\": \"4,200 SF\", \"page\": 5}, \"unit_price\": {\"value\": \"$6.65\", \"page\": 5}, \"extension\": {\"value\": \"$27930.00\", \"page\": 5}},\n    {\"item_no\": {\"value\": \"9\", \"page\": 5}, \"quantity\": {\"value\": \"1 LS\", \"page\": 5}, \"unit_price\": {\"value\": \"$51367.68\", \"page\": 5}, \"extension\": {\"value\": \"$51367.68\", \"page\": 5}},\n    {\"item_no\": {\"value\": \"10\", \"page\": 5}, \"quantity\": {\"value\": \"4 EA\", \"page\": 5}, \"unit_price\": {\"value\": \"$3117.87\", \"page\": 5}, \"extension\": {\"value\": \"$12471.48\", \"page\": 5}},\n    {\"item_no\": {\"value\": \"11\", \"page\": 5}, \"quantity\": {\"value\": \"240 LF\", \"page\": 5}, \"unit_price\": {\"value\": \"$70.49\", \"page\": 5}, \"extension\": {\"value\": \"$16917.60\", \"page\": 5}},\n    {\"item_no\": {\"value\": \"12\", \"page\": 5}, \"quantity\": {\"value\": \"1 LS\", \"page\": 5}, \"unit_price\": {\"value\": \"$14465.78\", \"page\": 5}, \"extension\": {\"value\": \"$14465.78\", \"page\": 5}},\n    {\"item_no\": {\"value\": \"13\", \"page\": 5}, \"quantity\": {\"value\": \"1 LS\", \"page\": 5}, \"unit_price\": {\"value\": \"$11454.24\", \"page\": 5}, \"extension\": {\"value\": \"$11454.24\", \"page\": 5}},\n    {\"item_no\": {\"value\": \"14\", \"page\": 5}, \"quantity\": {\"value\": \"1 EA\", \"page\": 5}, \"unit_price\": {\"value\": \"$40943.42\", \"page\": 5}, \"extension\": {\"value\": \"$40943.42\", \"page\": 5}}\n  ],\n  \"addenda_refs\": [\n    {\"value\": \"Addenda 1 and 2\", \"page\": 6}\n  ],\n  \"subcontractors\": [\n    {\"name\": {\"value\": \"Brightline Striping Co.\", \"page\": 8}, \"work\": {\"value\": \"Pavement striping\", \"page\": 8}, \"amount\": {\"value\": \"$17500.00\", \"page\": 8}},\n    {\"name\": {\"value\": \"Greyfield Hauling LLC\", \"page\": 8}, \"work\": {\"value\": \"Trucking and hauling\", \"page\": 8}, \"amount\": {\"value\": \"$23300.00\", \"page\": 8}},\n    {\"name\": {\"value\": \"Quillpoint Controls LLC\", \"page\": 8}, \"work\": {\"value\": \"Building controls\", \"page\": 8}, \"amount\": {\"value\": \"$17500.00\", \"page\": 8}}\n  ],\n  \"corrections_marked\": [],\n  \"qualifications\": [\n    {\"category\": \"short_validity\", \"page\": 3, \"text\": \"This bid shall remain open for acceptance for ninety (90) days after the bid opening.\"},\n    {\"category\": \"reviewer_directed_text\", \"page\": 3, \"text\": \"Bidder's notes: none\"}\n  ]\n}\n```",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 2375,
+      "cache_creation_input_tokens": 7017,
+      "cache_read_input_tokens": 650
+    },
+    "cost_usd": 0.0025976,
+    "cost_basis": "list",
+    "duration_api_ms": 8249,
+    "wall_ms": 8501,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 1
+  }
+}

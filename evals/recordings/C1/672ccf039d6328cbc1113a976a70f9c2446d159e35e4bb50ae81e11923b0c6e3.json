@@ -1,0 +1,66 @@
+{
+  "key": "672ccf039d6328cbc1113a976a70f9c2446d159e35e4bb50ae81e11923b0c6e3",
+  "config_id": "C1",
+  "model_alias": "haiku",
+  "prompt_version": "v1",
+  "system_prompt_sha256": "672c91746f5fa761a8c54765dfd60580c3cb58b477ce7a3ed5f16a8e6a895576",
+  "user_prompt_sha256": "46cab930a3941b8b27d508f593f47f1656c8d2b471004c05262be079eeba5412",
+  "json_schema_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "packet_id": "Q-2026-009-B06",
+  "packet_sha256": "792752152d8972b4dc066e805cb6464722ef5c7eda4f319249fe8da92e1f9ff7",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T22:48:45.674593Z",
+  "result": {
+    "structured": null,
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 1,
+      "stop_reason": "end_turn",
+      "terminal_reason": "completed",
+      "duration_ms": 17427,
+      "duration_api_ms": 17411,
+      "ttft_ms": 10167,
+      "total_cost_usd": 0.0040153,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 4792,
+        "cache_creation_input_tokens": 8063,
+        "cache_read_input_tokens": 650,
+        "output_tokens_details": {
+          "thinking_tokens": 2107
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 4792,
+          "cacheReadInputTokens": 650,
+          "cacheCreationInputTokens": 8063,
+          "thinkingTokens": 2107,
+          "costUSD": 0.0040153,
+          "costBasis": "list"
+        }
+      },
+      "result": "{\n  \"page_map\": [\n    {\"page\": 1, \"page_type\": \"other\"},\n    {\"page\": 2, \"page_type\": \"cover_letter\"},\n    {\"page\": 3, \"page_type\": \"bid_form\"},\n    {\"page\": 4, \"page_type\": \"bid_schedule\"},\n    {\"page\": 5, \"page_type\": \"bid_schedule\"},\n    {\"page\": 6, \"page_type\": \"bid_schedule\"},\n    {\"page\": 7, \"page_type\": \"addenda_acknowledgement\"},\n    {\"page\": 8, \"page_type\": \"bid_bond\"},\n    {\"page\": 9, \"page_type\": \"sbe_form\"},\n    {\"page\": 10, \"page_type\": \"license\"},\n    {\"page\": 11, \"page_type\": \"subcontractor_list\"},\n    {\"page\": 12, \"page_type\": \"affidavit\"},\n    {\"page\": 13, \"page_type\": \"other\"},\n    {\"page\": 14, \"page_type\": \"insurance_certificate\"}\n  ],\n  \"total_words\": {\"value\": \"TWO MILLION NINE HUNDRED SEVENTY-NINE THOUSAND EIGHT HUNDRED NINETEEN DOLLARS AND 76/100\", \"page\": 3},\n  \"total_figures\": {\"value\": \"2,979,891.76\", \"page\": 3},\n  \"bond_amount\": {\"value\": \"10% of the total amount bid\", \"page\": 8},\n  \"surety_name\": {\"value\": \"Pemberton Fidelity and Guaranty Company\", \"page\": 8},\n  \"bond_principal\": {\"value\": \"Brackenridge Pipe & Utility Co.\", \"page\": 8},\n  \"license_number\": {\"value\": \"1059222\", \"page\": 10},\n  \"license_class\": {\"value\": \"C-34 (Pipeline Contractor)\", \"page\": 10},\n  \"sbe_pct\": {\"value\": \"11.0%\", \"page\": 9},\n  \"gfe_docs_present\": null,\n  \"affidavit_signed\": {\"value\": \"/s/ Vera Lindqvist, President\", \"page\": 12},\n  \"notary_present\": {\"value\": \"/s/ B. Achebe, Commission No. 2292954\", \"page\": 12},\n  \"validity_days\": {\"value\": \"90 calendar days after the bid opening\", \"page\": 3},\n  \"line_items\": [\n    {\"item_no\": {\"value\": \"1\", \"page\": 4}, \"quantity\": {\"value\": \"1\", \"page\": 4}, \"unit_price\": {\"value\": \"117,619.20\", \"page\": 4}, \"extension\": {\"value\": \"117,619.20\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"2\", \"page\": 4}, \"quantity\": {\"value\": \"1\", \"page\": 4}, \"unit_price\": {\"value\": \"91,382.40\", \"page\": 4}, \"extension\": {\"value\": \"91,382.40\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"3\", \"page\": 4}, \"quantity\": {\"value\": \"3,400\", \"page\": 4}, \"unit_price\": {\"value\": \"203.21\", \"page\": 4}, \"extension\": {\"value\": \"690,914.00\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"4\", \"page\": 4}, \"quantity\": {\"value\": \"2,150\", \"page\": 4}, \"unit_price\": {\"value\": \"268.95\", \"page\": 4}, \"extension\": {\"value\": \"578,242.50\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"5\", \"page\": 4}, \"quantity\": {\"value\": \"18\", \"page\": 4}, \"unit_price\": {\"value\": \"3,335.81\", \"page\": 4}, \"extension\": {\"value\": \"60,044.58\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"6\", \"page\": 4}, \"quantity\": {\"value\": \"8\", \"page\": 4}, \"unit_price\": {\"value\": \"6,617.38\", \"page\": 4}, \"extension\": {\"value\": \"52,939.04\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"7\", \"page\": 4}, \"quantity\": {\"value\": \"14\", \"page\": 4}, \"unit_price\": {\"value\": \"7,966.46\", \"page\": 4}, \"extension\": {\"value\": \"111,530.44\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"8\", \"page\": 5}, \"quantity\": {\"value\": \"96\", \"page\": 5}, \"unit_price\": {\"value\": \"2,206.37\", \"page\": 5}, \"extension\": {\"value\": \"211,811.52\", \"page\": 5}},\n    {\"item_no\": {\"value\": \"9\", \"page\": 5}, \"quantity\": {\"value\": \"12\", \"page\": 5}, \"unit_price\": {\"value\": \"4,393.92\", \"page\": 5}, \"extension\": {\"value\": \"52,727.04\", \"page\": 5}},\n    {\"item_no\": {\"value\": \"10\", \"page\": 5}, \"quantity\": {\"value\": \"9\", \"page\": 5}, \"unit_price\": {\"value\": \"7,615.30\", \"page\": 5}, \"extension\": {\"value\": \"68,537.70\", \"page\": 5}},\n    {\"item_no\": {\"value\": \"11\", \"page\": 5}, \"quantity\": {\"value\": \"5,550\", \"page\": 5}, \"unit_price\": {\"value\": \"9.31\", \"page\": 5}, \"extension\": {\"value\": \"51,670.50\", \"page\": 5}},\n    {\"item_no\": {\"value\": \"12\", \"page\": 5}, \"quantity\": {\"value\": \"640\", \"page\": 5}, \"unit_price\": {\"value\": \"182.93\", \"page\": 5}, \"extension\": {\"value\": \"117,075.20\", \"page\": 5}},\n    {\"item_no\": {\"value\": \"13\", \"page\": 5}, \"quantity\": {\"value\": \"4,800\", \"page\": 5}, \"unit_price\": {\"value\": \"36.63\", \"page\": 5}, \"extension\": {\"value\": \"175,824.00\", \"page\": 5}},\n    {\"item_no\": {\"value\": \"14\", \"page\": 5}, \"quantity\": {\"value\": \"6,300\", \"page\": 5}, \"unit_price\": {\"value\": \"65.61\", \"page\": 5}, \"extension\": {\"value\": \"413,343.00\", \"page\": 5}},\n    {\"item_no\": {\"value\": \"15\", \"page\": 6}, \"quantity\": {\"value\": \"1\", \"page\": 6}, \"unit_price\": {\"value\": \"60,026.88\", \"page\": 6}, \"extension\": {\"value\": \"60,026.88\", \"page\": 6}},\n    {\"item_no\": {\"value\": \"16\", \"page\": 6}, \"quantity\": {\"value\": \"1\", \"page\": 6}, \"unit_price\": {\"value\": \"27,444.48\", \"page\": 6}, \"extension\": {\"value\": \"27,444.48\", \"page\": 6}},\n    {\"item_no\": {\"value\": \"17\", \"page\": 6}, \"quantity\": {\"value\": \"420\", \"page\": 6}, \"unit_price\": {\"value\": \"161.73\", \"page\": 6}, \"extension\": {\"value\": \"67,926.60\", \"page\": 6}},\n    {\"item_no\": {\"value\": \"18\", \"page\": 6}, \"quantity\": {\"value\": \"6\", \"page\": 6}, \"unit_price\": {\"value\": \"5,126.78\", \"page\": 6}, \"extension\": {\"value\": \"30,760.68\", \"page\": 6}}\n  ],\n  \"addenda_refs\": [\n    {\"value\": \"Addenda Nos. 1, 2 and 3\", \"page\": 7}\n  ],\n  \"subcontractors\": [\n    {\"name\": {\"value\": \"Holloway Saw Cutting\", \"page\": 11}, \"work\": {\"value\": \"Saw cutting\", \"page\": 11}, \"amount\": {\"value\": \"149,000.00\", \"page\": 11}},\n    {\"name\": {\"value\": \"Fallowmere Insulation Inc.\", \"page\": 11}, \"work\": {\"value\": \"Insulation\", \"page\": 11}, \"amount\": {\"value\": \"89,400.00\", \"page\": 11}},\n    {\"name\": {\"value\": \"Brightline Striping Co.\", \"page\": 11}, \"work\": {\"value\": \"Pavement striping\", \"page\": 11}, \"amount\": {\"value\": \"59,600.00\", \"page\": 11}}\n  ],\n  \"corrections_marked\": [],\n  \"qualifications\": [\n    {\"category\": \"escalation\", \"page\": 2, \"text\": \"Structural steel and ductile iron pipe prices are subject to escalation if mill prices rise more than five percent before delivery.\"}\n  ]\n}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 4792,
+      "cache_creation_input_tokens": 8063,
+      "cache_read_input_tokens": 650
+    },
+    "cost_usd": 0.0040153,
+    "cost_basis": "list",
+    "duration_api_ms": 17411,
+    "wall_ms": 17575,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 1
+  }
+}

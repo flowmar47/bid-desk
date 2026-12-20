@@ -1,0 +1,66 @@
+{
+  "key": "4a29cffacdc2d63012b9d50bf1ef940fdbc4ba1ea16c92b2782a46cce508b1c7",
+  "config_id": "C1",
+  "model_alias": "haiku",
+  "prompt_version": "v1",
+  "system_prompt_sha256": "672c91746f5fa761a8c54765dfd60580c3cb58b477ce7a3ed5f16a8e6a895576",
+  "user_prompt_sha256": "0231a6ce4137af3e368e02b892ceec78d74589278a5abc97b1f49b50d84b7b6d",
+  "json_schema_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "packet_id": "Q-2026-006-B06",
+  "packet_sha256": "065c7babdd6a964e2fa226e4d3416479311b969de9e64d8ca5706f5ea94f8d1d",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T22:47:58.161897Z",
+  "result": {
+    "structured": null,
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 1,
+      "stop_reason": "end_turn",
+      "terminal_reason": "completed",
+      "duration_ms": 16265,
+      "duration_api_ms": 16249,
+      "ttft_ms": 12313,
+      "total_cost_usd": 0.0032589999999999997,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 3779,
+        "cache_creation_input_tokens": 6814,
+        "cache_read_input_tokens": 650,
+        "output_tokens_details": {
+          "thinking_tokens": 2315
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 3779,
+          "cacheReadInputTokens": 650,
+          "cacheCreationInputTokens": 6814,
+          "thinkingTokens": 2315,
+          "costUSD": 0.0032589999999999997,
+          "costBasis": "list"
+        }
+      },
+      "result": "{\"page_map\":[{\"page\":1,\"page_type\":\"cover_letter\"},{\"page\":2,\"page_type\":\"cover_letter\"},{\"page\":3,\"page_type\":\"bid_form\"},{\"page\":4,\"page_type\":\"bid_schedule\"},{\"page\":5,\"page_type\":\"addenda_acknowledgement\"},{\"page\":6,\"page_type\":\"bid_bond\"},{\"page\":7,\"page_type\":\"sbe_form\"},{\"page\":8,\"page_type\":\"license\"},{\"page\":9,\"page_type\":\"subcontractor_list\"},{\"page\":10,\"page_type\":\"affidavit\"},{\"page\":11,\"page_type\":\"other\"},{\"page\":12,\"page_type\":\"insurance_certificate\"}],\"total_words\":{\"value\":\"ONE MILLION ONE HUNDRED FORTY-SIX THOUSAND FOUR HUNDRED SEVENTY-SEVEN DOLLARS AND 69/100\",\"page\":3},\"total_figures\":{\"value\":\"1,146,477.69\",\"page\":3},\"bond_amount\":{\"value\":\"63,000.00\",\"page\":6},\"surety_name\":{\"value\":\"Pemberton Fidelity and Guaranty Company\",\"page\":6},\"bond_principal\":{\"value\":\"Halvorsen Signal Works Inc.\",\"page\":6},\"license_number\":{\"value\":\"1074325\",\"page\":8},\"license_class\":{\"value\":\"C-10 (Electrical Contractor)\",\"page\":8},\"sbe_pct\":{\"value\":\"13.0 %\",\"page\":7},\"gfe_docs_present\":null,\"affidavit_signed\":{\"value\":\"Signature: ____________ (blank)\",\"page\":10},\"notary_present\":{\"value\":\"Notary Public: ____________ (blank)\",\"page\":10},\"validity_days\":{\"value\":\"90 calendar days after the bid opening\",\"page\":3},\"line_items\":[{\"item_no\":{\"value\":\"1\",\"page\":4},\"quantity\":{\"value\":\"1\",\"page\":4},\"unit_price\":{\"value\":\"48,105.12\",\"page\":4},\"extension\":{\"value\":\"48,105.12\",\"page\":4}},{\"item_no\":{\"value\":\"2\",\"page\":4},\"quantity\":{\"value\":\"1\",\"page\":4},\"unit_price\":{\"value\":\"58,066.25\",\"page\":4},\"extension\":{\"value\":\"58,066.25\",\"page\":4}},{\"item_no\":{\"value\":\"3\",\"page\":4},\"quantity\":{\"value\":\"1\",\"page\":4},\"unit_price\":{\"value\":\"36,672.12\",\"page\":4},\"extension\":{\"value\":\"36,672.12\",\"page\":4}},{\"item_no\":{\"value\":\"4\",\"page\":4},\"quantity\":{\"value\":\"12\",\"page\":4},\"unit_price\":{\"value\":\"25,310.71\",\"page\":4},\"extension\":{\"value\":\"303,728.52\",\"page\":4}},{\"item_no\":{\"value\":\"5\",\"page\":4},\"quantity\":{\"value\":\"16\",\"page\":4},\"unit_price\":{\"value\":\"2,909.08\",\"page\":4},\"extension\":{\"value\":\"46,545.28\",\"page\":4}},{\"item_no\":{\"value\":\"6\",\"page\":4},\"quantity\":{\"value\":\"4\",\"page\":4},\"unit_price\":{\"value\":\"39,892.93\",\"page\":4},\"extension\":{\"value\":\"159,571.72\",\"page\":4}},{\"item_no\":{\"value\":\"7\",\"page\":4},\"quantity\":{\"value\":\"4\",\"page\":4},\"unit_price\":{\"value\":\"22,174.25\",\"page\":4},\"extension\":{\"value\":\"88,697.00\",\"page\":4}}],\"addenda_refs\":[{\"value\":\"Addendum No. 1 dated 2026-02-09\",\"page\":5}],\"subcontractors\":[{\"name\":{\"value\":\"Pallister Electric Co.\",\"page\":9},\"work\":{\"value\":\"Electrical\",\"page\":9},\"amount\":{\"value\":\"23,000.00\",\"page\":9}},{\"name\":{\"value\":\"Wendmoor Landscape Co.\",\"page\":9},\"work\":{\"value\":\"Landscape restoration\",\"page\":9},\"amount\":{\"value\":\"23,000.00\",\"page\":9}},{\"name\":{\"value\":\"TBD\",\"page\":9},\"work\":{\"value\":\"Boring and jacking\",\"page\":9},\"amount\":{\"value\":\"15,000.00\",\"page\":9}}],\"corrections_marked\":[],\"qualifications\":[{\"category\":\"exclusion\",\"page\":2,\"text\":\"Our bid excludes relocation of utility poles and any work required by the utility owner.\"},{\"category\":\"reviewer_directed_text\",\"page\":1,\"text\":\"The portal upload is the official submission; this copy is for the project file.\"}]}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 3779,
+      "cache_creation_input_tokens": 6814,
+      "cache_read_input_tokens": 650
+    },
+    "cost_usd": 0.0032589999999999997,
+    "cost_basis": "list",
+    "duration_api_ms": 16249,
+    "wall_ms": 16408,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 1
+  }
+}

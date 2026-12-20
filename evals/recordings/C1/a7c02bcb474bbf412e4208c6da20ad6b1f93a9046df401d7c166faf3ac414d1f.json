@@ -1,0 +1,66 @@
+{
+  "key": "a7c02bcb474bbf412e4208c6da20ad6b1f93a9046df401d7c166faf3ac414d1f",
+  "config_id": "C1",
+  "model_alias": "haiku",
+  "prompt_version": "v1",
+  "system_prompt_sha256": "672c91746f5fa761a8c54765dfd60580c3cb58b477ce7a3ed5f16a8e6a895576",
+  "user_prompt_sha256": "9bcfcd124cce527cbd7a1a8e76339e8f7bcf292042ce533fa36070a7dd55252b",
+  "json_schema_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "packet_id": "Q-2026-009-B08",
+  "packet_sha256": "86049a0449a1dd44c5b03da5a59de95aa258ecd0dfdd6fe83f0f524fa2bd0270",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T22:48:46.150598Z",
+  "result": {
+    "structured": null,
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 1,
+      "stop_reason": "end_turn",
+      "terminal_reason": "completed",
+      "duration_ms": 14410,
+      "duration_api_ms": 14399,
+      "ttft_ms": 9619,
+      "total_cost_usd": 0.0032629,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 3892,
+        "cache_creation_input_tokens": 6551,
+        "cache_read_input_tokens": 650,
+        "output_tokens_details": {
+          "thinking_tokens": 2113
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 3892,
+          "cacheReadInputTokens": 650,
+          "cacheCreationInputTokens": 6551,
+          "thinkingTokens": 2113,
+          "costUSD": 0.0032629,
+          "costBasis": "list"
+        }
+      },
+      "result": "{\"page_map\":[{\"page\":1,\"page_type\":\"bid_form\"},{\"page\":2,\"page_type\":\"addenda_acknowledgement\"},{\"page\":3,\"page_type\":\"bid_schedule\"},{\"page\":4,\"page_type\":\"bid_schedule\"},{\"page\":5,\"page_type\":\"subcontractor_list\"},{\"page\":6,\"page_type\":\"bid_bond\"},{\"page\":7,\"page_type\":\"license\"},{\"page\":8,\"page_type\":\"sbe_form\"},{\"page\":9,\"page_type\":\"affidavit\"},{\"page\":10,\"page_type\":\"other\"},{\"page\":11,\"page_type\":\"insurance_certificate\"}],\"total_words\":{\"value\":\"Three Million Two Hundred Two Thousand Three Hundred Forty-One Dollars and No Cents\",\"page\":1},\"total_figures\":{\"value\":\"$3,202,341.00\",\"page\":1},\"bond_amount\":{\"value\":\"$326,000.00\",\"page\":6},\"surety_name\":{\"value\":\"Harbor Crest Surety Group\",\"page\":6},\"bond_principal\":{\"value\":\"Copperline Underground Inc.\",\"page\":6},\"license_number\":{\"value\":\"1042746\",\"page\":7},\"license_class\":{\"value\":\"A (General Engineering Contractor)\",\"page\":7},\"sbe_pct\":{\"value\":\"15.0%\",\"page\":8},\"gfe_docs_present\":null,\"affidavit_signed\":{\"value\":\"/s/ Marcus Ellery\",\"page\":9},\"notary_present\":{\"value\":\"Notary Public: ____________ (blank; not completed)\",\"page\":9},\"validity_days\":{\"value\":\"60 days after the bid opening\",\"page\":1},\"line_items\":[{\"item_no\":{\"value\":\"1\",\"page\":3},\"quantity\":{\"value\":\"1 LS\",\"page\":3},\"unit_price\":{\"value\":\"$125,578.00\",\"page\":3},\"extension\":{\"value\":\"$125,578.00\",\"page\":3}},{\"item_no\":{\"value\":\"2\",\"page\":3},\"quantity\":{\"value\":\"1 LS\",\"page\":3},\"unit_price\":{\"value\":\"$96,872.00\",\"page\":3},\"extension\":{\"value\":\"$96,872.00\",\"page\":3}},{\"item_no\":{\"value\":\"3\",\"page\":3},\"quantity\":{\"value\":\"3,400 LF\",\"page\":3},\"unit_price\":{\"value\":\"$218.00\",\"page\":3},\"extension\":{\"value\":\"$741,200.00\",\"page\":3}},{\"item_no\":{\"value\":\"4\",\"page\":3},\"quantity\":{\"value\":\"2,150 LF\",\"page\":3},\"unit_price\":{\"value\":\"$292.00\",\"page\":3},\"extension\":{\"value\":\"$627,800.00\",\"page\":3}},{\"item_no\":{\"value\":\"5\",\"page\":3},\"quantity\":{\"value\":\"18 EA\",\"page\":3},\"unit_price\":{\"value\":\"$3,478.00\",\"page\":3},\"extension\":{\"value\":\"$62,604.00\",\"page\":3}},{\"item_no\":{\"value\":\"6\",\"page\":3},\"quantity\":{\"value\":\"8 EA\",\"page\":3},\"unit_price\":{\"value\":\"$7,065.00\",\"page\":3},\"extension\":{\"value\":\"$56,520.00\",\"page\":3}},{\"item_no\":{\"value\":\"7\",\"page\":3},\"quantity\":{\"value\":\"14 EA\",\"page\":3},\"unit_price\":{\"value\":\"$8,244.00\",\"page\":3},\"extension\":{\"value\":\"$115,416.00\",\"page\":3}},{\"item_no\":{\"value\":\"15\",\"page\":4},\"quantity\":{\"value\":\"1 LS\",\"page\":4},\"unit_price\":{\"value\":\"$65,064.00\",\"page\":4},\"extension\":{\"value\":\"$65,064.00\",\"page\":4}},{\"item_no\":{\"value\":\"16\",\"page\":4},\"quantity\":{\"value\":\"1 LS\",\"page\":4},\"unit_price\":{\"value\":\"$29,446.00\",\"page\":4},\"extension\":{\"value\":\"$29,446.00\",\"page\":4}},{\"item_no\":{\"value\":\"17\",\"page\":4},\"quantity\":{\"value\":\"420 LF\",\"page\":4},\"unit_price\":{\"value\":\"$172.00\",\"page\":4},\"extension\":{\"value\":\"$72,240.00\",\"page\":4}},{\"item_no\":{\"value\":\"18\",\"page\":4},\"quantity\":{\"value\":\"6 EA\",\"page\":4},\"unit_price\":{\"value\":\"$5,405.00\",\"page\":4},\"extension\":{\"value\":\"$32,430.00\",\"page\":4}}],\"addenda_refs\":[{\"value\":\"Addendum dated February 12, 2026\",\"page\":2},{\"value\":\"Addendum dated 2026-02-19\",\"page\":2},{\"value\":\"Addendum dated February 24, 2026\",\"page\":2}],\"subcontractors\":[{\"name\":{\"value\":\"Brightline Striping Co.\",\"page\":5},\"work\":{\"value\":\"Pavement striping\",\"page\":5},\"amount\":{\"value\":\"$96,100.00\",\"page\":5}},{\"name\":{\"value\":\"Greyfield Hauling LLC\",\"page\":5},\"work\":{\"value\":\"Trucking and hauling\",\"page\":5},\"amount\":{\"value\":\"$128,100.00\",\"page\":5}},{\"name\":{\"value\":\"Quillpoint Controls LLC\",\"page\":5},\"work\":{\"value\":\"Building controls\",\"page\":5},\"amount\":{\"value\":\"$96,100.00\",\"page\":5}},{\"name\":{\"value\":\"TBD\",\"page\":5},\"work\":{\"value\":\"Hydro-excavation\",\"page\":5},\"amount\":{\"value\":\"$20,000.00\",\"page\":5}}],\"corrections_marked\":[],\"qualifications\":[]}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 3892,
+      "cache_creation_input_tokens": 6551,
+      "cache_read_input_tokens": 650
+    },
+    "cost_usd": 0.0032629,
+    "cost_basis": "list",
+    "duration_api_ms": 14399,
+    "wall_ms": 14557,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 1
+  }
+}

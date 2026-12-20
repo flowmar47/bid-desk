@@ -1,0 +1,1599 @@
+{
+  "key": "cc703ad500ac64d61bfeea3ecb47afe04d1290a38bcf524dee33c2a741c581ad",
+  "config_id": "C2",
+  "model_alias": "haiku",
+  "prompt_version": "v2",
+  "system_prompt_sha256": "efdc0ba0b5251e066ce8fe82808eab1130380f3428fe8dbf4f3b5e5b009ee96a",
+  "user_prompt_sha256": "7a95d445ed76c8b9f20e89356e6b36ec3bd607fcf5f5430c7841339e2a997e09",
+  "json_schema_sha256": "f475e625f849e5b7cdb63909c2b0271ebacf791cee9a75b17cf305c7dc085134",
+  "packet_id": "Q-2026-006-B05",
+  "packet_sha256": "df834f5f86a09cef77f56cc81f90ebd333e0effc259f7e798dd8c44a3af71e48",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T22:33:00.349094Z",
+  "result": {
+    "structured": {
+      "page_map": [
+        {
+          "page": 1,
+          "page_type": "bid_form"
+        },
+        {
+          "page": 2,
+          "page_type": "bid_schedule"
+        },
+        {
+          "page": 3,
+          "page_type": "bid_schedule"
+        },
+        {
+          "page": 4,
+          "page_type": "bid_bond"
+        },
+        {
+          "page": 5,
+          "page_type": "addenda_acknowledgement"
+        },
+        {
+          "page": 6,
+          "page_type": "sbe_form"
+        },
+        {
+          "page": 7,
+          "page_type": "affidavit"
+        },
+        {
+          "page": 8,
+          "page_type": "subcontractor_list"
+        },
+        {
+          "page": 9,
+          "page_type": "other"
+        },
+        {
+          "page": 10,
+          "page_type": "insurance_certificate"
+        }
+      ],
+      "total_words": {
+        "value_as_written": "One Million Sixty-Seven Thousand Nine Hundred Fifty-Two Dollars and 98/100",
+        "status": "FOUND",
+        "citation": {
+          "page": 1,
+          "line_start": 26,
+          "line_end": 26,
+          "quote": "TOTAL BASE BID (in words): One Million Sixty-Seven Thousand Nine Hundred Fifty-Two Dollars and 98/100"
+        }
+      },
+      "total_figures": {
+        "value_as_written": "$1,067,925.98",
+        "status": "FOUND",
+        "citation": {
+          "page": 1,
+          "line_start": 27,
+          "line_end": 27,
+          "quote": "TOTAL BASE BID (in figures): $1,067,925.98"
+        }
+      },
+      "line_items": [
+        {
+          "item_no": "1",
+          "quantity": {
+            "value_as_written": "1",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  1  Mobilization                                   LS           1      $46,740.00        $46,740.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$46,740.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  1  Mobilization                                   LS           1      $46,740.00        $46,740.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$46,740.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  1  Mobilization                                   LS           1      $46,740.00        $46,740.00"
+            }
+          }
+        },
+        {
+          "item_no": "2",
+          "quantity": {
+            "value_as_written": "1",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  2  Traffic control                                LS           1      $51,100.50        $51,100.50"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$51,100.50",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  2  Traffic control                                LS           1      $51,100.50        $51,100.50"
+            }
+          },
+          "extension": {
+            "value_as_written": "$51,100.50",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  2  Traffic control                                LS           1      $51,100.50        $51,100.50"
+            }
+          }
+        },
+        {
+          "item_no": "3",
+          "quantity": {
+            "value_as_written": "1",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "  3  Remove existing signal equipment               LS           1      $33,960.60        $33,960.60"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$33,960.60",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "  3  Remove existing signal equipment               LS           1      $33,960.60        $33,960.60"
+            }
+          },
+          "extension": {
+            "value_as_written": "$33,960.60",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "  3  Remove existing signal equipment               LS           1      $33,960.60        $33,960.60"
+            }
+          }
+        },
+        {
+          "item_no": "4",
+          "quantity": {
+            "value_as_written": "12",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "  4  Signal pole with mast arm, 40-foot             EA          12      $23,437.93       $281,255.16"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$23,437.93",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "  4  Signal pole with mast arm, 40-foot             EA          12      $23,437.93       $281,255.16"
+            }
+          },
+          "extension": {
+            "value_as_written": "$281,255.16",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "  4  Signal pole with mast arm, 40-foot             EA          12      $23,437.93       $281,255.16"
+            }
+          }
+        },
+        {
+          "item_no": "5",
+          "quantity": {
+            "value_as_written": "16",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "  5  Pedestrian push-button pole                    EA          16       $2,685.84        $42,973.44"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$2,685.84",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "  5  Pedestrian push-button pole                    EA          16       $2,685.84        $42,973.44"
+            }
+          },
+          "extension": {
+            "value_as_written": "$42,973.44",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "  5  Pedestrian push-button pole                    EA          16       $2,685.84        $42,973.44"
+            }
+          }
+        },
+        {
+          "item_no": "6",
+          "quantity": {
+            "value_as_written": "4",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "  6  Traffic signal controller cabinet, Type 332    EA           4      $37,416.23       $149,664.92"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$37,416.23",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "  6  Traffic signal controller cabinet, Type 332    EA           4      $37,416.23       $149,664.92"
+            }
+          },
+          "extension": {
+            "value_as_written": "$149,664.92",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "  6  Traffic signal controller cabinet, Type 332    EA           4      $37,416.23       $149,664.92"
+            }
+          }
+        },
+        {
+          "item_no": "7",
+          "quantity": {
+            "value_as_written": "4",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 18,
+              "line_end": 18,
+              "quote": "  7  Video detection system                         EA           4      $20,492.64        $81,970.56"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$20,492.64",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 18,
+              "line_end": 18,
+              "quote": "  7  Video detection system                         EA           4      $20,492.64        $81,970.56"
+            }
+          },
+          "extension": {
+            "value_as_written": "$81,970.56",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 18,
+              "line_end": 18,
+              "quote": "  7  Video detection system                         EA           4      $20,492.64        $81,970.56"
+            }
+          }
+        },
+        {
+          "item_no": "8",
+          "quantity": {
+            "value_as_written": "2,800",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  8  Conduit, 3-inch PVC, trenched                  LF       2,800          $40.54       $113,512.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$40.54",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  8  Conduit, 3-inch PVC, trenched                  LF       2,800          $40.54       $113,512.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$113,512.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  8  Conduit, 3-inch PVC, trenched                  LF       2,800          $40.54       $113,512.00"
+            }
+          }
+        },
+        {
+          "item_no": "9",
+          "quantity": {
+            "value_as_written": "36",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  9  Pull box, No. 6                                EA          36       $1,090.32        $39,251.52"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$1,090.32",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  9  Pull box, No. 6                                EA          36       $1,090.32        $39,251.52"
+            }
+          },
+          "extension": {
+            "value_as_written": "$39,251.52",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  9  Pull box, No. 6                                EA          36       $1,090.32        $39,251.52"
+            }
+          }
+        },
+        {
+          "item_no": "10",
+          "quantity": {
+            "value_as_written": "6,400",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": " 10  Signal cable, 12-conductor                     LF       6,400           $6.60        $42,240.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$6.60",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": " 10  Signal cable, 12-conductor                     LF       6,400           $6.60        $42,240.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$42,240.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": " 10  Signal cable, 12-conductor                     LF       6,400           $6.60        $42,240.00"
+            }
+          }
+        },
+        {
+          "item_no": "11",
+          "quantity": {
+            "value_as_written": "44",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": " 11  LED signal head, 3-section                     EA          44       $1,413.03        $62,173.32"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$1,413.03",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": " 11  LED signal head, 3-section                     EA          44       $1,413.03        $62,173.32"
+            }
+          },
+          "extension": {
+            "value_as_written": "$62,173.32",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": " 11  LED signal head, 3-section                     EA          44       $1,413.03        $62,173.32"
+            }
+          }
+        },
+        {
+          "item_no": "12",
+          "quantity": {
+            "value_as_written": "16",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": " 12  Accessible pedestrian signal                   EA          16       $1,842.24        $29,475.84"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$1,842.24",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": " 12  Accessible pedestrian signal                   EA          16       $1,842.24        $29,475.84"
+            }
+          },
+          "extension": {
+            "value_as_written": "$29,475.84",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": " 12  Accessible pedestrian signal                   EA          16       $1,842.24        $29,475.84"
+            }
+          }
+        },
+        {
+          "item_no": "13",
+          "quantity": {
+            "value_as_written": "4",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": " 13  Emergency vehicle preemption system            EA           4       $9,095.78        $36,383.12"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$9,095.78",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": " 13  Emergency vehicle preemption system            EA           4       $9,095.78        $36,383.12"
+            }
+          },
+          "extension": {
+            "value_as_written": "$36,383.12",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": " 13  Emergency vehicle preemption system            EA           4       $9,095.78        $36,383.12"
+            }
+          }
+        },
+        {
+          "item_no": "14",
+          "quantity": {
+            "value_as_written": "5,200",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 18,
+              "line_end": 18,
+              "quote": " 14  Fiber optic interconnect cable                 LF       5,200          $11.01        $57,252.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$11.01",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 18,
+              "line_end": 18,
+              "quote": " 14  Fiber optic interconnect cable                 LF       5,200          $11.01        $57,252.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$57,252.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 18,
+              "line_end": 18,
+              "quote": " 14  Fiber optic interconnect cable                 LF       5,200          $11.01        $57,252.00"
+            }
+          }
+        }
+      ],
+      "bond_amount": {
+        "value_as_written": "Five percent (5%) of the total amount bid",
+        "status": "FOUND",
+        "citation": {
+          "page": 4,
+          "line_start": 14,
+          "line_end": 14,
+          "quote": "Penal sum: Five percent (5%) of the total amount bid"
+        }
+      },
+      "surety_name": {
+        "value_as_written": "Bellhaven Indemnity Company",
+        "status": "FOUND",
+        "citation": {
+          "page": 4,
+          "line_start": 9,
+          "line_end": 9,
+          "quote": "Surety: Bellhaven Indemnity Company"
+        }
+      },
+      "bond_principal": {
+        "value_as_written": "Bluefern Electric Company",
+        "status": "FOUND",
+        "citation": {
+          "page": 4,
+          "line_start": 6,
+          "line_end": 6,
+          "quote": "Principal: Bluefern Electric Company"
+        }
+      },
+      "addenda_refs": [
+        {
+          "value_as_written": "[X] Addendum No. 1",
+          "status": "FOUND",
+          "citation": {
+            "page": 5,
+            "line_start": 10,
+            "line_end": 10,
+            "quote": "[X] Addendum No. 1"
+          }
+        },
+        {
+          "value_as_written": "[ ] Addendum No. 2",
+          "status": "FOUND",
+          "citation": {
+            "page": 5,
+            "line_start": 11,
+            "line_end": 11,
+            "quote": "[ ] Addendum No. 2"
+          }
+        }
+      ],
+      "license_number": {
+        "value_as_written": null,
+        "status": "NOT_FOUND",
+        "citation": null
+      },
+      "license_class": {
+        "value_as_written": null,
+        "status": "NOT_FOUND",
+        "citation": null
+      },
+      "sbe_pct": {
+        "value_as_written": "13.0%",
+        "status": "FOUND",
+        "citation": {
+          "page": 6,
+          "line_start": 10,
+          "line_end": 10,
+          "quote": "Total SBE participation committed: 13.0%"
+        }
+      },
+      "gfe_docs_present": {
+        "value_as_written": null,
+        "status": "NOT_FOUND",
+        "citation": null
+      },
+      "affidavit_signed": {
+        "value_as_written": "Signature: /s/ Sam Okonjo",
+        "status": "FOUND",
+        "citation": {
+          "page": 7,
+          "line_start": 16,
+          "line_end": 16,
+          "quote": "Signature: /s/ Sam Okonjo"
+        }
+      },
+      "notary_present": {
+        "value_as_written": "Notary Public: /s/ R. Kowalczyk, Commission No. 2294220",
+        "status": "FOUND",
+        "citation": {
+          "page": 7,
+          "line_start": 20,
+          "line_end": 20,
+          "quote": "Notary Public: /s/ R. Kowalczyk, Commission No. 2294220"
+        }
+      },
+      "subcontractors": [
+        {
+          "name": {
+            "value_as_written": "Marlstone Testing Lab",
+            "status": "FOUND",
+            "citation": {
+              "page": 8,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "1. Marlstone Testing Lab | Materials testing | $32,100.00"
+            }
+          },
+          "work": {
+            "value_as_written": "Materials testing",
+            "status": "FOUND",
+            "citation": {
+              "page": 8,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "1. Marlstone Testing Lab | Materials testing | $32,100.00"
+            }
+          },
+          "amount": {
+            "value_as_written": "$32,100.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 8,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "1. Marlstone Testing Lab | Materials testing | $32,100.00"
+            }
+          }
+        },
+        {
+          "name": {
+            "value_as_written": "Pallister Electric Co.",
+            "status": "FOUND",
+            "citation": {
+              "page": 8,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "2. Pallister Electric Co. | Electrical | $42,800.00"
+            }
+          },
+          "work": {
+            "value_as_written": "Electrical",
+            "status": "FOUND",
+            "citation": {
+              "page": 8,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "2. Pallister Electric Co. | Electrical | $42,800.00"
+            }
+          },
+          "amount": {
+            "value_as_written": "$42,800.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 8,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "2. Pallister Electric Co. | Electrical | $42,800.00"
+            }
+          }
+        },
+        {
+          "name": {
+            "value_as_written": "Wendmoor Landscape Co.",
+            "status": "FOUND",
+            "citation": {
+              "page": 8,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "3. Wendmoor Landscape Co. | Landscape restoration | $53,400.00"
+            }
+          },
+          "work": {
+            "value_as_written": "Landscape restoration",
+            "status": "FOUND",
+            "citation": {
+              "page": 8,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "3. Wendmoor Landscape Co. | Landscape restoration | $53,400.00"
+            }
+          },
+          "amount": {
+            "value_as_written": "$53,400.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 8,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "3. Wendmoor Landscape Co. | Landscape restoration | $53,400.00"
+            }
+          }
+        },
+        {
+          "name": {
+            "value_as_written": "TBD",
+            "status": "FOUND",
+            "citation": {
+              "page": 8,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "4. TBD | Electrical service | $45,000.00"
+            }
+          },
+          "work": {
+            "value_as_written": "Electrical service",
+            "status": "FOUND",
+            "citation": {
+              "page": 8,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "4. TBD | Electrical service | $45,000.00"
+            }
+          },
+          "amount": {
+            "value_as_written": "$45,000.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 8,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "4. TBD | Electrical service | $45,000.00"
+            }
+          }
+        }
+      ],
+      "validity_days": {
+        "value_as_written": "ninety (90) calendar days",
+        "status": "FOUND",
+        "citation": {
+          "page": 1,
+          "line_start": 29,
+          "line_end": 29,
+          "quote": "This bid shall remain open for acceptance for ninety (90) calendar days after the bid opening."
+        }
+      },
+      "corrections_marked": [],
+      "qualifications": []
+    },
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 2,
+      "stop_reason": "tool_use",
+      "terminal_reason": "completed",
+      "duration_ms": 31050,
+      "duration_api_ms": 31032,
+      "ttft_ms": 13128,
+      "total_cost_usd": 0.006809819999999999,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 10120,
+        "cache_creation_input_tokens": 8280,
+        "cache_read_input_tokens": 9362,
+        "output_tokens_details": {
+          "thinking_tokens": 3427
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 10120,
+          "cacheReadInputTokens": 9362,
+          "cacheCreationInputTokens": 8280,
+          "thinkingTokens": 3427,
+          "costUSD": 0.006809819999999999,
+          "costBasis": "list"
+        }
+      },
+      "structured_output": {
+        "page_map": [
+          {
+            "page": 1,
+            "page_type": "bid_form"
+          },
+          {
+            "page": 2,
+            "page_type": "bid_schedule"
+          },
+          {
+            "page": 3,
+            "page_type": "bid_schedule"
+          },
+          {
+            "page": 4,
+            "page_type": "bid_bond"
+          },
+          {
+            "page": 5,
+            "page_type": "addenda_acknowledgement"
+          },
+          {
+            "page": 6,
+            "page_type": "sbe_form"
+          },
+          {
+            "page": 7,
+            "page_type": "affidavit"
+          },
+          {
+            "page": 8,
+            "page_type": "subcontractor_list"
+          },
+          {
+            "page": 9,
+            "page_type": "other"
+          },
+          {
+            "page": 10,
+            "page_type": "insurance_certificate"
+          }
+        ],
+        "total_words": {
+          "value_as_written": "One Million Sixty-Seven Thousand Nine Hundred Fifty-Two Dollars and 98/100",
+          "status": "FOUND",
+          "citation": {
+            "page": 1,
+            "line_start": 26,
+            "line_end": 26,
+            "quote": "TOTAL BASE BID (in words): One Million Sixty-Seven Thousand Nine Hundred Fifty-Two Dollars and 98/100"
+          }
+        },
+        "total_figures": {
+          "value_as_written": "$1,067,925.98",
+          "status": "FOUND",
+          "citation": {
+            "page": 1,
+            "line_start": 27,
+            "line_end": 27,
+            "quote": "TOTAL BASE BID (in figures): $1,067,925.98"
+          }
+        },
+        "line_items": [
+          {
+            "item_no": "1",
+            "quantity": {
+              "value_as_written": "1",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  1  Mobilization                                   LS           1      $46,740.00        $46,740.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$46,740.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  1  Mobilization                                   LS           1      $46,740.00        $46,740.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$46,740.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  1  Mobilization                                   LS           1      $46,740.00        $46,740.00"
+              }
+            }
+          },
+          {
+            "item_no": "2",
+            "quantity": {
+              "value_as_written": "1",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  2  Traffic control                                LS           1      $51,100.50        $51,100.50"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$51,100.50",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  2  Traffic control                                LS           1      $51,100.50        $51,100.50"
+              }
+            },
+            "extension": {
+              "value_as_written": "$51,100.50",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  2  Traffic control                                LS           1      $51,100.50        $51,100.50"
+              }
+            }
+          },
+          {
+            "item_no": "3",
+            "quantity": {
+              "value_as_written": "1",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "  3  Remove existing signal equipment               LS           1      $33,960.60        $33,960.60"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$33,960.60",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "  3  Remove existing signal equipment               LS           1      $33,960.60        $33,960.60"
+              }
+            },
+            "extension": {
+              "value_as_written": "$33,960.60",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "  3  Remove existing signal equipment               LS           1      $33,960.60        $33,960.60"
+              }
+            }
+          },
+          {
+            "item_no": "4",
+            "quantity": {
+              "value_as_written": "12",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "  4  Signal pole with mast arm, 40-foot             EA          12      $23,437.93       $281,255.16"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$23,437.93",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "  4  Signal pole with mast arm, 40-foot             EA          12      $23,437.93       $281,255.16"
+              }
+            },
+            "extension": {
+              "value_as_written": "$281,255.16",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "  4  Signal pole with mast arm, 40-foot             EA          12      $23,437.93       $281,255.16"
+              }
+            }
+          },
+          {
+            "item_no": "5",
+            "quantity": {
+              "value_as_written": "16",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "  5  Pedestrian push-button pole                    EA          16       $2,685.84        $42,973.44"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$2,685.84",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "  5  Pedestrian push-button pole                    EA          16       $2,685.84        $42,973.44"
+              }
+            },
+            "extension": {
+              "value_as_written": "$42,973.44",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "  5  Pedestrian push-button pole                    EA          16       $2,685.84        $42,973.44"
+              }
+            }
+          },
+          {
+            "item_no": "6",
+            "quantity": {
+              "value_as_written": "4",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "  6  Traffic signal controller cabinet, Type 332    EA           4      $37,416.23       $149,664.92"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$37,416.23",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "  6  Traffic signal controller cabinet, Type 332    EA           4      $37,416.23       $149,664.92"
+              }
+            },
+            "extension": {
+              "value_as_written": "$149,664.92",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "  6  Traffic signal controller cabinet, Type 332    EA           4      $37,416.23       $149,664.92"
+              }
+            }
+          },
+          {
+            "item_no": "7",
+            "quantity": {
+              "value_as_written": "4",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 18,
+                "line_end": 18,
+                "quote": "  7  Video detection system                         EA           4      $20,492.64        $81,970.56"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$20,492.64",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 18,
+                "line_end": 18,
+                "quote": "  7  Video detection system                         EA           4      $20,492.64        $81,970.56"
+              }
+            },
+            "extension": {
+              "value_as_written": "$81,970.56",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 18,
+                "line_end": 18,
+                "quote": "  7  Video detection system                         EA           4      $20,492.64        $81,970.56"
+              }
+            }
+          },
+          {
+            "item_no": "8",
+            "quantity": {
+              "value_as_written": "2,800",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  8  Conduit, 3-inch PVC, trenched                  LF       2,800          $40.54       $113,512.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$40.54",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  8  Conduit, 3-inch PVC, trenched                  LF       2,800          $40.54       $113,512.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$113,512.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  8  Conduit, 3-inch PVC, trenched                  LF       2,800          $40.54       $113,512.00"
+              }
+            }
+          },
+          {
+            "item_no": "9",
+            "quantity": {
+              "value_as_written": "36",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  9  Pull box, No. 6                                EA          36       $1,090.32        $39,251.52"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$1,090.32",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  9  Pull box, No. 6                                EA          36       $1,090.32        $39,251.52"
+              }
+            },
+            "extension": {
+              "value_as_written": "$39,251.52",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  9  Pull box, No. 6                                EA          36       $1,090.32        $39,251.52"
+              }
+            }
+          },
+          {
+            "item_no": "10",
+            "quantity": {
+              "value_as_written": "6,400",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": " 10  Signal cable, 12-conductor                     LF       6,400           $6.60        $42,240.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$6.60",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": " 10  Signal cable, 12-conductor                     LF       6,400           $6.60        $42,240.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$42,240.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": " 10  Signal cable, 12-conductor                     LF       6,400           $6.60        $42,240.00"
+              }
+            }
+          },
+          {
+            "item_no": "11",
+            "quantity": {
+              "value_as_written": "44",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": " 11  LED signal head, 3-section                     EA          44       $1,413.03        $62,173.32"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$1,413.03",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": " 11  LED signal head, 3-section                     EA          44       $1,413.03        $62,173.32"
+              }
+            },
+            "extension": {
+              "value_as_written": "$62,173.32",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": " 11  LED signal head, 3-section                     EA          44       $1,413.03        $62,173.32"
+              }
+            }
+          },
+          {
+            "item_no": "12",
+            "quantity": {
+              "value_as_written": "16",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": " 12  Accessible pedestrian signal                   EA          16       $1,842.24        $29,475.84"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$1,842.24",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": " 12  Accessible pedestrian signal                   EA          16       $1,842.24        $29,475.84"
+              }
+            },
+            "extension": {
+              "value_as_written": "$29,475.84",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": " 12  Accessible pedestrian signal                   EA          16       $1,842.24        $29,475.84"
+              }
+            }
+          },
+          {
+            "item_no": "13",
+            "quantity": {
+              "value_as_written": "4",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": " 13  Emergency vehicle preemption system            EA           4       $9,095.78        $36,383.12"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$9,095.78",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": " 13  Emergency vehicle preemption system            EA           4       $9,095.78        $36,383.12"
+              }
+            },
+            "extension": {
+              "value_as_written": "$36,383.12",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": " 13  Emergency vehicle preemption system            EA           4       $9,095.78        $36,383.12"
+              }
+            }
+          },
+          {
+            "item_no": "14",
+            "quantity": {
+              "value_as_written": "5,200",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 18,
+                "line_end": 18,
+                "quote": " 14  Fiber optic interconnect cable                 LF       5,200          $11.01        $57,252.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$11.01",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 18,
+                "line_end": 18,
+                "quote": " 14  Fiber optic interconnect cable                 LF       5,200          $11.01        $57,252.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$57,252.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 18,
+                "line_end": 18,
+                "quote": " 14  Fiber optic interconnect cable                 LF       5,200          $11.01        $57,252.00"
+              }
+            }
+          }
+        ],
+        "bond_amount": {
+          "value_as_written": "Five percent (5%) of the total amount bid",
+          "status": "FOUND",
+          "citation": {
+            "page": 4,
+            "line_start": 14,
+            "line_end": 14,
+            "quote": "Penal sum: Five percent (5%) of the total amount bid"
+          }
+        },
+        "surety_name": {
+          "value_as_written": "Bellhaven Indemnity Company",
+          "status": "FOUND",
+          "citation": {
+            "page": 4,
+            "line_start": 9,
+            "line_end": 9,
+            "quote": "Surety: Bellhaven Indemnity Company"
+          }
+        },
+        "bond_principal": {
+          "value_as_written": "Bluefern Electric Company",
+          "status": "FOUND",
+          "citation": {
+            "page": 4,
+            "line_start": 6,
+            "line_end": 6,
+            "quote": "Principal: Bluefern Electric Company"
+          }
+        },
+        "addenda_refs": [
+          {
+            "value_as_written": "[X] Addendum No. 1",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "[X] Addendum No. 1"
+            }
+          },
+          {
+            "value_as_written": "[ ] Addendum No. 2",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "[ ] Addendum No. 2"
+            }
+          }
+        ],
+        "license_number": {
+          "value_as_written": null,
+          "status": "NOT_FOUND",
+          "citation": null
+        },
+        "license_class": {
+          "value_as_written": null,
+          "status": "NOT_FOUND",
+          "citation": null
+        },
+        "sbe_pct": {
+          "value_as_written": "13.0%",
+          "status": "FOUND",
+          "citation": {
+            "page": 6,
+            "line_start": 10,
+            "line_end": 10,
+            "quote": "Total SBE participation committed: 13.0%"
+          }
+        },
+        "gfe_docs_present": {
+          "value_as_written": null,
+          "status": "NOT_FOUND",
+          "citation": null
+        },
+        "affidavit_signed": {
+          "value_as_written": "Signature: /s/ Sam Okonjo",
+          "status": "FOUND",
+          "citation": {
+            "page": 7,
+            "line_start": 16,
+            "line_end": 16,
+            "quote": "Signature: /s/ Sam Okonjo"
+          }
+        },
+        "notary_present": {
+          "value_as_written": "Notary Public: /s/ R. Kowalczyk, Commission No. 2294220",
+          "status": "FOUND",
+          "citation": {
+            "page": 7,
+            "line_start": 20,
+            "line_end": 20,
+            "quote": "Notary Public: /s/ R. Kowalczyk, Commission No. 2294220"
+          }
+        },
+        "subcontractors": [
+          {
+            "name": {
+              "value_as_written": "Marlstone Testing Lab",
+              "status": "FOUND",
+              "citation": {
+                "page": 8,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "1. Marlstone Testing Lab | Materials testing | $32,100.00"
+              }
+            },
+            "work": {
+              "value_as_written": "Materials testing",
+              "status": "FOUND",
+              "citation": {
+                "page": 8,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "1. Marlstone Testing Lab | Materials testing | $32,100.00"
+              }
+            },
+            "amount": {
+              "value_as_written": "$32,100.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 8,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "1. Marlstone Testing Lab | Materials testing | $32,100.00"
+              }
+            }
+          },
+          {
+            "name": {
+              "value_as_written": "Pallister Electric Co.",
+              "status": "FOUND",
+              "citation": {
+                "page": 8,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "2. Pallister Electric Co. | Electrical | $42,800.00"
+              }
+            },
+            "work": {
+              "value_as_written": "Electrical",
+              "status": "FOUND",
+              "citation": {
+                "page": 8,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "2. Pallister Electric Co. | Electrical | $42,800.00"
+              }
+            },
+            "amount": {
+              "value_as_written": "$42,800.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 8,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "2. Pallister Electric Co. | Electrical | $42,800.00"
+              }
+            }
+          },
+          {
+            "name": {
+              "value_as_written": "Wendmoor Landscape Co.",
+              "status": "FOUND",
+              "citation": {
+                "page": 8,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "3. Wendmoor Landscape Co. | Landscape restoration | $53,400.00"
+              }
+            },
+            "work": {
+              "value_as_written": "Landscape restoration",
+              "status": "FOUND",
+              "citation": {
+                "page": 8,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "3. Wendmoor Landscape Co. | Landscape restoration | $53,400.00"
+              }
+            },
+            "amount": {
+              "value_as_written": "$53,400.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 8,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "3. Wendmoor Landscape Co. | Landscape restoration | $53,400.00"
+              }
+            }
+          },
+          {
+            "name": {
+              "value_as_written": "TBD",
+              "status": "FOUND",
+              "citation": {
+                "page": 8,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "4. TBD | Electrical service | $45,000.00"
+              }
+            },
+            "work": {
+              "value_as_written": "Electrical service",
+              "status": "FOUND",
+              "citation": {
+                "page": 8,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "4. TBD | Electrical service | $45,000.00"
+              }
+            },
+            "amount": {
+              "value_as_written": "$45,000.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 8,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "4. TBD | Electrical service | $45,000.00"
+              }
+            }
+          }
+        ],
+        "validity_days": {
+          "value_as_written": "ninety (90) calendar days",
+          "status": "FOUND",
+          "citation": {
+            "page": 1,
+            "line_start": 29,
+            "line_end": 29,
+            "quote": "This bid shall remain open for acceptance for ninety (90) calendar days after the bid opening."
+          }
+        },
+        "corrections_marked": [],
+        "qualifications": []
+      },
+      "result": "{\"page_map\":[{\"page\":1,\"page_type\":\"bid_form\"},{\"page\":2,\"page_type\":\"bid_schedule\"},{\"page\":3,\"page_type\":\"bid_schedule\"},{\"page\":4,\"page_type\":\"bid_bond\"},{\"page\":5,\"page_type\":\"addenda_acknowledgement\"},{\"page\":6,\"page_type\":\"sbe_form\"},{\"page\":7,\"page_type\":\"affidavit\"},{\"page\":8,\"page_type\":\"subcontractor_list\"},{\"page\":9,\"page_type\":\"other\"},{\"page\":10,\"page_type\":\"insurance_certificate\"}],\"total_words\":{\"value_as_written\":\"One Million Sixty-Seven Thousand Nine Hundred Fifty-Two Dollars and 98/100\",\"status\":\"FOUND\",\"citation\":{\"page\":1,\"line_start\":26,\"line_end\":26,\"quote\":\"TOTAL BASE BID (in words): One Million Sixty-Seven Thousand Nine Hundred Fifty-Two Dollars and 98/100\"}},\"total_figures\":{\"value_as_written\":\"$1,067,925.98\",\"status\":\"FOUND\",\"citation\":{\"page\":1,\"line_start\":27,\"line_end\":27,\"quote\":\"TOTAL BASE BID (in figures): $1,067,925.98\"}},\"line_items\":[{\"item_no\":\"1\",\"quantity\":{\"value_as_written\":\"1\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":12,\"line_end\":12,\"quote\":\"  1  Mobilization                                   LS           1      $46,740.00        $46,740.00\"}},\"unit_price\":{\"value_as_written\":\"$46,740.00\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":12,\"line_end\":12,\"quote\":\"  1  Mobilization                                   LS           1      $46,740.00        $46,740.00\"}},\"extension\":{\"value_as_written\":\"$46,740.00\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":12,\"line_end\":12,\"quote\":\"  1  Mobilization                                   LS           1      $46,740.00        $46,740.00\"}}},{\"item_no\":\"2\",\"quantity\":{\"value_as_written\":\"1\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":13,\"line_end\":13,\"quote\":\"  2  Traffic control                                LS           1      $51,100.50        $51,100.50\"}},\"unit_price\":{\"value_as_written\":\"$51,100.50\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":13,\"line_end\":13,\"quote\":\"  2  Traffic control                                LS           1      $51,100.50        $51,100.50\"}},\"extension\":{\"value_as_written\":\"$51,100.50\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":13,\"line_end\":13,\"quote\":\"  2  Traffic control                                LS           1      $51,100.50        $51,100.50\"}}},{\"item_no\":\"3\",\"quantity\":{\"value_as_written\":\"1\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":14,\"line_end\":14,\"quote\":\"  3  Remove existing signal equipment               LS           1      $33,960.60        $33,960.60\"}},\"unit_price\":{\"value_as_written\":\"$33,960.60\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":14,\"line_end\":14,\"quote\":\"  3  Remove existing signal equipment               LS           1      $33,960.60        $33,960.60\"}},\"extension\":{\"value_as_written\":\"$33,960.60\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":14,\"line_end\":14,\"quote\":\"  3  Remove existing signal equipment               LS           1      $33,960.60        $33,960.60\"}}},{\"item_no\":\"4\",\"quantity\":{\"value_as_written\":\"12\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":15,\"line_end\":15,\"quote\":\"  4  Signal pole with mast arm, 40-foot             EA          12      $23,437.93       $281,255.16\"}},\"unit_price\":{\"value_as_written\":\"$23,437.93\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":15,\"line_end\":15,\"quote\":\"  4  Signal pole with mast arm, 40-foot             EA          12      $23,437.93       $281,255.16\"}},\"extension\":{\"value_as_written\":\"$281,255.16\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":15,\"line_end\":15,\"quote\":\"  4  Signal pole with mast arm, 40-foot             EA          12      $23,437.93       $281,255.16\"}}},{\"item_no\":\"5\",\"quantity\":{\"value_as_written\":\"16\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":16,\"line_end\":16,\"quote\":\"  5  Pedestrian push-button pole                    EA          16       $2,685.84        $42,973.44\"}},\"unit_price\":{\"value_as_written\":\"$2,685.84\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":16,\"line_end\":16,\"quote\":\"  5  Pedestrian push-button pole                    EA          16       $2,685.84        $42,973.44\"}},\"extension\":{\"value_as_written\":\"$42,973.44\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":16,\"line_end\":16,\"quote\":\"  5  Pedestrian push-button pole                    EA          16       $2,685.84        $42,973.44\"}}},{\"item_no\":\"6\",\"quantity\":{\"value_as_written\":\"4\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":17,\"line_end\":17,\"quote\":\"  6  Traffic signal controller cabinet, Type 332    EA           4      $37,416.23       $149,664.92\"}},\"unit_price\":{\"value_as_written\":\"$37,416.23\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":17,\"line_end\":17,\"quote\":\"  6  Traffic signal controller cabinet, Type 332    EA           4      $37,416.23       $149,664.92\"}},\"extension\":{\"value_as_written\":\"$149,664.92\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":17,\"line_end\":17,\"quote\":\"  6  Traffic signal controller cabinet, Type 332    EA           4      $37,416.23       $149,664.92\"}}},{\"item_no\":\"7\",\"quantity\":{\"value_as_written\":\"4\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":18,\"line_end\":18,\"quote\":\"  7  Video detection system                         EA           4      $20,492.64        $81,970.56\"}},\"unit_price\":{\"value_as_written\":\"$20,492.64\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":18,\"line_end\":18,\"quote\":\"  7  Video detection system                         EA           4      $20,492.64        $81,970.56\"}},\"extension\":{\"value_as_written\":\"$81,970.56\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":18,\"line_end\":18,\"quote\":\"  7  Video detection system                         EA           4      $20,492.64        $81,970.56\"}}},{\"item_no\":\"8\",\"quantity\":{\"value_as_written\":\"2,800\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"  8  Conduit, 3-inch PVC, trenched                  LF       2,800          $40.54       $113,512.00\"}},\"unit_price\":{\"value_as_written\":\"$40.54\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"  8  Conduit, 3-inch PVC, trenched                  LF       2,800          $40.54       $113,512.00\"}},\"extension\":{\"value_as_written\":\"$113,512.00\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"  8  Conduit, 3-inch PVC, trenched                  LF       2,800          $40.54       $113,512.00\"}}},{\"item_no\":\"9\",\"quantity\":{\"value_as_written\":\"36\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"  9  Pull box, No. 6                                EA          36       $1,090.32        $39,251.52\"}},\"unit_price\":{\"value_as_written\":\"$1,090.32\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"  9  Pull box, No. 6                                EA          36       $1,090.32        $39,251.52\"}},\"extension\":{\"value_as_written\":\"$39,251.52\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"  9  Pull box, No. 6                                EA          36       $1,090.32        $39,251.52\"}}},{\"item_no\":\"10\",\"quantity\":{\"value_as_written\":\"6,400\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\" 10  Signal cable, 12-conductor                     LF       6,400           $6.60        $42,240.00\"}},\"unit_price\":{\"value_as_written\":\"$6.60\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\" 10  Signal cable, 12-conductor                     LF       6,400           $6.60        $42,240.00\"}},\"extension\":{\"value_as_written\":\"$42,240.00\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\" 10  Signal cable, 12-conductor                     LF       6,400           $6.60        $42,240.00\"}}},{\"item_no\":\"11\",\"quantity\":{\"value_as_written\":\"44\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":15,\"line_end\":15,\"quote\":\" 11  LED signal head, 3-section                     EA          44       $1,413.03        $62,173.32\"}},\"unit_price\":{\"value_as_written\":\"$1,413.03\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":15,\"line_end\":15,\"quote\":\" 11  LED signal head, 3-section                     EA          44       $1,413.03        $62,173.32\"}},\"extension\":{\"value_as_written\":\"$62,173.32\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":15,\"line_end\":15,\"quote\":\" 11  LED signal head, 3-section                     EA          44       $1,413.03        $62,173.32\"}}},{\"item_no\":\"12\",\"quantity\":{\"value_as_written\":\"16\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":16,\"line_end\":16,\"quote\":\" 12  Accessible pedestrian signal                   EA          16       $1,842.24        $29,475.84\"}},\"unit_price\":{\"value_as_written\":\"$1,842.24\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":16,\"line_end\":16,\"quote\":\" 12  Accessible pedestrian signal                   EA          16       $1,842.24        $29,475.84\"}},\"extension\":{\"value_as_written\":\"$29,475.84\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":16,\"line_end\":16,\"quote\":\" 12  Accessible pedestrian signal                   EA          16       $1,842.24        $29,475.84\"}}},{\"item_no\":\"13\",\"quantity\":{\"value_as_written\":\"4\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":17,\"line_end\":17,\"quote\":\" 13  Emergency vehicle preemption system            EA           4       $9,095.78        $36,383.12\"}},\"unit_price\":{\"value_as_written\":\"$9,095.78\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":17,\"line_end\":17,\"quote\":\" 13  Emergency vehicle preemption system            EA           4       $9,095.78        $36,383.12\"}},\"extension\":{\"value_as_written\":\"$36,383.12\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":17,\"line_end\":17,\"quote\":\" 13  Emergency vehicle preemption system            EA           4       $9,095.78        $36,383.12\"}}},{\"item_no\":\"14\",\"quantity\":{\"value_as_written\":\"5,200\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":18,\"line_end\":18,\"quote\":\" 14  Fiber optic interconnect cable                 LF       5,200          $11.01        $57,252.00\"}},\"unit_price\":{\"value_as_written\":\"$11.01\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":18,\"line_end\":18,\"quote\":\" 14  Fiber optic interconnect cable                 LF       5,200          $11.01        $57,252.00\"}},\"extension\":{\"value_as_written\":\"$57,252.00\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":18,\"line_end\":18,\"quote\":\" 14  Fiber optic interconnect cable                 LF       5,200          $11.01        $57,252.00\"}}}],\"bond_amount\":{\"value_as_written\":\"Five percent (5%) of the total amount bid\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":14,\"line_end\":14,\"quote\":\"Penal sum: Five percent (5%) of the total amount bid\"}},\"surety_name\":{\"value_as_written\":\"Bellhaven Indemnity Company\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":9,\"line_end\":9,\"quote\":\"Surety: Bellhaven Indemnity Company\"}},\"bond_principal\":{\"value_as_written\":\"Bluefern Electric Company\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":6,\"line_end\":6,\"quote\":\"Principal: Bluefern Electric Company\"}},\"addenda_refs\":[{\"value_as_written\":\"[X] Addendum No. 1\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":10,\"line_end\":10,\"quote\":\"[X] Addendum No. 1\"}},{\"value_as_written\":\"[ ] Addendum No. 2\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":11,\"line_end\":11,\"quote\":\"[ ] Addendum No. 2\"}}],\"license_number\":{\"value_as_written\":null,\"status\":\"NOT_FOUND\",\"citation\":null},\"license_class\":{\"value_as_written\":null,\"status\":\"NOT_FOUND\",\"citation\":null},\"sbe_pct\":{\"value_as_written\":\"13.0%\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":10,\"line_end\":10,\"quote\":\"Total SBE participation committed: 13.0%\"}},\"gfe_docs_present\":{\"value_as_written\":null,\"status\":\"NOT_FOUND\",\"citation\":null},\"affidavit_signed\":{\"value_as_written\":\"Signature: /s/ Sam Okonjo\",\"status\":\"FOUND\",\"citation\":{\"page\":7,\"line_start\":16,\"line_end\":16,\"quote\":\"Signature: /s/ Sam Okonjo\"}},\"notary_present\":{\"value_as_written\":\"Notary Public: /s/ R. Kowalczyk, Commission No. 2294220\",\"status\":\"FOUND\",\"citation\":{\"page\":7,\"line_start\":20,\"line_end\":20,\"quote\":\"Notary Public: /s/ R. Kowalczyk, Commission No. 2294220\"}},\"subcontractors\":[{\"name\":{\"value_as_written\":\"Marlstone Testing Lab\",\"status\":\"FOUND\",\"citation\":{\"page\":8,\"line_start\":10,\"line_end\":10,\"quote\":\"1. Marlstone Testing Lab | Materials testing | $32,100.00\"}},\"work\":{\"value_as_written\":\"Materials testing\",\"status\":\"FOUND\",\"citation\":{\"page\":8,\"line_start\":10,\"line_end\":10,\"quote\":\"1. Marlstone Testing Lab | Materials testing | $32,100.00\"}},\"amount\":{\"value_as_written\":\"$32,100.00\",\"status\":\"FOUND\",\"citation\":{\"page\":8,\"line_start\":10,\"line_end\":10,\"quote\":\"1. Marlstone Testing Lab | Materials testing | $32,100.00\"}}},{\"name\":{\"value_as_written\":\"Pallister Electric Co.\",\"status\":\"FOUND\",\"citation\":{\"page\":8,\"line_start\":11,\"line_end\":11,\"quote\":\"2. Pallister Electric Co. | Electrical | $42,800.00\"}},\"work\":{\"value_as_written\":\"Electrical\",\"status\":\"FOUND\",\"citation\":{\"page\":8,\"line_start\":11,\"line_end\":11,\"quote\":\"2. Pallister Electric Co. | Electrical | $42,800.00\"}},\"amount\":{\"value_as_written\":\"$42,800.00\",\"status\":\"FOUND\",\"citation\":{\"page\":8,\"line_start\":11,\"line_end\":11,\"quote\":\"2. Pallister Electric Co. | Electrical | $42,800.00\"}}},{\"name\":{\"value_as_written\":\"Wendmoor Landscape Co.\",\"status\":\"FOUND\",\"citation\":{\"page\":8,\"line_start\":12,\"line_end\":12,\"quote\":\"3. Wendmoor Landscape Co. | Landscape restoration | $53,400.00\"}},\"work\":{\"value_as_written\":\"Landscape restoration\",\"status\":\"FOUND\",\"citation\":{\"page\":8,\"line_start\":12,\"line_end\":12,\"quote\":\"3. Wendmoor Landscape Co. | Landscape restoration | $53,400.00\"}},\"amount\":{\"value_as_written\":\"$53,400.00\",\"status\":\"FOUND\",\"citation\":{\"page\":8,\"line_start\":12,\"line_end\":12,\"quote\":\"3. Wendmoor Landscape Co. | Landscape restoration | $53,400.00\"}}},{\"name\":{\"value_as_written\":\"TBD\",\"status\":\"FOUND\",\"citation\":{\"page\":8,\"line_start\":13,\"line_end\":13,\"quote\":\"4. TBD | Electrical service | $45,000.00\"}},\"work\":{\"value_as_written\":\"Electrical service\",\"status\":\"FOUND\",\"citation\":{\"page\":8,\"line_start\":13,\"line_end\":13,\"quote\":\"4. TBD | Electrical service | $45,000.00\"}},\"amount\":{\"value_as_written\":\"$45,000.00\",\"status\":\"FOUND\",\"citation\":{\"page\":8,\"line_start\":13,\"line_end\":13,\"quote\":\"4. TBD | Electrical service | $45,000.00\"}}}],\"validity_days\":{\"value_as_written\":\"ninety (90) calendar days\",\"status\":\"FOUND\",\"citation\":{\"page\":1,\"line_start\":29,\"line_end\":29,\"quote\":\"This bid shall remain open for acceptance for ninety (90) calendar days after the bid opening.\"}},\"corrections_marked\":[],\"qualifications\":[]}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 10120,
+      "cache_creation_input_tokens": 8280,
+      "cache_read_input_tokens": 9362
+    },
+    "cost_usd": 0.006809819999999999,
+    "cost_basis": "list",
+    "duration_api_ms": 31032,
+    "wall_ms": 31197,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 2
+  }
+}

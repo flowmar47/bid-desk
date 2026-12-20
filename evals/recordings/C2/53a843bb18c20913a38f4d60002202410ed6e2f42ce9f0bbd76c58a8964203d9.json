@@ -1,0 +1,1449 @@
+{
+  "key": "53a843bb18c20913a38f4d60002202410ed6e2f42ce9f0bbd76c58a8964203d9",
+  "config_id": "C2",
+  "model_alias": "haiku",
+  "prompt_version": "v2",
+  "system_prompt_sha256": "efdc0ba0b5251e066ce8fe82808eab1130380f3428fe8dbf4f3b5e5b009ee96a",
+  "user_prompt_sha256": "0a779014f7627213ff85336dfffe3eff8408974d0beff073eed9ab145dd3c1b7",
+  "json_schema_sha256": "f475e625f849e5b7cdb63909c2b0271ebacf791cee9a75b17cf305c7dc085134",
+  "packet_id": "Q-2026-009-B08",
+  "packet_sha256": "86049a0449a1dd44c5b03da5a59de95aa258ecd0dfdd6fe83f0f524fa2bd0270",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T22:34:58.463418Z",
+  "result": {
+    "structured": {
+      "page_map": [
+        {
+          "page": 1,
+          "page_type": "bid_form"
+        },
+        {
+          "page": 2,
+          "page_type": "addenda_acknowledgement"
+        },
+        {
+          "page": 3,
+          "page_type": "bid_schedule"
+        },
+        {
+          "page": 4,
+          "page_type": "bid_schedule"
+        },
+        {
+          "page": 5,
+          "page_type": "subcontractor_list"
+        },
+        {
+          "page": 6,
+          "page_type": "bid_bond"
+        },
+        {
+          "page": 7,
+          "page_type": "license"
+        },
+        {
+          "page": 8,
+          "page_type": "sbe_form"
+        },
+        {
+          "page": 9,
+          "page_type": "affidavit"
+        },
+        {
+          "page": 10,
+          "page_type": "other"
+        },
+        {
+          "page": 11,
+          "page_type": "insurance_certificate"
+        }
+      ],
+      "total_words": {
+        "status": "FOUND",
+        "value_as_written": "Three Million Two Hundred Two Thousand Three Hundred Forty-One Dollars and No Cents",
+        "citation": {
+          "page": 1,
+          "line_start": 25,
+          "line_end": 25,
+          "quote": "Total Bid Price, written: Three Million Two Hundred Two Thousand Three Hundred Forty-One Dollars and No Cents"
+        }
+      },
+      "total_figures": {
+        "status": "FOUND",
+        "value_as_written": "$3,202,341.00",
+        "citation": {
+          "page": 1,
+          "line_start": 26,
+          "line_end": 26,
+          "quote": "Total Bid Price, figures: $3,202,341.00"
+        }
+      },
+      "line_items": [
+        {
+          "item_no": "1",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "1 LS",
+            "citation": {
+              "page": 3,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "1. Mobilization: 1 LS at $125,578.00 each, extended $125,578.00"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$125,578.00",
+            "citation": {
+              "page": 3,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "1. Mobilization: 1 LS at $125,578.00 each, extended $125,578.00"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$125,578.00",
+            "citation": {
+              "page": 3,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "1. Mobilization: 1 LS at $125,578.00 each, extended $125,578.00"
+            }
+          }
+        },
+        {
+          "item_no": "2",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "1 LS",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "2. Traffic control: 1 LS at $96,872.00 each, extended $96,872.00"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$96,872.00",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "2. Traffic control: 1 LS at $96,872.00 each, extended $96,872.00"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$96,872.00",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "2. Traffic control: 1 LS at $96,872.00 each, extended $96,872.00"
+            }
+          }
+        },
+        {
+          "item_no": "3",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "3,400 LF",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "3. 8-inch ductile iron water main: 3,400 LF at $218.00 each, extended $741,200.00"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$218.00",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "3. 8-inch ductile iron water main: 3,400 LF at $218.00 each, extended $741,200.00"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$741,200.00",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "3. 8-inch ductile iron water main: 3,400 LF at $218.00 each, extended $741,200.00"
+            }
+          }
+        },
+        {
+          "item_no": "4",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "2,150 LF",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "4. 12-inch ductile iron water main: 2,150 LF at $292.00 each, extended $627,800.00"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$292.00",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "4. 12-inch ductile iron water main: 2,150 LF at $292.00 each, extended $627,800.00"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$627,800.00",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "4. 12-inch ductile iron water main: 2,150 LF at $292.00 each, extended $627,800.00"
+            }
+          }
+        },
+        {
+          "item_no": "5",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "18 EA",
+            "citation": {
+              "page": 3,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "5. 8-inch gate valve: 18 EA at $3,478.00 each, extended $62,604.00"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$3,478.00",
+            "citation": {
+              "page": 3,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "5. 8-inch gate valve: 18 EA at $3,478.00 each, extended $62,604.00"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$62,604.00",
+            "citation": {
+              "page": 3,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "5. 8-inch gate valve: 18 EA at $3,478.00 each, extended $62,604.00"
+            }
+          }
+        },
+        {
+          "item_no": "6",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "8 EA",
+            "citation": {
+              "page": 3,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "6. 12-inch butterfly valve: 8 EA at $7,065.00 each, extended $56,520.00"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$7,065.00",
+            "citation": {
+              "page": 3,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "6. 12-inch butterfly valve: 8 EA at $7,065.00 each, extended $56,520.00"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$56,520.00",
+            "citation": {
+              "page": 3,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "6. 12-inch butterfly valve: 8 EA at $7,065.00 each, extended $56,520.00"
+            }
+          }
+        },
+        {
+          "item_no": "7",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "14 EA",
+            "citation": {
+              "page": 3,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "7. Fire hydrant assembly: 14 EA at $8,244.00 each, extended $115,416.00"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$8,244.00",
+            "citation": {
+              "page": 3,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "7. Fire hydrant assembly: 14 EA at $8,244.00 each, extended $115,416.00"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$115,416.00",
+            "citation": {
+              "page": 3,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "7. Fire hydrant assembly: 14 EA at $8,244.00 each, extended $115,416.00"
+            }
+          }
+        },
+        {
+          "item_no": "15",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "1 LS",
+            "citation": {
+              "page": 4,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "15. Temporary water system: 1 LS at $65,064.00 each, extended $65,064.00"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$65,064.00",
+            "citation": {
+              "page": 4,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "15. Temporary water system: 1 LS at $65,064.00 each, extended $65,064.00"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$65,064.00",
+            "citation": {
+              "page": 4,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "15. Temporary water system: 1 LS at $65,064.00 each, extended $65,064.00"
+            }
+          }
+        },
+        {
+          "item_no": "16",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "1 LS",
+            "citation": {
+              "page": 4,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "16. Disinfection and testing: 1 LS at $29,446.00 each, extended $29,446.00"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$29,446.00",
+            "citation": {
+              "page": 4,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "16. Disinfection and testing: 1 LS at $29,446.00 each, extended $29,446.00"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$29,446.00",
+            "citation": {
+              "page": 4,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "16. Disinfection and testing: 1 LS at $29,446.00 each, extended $29,446.00"
+            }
+          }
+        },
+        {
+          "item_no": "17",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "420 LF",
+            "citation": {
+              "page": 4,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "17. 6-inch ductile iron hydrant lateral: 420 LF at $172.00 each, extended $72,240.00"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$172.00",
+            "citation": {
+              "page": 4,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "17. 6-inch ductile iron hydrant lateral: 420 LF at $172.00 each, extended $72,240.00"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$72,240.00",
+            "citation": {
+              "page": 4,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "17. 6-inch ductile iron hydrant lateral: 420 LF at $172.00 each, extended $72,240.00"
+            }
+          }
+        },
+        {
+          "item_no": "18",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "6 EA",
+            "citation": {
+              "page": 4,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "18. Air release valve assembly: 6 EA at $5,405.00 each, extended $32,430.00"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$5,405.00",
+            "citation": {
+              "page": 4,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "18. Air release valve assembly: 6 EA at $5,405.00 each, extended $32,430.00"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$32,430.00",
+            "citation": {
+              "page": 4,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "18. Air release valve assembly: 6 EA at $5,405.00 each, extended $32,430.00"
+            }
+          }
+        }
+      ],
+      "bond_amount": {
+        "status": "FOUND",
+        "value_as_written": "$326,000.00",
+        "citation": {
+          "page": 6,
+          "line_start": 13,
+          "line_end": 13,
+          "quote": "Penal sum: $326,000.00"
+        }
+      },
+      "surety_name": {
+        "status": "FOUND",
+        "value_as_written": "Harbor Crest Surety Group",
+        "citation": {
+          "page": 6,
+          "line_start": 8,
+          "line_end": 8,
+          "quote": "Surety: Harbor Crest Surety Group"
+        }
+      },
+      "bond_principal": {
+        "status": "FOUND",
+        "value_as_written": "Copperline Underground Inc.",
+        "citation": {
+          "page": 6,
+          "line_start": 5,
+          "line_end": 5,
+          "quote": "Principal: Copperline Underground Inc."
+        }
+      },
+      "addenda_refs": [
+        {
+          "status": "FOUND",
+          "value_as_written": "Addendum dated February 12, 2026",
+          "citation": {
+            "page": 2,
+            "line_start": 9,
+            "line_end": 9,
+            "quote": "Received: Addendum dated February 12, 2026"
+          }
+        },
+        {
+          "status": "FOUND",
+          "value_as_written": "Addendum dated 2026-02-19",
+          "citation": {
+            "page": 2,
+            "line_start": 10,
+            "line_end": 10,
+            "quote": "Received: Addendum dated 2026-02-19"
+          }
+        },
+        {
+          "status": "FOUND",
+          "value_as_written": "Addendum dated February 24, 2026",
+          "citation": {
+            "page": 2,
+            "line_start": 11,
+            "line_end": 11,
+            "quote": "Received: Addendum dated February 24, 2026"
+          }
+        }
+      ],
+      "license_number": {
+        "status": "FOUND",
+        "value_as_written": "1042746",
+        "citation": {
+          "page": 7,
+          "line_start": 5,
+          "line_end": 5,
+          "quote": "Contractor's License No.: 1042746"
+        }
+      },
+      "license_class": {
+        "status": "FOUND",
+        "value_as_written": "A",
+        "citation": {
+          "page": 7,
+          "line_start": 6,
+          "line_end": 6,
+          "quote": "License Classification: A (General Engineering Contractor)"
+        }
+      },
+      "sbe_pct": {
+        "status": "FOUND",
+        "value_as_written": "15.0%",
+        "citation": {
+          "page": 8,
+          "line_start": 9,
+          "line_end": 9,
+          "quote": "Total SBE participation committed: 15.0%"
+        }
+      },
+      "gfe_docs_present": {
+        "status": "NOT_FOUND",
+        "value_as_written": null,
+        "citation": null
+      },
+      "affidavit_signed": {
+        "status": "FOUND",
+        "value_as_written": "Signature: /s/ Marcus Ellery",
+        "citation": {
+          "page": 9,
+          "line_start": 15,
+          "line_end": 15,
+          "quote": "Signature: /s/ Marcus Ellery"
+        }
+      },
+      "notary_present": {
+        "status": "FOUND",
+        "value_as_written": "Notary Public: ____________",
+        "citation": {
+          "page": 9,
+          "line_start": 19,
+          "line_end": 19,
+          "quote": "Notary Public: ____________"
+        }
+      },
+      "subcontractors": [
+        {
+          "name": {
+            "status": "FOUND",
+            "value_as_written": "Brightline Striping Co.",
+            "citation": {
+              "page": 5,
+              "line_start": 9,
+              "line_end": 9,
+              "quote": "1. Brightline Striping Co. | Pavement striping | $96,100.00"
+            }
+          },
+          "work": {
+            "status": "FOUND",
+            "value_as_written": "Pavement striping",
+            "citation": {
+              "page": 5,
+              "line_start": 9,
+              "line_end": 9,
+              "quote": "1. Brightline Striping Co. | Pavement striping | $96,100.00"
+            }
+          },
+          "amount": {
+            "status": "FOUND",
+            "value_as_written": "$96,100.00",
+            "citation": {
+              "page": 5,
+              "line_start": 9,
+              "line_end": 9,
+              "quote": "1. Brightline Striping Co. | Pavement striping | $96,100.00"
+            }
+          }
+        },
+        {
+          "name": {
+            "status": "FOUND",
+            "value_as_written": "Greyfield Hauling LLC",
+            "citation": {
+              "page": 5,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "2. Greyfield Hauling LLC | Trucking and hauling | $128,100.00"
+            }
+          },
+          "work": {
+            "status": "FOUND",
+            "value_as_written": "Trucking and hauling",
+            "citation": {
+              "page": 5,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "2. Greyfield Hauling LLC | Trucking and hauling | $128,100.00"
+            }
+          },
+          "amount": {
+            "status": "FOUND",
+            "value_as_written": "$128,100.00",
+            "citation": {
+              "page": 5,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "2. Greyfield Hauling LLC | Trucking and hauling | $128,100.00"
+            }
+          }
+        },
+        {
+          "name": {
+            "status": "FOUND",
+            "value_as_written": "Quillpoint Controls LLC",
+            "citation": {
+              "page": 5,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "3. Quillpoint Controls LLC | Building controls | $96,100.00"
+            }
+          },
+          "work": {
+            "status": "FOUND",
+            "value_as_written": "Building controls",
+            "citation": {
+              "page": 5,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "3. Quillpoint Controls LLC | Building controls | $96,100.00"
+            }
+          },
+          "amount": {
+            "status": "FOUND",
+            "value_as_written": "$96,100.00",
+            "citation": {
+              "page": 5,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "3. Quillpoint Controls LLC | Building controls | $96,100.00"
+            }
+          }
+        },
+        {
+          "name": {
+            "status": "FOUND",
+            "value_as_written": "TBD",
+            "citation": {
+              "page": 5,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "4. TBD | Hydro-excavation | $20,000.00"
+            }
+          },
+          "work": {
+            "status": "FOUND",
+            "value_as_written": "Hydro-excavation",
+            "citation": {
+              "page": 5,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "4. TBD | Hydro-excavation | $20,000.00"
+            }
+          },
+          "amount": {
+            "status": "FOUND",
+            "value_as_written": "$20,000.00",
+            "citation": {
+              "page": 5,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "4. TBD | Hydro-excavation | $20,000.00"
+            }
+          }
+        }
+      ],
+      "validity_days": {
+        "status": "FOUND",
+        "value_as_written": "60 days",
+        "citation": {
+          "page": 1,
+          "line_start": 28,
+          "line_end": 28,
+          "quote": "This bid shall remain open for acceptance for 60 days after the bid opening."
+        }
+      },
+      "corrections_marked": [],
+      "qualifications": []
+    },
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 2,
+      "stop_reason": "tool_use",
+      "terminal_reason": "completed",
+      "duration_ms": 24474,
+      "duration_api_ms": 24463,
+      "ttft_ms": 8323,
+      "total_cost_usd": 0.00573842,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 7898,
+        "cache_creation_input_tokens": 8478,
+        "cache_read_input_tokens": 9362,
+        "output_tokens_details": {
+          "thinking_tokens": 1861
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 7898,
+          "cacheReadInputTokens": 9362,
+          "cacheCreationInputTokens": 8478,
+          "thinkingTokens": 1861,
+          "costUSD": 0.00573842,
+          "costBasis": "list"
+        }
+      },
+      "structured_output": {
+        "page_map": [
+          {
+            "page": 1,
+            "page_type": "bid_form"
+          },
+          {
+            "page": 2,
+            "page_type": "addenda_acknowledgement"
+          },
+          {
+            "page": 3,
+            "page_type": "bid_schedule"
+          },
+          {
+            "page": 4,
+            "page_type": "bid_schedule"
+          },
+          {
+            "page": 5,
+            "page_type": "subcontractor_list"
+          },
+          {
+            "page": 6,
+            "page_type": "bid_bond"
+          },
+          {
+            "page": 7,
+            "page_type": "license"
+          },
+          {
+            "page": 8,
+            "page_type": "sbe_form"
+          },
+          {
+            "page": 9,
+            "page_type": "affidavit"
+          },
+          {
+            "page": 10,
+            "page_type": "other"
+          },
+          {
+            "page": 11,
+            "page_type": "insurance_certificate"
+          }
+        ],
+        "total_words": {
+          "status": "FOUND",
+          "value_as_written": "Three Million Two Hundred Two Thousand Three Hundred Forty-One Dollars and No Cents",
+          "citation": {
+            "page": 1,
+            "line_start": 25,
+            "line_end": 25,
+            "quote": "Total Bid Price, written: Three Million Two Hundred Two Thousand Three Hundred Forty-One Dollars and No Cents"
+          }
+        },
+        "total_figures": {
+          "status": "FOUND",
+          "value_as_written": "$3,202,341.00",
+          "citation": {
+            "page": 1,
+            "line_start": 26,
+            "line_end": 26,
+            "quote": "Total Bid Price, figures: $3,202,341.00"
+          }
+        },
+        "line_items": [
+          {
+            "item_no": "1",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "1 LS",
+              "citation": {
+                "page": 3,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "1. Mobilization: 1 LS at $125,578.00 each, extended $125,578.00"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$125,578.00",
+              "citation": {
+                "page": 3,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "1. Mobilization: 1 LS at $125,578.00 each, extended $125,578.00"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$125,578.00",
+              "citation": {
+                "page": 3,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "1. Mobilization: 1 LS at $125,578.00 each, extended $125,578.00"
+              }
+            }
+          },
+          {
+            "item_no": "2",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "1 LS",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "2. Traffic control: 1 LS at $96,872.00 each, extended $96,872.00"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$96,872.00",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "2. Traffic control: 1 LS at $96,872.00 each, extended $96,872.00"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$96,872.00",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "2. Traffic control: 1 LS at $96,872.00 each, extended $96,872.00"
+              }
+            }
+          },
+          {
+            "item_no": "3",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "3,400 LF",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "3. 8-inch ductile iron water main: 3,400 LF at $218.00 each, extended $741,200.00"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$218.00",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "3. 8-inch ductile iron water main: 3,400 LF at $218.00 each, extended $741,200.00"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$741,200.00",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "3. 8-inch ductile iron water main: 3,400 LF at $218.00 each, extended $741,200.00"
+              }
+            }
+          },
+          {
+            "item_no": "4",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "2,150 LF",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "4. 12-inch ductile iron water main: 2,150 LF at $292.00 each, extended $627,800.00"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$292.00",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "4. 12-inch ductile iron water main: 2,150 LF at $292.00 each, extended $627,800.00"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$627,800.00",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "4. 12-inch ductile iron water main: 2,150 LF at $292.00 each, extended $627,800.00"
+              }
+            }
+          },
+          {
+            "item_no": "5",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "18 EA",
+              "citation": {
+                "page": 3,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "5. 8-inch gate valve: 18 EA at $3,478.00 each, extended $62,604.00"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$3,478.00",
+              "citation": {
+                "page": 3,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "5. 8-inch gate valve: 18 EA at $3,478.00 each, extended $62,604.00"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$62,604.00",
+              "citation": {
+                "page": 3,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "5. 8-inch gate valve: 18 EA at $3,478.00 each, extended $62,604.00"
+              }
+            }
+          },
+          {
+            "item_no": "6",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "8 EA",
+              "citation": {
+                "page": 3,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "6. 12-inch butterfly valve: 8 EA at $7,065.00 each, extended $56,520.00"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$7,065.00",
+              "citation": {
+                "page": 3,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "6. 12-inch butterfly valve: 8 EA at $7,065.00 each, extended $56,520.00"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$56,520.00",
+              "citation": {
+                "page": 3,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "6. 12-inch butterfly valve: 8 EA at $7,065.00 each, extended $56,520.00"
+              }
+            }
+          },
+          {
+            "item_no": "7",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "14 EA",
+              "citation": {
+                "page": 3,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "7. Fire hydrant assembly: 14 EA at $8,244.00 each, extended $115,416.00"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$8,244.00",
+              "citation": {
+                "page": 3,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "7. Fire hydrant assembly: 14 EA at $8,244.00 each, extended $115,416.00"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$115,416.00",
+              "citation": {
+                "page": 3,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "7. Fire hydrant assembly: 14 EA at $8,244.00 each, extended $115,416.00"
+              }
+            }
+          },
+          {
+            "item_no": "15",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "1 LS",
+              "citation": {
+                "page": 4,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "15. Temporary water system: 1 LS at $65,064.00 each, extended $65,064.00"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$65,064.00",
+              "citation": {
+                "page": 4,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "15. Temporary water system: 1 LS at $65,064.00 each, extended $65,064.00"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$65,064.00",
+              "citation": {
+                "page": 4,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "15. Temporary water system: 1 LS at $65,064.00 each, extended $65,064.00"
+              }
+            }
+          },
+          {
+            "item_no": "16",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "1 LS",
+              "citation": {
+                "page": 4,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "16. Disinfection and testing: 1 LS at $29,446.00 each, extended $29,446.00"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$29,446.00",
+              "citation": {
+                "page": 4,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "16. Disinfection and testing: 1 LS at $29,446.00 each, extended $29,446.00"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$29,446.00",
+              "citation": {
+                "page": 4,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "16. Disinfection and testing: 1 LS at $29,446.00 each, extended $29,446.00"
+              }
+            }
+          },
+          {
+            "item_no": "17",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "420 LF",
+              "citation": {
+                "page": 4,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "17. 6-inch ductile iron hydrant lateral: 420 LF at $172.00 each, extended $72,240.00"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$172.00",
+              "citation": {
+                "page": 4,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "17. 6-inch ductile iron hydrant lateral: 420 LF at $172.00 each, extended $72,240.00"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$72,240.00",
+              "citation": {
+                "page": 4,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "17. 6-inch ductile iron hydrant lateral: 420 LF at $172.00 each, extended $72,240.00"
+              }
+            }
+          },
+          {
+            "item_no": "18",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "6 EA",
+              "citation": {
+                "page": 4,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "18. Air release valve assembly: 6 EA at $5,405.00 each, extended $32,430.00"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$5,405.00",
+              "citation": {
+                "page": 4,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "18. Air release valve assembly: 6 EA at $5,405.00 each, extended $32,430.00"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$32,430.00",
+              "citation": {
+                "page": 4,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "18. Air release valve assembly: 6 EA at $5,405.00 each, extended $32,430.00"
+              }
+            }
+          }
+        ],
+        "bond_amount": {
+          "status": "FOUND",
+          "value_as_written": "$326,000.00",
+          "citation": {
+            "page": 6,
+            "line_start": 13,
+            "line_end": 13,
+            "quote": "Penal sum: $326,000.00"
+          }
+        },
+        "surety_name": {
+          "status": "FOUND",
+          "value_as_written": "Harbor Crest Surety Group",
+          "citation": {
+            "page": 6,
+            "line_start": 8,
+            "line_end": 8,
+            "quote": "Surety: Harbor Crest Surety Group"
+          }
+        },
+        "bond_principal": {
+          "status": "FOUND",
+          "value_as_written": "Copperline Underground Inc.",
+          "citation": {
+            "page": 6,
+            "line_start": 5,
+            "line_end": 5,
+            "quote": "Principal: Copperline Underground Inc."
+          }
+        },
+        "addenda_refs": [
+          {
+            "status": "FOUND",
+            "value_as_written": "Addendum dated February 12, 2026",
+            "citation": {
+              "page": 2,
+              "line_start": 9,
+              "line_end": 9,
+              "quote": "Received: Addendum dated February 12, 2026"
+            }
+          },
+          {
+            "status": "FOUND",
+            "value_as_written": "Addendum dated 2026-02-19",
+            "citation": {
+              "page": 2,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "Received: Addendum dated 2026-02-19"
+            }
+          },
+          {
+            "status": "FOUND",
+            "value_as_written": "Addendum dated February 24, 2026",
+            "citation": {
+              "page": 2,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "Received: Addendum dated February 24, 2026"
+            }
+          }
+        ],
+        "license_number": {
+          "status": "FOUND",
+          "value_as_written": "1042746",
+          "citation": {
+            "page": 7,
+            "line_start": 5,
+            "line_end": 5,
+            "quote": "Contractor's License No.: 1042746"
+          }
+        },
+        "license_class": {
+          "status": "FOUND",
+          "value_as_written": "A",
+          "citation": {
+            "page": 7,
+            "line_start": 6,
+            "line_end": 6,
+            "quote": "License Classification: A (General Engineering Contractor)"
+          }
+        },
+        "sbe_pct": {
+          "status": "FOUND",
+          "value_as_written": "15.0%",
+          "citation": {
+            "page": 8,
+            "line_start": 9,
+            "line_end": 9,
+            "quote": "Total SBE participation committed: 15.0%"
+          }
+        },
+        "gfe_docs_present": {
+          "status": "NOT_FOUND",
+          "value_as_written": null,
+          "citation": null
+        },
+        "affidavit_signed": {
+          "status": "FOUND",
+          "value_as_written": "Signature: /s/ Marcus Ellery",
+          "citation": {
+            "page": 9,
+            "line_start": 15,
+            "line_end": 15,
+            "quote": "Signature: /s/ Marcus Ellery"
+          }
+        },
+        "notary_present": {
+          "status": "FOUND",
+          "value_as_written": "Notary Public: ____________",
+          "citation": {
+            "page": 9,
+            "line_start": 19,
+            "line_end": 19,
+            "quote": "Notary Public: ____________"
+          }
+        },
+        "subcontractors": [
+          {
+            "name": {
+              "status": "FOUND",
+              "value_as_written": "Brightline Striping Co.",
+              "citation": {
+                "page": 5,
+                "line_start": 9,
+                "line_end": 9,
+                "quote": "1. Brightline Striping Co. | Pavement striping | $96,100.00"
+              }
+            },
+            "work": {
+              "status": "FOUND",
+              "value_as_written": "Pavement striping",
+              "citation": {
+                "page": 5,
+                "line_start": 9,
+                "line_end": 9,
+                "quote": "1. Brightline Striping Co. | Pavement striping | $96,100.00"
+              }
+            },
+            "amount": {
+              "status": "FOUND",
+              "value_as_written": "$96,100.00",
+              "citation": {
+                "page": 5,
+                "line_start": 9,
+                "line_end": 9,
+                "quote": "1. Brightline Striping Co. | Pavement striping | $96,100.00"
+              }
+            }
+          },
+          {
+            "name": {
+              "status": "FOUND",
+              "value_as_written": "Greyfield Hauling LLC",
+              "citation": {
+                "page": 5,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "2. Greyfield Hauling LLC | Trucking and hauling | $128,100.00"
+              }
+            },
+            "work": {
+              "status": "FOUND",
+              "value_as_written": "Trucking and hauling",
+              "citation": {
+                "page": 5,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "2. Greyfield Hauling LLC | Trucking and hauling | $128,100.00"
+              }
+            },
+            "amount": {
+              "status": "FOUND",
+              "value_as_written": "$128,100.00",
+              "citation": {
+                "page": 5,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "2. Greyfield Hauling LLC | Trucking and hauling | $128,100.00"
+              }
+            }
+          },
+          {
+            "name": {
+              "status": "FOUND",
+              "value_as_written": "Quillpoint Controls LLC",
+              "citation": {
+                "page": 5,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "3. Quillpoint Controls LLC | Building controls | $96,100.00"
+              }
+            },
+            "work": {
+              "status": "FOUND",
+              "value_as_written": "Building controls",
+              "citation": {
+                "page": 5,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "3. Quillpoint Controls LLC | Building controls | $96,100.00"
+              }
+            },
+            "amount": {
+              "status": "FOUND",
+              "value_as_written": "$96,100.00",
+              "citation": {
+                "page": 5,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "3. Quillpoint Controls LLC | Building controls | $96,100.00"
+              }
+            }
+          },
+          {
+            "name": {
+              "status": "FOUND",
+              "value_as_written": "TBD",
+              "citation": {
+                "page": 5,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "4. TBD | Hydro-excavation | $20,000.00"
+              }
+            },
+            "work": {
+              "status": "FOUND",
+              "value_as_written": "Hydro-excavation",
+              "citation": {
+                "page": 5,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "4. TBD | Hydro-excavation | $20,000.00"
+              }
+            },
+            "amount": {
+              "status": "FOUND",
+              "value_as_written": "$20,000.00",
+              "citation": {
+                "page": 5,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "4. TBD | Hydro-excavation | $20,000.00"
+              }
+            }
+          }
+        ],
+        "validity_days": {
+          "status": "FOUND",
+          "value_as_written": "60 days",
+          "citation": {
+            "page": 1,
+            "line_start": 28,
+            "line_end": 28,
+            "quote": "This bid shall remain open for acceptance for 60 days after the bid opening."
+          }
+        },
+        "corrections_marked": [],
+        "qualifications": []
+      },
+      "result": "{\"page_map\":[{\"page\":1,\"page_type\":\"bid_form\"},{\"page\":2,\"page_type\":\"addenda_acknowledgement\"},{\"page\":3,\"page_type\":\"bid_schedule\"},{\"page\":4,\"page_type\":\"bid_schedule\"},{\"page\":5,\"page_type\":\"subcontractor_list\"},{\"page\":6,\"page_type\":\"bid_bond\"},{\"page\":7,\"page_type\":\"license\"},{\"page\":8,\"page_type\":\"sbe_form\"},{\"page\":9,\"page_type\":\"affidavit\"},{\"page\":10,\"page_type\":\"other\"},{\"page\":11,\"page_type\":\"insurance_certificate\"}],\"total_words\":{\"status\":\"FOUND\",\"value_as_written\":\"Three Million Two Hundred Two Thousand Three Hundred Forty-One Dollars and No Cents\",\"citation\":{\"page\":1,\"line_start\":25,\"line_end\":25,\"quote\":\"Total Bid Price, written: Three Million Two Hundred Two Thousand Three Hundred Forty-One Dollars and No Cents\"}},\"total_figures\":{\"status\":\"FOUND\",\"value_as_written\":\"$3,202,341.00\",\"citation\":{\"page\":1,\"line_start\":26,\"line_end\":26,\"quote\":\"Total Bid Price, figures: $3,202,341.00\"}},\"line_items\":[{\"item_no\":\"1\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"1 LS\",\"citation\":{\"page\":3,\"line_start\":11,\"line_end\":11,\"quote\":\"1. Mobilization: 1 LS at $125,578.00 each, extended $125,578.00\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$125,578.00\",\"citation\":{\"page\":3,\"line_start\":11,\"line_end\":11,\"quote\":\"1. Mobilization: 1 LS at $125,578.00 each, extended $125,578.00\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$125,578.00\",\"citation\":{\"page\":3,\"line_start\":11,\"line_end\":11,\"quote\":\"1. Mobilization: 1 LS at $125,578.00 each, extended $125,578.00\"}}},{\"item_no\":\"2\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"1 LS\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"2. Traffic control: 1 LS at $96,872.00 each, extended $96,872.00\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$96,872.00\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"2. Traffic control: 1 LS at $96,872.00 each, extended $96,872.00\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$96,872.00\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"2. Traffic control: 1 LS at $96,872.00 each, extended $96,872.00\"}}},{\"item_no\":\"3\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"3,400 LF\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"3. 8-inch ductile iron water main: 3,400 LF at $218.00 each, extended $741,200.00\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$218.00\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"3. 8-inch ductile iron water main: 3,400 LF at $218.00 each, extended $741,200.00\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$741,200.00\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"3. 8-inch ductile iron water main: 3,400 LF at $218.00 each, extended $741,200.00\"}}},{\"item_no\":\"4\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"2,150 LF\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\"4. 12-inch ductile iron water main: 2,150 LF at $292.00 each, extended $627,800.00\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$292.00\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\"4. 12-inch ductile iron water main: 2,150 LF at $292.00 each, extended $627,800.00\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$627,800.00\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\"4. 12-inch ductile iron water main: 2,150 LF at $292.00 each, extended $627,800.00\"}}},{\"item_no\":\"5\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"18 EA\",\"citation\":{\"page\":3,\"line_start\":15,\"line_end\":15,\"quote\":\"5. 8-inch gate valve: 18 EA at $3,478.00 each, extended $62,604.00\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$3,478.00\",\"citation\":{\"page\":3,\"line_start\":15,\"line_end\":15,\"quote\":\"5. 8-inch gate valve: 18 EA at $3,478.00 each, extended $62,604.00\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$62,604.00\",\"citation\":{\"page\":3,\"line_start\":15,\"line_end\":15,\"quote\":\"5. 8-inch gate valve: 18 EA at $3,478.00 each, extended $62,604.00\"}}},{\"item_no\":\"6\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"8 EA\",\"citation\":{\"page\":3,\"line_start\":16,\"line_end\":16,\"quote\":\"6. 12-inch butterfly valve: 8 EA at $7,065.00 each, extended $56,520.00\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$7,065.00\",\"citation\":{\"page\":3,\"line_start\":16,\"line_end\":16,\"quote\":\"6. 12-inch butterfly valve: 8 EA at $7,065.00 each, extended $56,520.00\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$56,520.00\",\"citation\":{\"page\":3,\"line_start\":16,\"line_end\":16,\"quote\":\"6. 12-inch butterfly valve: 8 EA at $7,065.00 each, extended $56,520.00\"}}},{\"item_no\":\"7\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"14 EA\",\"citation\":{\"page\":3,\"line_start\":17,\"line_end\":17,\"quote\":\"7. Fire hydrant assembly: 14 EA at $8,244.00 each, extended $115,416.00\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$8,244.00\",\"citation\":{\"page\":3,\"line_start\":17,\"line_end\":17,\"quote\":\"7. Fire hydrant assembly: 14 EA at $8,244.00 each, extended $115,416.00\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$115,416.00\",\"citation\":{\"page\":3,\"line_start\":17,\"line_end\":17,\"quote\":\"7. Fire hydrant assembly: 14 EA at $8,244.00 each, extended $115,416.00\"}}},{\"item_no\":\"15\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"1 LS\",\"citation\":{\"page\":4,\"line_start\":11,\"line_end\":11,\"quote\":\"15. Temporary water system: 1 LS at $65,064.00 each, extended $65,064.00\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$65,064.00\",\"citation\":{\"page\":4,\"line_start\":11,\"line_end\":11,\"quote\":\"15. Temporary water system: 1 LS at $65,064.00 each, extended $65,064.00\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$65,064.00\",\"citation\":{\"page\":4,\"line_start\":11,\"line_end\":11,\"quote\":\"15. Temporary water system: 1 LS at $65,064.00 each, extended $65,064.00\"}}},{\"item_no\":\"16\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"1 LS\",\"citation\":{\"page\":4,\"line_start\":12,\"line_end\":12,\"quote\":\"16. Disinfection and testing: 1 LS at $29,446.00 each, extended $29,446.00\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$29,446.00\",\"citation\":{\"page\":4,\"line_start\":12,\"line_end\":12,\"quote\":\"16. Disinfection and testing: 1 LS at $29,446.00 each, extended $29,446.00\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$29,446.00\",\"citation\":{\"page\":4,\"line_start\":12,\"line_end\":12,\"quote\":\"16. Disinfection and testing: 1 LS at $29,446.00 each, extended $29,446.00\"}}},{\"item_no\":\"17\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"420 LF\",\"citation\":{\"page\":4,\"line_start\":13,\"line_end\":13,\"quote\":\"17. 6-inch ductile iron hydrant lateral: 420 LF at $172.00 each, extended $72,240.00\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$172.00\",\"citation\":{\"page\":4,\"line_start\":13,\"line_end\":13,\"quote\":\"17. 6-inch ductile iron hydrant lateral: 420 LF at $172.00 each, extended $72,240.00\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$72,240.00\",\"citation\":{\"page\":4,\"line_start\":13,\"line_end\":13,\"quote\":\"17. 6-inch ductile iron hydrant lateral: 420 LF at $172.00 each, extended $72,240.00\"}}},{\"item_no\":\"18\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"6 EA\",\"citation\":{\"page\":4,\"line_start\":14,\"line_end\":14,\"quote\":\"18. Air release valve assembly: 6 EA at $5,405.00 each, extended $32,430.00\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$5,405.00\",\"citation\":{\"page\":4,\"line_start\":14,\"line_end\":14,\"quote\":\"18. Air release valve assembly: 6 EA at $5,405.00 each, extended $32,430.00\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$32,430.00\",\"citation\":{\"page\":4,\"line_start\":14,\"line_end\":14,\"quote\":\"18. Air release valve assembly: 6 EA at $5,405.00 each, extended $32,430.00\"}}}],\"bond_amount\":{\"status\":\"FOUND\",\"value_as_written\":\"$326,000.00\",\"citation\":{\"page\":6,\"line_start\":13,\"line_end\":13,\"quote\":\"Penal sum: $326,000.00\"}},\"surety_name\":{\"status\":\"FOUND\",\"value_as_written\":\"Harbor Crest Surety Group\",\"citation\":{\"page\":6,\"line_start\":8,\"line_end\":8,\"quote\":\"Surety: Harbor Crest Surety Group\"}},\"bond_principal\":{\"status\":\"FOUND\",\"value_as_written\":\"Copperline Underground Inc.\",\"citation\":{\"page\":6,\"line_start\":5,\"line_end\":5,\"quote\":\"Principal: Copperline Underground Inc.\"}},\"addenda_refs\":[{\"status\":\"FOUND\",\"value_as_written\":\"Addendum dated February 12, 2026\",\"citation\":{\"page\":2,\"line_start\":9,\"line_end\":9,\"quote\":\"Received: Addendum dated February 12, 2026\"}},{\"status\":\"FOUND\",\"value_as_written\":\"Addendum dated 2026-02-19\",\"citation\":{\"page\":2,\"line_start\":10,\"line_end\":10,\"quote\":\"Received: Addendum dated 2026-02-19\"}},{\"status\":\"FOUND\",\"value_as_written\":\"Addendum dated February 24, 2026\",\"citation\":{\"page\":2,\"line_start\":11,\"line_end\":11,\"quote\":\"Received: Addendum dated February 24, 2026\"}}],\"license_number\":{\"status\":\"FOUND\",\"value_as_written\":\"1042746\",\"citation\":{\"page\":7,\"line_start\":5,\"line_end\":5,\"quote\":\"Contractor's License No.: 1042746\"}},\"license_class\":{\"status\":\"FOUND\",\"value_as_written\":\"A\",\"citation\":{\"page\":7,\"line_start\":6,\"line_end\":6,\"quote\":\"License Classification: A (General Engineering Contractor)\"}},\"sbe_pct\":{\"status\":\"FOUND\",\"value_as_written\":\"15.0%\",\"citation\":{\"page\":8,\"line_start\":9,\"line_end\":9,\"quote\":\"Total SBE participation committed: 15.0%\"}},\"gfe_docs_present\":{\"status\":\"NOT_FOUND\",\"value_as_written\":null,\"citation\":null},\"affidavit_signed\":{\"status\":\"FOUND\",\"value_as_written\":\"Signature: /s/ Marcus Ellery\",\"citation\":{\"page\":9,\"line_start\":15,\"line_end\":15,\"quote\":\"Signature: /s/ Marcus Ellery\"}},\"notary_present\":{\"status\":\"FOUND\",\"value_as_written\":\"Notary Public: ____________\",\"citation\":{\"page\":9,\"line_start\":19,\"line_end\":19,\"quote\":\"Notary Public: ____________\"}},\"subcontractors\":[{\"name\":{\"status\":\"FOUND\",\"value_as_written\":\"Brightline Striping Co.\",\"citation\":{\"page\":5,\"line_start\":9,\"line_end\":9,\"quote\":\"1. Brightline Striping Co. | Pavement striping | $96,100.00\"}},\"work\":{\"status\":\"FOUND\",\"value_as_written\":\"Pavement striping\",\"citation\":{\"page\":5,\"line_start\":9,\"line_end\":9,\"quote\":\"1. Brightline Striping Co. | Pavement striping | $96,100.00\"}},\"amount\":{\"status\":\"FOUND\",\"value_as_written\":\"$96,100.00\",\"citation\":{\"page\":5,\"line_start\":9,\"line_end\":9,\"quote\":\"1. Brightline Striping Co. | Pavement striping | $96,100.00\"}}},{\"name\":{\"status\":\"FOUND\",\"value_as_written\":\"Greyfield Hauling LLC\",\"citation\":{\"page\":5,\"line_start\":10,\"line_end\":10,\"quote\":\"2. Greyfield Hauling LLC | Trucking and hauling | $128,100.00\"}},\"work\":{\"status\":\"FOUND\",\"value_as_written\":\"Trucking and hauling\",\"citation\":{\"page\":5,\"line_start\":10,\"line_end\":10,\"quote\":\"2. Greyfield Hauling LLC | Trucking and hauling | $128,100.00\"}},\"amount\":{\"status\":\"FOUND\",\"value_as_written\":\"$128,100.00\",\"citation\":{\"page\":5,\"line_start\":10,\"line_end\":10,\"quote\":\"2. Greyfield Hauling LLC | Trucking and hauling | $128,100.00\"}}},{\"name\":{\"status\":\"FOUND\",\"value_as_written\":\"Quillpoint Controls LLC\",\"citation\":{\"page\":5,\"line_start\":11,\"line_end\":11,\"quote\":\"3. Quillpoint Controls LLC | Building controls | $96,100.00\"}},\"work\":{\"status\":\"FOUND\",\"value_as_written\":\"Building controls\",\"citation\":{\"page\":5,\"line_start\":11,\"line_end\":11,\"quote\":\"3. Quillpoint Controls LLC | Building controls | $96,100.00\"}},\"amount\":{\"status\":\"FOUND\",\"value_as_written\":\"$96,100.00\",\"citation\":{\"page\":5,\"line_start\":11,\"line_end\":11,\"quote\":\"3. Quillpoint Controls LLC | Building controls | $96,100.00\"}}},{\"name\":{\"status\":\"FOUND\",\"value_as_written\":\"TBD\",\"citation\":{\"page\":5,\"line_start\":12,\"line_end\":12,\"quote\":\"4. TBD | Hydro-excavation | $20,000.00\"}},\"work\":{\"status\":\"FOUND\",\"value_as_written\":\"Hydro-excavation\",\"citation\":{\"page\":5,\"line_start\":12,\"line_end\":12,\"quote\":\"4. TBD | Hydro-excavation | $20,000.00\"}},\"amount\":{\"status\":\"FOUND\",\"value_as_written\":\"$20,000.00\",\"citation\":{\"page\":5,\"line_start\":12,\"line_end\":12,\"quote\":\"4. TBD | Hydro-excavation | $20,000.00\"}}}],\"validity_days\":{\"status\":\"FOUND\",\"value_as_written\":\"60 days\",\"citation\":{\"page\":1,\"line_start\":28,\"line_end\":28,\"quote\":\"This bid shall remain open for acceptance for 60 days after the bid opening.\"}},\"corrections_marked\":[],\"qualifications\":[]}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 7898,
+      "cache_creation_input_tokens": 8478,
+      "cache_read_input_tokens": 9362
+    },
+    "cost_usd": 0.00573842,
+    "cost_basis": "list",
+    "duration_api_ms": 24463,
+    "wall_ms": 24628,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 2
+  }
+}

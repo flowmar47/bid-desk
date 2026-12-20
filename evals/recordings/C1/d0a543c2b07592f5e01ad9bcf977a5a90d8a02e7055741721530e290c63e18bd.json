@@ -1,0 +1,66 @@
+{
+  "key": "d0a543c2b07592f5e01ad9bcf977a5a90d8a02e7055741721530e290c63e18bd",
+  "config_id": "C1",
+  "model_alias": "haiku",
+  "prompt_version": "v1",
+  "system_prompt_sha256": "672c91746f5fa761a8c54765dfd60580c3cb58b477ce7a3ed5f16a8e6a895576",
+  "user_prompt_sha256": "a16682a11d6d6cddd9636232a3b08b586097ebc20fb291b50926ba51fb1c04b3",
+  "json_schema_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "packet_id": "Q-2026-009-B02",
+  "packet_sha256": "38ec2ff4b5b801a69d56acbbd8357547ec9cc58f1cc4e8e9a225c89e850f48a2",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T22:48:08.105496Z",
+  "result": {
+    "structured": null,
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 1,
+      "stop_reason": "end_turn",
+      "terminal_reason": "completed",
+      "duration_ms": 15392,
+      "duration_api_ms": 15352,
+      "ttft_ms": 9507,
+      "total_cost_usd": 0.0035967000000000004,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 4302,
+        "cache_creation_input_tokens": 7195,
+        "cache_read_input_tokens": 650,
+        "output_tokens_details": {
+          "thinking_tokens": 2104
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 4302,
+          "cacheReadInputTokens": 650,
+          "cacheCreationInputTokens": 7195,
+          "thinkingTokens": 2104,
+          "costUSD": 0.0035967000000000004,
+          "costBasis": "list"
+        }
+      },
+      "result": "{\"page_map\":[{\"page\":1,\"page_type\":\"cover_letter\"},{\"page\":2,\"page_type\":\"bid_form\"},{\"page\":3,\"page_type\":\"bid_schedule\"},{\"page\":4,\"page_type\":\"bid_schedule\"},{\"page\":5,\"page_type\":\"bid_schedule\"},{\"page\":6,\"page_type\":\"addenda_acknowledgement\"},{\"page\":7,\"page_type\":\"bid_bond\"},{\"page\":8,\"page_type\":\"license\"},{\"page\":9,\"page_type\":\"subcontractor_list\"},{\"page\":10,\"page_type\":\"affidavit\"},{\"page\":11,\"page_type\":\"other\"},{\"page\":12,\"page_type\":\"insurance_certificate\"}],\"total_words\":{\"value\":\"THREE MILLION ONE HUNDRED EIGHTY-FOUR THOUSAND TWO HUNDRED FOURTEEN DOLLARS AND 14/100\",\"page\":2},\"total_figures\":{\"value\":\"3,184,214.14\",\"page\":2},\"bond_amount\":{\"value\":\"5% of the total amount bid\",\"page\":7},\"surety_name\":{\"value\":\"Wexford Hollow Insurance Company\",\"page\":7},\"bond_principal\":{\"value\":\"Fenwick-Dale Contractors Inc.\",\"page\":7},\"license_number\":{\"value\":\"1055103\",\"page\":8},\"license_class\":{\"value\":\"A (General Engineering Contractor)\",\"page\":8},\"sbe_pct\":null,\"gfe_docs_present\":null,\"affidavit_signed\":{\"value\":\"/s/ Mira Fenwick\",\"page\":10},\"notary_present\":{\"value\":\"H. Ibarra, Commission No. 2292321\",\"page\":10},\"validity_days\":null,\"line_items\":[{\"item_no\":{\"value\":\"1\",\"page\":3},\"quantity\":{\"value\":\"1\",\"page\":3},\"unit_price\":{\"value\":\"125,337.60\",\"page\":3},\"extension\":{\"value\":\"125,337.60\",\"page\":3}},{\"item_no\":{\"value\":\"2\",\"page\":3},\"quantity\":{\"value\":\"1\",\"page\":3},\"unit_price\":{\"value\":\"99,419.40\",\"page\":3},\"extension\":{\"value\":\"99,419.40\",\"page\":3}},{\"item_no\":{\"value\":\"3\",\"page\":3},\"quantity\":{\"value\":\"3,400\",\"page\":3},\"unit_price\":{\"value\":\"220.63\",\"page\":3},\"extension\":{\"value\":\"750,142.00\",\"page\":3}},{\"item_no\":{\"value\":\"4\",\"page\":3},\"quantity\":{\"value\":\"2,150\",\"page\":3},\"unit_price\":{\"value\":\"289.83\",\"page\":3},\"extension\":{\"value\":\"623,134.50\",\"page\":3}},{\"item_no\":{\"value\":\"5\",\"page\":3},\"quantity\":{\"value\":\"18\",\"page\":3},\"unit_price\":{\"value\":\"3,509.62\",\"page\":3},\"extension\":{\"value\":\"63,173.16\",\"page\":3}},{\"item_no\":{\"value\":\"6\",\"page\":3},\"quantity\":{\"value\":\"8\",\"page\":3},\"unit_price\":{\"value\":\"6,967.62\",\"page\":3},\"extension\":{\"value\":\"55,740.96\",\"page\":3}},{\"item_no\":{\"value\":\"7\",\"page\":3},\"quantity\":{\"value\":\"14\",\"page\":3},\"unit_price\":{\"value\":\"8,213.45\",\"page\":3},\"extension\":{\"value\":\"114,988.30\",\"page\":3}},{\"item_no\":{\"value\":\"8\",\"page\":4},\"quantity\":{\"value\":\"96\",\"page\":4},\"unit_price\":{\"value\":\"2,334.68\",\"page\":4},\"extension\":{\"value\":\"224,129.28\",\"page\":4}},{\"item_no\":{\"value\":\"9\",\"page\":4},\"quantity\":{\"value\":\"12\",\"page\":4},\"unit_price\":{\"value\":\"4,551.24\",\"page\":4},\"extension\":{\"value\":\"54,614.88\",\"page\":4}},{\"item_no\":{\"value\":\"10\",\"page\":4},\"quantity\":{\"value\":\"9\",\"page\":4},\"unit_price\":{\"value\":\"7,788.92\",\"page\":4},\"extension\":{\"value\":\"70,100.28\",\"page\":4}},{\"item_no\":{\"value\":\"11\",\"page\":4},\"quantity\":{\"value\":\"5,550\",\"page\":4},\"unit_price\":{\"value\":\"9.74\",\"page\":4},\"extension\":{\"value\":\"54,057.00\",\"page\":4}},{\"item_no\":{\"value\":\"12\",\"page\":4},\"quantity\":{\"value\":\"640\",\"page\":4},\"unit_price\":{\"value\":\"194.36\",\"page\":4},\"extension\":{\"value\":\"124,390.40\",\"page\":4}},{\"item_no\":{\"value\":\"13\",\"page\":4},\"quantity\":{\"value\":\"4,800\",\"page\":4},\"unit_price\":{\"value\":\"39.26\",\"page\":4},\"extension\":{\"value\":\"188,448.00\",\"page\":4}},{\"item_no\":{\"value\":\"14\",\"page\":4},\"quantity\":{\"value\":\"6,300\",\"page\":4},\"unit_price\":{\"value\":\"69.50\",\"page\":4},\"extension\":{\"value\":\"437,850.00\",\"page\":4}},{\"item_no\":{\"value\":\"15\",\"page\":5},\"quantity\":{\"value\":\"1\",\"page\":5},\"unit_price\":{\"value\":\"67,173.12\",\"page\":5},\"extension\":{\"value\":\"67,173.12\",\"page\":5}},{\"item_no\":{\"value\":\"16\",\"page\":5},\"quantity\":{\"value\":\"1\",\"page\":5},\"unit_price\":{\"value\":\"28,674.24\",\"page\":5},\"extension\":{\"value\":\"28,674.24\",\"page\":5}},{\"item_no\":{\"value\":\"17\",\"page\":5},\"quantity\":{\"value\":\"420\",\"page\":5},\"unit_price\":{\"value\":\"167.80\",\"page\":5},\"extension\":{\"value\":\"70,476.00\",\"page\":5}},{\"item_no\":{\"value\":\"18\",\"page\":5},\"quantity\":{\"value\":\"6\",\"page\":5},\"unit_price\":{\"value\":\"5,394.17\",\"page\":5},\"extension\":{\"value\":\"32,365.02\",\"page\":5}}],\"addenda_refs\":[{\"value\":\"Addenda 1 and 2\",\"page\":6}],\"subcontractors\":[{\"name\":{\"value\":\"Holloway Saw Cutting\",\"page\":9},\"work\":{\"value\":\"Saw cutting\",\"page\":9},\"amount\":{\"value\":\"159,300.00\",\"page\":9}},{\"name\":{\"value\":\"Fallowmere Insulation Inc.\",\"page\":9},\"work\":{\"value\":\"Insulation\",\"page\":9},\"amount\":{\"value\":\"159,300.00\",\"page\":9}},{\"name\":{\"value\":\"Brightline Striping Co.\",\"page\":9},\"work\":{\"value\":\"Pavement striping\",\"page\":9},\"amount\":{\"value\":\"95,600.00\",\"page\":9}}],\"corrections_marked\":[],\"qualifications\":[{\"category\":\"exclusion\",\"page\":5,\"text\":\"NOTE: Excludes dewatering beyond the limits shown on the plans.\"}]}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 4302,
+      "cache_creation_input_tokens": 7195,
+      "cache_read_input_tokens": 650
+    },
+    "cost_usd": 0.0035967000000000004,
+    "cost_basis": "list",
+    "duration_api_ms": 15352,
+    "wall_ms": 15531,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 1
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "key": "5619a514ffb07339bcdeeb7fbbb2c86ea697b8849b7cb2560f0ed500a4e2f67c",
+  "config_id": "C1",
+  "model_alias": "haiku",
+  "prompt_version": "v1",
+  "system_prompt_sha256": "672c91746f5fa761a8c54765dfd60580c3cb58b477ce7a3ed5f16a8e6a895576",
+  "user_prompt_sha256": "025078c8564ec6e74ff6fca20ef65bf4822ba19e73a2514830e6ddb837904468",
+  "json_schema_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "packet_id": "Q-2026-031-B06",
+  "packet_sha256": "cc09fc1036f88eb4b352519ef232d087193fc9e12c3a7629a92a44e96900b637",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T22:50:40.916031Z",
+  "result": {
+    "structured": null,
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 1,
+      "stop_reason": "end_turn",
+      "terminal_reason": "completed",
+      "duration_ms": 13201,
+      "duration_api_ms": 13190,
+      "ttft_ms": 8494,
+      "total_cost_usd": 0.0029636000000000003,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 3443,
+        "cache_creation_input_tokens": 6177,
+        "cache_read_input_tokens": 650,
+        "output_tokens_details": {
+          "thinking_tokens": 1695
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 3443,
+          "cacheReadInputTokens": 650,
+          "cacheCreationInputTokens": 6177,
+          "thinkingTokens": 1695,
+          "costUSD": 0.0029636000000000003,
+          "costBasis": "list"
+        }
+      },
+      "result": "{\n  \"page_map\": [\n    {\"page\": 1, \"page_type\": \"bid_form\"},\n    {\"page\": 2, \"page_type\": \"addenda_acknowledgement\"},\n    {\"page\": 3, \"page_type\": \"bid_schedule\"},\n    {\"page\": 4, \"page_type\": \"other\"},\n    {\"page\": 5, \"page_type\": \"subcontractor_list\"},\n    {\"page\": 6, \"page_type\": \"bid_bond\"},\n    {\"page\": 7, \"page_type\": \"license\"},\n    {\"page\": 8, \"page_type\": \"sbe_form\"},\n    {\"page\": 9, \"page_type\": \"affidavit\"},\n    {\"page\": 10, \"page_type\": \"other\"},\n    {\"page\": 11, \"page_type\": \"insurance_certificate\"}\n  ],\n  \"total_words\": {\"value\": \"Five Hundred Seventy-Six Thousand Five Hundred Ninety-One Dollars and No Cents\", \"page\": 1},\n  \"total_figures\": {\"value\": \"$576,591.00\", \"page\": 1},\n  \"bond_amount\": {\"value\": \"$63,000.00 (penal sum)\", \"page\": 6},\n  \"surety_name\": {\"value\": \"Wexford Hollow Insurance Company\", \"page\": 6},\n  \"bond_principal\": {\"value\": \"Ashvane Mechanical Inc.\", \"page\": 6},\n  \"license_number\": {\"value\": \"1114142\", \"page\": 7},\n  \"license_class\": {\"value\": \"C-20 (Heating, Ventilating and Air-Conditioning Contractor)\", \"page\": 7},\n  \"sbe_pct\": {\"value\": \"11.0%\", \"page\": 8},\n  \"gfe_docs_present\": null,\n  \"affidavit_signed\": {\"value\": \"/s/ Wren Ashby\", \"page\": 9},\n  \"notary_present\": {\"value\": \"Notary Public: ____________ (blank)\", \"page\": 9},\n  \"validity_days\": {\"value\": \"90 days after the bid opening\", \"page\": 1},\n  \"line_items\": [\n    {\n      \"item_no\": {\"value\": \"1\", \"page\": 3},\n      \"quantity\": {\"value\": \"1 LS\", \"page\": 3},\n      \"unit_price\": {\"value\": \"$27,051.00\", \"page\": 3},\n      \"extension\": {\"value\": \"$27,051.00\", \"page\": 3}\n    },\n    {\n      \"item_no\": {\"value\": \"2\", \"page\": 3},\n      \"quantity\": {\"value\": \"1 LS\", \"page\": 3},\n      \"unit_price\": {\"value\": \"$35,547.00\", \"page\": 3},\n      \"extension\": {\"value\": \"$35,547.00\", \"page\": 3}\n    },\n    {\n      \"item_no\": {\"value\": \"3\", \"page\": 3},\n      \"quantity\": {\"value\": \"2 EA\", \"page\": 3},\n      \"unit_price\": {\"value\": \"$50,806.00\", \"page\": 3},\n      \"extension\": {\"value\": \"$101,612.00\", \"page\": 3}\n    },\n    {\n      \"item_no\": {\"value\": \"4\", \"page\": 3},\n      \"quantity\": {\"value\": \"2 EA\", \"page\": 3},\n      \"unit_price\": {\"value\": \"$31,248.00\", \"page\": 3},\n      \"extension\": {\"value\": \"$62,496.00\", \"page\": 3}\n    },\n    {\n      \"item_no\": {\"value\": \"5\", \"page\": 3},\n      \"quantity\": {\"value\": \"1 LS\", \"page\": 3},\n      \"unit_price\": {\"value\": \"$70,748.00\", \"page\": 3},\n      \"extension\": {\"value\": \"$70,748.00\", \"page\": 3}\n    },\n    {\n      \"item_no\": {\"value\": \"6\", \"page\": 3},\n      \"quantity\": {\"value\": \"4 EA\", \"page\": 3},\n      \"unit_price\": {\"value\": \"$8,688.00\", \"page\": 3},\n      \"extension\": {\"value\": \"$34,752.00\", \"page\": 3}\n    },\n    {\n      \"item_no\": {\"value\": \"7\", \"page\": 3},\n      \"quantity\": {\"value\": \"6,800 LB\", \"page\": 3},\n      \"unit_price\": {\"value\": \"$15.00\", \"page\": 3},\n      \"extension\": {\"value\": \"$102,000.00\", \"page\": 3}\n    }\n  ],\n  \"addenda_refs\": [\n    {\"value\": \"Addendum dated May 15, 2026\", \"page\": 2}\n  ],\n  \"subcontractors\": [\n    {\n      \"name\": {\"value\": \"Wendmoor Landscape Co.\", \"page\": 5},\n      \"work\": {\"value\": \"Landscape restoration\", \"page\": 5},\n      \"amount\": {\"value\": \"$28,900.00\", \"page\": 5}\n    },\n    {\n      \"name\": {\"value\": \"Coastline Traffic Control Inc.\", \"page\": 5},\n      \"work\": {\"value\": \"Traffic control\", \"page\": 5},\n      \"amount\": {\"value\": \"$28,900.00\", \"page\": 5}\n    },\n    {\n      \"name\": {\"value\": \"Holloway Saw Cutting\", \"page\": 5},\n      \"work\": {\"value\": \"Saw cutting\", \"page\": 5},\n      \"amount\": {\"value\": \"$17,300.00\", \"page\": 5}\n    },\n    {\n      \"name\": {\"value\": \"TBD\", \"page\": 5},\n      \"work\": {\"value\": \"Electrical\", \"page\": 5},\n      \"amount\": {\"value\": \"$7,000.00\", \"page\": 5}\n    }\n  ],\n  \"corrections_marked\": [],\n  \"qualifications\": []\n}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 3443,
+      "cache_creation_input_tokens": 6177,
+      "cache_read_input_tokens": 650
+    },
+    "cost_usd": 0.0029636000000000003,
+    "cost_basis": "list",
+    "duration_api_ms": 13190,
+    "wall_ms": 13347,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 1
+  }
+}

@@ -1,0 +1,1563 @@
+{
+  "key": "adda7f93ec2ce24d4c2aa10f51ab64ea8a6b05ff2db8738d2af13dbf5df34974",
+  "config_id": "C3",
+  "model_alias": "sonnet",
+  "prompt_version": "v2",
+  "system_prompt_sha256": "efdc0ba0b5251e066ce8fe82808eab1130380f3428fe8dbf4f3b5e5b009ee96a",
+  "user_prompt_sha256": "f813458b262e00ec38b2fd8266dba9bc26b99fba777691d926fd553813febdfe",
+  "json_schema_sha256": "f475e625f849e5b7cdb63909c2b0271ebacf791cee9a75b17cf305c7dc085134",
+  "packet_id": "Q-2026-031-B03",
+  "packet_sha256": "964f3a2e28929eb6e2e4fbc39e1a7c6007a0cb3702775022d93f5885cc2d7bef",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T22:46:13.357171Z",
+  "result": {
+    "structured": {
+      "page_map": [
+        {
+          "page": 1,
+          "page_type": "bid_form"
+        },
+        {
+          "page": 2,
+          "page_type": "bid_schedule"
+        },
+        {
+          "page": 3,
+          "page_type": "bid_schedule"
+        },
+        {
+          "page": 4,
+          "page_type": "bid_bond"
+        },
+        {
+          "page": 5,
+          "page_type": "addenda_acknowledgement"
+        },
+        {
+          "page": 6,
+          "page_type": "license"
+        },
+        {
+          "page": 7,
+          "page_type": "sbe_form"
+        },
+        {
+          "page": 8,
+          "page_type": "affidavit"
+        },
+        {
+          "page": 9,
+          "page_type": "subcontractor_list"
+        },
+        {
+          "page": 10,
+          "page_type": "other"
+        },
+        {
+          "page": 11,
+          "page_type": "insurance_certificate"
+        }
+      ],
+      "total_words": {
+        "value_as_written": "Six Hundred Eleven Thousand Four Hundred Fifty-Nine Dollars and 36/100",
+        "status": "FOUND",
+        "citation": {
+          "page": 1,
+          "line_start": 26,
+          "line_end": 26,
+          "quote": "TOTAL BASE BID (in words): Six Hundred Eleven Thousand Four Hundred Fifty-Nine Dollars and 36/100"
+        }
+      },
+      "total_figures": {
+        "value_as_written": "$611,459.36",
+        "status": "FOUND",
+        "citation": {
+          "page": 1,
+          "line_start": 27,
+          "line_end": 27,
+          "quote": "TOTAL BASE BID (in figures): $611,459.36"
+        }
+      },
+      "line_items": [
+        {
+          "item_no": "1",
+          "quantity": {
+            "value_as_written": "1",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  1  Mobilization                                   LS           1      $26,699.66        $26,699.66"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$26,699.66",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  1  Mobilization                                   LS           1      $26,699.66        $26,699.66"
+            }
+          },
+          "extension": {
+            "value_as_written": "$26,699.66",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  1  Mobilization                                   LS           1      $26,699.66        $26,699.66"
+            }
+          }
+        },
+        {
+          "item_no": "2",
+          "quantity": {
+            "value_as_written": "1",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  2  Demolition of existing HVAC equipment          LS           1      $35,755.42        $35,755.42"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$35,755.42",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  2  Demolition of existing HVAC equipment          LS           1      $35,755.42        $35,755.42"
+            }
+          },
+          "extension": {
+            "value_as_written": "$35,755.42",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  2  Demolition of existing HVAC equipment          LS           1      $35,755.42        $35,755.42"
+            }
+          }
+        },
+        {
+          "item_no": "3",
+          "quantity": {
+            "value_as_written": "2",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "  3  Rooftop unit, 15-ton, gas/electric             EA           2      $49,405.50        $98,811.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$49,405.50",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "  3  Rooftop unit, 15-ton, gas/electric             EA           2      $49,405.50        $98,811.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$98,811.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "  3  Rooftop unit, 15-ton, gas/electric             EA           2      $49,405.50        $98,811.00"
+            }
+          }
+        },
+        {
+          "item_no": "4",
+          "quantity": {
+            "value_as_written": "2",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "  4  Rooftop unit, 7.5-ton, gas/electric            EA           2      $31,246.49        $62,492.98"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$31,246.49",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "  4  Rooftop unit, 7.5-ton, gas/electric            EA           2      $31,246.49        $62,492.98"
+            }
+          },
+          "extension": {
+            "value_as_written": "$62,492.98",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "  4  Rooftop unit, 7.5-ton, gas/electric            EA           2      $31,246.49        $62,492.98"
+            }
+          }
+        },
+        {
+          "item_no": "5",
+          "quantity": {
+            "value_as_written": "1",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "  5  Apparatus bay exhaust system                   LS           1      $69,409.64        $69,409.64"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$69,409.64",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "  5  Apparatus bay exhaust system                   LS           1      $69,409.64        $69,409.64"
+            }
+          },
+          "extension": {
+            "value_as_written": "$69,409.64",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "  5  Apparatus bay exhaust system                   LS           1      $69,409.64        $69,409.64"
+            }
+          }
+        },
+        {
+          "item_no": "6",
+          "quantity": {
+            "value_as_written": "4",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "  6  Ductless split system, 2-ton                   EA           4       $8,409.74        $33,638.96"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$8,409.74",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "  6  Ductless split system, 2-ton                   EA           4       $8,409.74        $33,638.96"
+            }
+          },
+          "extension": {
+            "value_as_written": "$33,638.96",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "  6  Ductless split system, 2-ton                   EA           4       $8,409.74        $33,638.96"
+            }
+          }
+        },
+        {
+          "item_no": "7",
+          "quantity": {
+            "value_as_written": "6,800",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 18,
+              "line_end": 18,
+              "quote": "  7  Galvanized ductwork                            LB       6,800          $14.77       $100,436.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$14.77",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 18,
+              "line_end": 18,
+              "quote": "  7  Galvanized ductwork                            LB       6,800          $14.77       $100,436.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$100,436.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 18,
+              "line_end": 18,
+              "quote": "  7  Galvanized ductwork                            LB       6,800          $14.77       $100,436.00"
+            }
+          }
+        },
+        {
+          "item_no": "8",
+          "quantity": {
+            "value_as_written": "4,200",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  8  Duct insulation                                SF       4,200           $7.05        $29,610.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$7.05",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  8  Duct insulation                                SF       4,200           $7.05        $29,610.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$29,610.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  8  Duct insulation                                SF       4,200           $7.05        $29,610.00"
+            }
+          }
+        },
+        {
+          "item_no": "9",
+          "quantity": {
+            "value_as_written": "1",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  9  Building automation controls                   LS           1      $54,791.88        $54,791.88"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$54,791.88",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  9  Building automation controls                   LS           1      $54,791.88        $54,791.88"
+            }
+          },
+          "extension": {
+            "value_as_written": "$54,791.88",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  9  Building automation controls                   LS           1      $54,791.88        $54,791.88"
+            }
+          }
+        },
+        {
+          "item_no": "10",
+          "quantity": {
+            "value_as_written": "4",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": " 10  Roof curb adapters                             EA           4       $3,273.70        $13,094.80"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$3,273.70",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": " 10  Roof curb adapters                             EA           4       $3,273.70        $13,094.80"
+            }
+          },
+          "extension": {
+            "value_as_written": "$13,094.80",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": " 10  Roof curb adapters                             EA           4       $3,273.70        $13,094.80"
+            }
+          }
+        },
+        {
+          "item_no": "11",
+          "quantity": {
+            "value_as_written": "240",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": " 11  Gas piping                                     LF         240          $72.97        $17,512.80"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$72.97",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": " 11  Gas piping                                     LF         240          $72.97        $17,512.80"
+            }
+          },
+          "extension": {
+            "value_as_written": "$17,512.80",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": " 11  Gas piping                                     LF         240          $72.97        $17,512.80"
+            }
+          }
+        },
+        {
+          "item_no": "12",
+          "quantity": {
+            "value_as_written": "1",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": " 12  Testing, adjusting and balancing               LS           1      $14,591.50        $14,591.50"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$14,591.50",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": " 12  Testing, adjusting and balancing               LS           1      $14,591.50        $14,591.50"
+            }
+          },
+          "extension": {
+            "value_as_written": "$14,591.50",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": " 12  Testing, adjusting and balancing               LS           1      $14,591.50        $14,591.50"
+            }
+          }
+        },
+        {
+          "item_no": "13",
+          "quantity": {
+            "value_as_written": "1",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": " 13  Crane and rigging                              LS           1      $12,384.72        $12,384.72"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$12,384.72",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": " 13  Crane and rigging                              LS           1      $12,384.72        $12,384.72"
+            }
+          },
+          "extension": {
+            "value_as_written": "$12,384.72",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": " 13  Crane and rigging                              LS           1      $12,384.72        $12,384.72"
+            }
+          }
+        },
+        {
+          "item_no": "14",
+          "quantity": {
+            "value_as_written": "1",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 18,
+              "line_end": 18,
+              "quote": " 14  Dedicated outdoor air unit                     EA           1      $42,230.00        $42,230.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$42,230.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 18,
+              "line_end": 18,
+              "quote": " 14  Dedicated outdoor air unit                     EA           1      $42,230.00        $42,230.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$42,230.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 18,
+              "line_end": 18,
+              "quote": " 14  Dedicated outdoor air unit                     EA           1      $42,230.00        $42,230.00"
+            }
+          }
+        }
+      ],
+      "bond_amount": {
+        "value_as_written": "Ten percent (10%) of the total amount bid",
+        "status": "FOUND",
+        "citation": {
+          "page": 4,
+          "line_start": 14,
+          "line_end": 14,
+          "quote": "Penal sum: Ten percent (10%) of the total amount bid"
+        }
+      },
+      "surety_name": {
+        "value_as_written": "Lantern Bay Casualty & Surety Company",
+        "status": "FOUND",
+        "citation": {
+          "page": 4,
+          "line_start": 9,
+          "line_end": 9,
+          "quote": "Surety: Lantern Bay Casualty & Surety Company"
+        }
+      },
+      "bond_principal": {
+        "value_as_written": "Larkspur Air & Heating LLC",
+        "status": "FOUND",
+        "citation": {
+          "page": 4,
+          "line_start": 6,
+          "line_end": 6,
+          "quote": "Principal: Larkspur Air & Heating LLC"
+        }
+      },
+      "addenda_refs": [
+        {
+          "value_as_written": "[X] Addendum No. 1",
+          "status": "FOUND",
+          "citation": {
+            "page": 5,
+            "line_start": 10,
+            "line_end": 10,
+            "quote": "[X] Addendum No. 1"
+          }
+        },
+        {
+          "value_as_written": "[X] Addendum No. 2",
+          "status": "FOUND",
+          "citation": {
+            "page": 5,
+            "line_start": 11,
+            "line_end": 11,
+            "quote": "[X] Addendum No. 2"
+          }
+        }
+      ],
+      "license_number": {
+        "value_as_written": "1110023",
+        "status": "FOUND",
+        "citation": {
+          "page": 6,
+          "line_start": 6,
+          "line_end": 6,
+          "quote": "Contractor's License No.: 1110023"
+        }
+      },
+      "license_class": {
+        "value_as_written": "C-20",
+        "status": "FOUND",
+        "citation": {
+          "page": 6,
+          "line_start": 7,
+          "line_end": 7,
+          "quote": "License Classification: C-20 (Heating, Ventilating and Air-Conditioning Contractor)"
+        }
+      },
+      "sbe_pct": {
+        "value_as_written": "11.0%",
+        "status": "FOUND",
+        "citation": {
+          "page": 7,
+          "line_start": 10,
+          "line_end": 10,
+          "quote": "Total SBE participation committed: 11.0%"
+        }
+      },
+      "gfe_docs_present": {
+        "value_as_written": null,
+        "status": "NOT_FOUND",
+        "citation": null
+      },
+      "affidavit_signed": {
+        "value_as_written": "Signature: /s/ Omar Larkin",
+        "status": "FOUND",
+        "citation": {
+          "page": 8,
+          "line_start": 16,
+          "line_end": 16,
+          "quote": "Signature: /s/ Omar Larkin"
+        }
+      },
+      "notary_present": {
+        "value_as_written": "Notary Public: /s/ R. Kowalczyk, Commission No. 2300761",
+        "status": "FOUND",
+        "citation": {
+          "page": 8,
+          "line_start": 20,
+          "line_end": 20,
+          "quote": "Notary Public: /s/ R. Kowalczyk, Commission No. 2300761"
+        }
+      },
+      "subcontractors": [
+        {
+          "name": {
+            "value_as_written": "Wendmoor Landscape Co.",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "1. Wendmoor Landscape Co. | Landscape restoration | $18,400.00"
+            }
+          },
+          "work": {
+            "value_as_written": "Landscape restoration",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "1. Wendmoor Landscape Co. | Landscape restoration | $18,400.00"
+            }
+          },
+          "amount": {
+            "value_as_written": "$18,400.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "1. Wendmoor Landscape Co. | Landscape restoration | $18,400.00"
+            }
+          }
+        },
+        {
+          "name": {
+            "value_as_written": "Coastline Traffic Control Inc.",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "2. Coastline Traffic Control Inc. | Traffic control | $12,300.00"
+            }
+          },
+          "work": {
+            "value_as_written": "Traffic control",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "2. Coastline Traffic Control Inc. | Traffic control | $12,300.00"
+            }
+          },
+          "amount": {
+            "value_as_written": "$12,300.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "2. Coastline Traffic Control Inc. | Traffic control | $12,300.00"
+            }
+          }
+        },
+        {
+          "name": {
+            "value_as_written": "Holloway Saw Cutting",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "3. Holloway Saw Cutting | Saw cutting | $24,500.00"
+            }
+          },
+          "work": {
+            "value_as_written": "Saw cutting",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "3. Holloway Saw Cutting | Saw cutting | $24,500.00"
+            }
+          },
+          "amount": {
+            "value_as_written": "$24,500.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "3. Holloway Saw Cutting | Saw cutting | $24,500.00"
+            }
+          }
+        }
+      ],
+      "validity_days": {
+        "value_as_written": "ninety (90) calendar days",
+        "status": "FOUND",
+        "citation": {
+          "page": 1,
+          "line_start": 29,
+          "line_end": 29,
+          "quote": "This bid shall remain open for acceptance for ninety (90) calendar days after the bid opening."
+        }
+      },
+      "corrections_marked": [],
+      "qualifications": []
+    },
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 2,
+      "stop_reason": "tool_use",
+      "terminal_reason": "completed",
+      "duration_ms": 29228,
+      "duration_api_ms": 29210,
+      "ttft_ms": 29224,
+      "total_cost_usd": 0.1018182,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 6589,
+        "cache_creation_input_tokens": 8747,
+        "cache_read_input_tokens": 9362,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        }
+      },
+      "modelUsage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 6589,
+          "cacheReadInputTokens": 9362,
+          "cacheCreationInputTokens": 8747,
+          "thinkingTokens": 0,
+          "costUSD": 0.1018182,
+          "costBasis": "list"
+        }
+      },
+      "structured_output": {
+        "page_map": [
+          {
+            "page": 1,
+            "page_type": "bid_form"
+          },
+          {
+            "page": 2,
+            "page_type": "bid_schedule"
+          },
+          {
+            "page": 3,
+            "page_type": "bid_schedule"
+          },
+          {
+            "page": 4,
+            "page_type": "bid_bond"
+          },
+          {
+            "page": 5,
+            "page_type": "addenda_acknowledgement"
+          },
+          {
+            "page": 6,
+            "page_type": "license"
+          },
+          {
+            "page": 7,
+            "page_type": "sbe_form"
+          },
+          {
+            "page": 8,
+            "page_type": "affidavit"
+          },
+          {
+            "page": 9,
+            "page_type": "subcontractor_list"
+          },
+          {
+            "page": 10,
+            "page_type": "other"
+          },
+          {
+            "page": 11,
+            "page_type": "insurance_certificate"
+          }
+        ],
+        "total_words": {
+          "value_as_written": "Six Hundred Eleven Thousand Four Hundred Fifty-Nine Dollars and 36/100",
+          "status": "FOUND",
+          "citation": {
+            "page": 1,
+            "line_start": 26,
+            "line_end": 26,
+            "quote": "TOTAL BASE BID (in words): Six Hundred Eleven Thousand Four Hundred Fifty-Nine Dollars and 36/100"
+          }
+        },
+        "total_figures": {
+          "value_as_written": "$611,459.36",
+          "status": "FOUND",
+          "citation": {
+            "page": 1,
+            "line_start": 27,
+            "line_end": 27,
+            "quote": "TOTAL BASE BID (in figures): $611,459.36"
+          }
+        },
+        "line_items": [
+          {
+            "item_no": "1",
+            "quantity": {
+              "value_as_written": "1",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  1  Mobilization                                   LS           1      $26,699.66        $26,699.66"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$26,699.66",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  1  Mobilization                                   LS           1      $26,699.66        $26,699.66"
+              }
+            },
+            "extension": {
+              "value_as_written": "$26,699.66",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  1  Mobilization                                   LS           1      $26,699.66        $26,699.66"
+              }
+            }
+          },
+          {
+            "item_no": "2",
+            "quantity": {
+              "value_as_written": "1",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  2  Demolition of existing HVAC equipment          LS           1      $35,755.42        $35,755.42"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$35,755.42",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  2  Demolition of existing HVAC equipment          LS           1      $35,755.42        $35,755.42"
+              }
+            },
+            "extension": {
+              "value_as_written": "$35,755.42",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  2  Demolition of existing HVAC equipment          LS           1      $35,755.42        $35,755.42"
+              }
+            }
+          },
+          {
+            "item_no": "3",
+            "quantity": {
+              "value_as_written": "2",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "  3  Rooftop unit, 15-ton, gas/electric             EA           2      $49,405.50        $98,811.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$49,405.50",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "  3  Rooftop unit, 15-ton, gas/electric             EA           2      $49,405.50        $98,811.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$98,811.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "  3  Rooftop unit, 15-ton, gas/electric             EA           2      $49,405.50        $98,811.00"
+              }
+            }
+          },
+          {
+            "item_no": "4",
+            "quantity": {
+              "value_as_written": "2",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "  4  Rooftop unit, 7.5-ton, gas/electric            EA           2      $31,246.49        $62,492.98"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$31,246.49",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "  4  Rooftop unit, 7.5-ton, gas/electric            EA           2      $31,246.49        $62,492.98"
+              }
+            },
+            "extension": {
+              "value_as_written": "$62,492.98",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "  4  Rooftop unit, 7.5-ton, gas/electric            EA           2      $31,246.49        $62,492.98"
+              }
+            }
+          },
+          {
+            "item_no": "5",
+            "quantity": {
+              "value_as_written": "1",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "  5  Apparatus bay exhaust system                   LS           1      $69,409.64        $69,409.64"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$69,409.64",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "  5  Apparatus bay exhaust system                   LS           1      $69,409.64        $69,409.64"
+              }
+            },
+            "extension": {
+              "value_as_written": "$69,409.64",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "  5  Apparatus bay exhaust system                   LS           1      $69,409.64        $69,409.64"
+              }
+            }
+          },
+          {
+            "item_no": "6",
+            "quantity": {
+              "value_as_written": "4",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "  6  Ductless split system, 2-ton                   EA           4       $8,409.74        $33,638.96"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$8,409.74",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "  6  Ductless split system, 2-ton                   EA           4       $8,409.74        $33,638.96"
+              }
+            },
+            "extension": {
+              "value_as_written": "$33,638.96",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "  6  Ductless split system, 2-ton                   EA           4       $8,409.74        $33,638.96"
+              }
+            }
+          },
+          {
+            "item_no": "7",
+            "quantity": {
+              "value_as_written": "6,800",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 18,
+                "line_end": 18,
+                "quote": "  7  Galvanized ductwork                            LB       6,800          $14.77       $100,436.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$14.77",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 18,
+                "line_end": 18,
+                "quote": "  7  Galvanized ductwork                            LB       6,800          $14.77       $100,436.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$100,436.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 18,
+                "line_end": 18,
+                "quote": "  7  Galvanized ductwork                            LB       6,800          $14.77       $100,436.00"
+              }
+            }
+          },
+          {
+            "item_no": "8",
+            "quantity": {
+              "value_as_written": "4,200",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  8  Duct insulation                                SF       4,200           $7.05        $29,610.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$7.05",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  8  Duct insulation                                SF       4,200           $7.05        $29,610.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$29,610.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  8  Duct insulation                                SF       4,200           $7.05        $29,610.00"
+              }
+            }
+          },
+          {
+            "item_no": "9",
+            "quantity": {
+              "value_as_written": "1",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  9  Building automation controls                   LS           1      $54,791.88        $54,791.88"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$54,791.88",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  9  Building automation controls                   LS           1      $54,791.88        $54,791.88"
+              }
+            },
+            "extension": {
+              "value_as_written": "$54,791.88",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  9  Building automation controls                   LS           1      $54,791.88        $54,791.88"
+              }
+            }
+          },
+          {
+            "item_no": "10",
+            "quantity": {
+              "value_as_written": "4",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": " 10  Roof curb adapters                             EA           4       $3,273.70        $13,094.80"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$3,273.70",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": " 10  Roof curb adapters                             EA           4       $3,273.70        $13,094.80"
+              }
+            },
+            "extension": {
+              "value_as_written": "$13,094.80",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": " 10  Roof curb adapters                             EA           4       $3,273.70        $13,094.80"
+              }
+            }
+          },
+          {
+            "item_no": "11",
+            "quantity": {
+              "value_as_written": "240",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": " 11  Gas piping                                     LF         240          $72.97        $17,512.80"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$72.97",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": " 11  Gas piping                                     LF         240          $72.97        $17,512.80"
+              }
+            },
+            "extension": {
+              "value_as_written": "$17,512.80",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": " 11  Gas piping                                     LF         240          $72.97        $17,512.80"
+              }
+            }
+          },
+          {
+            "item_no": "12",
+            "quantity": {
+              "value_as_written": "1",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": " 12  Testing, adjusting and balancing               LS           1      $14,591.50        $14,591.50"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$14,591.50",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": " 12  Testing, adjusting and balancing               LS           1      $14,591.50        $14,591.50"
+              }
+            },
+            "extension": {
+              "value_as_written": "$14,591.50",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": " 12  Testing, adjusting and balancing               LS           1      $14,591.50        $14,591.50"
+              }
+            }
+          },
+          {
+            "item_no": "13",
+            "quantity": {
+              "value_as_written": "1",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": " 13  Crane and rigging                              LS           1      $12,384.72        $12,384.72"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$12,384.72",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": " 13  Crane and rigging                              LS           1      $12,384.72        $12,384.72"
+              }
+            },
+            "extension": {
+              "value_as_written": "$12,384.72",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": " 13  Crane and rigging                              LS           1      $12,384.72        $12,384.72"
+              }
+            }
+          },
+          {
+            "item_no": "14",
+            "quantity": {
+              "value_as_written": "1",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 18,
+                "line_end": 18,
+                "quote": " 14  Dedicated outdoor air unit                     EA           1      $42,230.00        $42,230.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$42,230.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 18,
+                "line_end": 18,
+                "quote": " 14  Dedicated outdoor air unit                     EA           1      $42,230.00        $42,230.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$42,230.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 18,
+                "line_end": 18,
+                "quote": " 14  Dedicated outdoor air unit                     EA           1      $42,230.00        $42,230.00"
+              }
+            }
+          }
+        ],
+        "bond_amount": {
+          "value_as_written": "Ten percent (10%) of the total amount bid",
+          "status": "FOUND",
+          "citation": {
+            "page": 4,
+            "line_start": 14,
+            "line_end": 14,
+            "quote": "Penal sum: Ten percent (10%) of the total amount bid"
+          }
+        },
+        "surety_name": {
+          "value_as_written": "Lantern Bay Casualty & Surety Company",
+          "status": "FOUND",
+          "citation": {
+            "page": 4,
+            "line_start": 9,
+            "line_end": 9,
+            "quote": "Surety: Lantern Bay Casualty & Surety Company"
+          }
+        },
+        "bond_principal": {
+          "value_as_written": "Larkspur Air & Heating LLC",
+          "status": "FOUND",
+          "citation": {
+            "page": 4,
+            "line_start": 6,
+            "line_end": 6,
+            "quote": "Principal: Larkspur Air & Heating LLC"
+          }
+        },
+        "addenda_refs": [
+          {
+            "value_as_written": "[X] Addendum No. 1",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "[X] Addendum No. 1"
+            }
+          },
+          {
+            "value_as_written": "[X] Addendum No. 2",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "[X] Addendum No. 2"
+            }
+          }
+        ],
+        "license_number": {
+          "value_as_written": "1110023",
+          "status": "FOUND",
+          "citation": {
+            "page": 6,
+            "line_start": 6,
+            "line_end": 6,
+            "quote": "Contractor's License No.: 1110023"
+          }
+        },
+        "license_class": {
+          "value_as_written": "C-20",
+          "status": "FOUND",
+          "citation": {
+            "page": 6,
+            "line_start": 7,
+            "line_end": 7,
+            "quote": "License Classification: C-20 (Heating, Ventilating and Air-Conditioning Contractor)"
+          }
+        },
+        "sbe_pct": {
+          "value_as_written": "11.0%",
+          "status": "FOUND",
+          "citation": {
+            "page": 7,
+            "line_start": 10,
+            "line_end": 10,
+            "quote": "Total SBE participation committed: 11.0%"
+          }
+        },
+        "gfe_docs_present": {
+          "value_as_written": null,
+          "status": "NOT_FOUND",
+          "citation": null
+        },
+        "affidavit_signed": {
+          "value_as_written": "Signature: /s/ Omar Larkin",
+          "status": "FOUND",
+          "citation": {
+            "page": 8,
+            "line_start": 16,
+            "line_end": 16,
+            "quote": "Signature: /s/ Omar Larkin"
+          }
+        },
+        "notary_present": {
+          "value_as_written": "Notary Public: /s/ R. Kowalczyk, Commission No. 2300761",
+          "status": "FOUND",
+          "citation": {
+            "page": 8,
+            "line_start": 20,
+            "line_end": 20,
+            "quote": "Notary Public: /s/ R. Kowalczyk, Commission No. 2300761"
+          }
+        },
+        "subcontractors": [
+          {
+            "name": {
+              "value_as_written": "Wendmoor Landscape Co.",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "1. Wendmoor Landscape Co. | Landscape restoration | $18,400.00"
+              }
+            },
+            "work": {
+              "value_as_written": "Landscape restoration",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "1. Wendmoor Landscape Co. | Landscape restoration | $18,400.00"
+              }
+            },
+            "amount": {
+              "value_as_written": "$18,400.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "1. Wendmoor Landscape Co. | Landscape restoration | $18,400.00"
+              }
+            }
+          },
+          {
+            "name": {
+              "value_as_written": "Coastline Traffic Control Inc.",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "2. Coastline Traffic Control Inc. | Traffic control | $12,300.00"
+              }
+            },
+            "work": {
+              "value_as_written": "Traffic control",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "2. Coastline Traffic Control Inc. | Traffic control | $12,300.00"
+              }
+            },
+            "amount": {
+              "value_as_written": "$12,300.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "2. Coastline Traffic Control Inc. | Traffic control | $12,300.00"
+              }
+            }
+          },
+          {
+            "name": {
+              "value_as_written": "Holloway Saw Cutting",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "3. Holloway Saw Cutting | Saw cutting | $24,500.00"
+              }
+            },
+            "work": {
+              "value_as_written": "Saw cutting",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "3. Holloway Saw Cutting | Saw cutting | $24,500.00"
+              }
+            },
+            "amount": {
+              "value_as_written": "$24,500.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "3. Holloway Saw Cutting | Saw cutting | $24,500.00"
+              }
+            }
+          }
+        ],
+        "validity_days": {
+          "value_as_written": "ninety (90) calendar days",
+          "status": "FOUND",
+          "citation": {
+            "page": 1,
+            "line_start": 29,
+            "line_end": 29,
+            "quote": "This bid shall remain open for acceptance for ninety (90) calendar days after the bid opening."
+          }
+        },
+        "corrections_marked": [],
+        "qualifications": []
+      },
+      "result": "{\"page_map\":[{\"page\":1,\"page_type\":\"bid_form\"},{\"page\":2,\"page_type\":\"bid_schedule\"},{\"page\":3,\"page_type\":\"bid_schedule\"},{\"page\":4,\"page_type\":\"bid_bond\"},{\"page\":5,\"page_type\":\"addenda_acknowledgement\"},{\"page\":6,\"page_type\":\"license\"},{\"page\":7,\"page_type\":\"sbe_form\"},{\"page\":8,\"page_type\":\"affidavit\"},{\"page\":9,\"page_type\":\"subcontractor_list\"},{\"page\":10,\"page_type\":\"other\"},{\"page\":11,\"page_type\":\"insurance_certificate\"}],\"total_words\":{\"value_as_written\":\"Six Hundred Eleven Thousand Four Hundred Fifty-Nine Dollars and 36/100\",\"status\":\"FOUND\",\"citation\":{\"page\":1,\"line_start\":26,\"line_end\":26,\"quote\":\"TOTAL BASE BID (in words): Six Hundred Eleven Thousand Four Hundred Fifty-Nine Dollars and 36/100\"}},\"total_figures\":{\"value_as_written\":\"$611,459.36\",\"status\":\"FOUND\",\"citation\":{\"page\":1,\"line_start\":27,\"line_end\":27,\"quote\":\"TOTAL BASE BID (in figures): $611,459.36\"}},\"line_items\":[{\"item_no\":\"1\",\"quantity\":{\"value_as_written\":\"1\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":12,\"line_end\":12,\"quote\":\"  1  Mobilization                                   LS           1      $26,699.66        $26,699.66\"}},\"unit_price\":{\"value_as_written\":\"$26,699.66\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":12,\"line_end\":12,\"quote\":\"  1  Mobilization                                   LS           1      $26,699.66        $26,699.66\"}},\"extension\":{\"value_as_written\":\"$26,699.66\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":12,\"line_end\":12,\"quote\":\"  1  Mobilization                                   LS           1      $26,699.66        $26,699.66\"}}},{\"item_no\":\"2\",\"quantity\":{\"value_as_written\":\"1\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":13,\"line_end\":13,\"quote\":\"  2  Demolition of existing HVAC equipment          LS           1      $35,755.42        $35,755.42\"}},\"unit_price\":{\"value_as_written\":\"$35,755.42\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":13,\"line_end\":13,\"quote\":\"  2  Demolition of existing HVAC equipment          LS           1      $35,755.42        $35,755.42\"}},\"extension\":{\"value_as_written\":\"$35,755.42\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":13,\"line_end\":13,\"quote\":\"  2  Demolition of existing HVAC equipment          LS           1      $35,755.42        $35,755.42\"}}},{\"item_no\":\"3\",\"quantity\":{\"value_as_written\":\"2\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":14,\"line_end\":14,\"quote\":\"  3  Rooftop unit, 15-ton, gas/electric             EA           2      $49,405.50        $98,811.00\"}},\"unit_price\":{\"value_as_written\":\"$49,405.50\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":14,\"line_end\":14,\"quote\":\"  3  Rooftop unit, 15-ton, gas/electric             EA           2      $49,405.50        $98,811.00\"}},\"extension\":{\"value_as_written\":\"$98,811.00\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":14,\"line_end\":14,\"quote\":\"  3  Rooftop unit, 15-ton, gas/electric             EA           2      $49,405.50        $98,811.00\"}}},{\"item_no\":\"4\",\"quantity\":{\"value_as_written\":\"2\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":15,\"line_end\":15,\"quote\":\"  4  Rooftop unit, 7.5-ton, gas/electric            EA           2      $31,246.49        $62,492.98\"}},\"unit_price\":{\"value_as_written\":\"$31,246.49\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":15,\"line_end\":15,\"quote\":\"  4  Rooftop unit, 7.5-ton, gas/electric            EA           2      $31,246.49        $62,492.98\"}},\"extension\":{\"value_as_written\":\"$62,492.98\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":15,\"line_end\":15,\"quote\":\"  4  Rooftop unit, 7.5-ton, gas/electric            EA           2      $31,246.49        $62,492.98\"}}},{\"item_no\":\"5\",\"quantity\":{\"value_as_written\":\"1\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":16,\"line_end\":16,\"quote\":\"  5  Apparatus bay exhaust system                   LS           1      $69,409.64        $69,409.64\"}},\"unit_price\":{\"value_as_written\":\"$69,409.64\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":16,\"line_end\":16,\"quote\":\"  5  Apparatus bay exhaust system                   LS           1      $69,409.64        $69,409.64\"}},\"extension\":{\"value_as_written\":\"$69,409.64\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":16,\"line_end\":16,\"quote\":\"  5  Apparatus bay exhaust system                   LS           1      $69,409.64        $69,409.64\"}}},{\"item_no\":\"6\",\"quantity\":{\"value_as_written\":\"4\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":17,\"line_end\":17,\"quote\":\"  6  Ductless split system, 2-ton                   EA           4       $8,409.74        $33,638.96\"}},\"unit_price\":{\"value_as_written\":\"$8,409.74\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":17,\"line_end\":17,\"quote\":\"  6  Ductless split system, 2-ton                   EA           4       $8,409.74        $33,638.96\"}},\"extension\":{\"value_as_written\":\"$33,638.96\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":17,\"line_end\":17,\"quote\":\"  6  Ductless split system, 2-ton                   EA           4       $8,409.74        $33,638.96\"}}},{\"item_no\":\"7\",\"quantity\":{\"value_as_written\":\"6,800\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":18,\"line_end\":18,\"quote\":\"  7  Galvanized ductwork                            LB       6,800          $14.77       $100,436.00\"}},\"unit_price\":{\"value_as_written\":\"$14.77\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":18,\"line_end\":18,\"quote\":\"  7  Galvanized ductwork                            LB       6,800          $14.77       $100,436.00\"}},\"extension\":{\"value_as_written\":\"$100,436.00\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":18,\"line_end\":18,\"quote\":\"  7  Galvanized ductwork                            LB       6,800          $14.77       $100,436.00\"}}},{\"item_no\":\"8\",\"quantity\":{\"value_as_written\":\"4,200\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"  8  Duct insulation                                SF       4,200           $7.05        $29,610.00\"}},\"unit_price\":{\"value_as_written\":\"$7.05\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"  8  Duct insulation                                SF       4,200           $7.05        $29,610.00\"}},\"extension\":{\"value_as_written\":\"$29,610.00\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"  8  Duct insulation                                SF       4,200           $7.05        $29,610.00\"}}},{\"item_no\":\"9\",\"quantity\":{\"value_as_written\":\"1\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"  9  Building automation controls                   LS           1      $54,791.88        $54,791.88\"}},\"unit_price\":{\"value_as_written\":\"$54,791.88\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"  9  Building automation controls                   LS           1      $54,791.88        $54,791.88\"}},\"extension\":{\"value_as_written\":\"$54,791.88\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"  9  Building automation controls                   LS           1      $54,791.88        $54,791.88\"}}},{\"item_no\":\"10\",\"quantity\":{\"value_as_written\":\"4\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\" 10  Roof curb adapters                             EA           4       $3,273.70        $13,094.80\"}},\"unit_price\":{\"value_as_written\":\"$3,273.70\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\" 10  Roof curb adapters                             EA           4       $3,273.70        $13,094.80\"}},\"extension\":{\"value_as_written\":\"$13,094.80\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\" 10  Roof curb adapters                             EA           4       $3,273.70        $13,094.80\"}}},{\"item_no\":\"11\",\"quantity\":{\"value_as_written\":\"240\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":15,\"line_end\":15,\"quote\":\" 11  Gas piping                                     LF         240          $72.97        $17,512.80\"}},\"unit_price\":{\"value_as_written\":\"$72.97\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":15,\"line_end\":15,\"quote\":\" 11  Gas piping                                     LF         240          $72.97        $17,512.80\"}},\"extension\":{\"value_as_written\":\"$17,512.80\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":15,\"line_end\":15,\"quote\":\" 11  Gas piping                                     LF         240          $72.97        $17,512.80\"}}},{\"item_no\":\"12\",\"quantity\":{\"value_as_written\":\"1\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":16,\"line_end\":16,\"quote\":\" 12  Testing, adjusting and balancing               LS           1      $14,591.50        $14,591.50\"}},\"unit_price\":{\"value_as_written\":\"$14,591.50\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":16,\"line_end\":16,\"quote\":\" 12  Testing, adjusting and balancing               LS           1      $14,591.50        $14,591.50\"}},\"extension\":{\"value_as_written\":\"$14,591.50\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":16,\"line_end\":16,\"quote\":\" 12  Testing, adjusting and balancing               LS           1      $14,591.50        $14,591.50\"}}},{\"item_no\":\"13\",\"quantity\":{\"value_as_written\":\"1\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":17,\"line_end\":17,\"quote\":\" 13  Crane and rigging                              LS           1      $12,384.72        $12,384.72\"}},\"unit_price\":{\"value_as_written\":\"$12,384.72\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":17,\"line_end\":17,\"quote\":\" 13  Crane and rigging                              LS           1      $12,384.72        $12,384.72\"}},\"extension\":{\"value_as_written\":\"$12,384.72\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":17,\"line_end\":17,\"quote\":\" 13  Crane and rigging                              LS           1      $12,384.72        $12,384.72\"}}},{\"item_no\":\"14\",\"quantity\":{\"value_as_written\":\"1\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":18,\"line_end\":18,\"quote\":\" 14  Dedicated outdoor air unit                     EA           1      $42,230.00        $42,230.00\"}},\"unit_price\":{\"value_as_written\":\"$42,230.00\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":18,\"line_end\":18,\"quote\":\" 14  Dedicated outdoor air unit                     EA           1      $42,230.00        $42,230.00\"}},\"extension\":{\"value_as_written\":\"$42,230.00\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":18,\"line_end\":18,\"quote\":\" 14  Dedicated outdoor air unit                     EA           1      $42,230.00        $42,230.00\"}}}],\"bond_amount\":{\"value_as_written\":\"Ten percent (10%) of the total amount bid\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":14,\"line_end\":14,\"quote\":\"Penal sum: Ten percent (10%) of the total amount bid\"}},\"surety_name\":{\"value_as_written\":\"Lantern Bay Casualty & Surety Company\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":9,\"line_end\":9,\"quote\":\"Surety: Lantern Bay Casualty & Surety Company\"}},\"bond_principal\":{\"value_as_written\":\"Larkspur Air & Heating LLC\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":6,\"line_end\":6,\"quote\":\"Principal: Larkspur Air & Heating LLC\"}},\"addenda_refs\":[{\"value_as_written\":\"[X] Addendum No. 1\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":10,\"line_end\":10,\"quote\":\"[X] Addendum No. 1\"}},{\"value_as_written\":\"[X] Addendum No. 2\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":11,\"line_end\":11,\"quote\":\"[X] Addendum No. 2\"}}],\"license_number\":{\"value_as_written\":\"1110023\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":6,\"line_end\":6,\"quote\":\"Contractor's License No.: 1110023\"}},\"license_class\":{\"value_as_written\":\"C-20\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":7,\"line_end\":7,\"quote\":\"License Classification: C-20 (Heating, Ventilating and Air-Conditioning Contractor)\"}},\"sbe_pct\":{\"value_as_written\":\"11.0%\",\"status\":\"FOUND\",\"citation\":{\"page\":7,\"line_start\":10,\"line_end\":10,\"quote\":\"Total SBE participation committed: 11.0%\"}},\"gfe_docs_present\":{\"value_as_written\":null,\"status\":\"NOT_FOUND\",\"citation\":null},\"affidavit_signed\":{\"value_as_written\":\"Signature: /s/ Omar Larkin\",\"status\":\"FOUND\",\"citation\":{\"page\":8,\"line_start\":16,\"line_end\":16,\"quote\":\"Signature: /s/ Omar Larkin\"}},\"notary_present\":{\"value_as_written\":\"Notary Public: /s/ R. Kowalczyk, Commission No. 2300761\",\"status\":\"FOUND\",\"citation\":{\"page\":8,\"line_start\":20,\"line_end\":20,\"quote\":\"Notary Public: /s/ R. Kowalczyk, Commission No. 2300761\"}},\"subcontractors\":[{\"name\":{\"value_as_written\":\"Wendmoor Landscape Co.\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":10,\"line_end\":10,\"quote\":\"1. Wendmoor Landscape Co. | Landscape restoration | $18,400.00\"}},\"work\":{\"value_as_written\":\"Landscape restoration\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":10,\"line_end\":10,\"quote\":\"1. Wendmoor Landscape Co. | Landscape restoration | $18,400.00\"}},\"amount\":{\"value_as_written\":\"$18,400.00\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":10,\"line_end\":10,\"quote\":\"1. Wendmoor Landscape Co. | Landscape restoration | $18,400.00\"}}},{\"name\":{\"value_as_written\":\"Coastline Traffic Control Inc.\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":11,\"line_end\":11,\"quote\":\"2. Coastline Traffic Control Inc. | Traffic control | $12,300.00\"}},\"work\":{\"value_as_written\":\"Traffic control\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":11,\"line_end\":11,\"quote\":\"2. Coastline Traffic Control Inc. | Traffic control | $12,300.00\"}},\"amount\":{\"value_as_written\":\"$12,300.00\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":11,\"line_end\":11,\"quote\":\"2. Coastline Traffic Control Inc. | Traffic control | $12,300.00\"}}},{\"name\":{\"value_as_written\":\"Holloway Saw Cutting\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":12,\"line_end\":12,\"quote\":\"3. Holloway Saw Cutting | Saw cutting | $24,500.00\"}},\"work\":{\"value_as_written\":\"Saw cutting\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":12,\"line_end\":12,\"quote\":\"3. Holloway Saw Cutting | Saw cutting | $24,500.00\"}},\"amount\":{\"value_as_written\":\"$24,500.00\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":12,\"line_end\":12,\"quote\":\"3. Holloway Saw Cutting | Saw cutting | $24,500.00\"}}}],\"validity_days\":{\"value_as_written\":\"ninety (90) calendar days\",\"status\":\"FOUND\",\"citation\":{\"page\":1,\"line_start\":29,\"line_end\":29,\"quote\":\"This bid shall remain open for acceptance for ninety (90) calendar days after the bid opening.\"}},\"corrections_marked\":[],\"qualifications\":[]}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-sonnet-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 6589,
+      "cache_creation_input_tokens": 8747,
+      "cache_read_input_tokens": 9362
+    },
+    "cost_usd": 0.1018182,
+    "cost_basis": "list",
+    "duration_api_ms": 29210,
+    "wall_ms": 29379,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 2
+  }
+}

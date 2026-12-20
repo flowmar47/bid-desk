@@ -1,0 +1,66 @@
+{
+  "key": "4df90450ae8a8b1486b82c0603a9a4aad3cdf4de57c63c94afa3fb2e70f57dbc",
+  "config_id": "C1",
+  "model_alias": "haiku",
+  "prompt_version": "v1",
+  "system_prompt_sha256": "672c91746f5fa761a8c54765dfd60580c3cb58b477ce7a3ed5f16a8e6a895576",
+  "user_prompt_sha256": "8274756d23e6c439c429c223c1c217f209316ff5f2abf3e2935f0bea4de9ce78",
+  "json_schema_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "packet_id": "Q-2026-022-B02",
+  "packet_sha256": "6b8c89b723d0c179c74748bc0eb4a647ca48ba4c542182e3b99c1e9ca2869de9",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T22:49:56.770937Z",
+  "result": {
+    "structured": null,
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 1,
+      "stop_reason": "end_turn",
+      "terminal_reason": "completed",
+      "duration_ms": 11705,
+      "duration_api_ms": 11693,
+      "ttft_ms": 7420,
+      "total_cost_usd": 0.0030128999999999998,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 3236,
+        "cache_creation_input_tokens": 6941,
+        "cache_read_input_tokens": 650,
+        "output_tokens_details": {
+          "thinking_tokens": 1642
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 3236,
+          "cacheReadInputTokens": 650,
+          "cacheCreationInputTokens": 6941,
+          "thinkingTokens": 1642,
+          "costUSD": 0.0030128999999999998,
+          "costBasis": "list"
+        }
+      },
+      "result": "{\"page_map\":[{\"page\":1,\"page_type\":\"cover_letter\"},{\"page\":2,\"page_type\":\"bid_form\"},{\"page\":3,\"page_type\":\"bid_schedule\"},{\"page\":4,\"page_type\":\"bid_schedule\"},{\"page\":5,\"page_type\":\"addenda_acknowledgement\"},{\"page\":6,\"page_type\":\"bid_bond\"},{\"page\":7,\"page_type\":\"sbe_form\"},{\"page\":8,\"page_type\":\"license\"},{\"page\":9,\"page_type\":\"subcontractor_list\"},{\"page\":10,\"page_type\":\"affidavit\"},{\"page\":11,\"page_type\":\"other\"},{\"page\":12,\"page_type\":\"insurance_certificate\"}],\"total_words\":{\"value\":\"FOUR HUNDRED SEVENTY-SIX THOUSAND FOUR HUNDRED FORTY-FIVE DOLLARS AND 04/100\",\"page\":2},\"total_figures\":{\"value\":\"476,445.04\",\"page\":2},\"bond_amount\":{\"value\":\"10% of the total amount bid\",\"page\":6},\"surety_name\":{\"value\":\"Wexford Hollow Insurance Company\",\"page\":6},\"bond_principal\":{\"value\":\"Fenwick-Dale Contractors Inc.\",\"page\":6},\"license_number\":{\"value\":\"1055103\",\"page\":8},\"license_class\":{\"value\":\"A (General Engineering Contractor)\",\"page\":8},\"sbe_pct\":{\"value\":\"10.5%\",\"page\":7},\"gfe_docs_present\":null,\"affidavit_signed\":{\"value\":\"/s/ Mira Fenwick\",\"page\":10},\"notary_present\":{\"value\":\"/s/ H. Ibarra, Commission No. 2292321\",\"page\":10},\"validity_days\":{\"value\":\"30 calendar days after the bid opening\",\"page\":2},\"line_items\":[{\"item_no\":{\"value\":\"1\",\"page\":3},\"quantity\":{\"value\":\"1\",\"page\":3},\"unit_price\":{\"value\":\"22,036.08\",\"page\":3},\"extension\":{\"value\":\"22,036.08\",\"page\":3}},{\"item_no\":{\"value\":\"2\",\"page\":3},\"quantity\":{\"value\":\"1\",\"page\":3},\"unit_price\":{\"value\":\"27,156.48\",\"page\":3},\"extension\":{\"value\":\"27,156.48\",\"page\":3}},{\"item_no\":{\"value\":\"3\",\"page\":3},\"quantity\":{\"value\":\"48\",\"page\":3},\"unit_price\":{\"value\":\"733.67\",\"page\":3},\"extension\":{\"value\":\"35,216.16\",\"page\":3}},{\"item_no\":{\"value\":\"4\",\"page\":3},\"quantity\":{\"value\":\"30\",\"page\":3},\"unit_price\":{\"value\":\"3,860.24\",\"page\":3},\"extension\":{\"value\":\"115,807.20\",\"page\":3}},{\"item_no\":{\"value\":\"5\",\"page\":3},\"quantity\":{\"value\":\"18\",\"page\":3},\"unit_price\":{\"value\":\"4,790.53\",\"page\":3},\"extension\":{\"value\":\"86,229.54\",\"page\":3}},{\"item_no\":{\"value\":\"6\",\"page\":3},\"quantity\":{\"value\":\"760\",\"page\":3},\"unit_price\":{\"value\":\"39.42\",\"page\":3},\"extension\":{\"value\":\"29,959.20\",\"page\":3}},{\"item_no\":{\"value\":\"7\",\"page\":3},\"quantity\":{\"value\":\"1,120\",\"page\":3},\"unit_price\":{\"value\":\"60.70\",\"page\":3},\"extension\":{\"value\":\"67,984.00\",\"page\":3}},{\"item_no\":{\"value\":\"8\",\"page\":4},\"quantity\":{\"value\":\"410\",\"page\":4},\"unit_price\":{\"value\":\"94.57\",\"page\":4},\"extension\":{\"value\":\"38,773.70\",\"page\":4}},{\"item_no\":{\"value\":\"9\",\"page\":4},\"quantity\":{\"value\":\"12\",\"page\":4},\"unit_price\":{\"value\":\"2,533.99\",\"page\":4},\"extension\":{\"value\":\"30,407.88\",\"page\":4}},{\"item_no\":{\"value\":\"10\",\"page\":4},\"quantity\":{\"value\":\"260\",\"page\":4},\"unit_price\":{\"value\":\"87.98\",\"page\":4},\"extension\":{\"value\":\"22,874.80\",\"page\":4}}],\"addenda_refs\":[{\"value\":\"Addendum No. 2 dated 2026-04-24\",\"page\":5}],\"subcontractors\":[{\"name\":{\"value\":\"Harrowell Crane Service\",\"page\":9},\"work\":{\"value\":\"Crane and rigging\",\"page\":9},\"amount\":{\"value\":\"9,600.00\",\"page\":9}},{\"name\":{\"value\":\"Kettle Creek Concrete Inc.\",\"page\":9},\"work\":{\"value\":\"Concrete flatwork\",\"page\":9},\"amount\":{\"value\":\"19,100.00\",\"page\":9}},{\"name\":{\"value\":\"TBD\",\"page\":9},\"work\":{\"value\":\"Concrete flatwork\",\"page\":9},\"amount\":{\"value\":\"8,000.00\",\"page\":9}}],\"corrections_marked\":[],\"qualifications\":[]}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 3236,
+      "cache_creation_input_tokens": 6941,
+      "cache_read_input_tokens": 650
+    },
+    "cost_usd": 0.0030128999999999998,
+    "cost_basis": "list",
+    "duration_api_ms": 11693,
+    "wall_ms": 11876,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 1
+  }
+}

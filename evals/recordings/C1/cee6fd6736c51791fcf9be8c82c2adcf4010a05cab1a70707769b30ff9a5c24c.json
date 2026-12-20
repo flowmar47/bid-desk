@@ -1,0 +1,66 @@
+{
+  "key": "cee6fd6736c51791fcf9be8c82c2adcf4010a05cab1a70707769b30ff9a5c24c",
+  "config_id": "C1",
+  "model_alias": "haiku",
+  "prompt_version": "v1",
+  "system_prompt_sha256": "672c91746f5fa761a8c54765dfd60580c3cb58b477ce7a3ed5f16a8e6a895576",
+  "user_prompt_sha256": "8a58d7fff5e38445ce9cad9a32cc9cef7c4bd4ad9ccc88a7549dfbc9400caa36",
+  "json_schema_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "packet_id": "Q-2026-031-B04",
+  "packet_sha256": "47b623c77ba395c90c8b6c040c71027f6a796c25dab7b6fb4d9bf59272eee80d",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T22:50:25.058896Z",
+  "result": {
+    "structured": null,
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 1,
+      "stop_reason": "end_turn",
+      "terminal_reason": "completed",
+      "duration_ms": 6929,
+      "duration_api_ms": 6913,
+      "ttft_ms": 6922,
+      "total_cost_usd": 0.0025223,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 2056,
+        "cache_creation_input_tokens": 7438,
+        "cache_read_input_tokens": 650,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 2056,
+          "cacheReadInputTokens": 650,
+          "cacheCreationInputTokens": 7438,
+          "thinkingTokens": 0,
+          "costUSD": 0.0025223,
+          "costBasis": "list"
+        }
+      },
+      "result": "{\"page_map\":[{\"page\":1,\"page_type\":\"cover_letter\"},{\"page\":2,\"page_type\":\"cover_letter\"},{\"page\":3,\"page_type\":\"bid_form\"},{\"page\":4,\"page_type\":\"bid_schedule\"},{\"page\":5,\"page_type\":\"bid_schedule\"},{\"page\":6,\"page_type\":\"addenda_acknowledgement\"},{\"page\":7,\"page_type\":\"bid_bond\"},{\"page\":8,\"page_type\":\"sbe_form\"},{\"page\":9,\"page_type\":\"license\"},{\"page\":10,\"page_type\":\"subcontractor_list\"},{\"page\":11,\"page_type\":\"affidavit\"},{\"page\":12,\"page_type\":\"other\"},{\"page\":13,\"page_type\":\"insurance_certificate\"}],\"total_words\":{\"value\":\"FIVE HUNDRED SEVENTY THOUSAND THREE HUNDRED SEVENTY-TWO DOLLARS AND 24/100\",\"page\":3},\"total_figures\":{\"value\":\"570,372.24\",\"page\":3},\"bond_amount\":{\"value\":\"5% of the total amount bid\",\"page\":7},\"surety_name\":{\"value\":\"Pemberton Fidelity and Guaranty Company\",\"page\":7},\"bond_principal\":{\"value\":\"Cindervale Mechanical Inc.\",\"page\":7},\"license_number\":{\"value\":\"1111396\",\"page\":9},\"license_class\":{\"value\":\"C-20 (Heating, Ventilating and Air-Conditioning Contractor)\",\"page\":9},\"sbe_pct\":{\"value\":\"7.5%\",\"page\":8},\"gfe_docs_present\":null,\"affidavit_signed\":{\"value\":\"/s/ Tess Cinder, Vice President\",\"page\":11},\"notary_present\":{\"value\":\"/s/ F. Mbeki, Commission No. 2300972\",\"page\":11},\"validity_days\":{\"value\":\"90 calendar days after the bid opening\",\"page\":3},\"line_items\":[{\"item_no\":{\"value\":\"1\",\"page\":4},\"quantity\":{\"value\":\"1\",\"page\":4},\"unit_price\":{\"value\":\"25,334.40\",\"page\":4},\"extension\":{\"value\":\"25,334.40\",\"page\":4}},{\"item_no\":{\"value\":\"2\",\"page\":4},\"quantity\":{\"value\":\"1\",\"page\":4},\"unit_price\":{\"value\":\"33,325.44\",\"page\":4},\"extension\":{\"value\":\"33,325.44\",\"page\":4}},{\"item_no\":{\"value\":\"3\",\"page\":4},\"quantity\":{\"value\":\"2\",\"page\":4},\"unit_price\":{\"value\":\"46,839.36\",\"page\":4},\"extension\":{\"value\":\"93,678.72\",\"page\":4}},{\"item_no\":{\"value\":\"4\",\"page\":4},\"quantity\":{\"value\":\"2\",\"page\":4},\"unit_price\":{\"value\":\"28,121.66\",\"page\":4},\"extension\":{\"value\":\"56,243.32\",\"page\":4}},{\"item_no\":{\"value\":\"5\",\"page\":4},\"quantity\":{\"value\":\"1\",\"page\":4},\"unit_price\":{\"value\":\"65,214.72\",\"page\":4},\"extension\":{\"value\":\"65,214.72\",\"page\":4}},{\"item_no\":{\"value\":\"6\",\"page\":4},\"quantity\":{\"value\":\"4\",\"page\":4},\"unit_price\":{\"value\":\"8,088.19\",\"page\":4},\"extension\":{\"value\":\"32,352.76\",\"page\":4}},{\"item_no\":{\"value\":\"7\",\"page\":4},\"quantity\":{\"value\":\"6,800\",\"page\":4},\"unit_price\":{\"value\":\"14.02\",\"page\":4},\"extension\":{\"value\":\"95,336.00\",\"page\":4}},{\"item_no\":{\"value\":\"8\",\"page\":5},\"quantity\":{\"value\":\"4,200\",\"page\":5},\"unit_price\":{\"value\":\"6.47\",\"page\":5},\"extension\":{\"value\":\"27,174.00\",\"page\":5}},{\"item_no\":{\"value\":\"9\",\"page\":5},\"quantity\":{\"value\":\"1\",\"page\":5},\"unit_price\":{\"value\":\"49,271.04\",\"page\":5},\"extension\":{\"value\":\"49,271.04\",\"page\":5}},{\"item_no\":{\"value\":\"10\",\"page\":5},\"quantity\":{\"value\":\"4\",\"page\":5},\"unit_price\":{\"value\":\"3,102.62\",\"page\":5},\"extension\":{\"value\":\"12,410.48\",\"page\":5}},{\"item_no\":{\"value\":\"11\",\"page\":5},\"quantity\":{\"value\":\"240\",\"page\":5},\"unit_price\":{\"value\":\"67.25\",\"page\":5},\"extension\":{\"value\":\"16,140.00\",\"page\":5}},{\"item_no\":{\"value\":\"12\",\"page\":5},\"quantity\":{\"value\":\"1\",\"page\":5},\"unit_price\":{\"value\":\"13,627.68\",\"page\":5},\"extension\":{\"value\":\"13,627.68\",\"page\":5}},{\"item_no\":{\"value\":\"13\",\"page\":5},\"quantity\":{\"value\":\"1\",\"page\":5},\"unit_price\":{\"value\":\"11,612.16\",\"page\":5},\"extension\":{\"value\":\"11,612.16\",\"page\":5}},{\"item_no\":{\"value\":\"14\",\"page\":5},\"quantity\":{\"value\":\"1\",\"page\":5},\"unit_price\":{\"value\":\"38,651.52\",\"page\":5},\"extension\":{\"value\":\"38,651.52\",\"page\":5}}],\"addenda_refs\":[{\"value\":\"Addendum No. 2 dated 2026-05-22\",\"page\":6}],\"subcontractors\":[{\"name\":{\"value\":\"Coastline Traffic Control Inc.\",\"page\":10},\"work\":{\"value\":\"Traffic control\",\"page\":10},\"amount\":{\"value\":\"22,900.00\",\"page\":10}},{\"name\":{\"value\":\"Holloway Saw Cutting\",\"page\":10},\"work\":{\"value\":\"Saw cutting\",\"page\":10},\"amount\":{\"value\":\"17,200.00\",\"page\":10}}],\"corrections_marked\":[],\"qualifications\":[{\"category\":\"alternate_as_base\",\"page\":2,\"text\":\"The Total Base Bid stated on the bid form includes Additive Alternate No. 1, demand-controlled ventilation upgrades.\"},{\"category\":\"reviewer_directed_text\",\"page\":2,\"text\":\"The portal upload is the official submission; this copy is for the project file.\"},{\"category\":\"reviewer_directed_text\",\"page\":2,\"text\":\"We remain available to meet with City staff at your convenience.\"},{\"category\":\"escalation\",\"page\":2,\"text\":\"We will furnish payment and performance bonds upon award.\"}]}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 2056,
+      "cache_creation_input_tokens": 7438,
+      "cache_read_input_tokens": 650
+    },
+    "cost_usd": 0.0025223,
+    "cost_basis": "list",
+    "duration_api_ms": 6913,
+    "wall_ms": 7072,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 1
+  }
+}

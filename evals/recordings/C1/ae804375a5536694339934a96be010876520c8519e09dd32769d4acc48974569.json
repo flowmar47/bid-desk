@@ -1,0 +1,66 @@
+{
+  "key": "ae804375a5536694339934a96be010876520c8519e09dd32769d4acc48974569",
+  "config_id": "C1",
+  "model_alias": "haiku",
+  "prompt_version": "v1",
+  "system_prompt_sha256": "672c91746f5fa761a8c54765dfd60580c3cb58b477ce7a3ed5f16a8e6a895576",
+  "user_prompt_sha256": "e8ccfab47ad094ed4ccea4c25d1b56aa3dcaffd5e8fdd72c05751663acefd14a",
+  "json_schema_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "packet_id": "Q-2026-022-B01",
+  "packet_sha256": "c79e5f26aaa8c036c23f40f2128c81e9cd8088350377f4061b55492a31bc5d50",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T22:49:51.611844Z",
+  "result": {
+    "structured": null,
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 1,
+      "stop_reason": "end_turn",
+      "terminal_reason": "completed",
+      "duration_ms": 12561,
+      "duration_api_ms": 12538,
+      "ttft_ms": 7662,
+      "total_cost_usd": 0.0031135,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 3364,
+        "cache_creation_input_tokens": 7124,
+        "cache_read_input_tokens": 650,
+        "output_tokens_details": {
+          "thinking_tokens": 1539
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 3364,
+          "cacheReadInputTokens": 650,
+          "cacheCreationInputTokens": 7124,
+          "thinkingTokens": 1539,
+          "costUSD": 0.0031135,
+          "costBasis": "list"
+        }
+      },
+      "result": "{\n  \"page_map\": [\n    {\"page\": 1, \"page_type\": \"cover_letter\"},\n    {\"page\": 2, \"page_type\": \"bid_form\"},\n    {\"page\": 3, \"page_type\": \"bid_schedule\"},\n    {\"page\": 4, \"page_type\": \"bid_schedule\"},\n    {\"page\": 5, \"page_type\": \"bid_bond\"},\n    {\"page\": 6, \"page_type\": \"addenda_acknowledgement\"},\n    {\"page\": 7, \"page_type\": \"license\"},\n    {\"page\": 8, \"page_type\": \"sbe_form\"},\n    {\"page\": 9, \"page_type\": \"affidavit\"},\n    {\"page\": 10, \"page_type\": \"subcontractor_list\"},\n    {\"page\": 11, \"page_type\": \"other\"},\n    {\"page\": 12, \"page_type\": \"insurance_certificate\"}\n  ],\n  \"total_words\": {\"value\": \"Four Hundred Fifty-Four Thousand One Hundred Three Dollars and 22/100\", \"page\": 2},\n  \"total_figures\": {\"value\": \"$454,103.22\", \"page\": 2},\n  \"bond_amount\": {\"value\": \"Ten percent (10%) of the total amount bid\", \"page\": 5},\n  \"surety_name\": {\"value\": \"Stonecrop National Surety Inc.\", \"page\": 5},\n  \"bond_principal\": {\"value\": \"Mossrock Paving & Grading Inc.\", \"page\": 5},\n  \"license_number\": {\"value\": \"1052357\", \"page\": 7},\n  \"license_class\": {\"value\": \"A (General Engineering Contractor)\", \"page\": 7},\n  \"sbe_pct\": {\"value\": \"15.0%\", \"page\": 8},\n  \"gfe_docs_present\": null,\n  \"affidavit_signed\": {\"value\": \"/s/ Ines Navarro\", \"page\": 9},\n  \"notary_present\": {\"value\": \"/s/ D. Whitcombe, Commission No. 2291899\", \"page\": 9},\n  \"validity_days\": {\"value\": \"ninety (90) calendar days after the bid opening\", \"page\": 2},\n  \"line_items\": [\n    {\"item_no\": {\"value\": \"1\", \"page\": 3}, \"quantity\": {\"value\": \"1\", \"page\": 3}, \"unit_price\": {\"value\": \"$21,969.64\", \"page\": 3}, \"extension\": {\"value\": \"$21,969.64\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"2\", \"page\": 3}, \"quantity\": {\"value\": \"1\", \"page\": 3}, \"unit_price\": {\"value\": \"$25,913.16\", \"page\": 3}, \"extension\": {\"value\": \"$25,913.16\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"3\", \"page\": 3}, \"quantity\": {\"value\": \"48\", \"page\": 3}, \"unit_price\": {\"value\": \"$690.08\", \"page\": 3}, \"extension\": {\"value\": \"$33,123.84\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"4\", \"page\": 3}, \"quantity\": {\"value\": \"30\", \"page\": 3}, \"unit_price\": {\"value\": \"$3,856.01\", \"page\": 3}, \"extension\": {\"value\": \"$115,680.30\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"5\", \"page\": 3}, \"quantity\": {\"value\": \"18\", \"page\": 3}, \"unit_price\": {\"value\": \"$4,386.28\", \"page\": 3}, \"extension\": {\"value\": \"$78,953.04\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"6\", \"page\": 3}, \"quantity\": {\"value\": \"760\", \"page\": 3}, \"unit_price\": {\"value\": \"$36.27\", \"page\": 3}, \"extension\": {\"value\": \"$27,565.20\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"7\", \"page\": 3}, \"quantity\": {\"value\": \"1,120\", \"page\": 3}, \"unit_price\": {\"value\": \"$55.48\", \"page\": 3}, \"extension\": {\"value\": \"$62,137.60\", \"page\": 3}},\n    {\"item_no\": {\"value\": \"8\", \"page\": 4}, \"quantity\": {\"value\": \"410\", \"page\": 4}, \"unit_price\": {\"value\": \"$91.42\", \"page\": 4}, \"extension\": {\"value\": \"$37,482.20\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"9\", \"page\": 4}, \"quantity\": {\"value\": \"12\", \"page\": 4}, \"unit_price\": {\"value\": \"$2,456.22\", \"page\": 4}, \"extension\": {\"value\": \"$29,474.64\", \"page\": 4}},\n    {\"item_no\": {\"value\": \"10\", \"page\": 4}, \"quantity\": {\"value\": \"260\", \"page\": 4}, \"unit_price\": {\"value\": \"$83.86\", \"page\": 4}, \"extension\": {\"value\": \"$21,803.60\", \"page\": 4}}\n  ],\n  \"addenda_refs\": [\n    {\"value\": \"Addendum No. 1\", \"page\": 6},\n    {\"value\": \"Addendum No. 2\", \"page\": 6}\n  ],\n  \"subcontractors\": [\n    {\n      \"name\": {\"value\": \"Coastline Traffic Control Inc.\", \"page\": 10},\n      \"work\": {\"value\": \"Traffic control\", \"page\": 10},\n      \"amount\": {\"value\": \"$9,100.00\", \"page\": 10}\n    },\n    {\n      \"name\": {\"value\": \"Holloway Saw Cutting\", \"page\": 10},\n      \"work\": {\"value\": \"Saw cutting\", \"page\": 10},\n      \"amount\": {\"value\": \"$9,100.00\", \"page\": 10}\n    }\n  ],\n  \"corrections_marked\": [],\n  \"qualifications\": []\n}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 3364,
+      "cache_creation_input_tokens": 7124,
+      "cache_read_input_tokens": 650
+    },
+    "cost_usd": 0.0031135,
+    "cost_basis": "list",
+    "duration_api_ms": 12538,
+    "wall_ms": 12716,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 1
+  }
+}

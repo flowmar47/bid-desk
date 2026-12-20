@@ -1,0 +1,66 @@
+{
+  "key": "3d40727febd3d413c90ec22047cbd6aa4b1aaf16cab2c5b395ba6c31d8c58d4d",
+  "config_id": "C1",
+  "model_alias": "haiku",
+  "prompt_version": "v1",
+  "system_prompt_sha256": "672c91746f5fa761a8c54765dfd60580c3cb58b477ce7a3ed5f16a8e6a895576",
+  "user_prompt_sha256": "5cfeb82ffc8f4890cce203dba8ebb22419733a8a3d71bd54f1851ae28391baeb",
+  "json_schema_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "packet_id": "Q-2026-006-B01",
+  "packet_sha256": "0eb139d5769cad9ab8daad48cdaaf46849a7dfc18be3c49ff45212395e50cdcc",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T22:47:25.303574Z",
+  "result": {
+    "structured": null,
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 1,
+      "stop_reason": "end_turn",
+      "terminal_reason": "completed",
+      "duration_ms": 11445,
+      "duration_api_ms": 11434,
+      "ttft_ms": 6490,
+      "total_cost_usd": 0.0031839,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 3345,
+        "cache_creation_input_tokens": 7556,
+        "cache_read_input_tokens": 0,
+        "output_tokens_details": {
+          "thinking_tokens": 1502
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 3345,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 7556,
+          "thinkingTokens": 1502,
+          "costUSD": 0.0031839,
+          "costBasis": "list"
+        }
+      },
+      "result": "{\"page_map\":[{\"page\":1,\"page_type\":\"bid_form\"},{\"page\":2,\"page_type\":\"bid_schedule\"},{\"page\":3,\"page_type\":\"bid_schedule\"},{\"page\":4,\"page_type\":\"bid_bond\"},{\"page\":5,\"page_type\":\"addenda_acknowledgement\"},{\"page\":6,\"page_type\":\"license\"},{\"page\":7,\"page_type\":\"sbe_form\"},{\"page\":8,\"page_type\":\"affidavit\"},{\"page\":9,\"page_type\":\"subcontractor_list\"},{\"page\":10,\"page_type\":\"other\"},{\"page\":11,\"page_type\":\"insurance_certificate\"}],\"total_words\":{\"value\":\"One Million One Hundred Five Thousand One Hundred Ninety-Five Dollars and 36/100\",\"page\":1},\"total_figures\":{\"value\":\"$1,105,195.36\",\"page\":1},\"bond_amount\":{\"value\":\"Five percent (5%) of the total amount bid\",\"page\":4},\"surety_name\":{\"value\":\"Wexford Hollow Insurance Company\",\"page\":4},\"bond_principal\":{\"value\":\"Thornbury Traffic Systems LLC\",\"page\":4},\"license_number\":{\"value\":\"1068833\",\"page\":6},\"license_class\":{\"value\":\"C-10 (Electrical Contractor)\",\"page\":6},\"sbe_pct\":{\"value\":\"12.0%\",\"page\":7},\"gfe_docs_present\":null,\"affidavit_signed\":{\"value\":\"/s/ Ada Thornbury\",\"page\":8},\"notary_present\":{\"value\":\"/s/ F. Mbeki, Commission No. 2294431\",\"page\":8},\"validity_days\":{\"value\":\"ninety (90) calendar days after the bid opening\",\"page\":1},\"line_items\":[{\"item_no\":{\"value\":\"1\",\"page\":2},\"quantity\":{\"value\":\"1\",\"page\":2},\"unit_price\":{\"value\":\"$46,146.24\",\"page\":2},\"extension\":{\"value\":\"$46,146.24\",\"page\":2}},{\"item_no\":{\"value\":\"2\",\"page\":2},\"quantity\":{\"value\":\"1\",\"page\":2},\"unit_price\":{\"value\":\"$54,331.20\",\"page\":2},\"extension\":{\"value\":\"$54,331.20\",\"page\":2}},{\"item_no\":{\"value\":\"3\",\"page\":2},\"quantity\":{\"value\":\"1\",\"page\":2},\"unit_price\":{\"value\":\"$34,327.44\",\"page\":2},\"extension\":{\"value\":\"$34,327.44\",\"page\":2}},{\"item_no\":{\"value\":\"4\",\"page\":2},\"quantity\":{\"value\":\"12\",\"page\":2},\"unit_price\":{\"value\":\"$24,442.18\",\"page\":2},\"extension\":{\"value\":\"$293,306.16\",\"page\":2}},{\"item_no\":{\"value\":\"5\",\"page\":2},\"quantity\":{\"value\":\"16\",\"page\":2},\"unit_price\":{\"value\":\"$2,848.86\",\"page\":2},\"extension\":{\"value\":\"$45,581.76\",\"page\":2}},{\"item_no\":{\"value\":\"6\",\"page\":2},\"quantity\":{\"value\":\"4\",\"page\":2},\"unit_price\":{\"value\":\"$38,560.06\",\"page\":2},\"extension\":{\"value\":\"$154,240.24\",\"page\":2}},{\"item_no\":{\"value\":\"7\",\"page\":2},\"quantity\":{\"value\":\"4\",\"page\":2},\"unit_price\":{\"value\":\"$21,097.83\",\"page\":2},\"extension\":{\"value\":\"$84,391.32\",\"page\":2}},{\"item_no\":{\"value\":\"8\",\"page\":3},\"quantity\":{\"value\":\"2,800\",\"page\":3},\"unit_price\":{\"value\":\"$41.65\",\"page\":3},\"extension\":{\"value\":\"$116,620.00\",\"page\":3}},{\"item_no\":{\"value\":\"9\",\"page\":3},\"quantity\":{\"value\":\"36\",\"page\":3},\"unit_price\":{\"value\":\"$1,113.48\",\"page\":3},\"extension\":{\"value\":\"$40,085.28\",\"page\":3}},{\"item_no\":{\"value\":\"10\",\"page\":3},\"quantity\":{\"value\":\"6,400\",\"page\":3},\"unit_price\":{\"value\":\"$6.73\",\"page\":3},\"extension\":{\"value\":\"$43,072.00\",\"page\":3}},{\"item_no\":{\"value\":\"11\",\"page\":3},\"quantity\":{\"value\":\"44\",\"page\":3},\"unit_price\":{\"value\":\"$1,470.71\",\"page\":3},\"extension\":{\"value\":\"$64,711.24\",\"page\":3}},{\"item_no\":{\"value\":\"12\",\"page\":3},\"quantity\":{\"value\":\"16\",\"page\":3},\"unit_price\":{\"value\":\"$1,917.35\",\"page\":3},\"extension\":{\"value\":\"$30,677.60\",\"page\":3}},{\"item_no\":{\"value\":\"13\",\"page\":3},\"quantity\":{\"value\":\"4\",\"page\":3},\"unit_price\":{\"value\":\"$9,593.22\",\"page\":3},\"extension\":{\"value\":\"$38,372.88\",\"page\":3}},{\"item_no\":{\"value\":\"14\",\"page\":3},\"quantity\":{\"value\":\"5,200\",\"page\":3},\"unit_price\":{\"value\":\"$11.41\",\"page\":3},\"extension\":{\"value\":\"$59,332.00\",\"page\":3}}],\"addenda_refs\":[{\"value\":\"Addendum No. 1\",\"page\":5},{\"value\":\"Addendum No. 2\",\"page\":5}],\"subcontractors\":[{\"name\":{\"value\":\"Ashcombe Fence & Rail\",\"page\":9},\"work\":{\"value\":\"Fencing\",\"page\":9},\"amount\":{\"value\":\"$44,300.00\",\"page\":9}},{\"name\":{\"value\":\"Marlstone Testing Lab\",\"page\":9},\"work\":{\"value\":\"Materials testing\",\"page\":9},\"amount\":{\"value\":\"$55,300.00\",\"page\":9}}],\"corrections_marked\":[],\"qualifications\":[]}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 3345,
+      "cache_creation_input_tokens": 7556,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": 0.0031839,
+    "cost_basis": "list",
+    "duration_api_ms": 11434,
+    "wall_ms": 11614,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 1
+  }
+}
