@@ -132,7 +132,7 @@ def test_unverified_primary_escalates_on_the_same_provider_and_keeps_every_call(
     assert outcome.status == "OK"
     assert outcome.extraction is not None
     assert outcome.extraction.total_figures.status == "FOUND"
-    assert [call.config_id for call in outcome.calls] == ["C4", "C3"]
+    assert [call.config_id for call in outcome.calls] == ["C4", "C4"]
     assert provider.requests[1].model_alias == "sonnet"
     assert provider.requests[1].config_id == "C3"
     assert outcome.recording_keys == [request.key() for request in provider.requests]

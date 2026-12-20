@@ -1,0 +1,231 @@
+"""bidesk eval: replays every enabled config offline through the real pipeline, grades it and writes results.json."""
+
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from bidesk.contracts.evals import Labels, PacketReview, Proportion, Split
+from bidesk.contracts.packet import Packet, ReceiptEntry, Solicitation
+from bidesk.contracts.provider import (
+    ExtractionRequest,
+    Provider,
+    ProviderResult,
+    Recording,
+    StaleRecording,
+)
+from bidesk.contracts.results import Worksheet
+from bidesk.contracts.rules import LicenseRegistry, SuretySnapshot
+from bidesk.core.pipeline import review_packet, review_solicitation
+from bidesk.core.providers.oracle import OracleProvider
+from bidesk.core.providers.recording import RecordingStore, ReplayProvider
+from bidesk.core.providers.regex_baseline import RegexBaselineProvider
+from bidesk.evals import baseline
+from bidesk.evals.configs import RECORDINGS_PATH, EvalConfig, EvalSources, load_eval_configs, open_sources
+from bidesk.evals.graders import grade, grade_guard, grade_stability, operating_metrics
+from bidesk.evals.labels import load_labels
+from bidesk.evals.record import NULL_PROBE_CONFIG_ID
+from bidesk.evals.results import (
+    RESULTS_PATH,
+    STABILITY_CONFIG_IDS,
+    ConfigRun,
+    EvaluationRun,
+    build_results,
+    write_results,
+)
+
+
+class CountingReplayProvider(ReplayProvider):
+    """Strict replay that keeps going past a missing or stale recording: the request is counted and fails its packet,
+    so one run reports every missing key instead of stopping at the first. The count is a lower bound, since a
+    schema-repair request is only issued after its first response replays."""
+
+    def __init__(self, store: RecordingStore) -> None:
+        super().__init__(store)
+        self.missing_keys: set[str] = set()
+        self.replayed: dict[str, Recording] = {}
+
+    def extract(self, request: ExtractionRequest) -> ProviderResult:
+        try:
+            recording = self.store.load(request)
+        except StaleRecording as error:
+            self.missing_keys.add(request.key())
+            return ProviderResult(
+                structured=None,
+                raw={},
+                resolved_model_ids=[],
+                usage=None,
+                cost_usd=None,
+                cost_basis=None,
+                duration_api_ms=None,
+                wall_ms=0,
+                cli_version=None,
+                error=str(error),
+            )
+        self.replayed[request.key()] = recording
+        return recording.result
+
+
+class PacketSubsetSources:
+    """Serves only the chosen packets' receipt entries, so a solicitation review sends just those packets to the
+    provider. Every request is identical to the full review's, because a request depends on packet and solicitation
+    alone."""
+
+    def __init__(self, sources: EvalSources, packet_ids: list[str]) -> None:
+        self.sources = sources
+        self.packet_ids = set(packet_ids)
+
+    def solicitation(self, solicitation_id: str) -> Solicitation:
+        return self.sources.solicitation(solicitation_id)
+
+    def receipt_log(self, solicitation_id: str) -> list[ReceiptEntry]:
+        return [entry for entry in self.sources.receipt_log(solicitation_id) if entry.packet_id in self.packet_ids]
+
+    def packet(self, packet_id: str) -> Packet:
+        return self.sources.packet(packet_id)
+
+    def license_registry(self) -> LicenseRegistry:
+        return self.sources.license_registry()
+
+    def surety_snapshots(self) -> list[SuretySnapshot]:
+        return self.sources.surety_snapshots()
+
+    def deployment_dir(self) -> Path:
+        return self.sources.deployment_dir()
+
+
+@dataclass
+class SplitReview:
+    worksheets: list[Worksheet]
+    twin_reviews: list[PacketReview]
+    recordings: list[Recording] = field(default_factory=list)
+    missing_keys: set[str] = field(default_factory=set)
+
+
+def _provider(entry: EvalConfig, sources: EvalSources, store: RecordingStore) -> Provider:
+    if entry.provider == "regex-baseline":
+        return RegexBaselineProvider()
+    if entry.provider == "oracle":
+        return OracleProvider(sources.labels_dir())
+    return CountingReplayProvider(store)
+
+
+def _review_split(entry: EvalConfig, split: Split, sources: EvalSources, store: RecordingStore) -> SplitReview:
+    provider = _provider(entry, sources, store)
+    config = entry.run_config()
+    worksheets = [
+        review_solicitation(solicitation_id, provider, config, sources)
+        for solicitation_id in sources.split_solicitation_ids(split)
+    ]
+    twin_ids = sources.twin_packet_ids(split) if entry.include_twins else []
+    twin_reviews = [review_packet(packet_id, provider, config, sources) for packet_id in twin_ids]
+    return _with_recordings(SplitReview(worksheets=worksheets, twin_reviews=twin_reviews), provider)
+
+
+def _review_subset(
+    entry: EvalConfig, packet_ids: list[str], sources: EvalSources, store: RecordingStore
+) -> SplitReview:
+    subset = PacketSubsetSources(sources, packet_ids)
+    provider = _provider(entry, sources, store)
+    config = entry.run_config()
+    solicitation_ids = sorted({sources.packet(packet_id).solicitation_id for packet_id in packet_ids})
+    worksheets = [
+        review_solicitation(solicitation_id, provider, config, subset) for solicitation_id in solicitation_ids
+    ]
+    return _with_recordings(SplitReview(worksheets=worksheets, twin_reviews=[]), provider)
+
+
+def _with_recordings(review: SplitReview, provider: Provider) -> SplitReview:
+    if isinstance(provider, CountingReplayProvider):
+        review.recordings = [provider.replayed[key] for key in sorted(provider.replayed)]
+        review.missing_keys = provider.missing_keys
+    return review
+
+
+def _run_config(entry: EvalConfig, sources: EvalSources, store: RecordingStore, labels: Labels) -> ConfigRun:
+    if entry.packet_ids is not None:
+        review = _review_subset(entry, entry.packet_ids, sources, store)
+        return ConfigRun(
+            entry=entry,
+            recordings={entry.splits[0]: review.recordings},
+            missing_recordings=len(review.missing_keys),
+            repeat_operating=operating_metrics(review.worksheets, []),
+        )
+    reviews = {split: _review_split(entry, split, sources, store) for split in entry.splits}
+    return ConfigRun(
+        entry=entry,
+        grades={
+            split: grade(entry.config_id, split, review.worksheets, review.twin_reviews, labels)
+            for split, review in reviews.items()
+        },
+        recordings={split: review.recordings for split, review in reviews.items()},
+        missing_recordings=len({key for review in reviews.values() for key in review.missing_keys}),
+    )
+
+
+def _guard(
+    configs: dict[str, EvalConfig], sources: EvalSources, store: RecordingStore, labels: Labels
+) -> tuple[Proportion | None, list[str]]:
+    oracle = configs.get("C-oracle")
+    if oracle is None:
+        return None, []
+    worksheets = {
+        worksheet.solicitation_id: worksheet
+        for split in oracle.splits
+        for worksheet in _review_split(oracle, split, sources, store).worksheets
+    }
+    return grade_guard(worksheets, labels)
+
+
+def _stability(
+    configs: dict[str, EvalConfig], runs: dict[str, ConfigRun], sources: EvalSources, store: RecordingStore
+) -> Proportion | None:
+    """The three runs replay the same packet subset, so solicitation-level effects cannot differ between them."""
+    entries = [configs.get(config_id) for config_id in STABILITY_CONFIG_IDS]
+    repeat = entries[1]
+    if repeat is None or repeat.packet_ids is None or any(entry is None for entry in entries):
+        return None
+    if any(runs[config_id].missing_recordings for config_id in STABILITY_CONFIG_IDS):
+        return None
+    packet_ids = repeat.packet_ids
+    worksheet_runs = [
+        _review_subset(entry, packet_ids, sources, store).worksheets for entry in entries if entry is not None
+    ]
+    return grade_stability(worksheet_runs, packet_ids)
+
+
+def _latest_null_probe(store: RecordingStore) -> Recording | None:
+    successful = [recording for recording in store.iter_config(NULL_PROBE_CONFIG_ID) if recording.result.error is None]
+    return max(successful, key=lambda recording: recording.recorded_at, default=None)
+
+
+def run_eval(*, repo_root: Path, gate: bool, freeze_baseline: bool) -> int:
+    """Writes evals/results/results.json; returns 1 when freezing the baseline or a gate fails."""
+    config_file = load_eval_configs(repo_root)
+    sources = open_sources(repo_root)
+    store = RecordingStore(repo_root / RECORDINGS_PATH)
+    labels = load_labels(repo_root)
+    enabled = {entry.config_id: entry for entry in config_file.enabled()}
+    runs = {config_id: _run_config(entry, sources, store, labels) for config_id, entry in enabled.items()}
+    for run in runs.values():
+        state = (
+            f"not recorded ({run.missing_recordings} missing or stale recordings)" if run.missing_recordings else "ok"
+        )
+        print(f"{run.entry.config_id}: {state}")
+    guard, failing_scenarios = _guard(enabled, sources, store, labels)
+    results = build_results(
+        EvaluationRun(
+            configs=config_file,
+            runs=list(runs.values()),
+            guard=guard,
+            failing_guard_scenarios=failing_scenarios,
+            stability=_stability(enabled, runs, sources, store),
+            null_probe=_latest_null_probe(store),
+        )
+    )
+    write_results(results, repo_root / RESULTS_PATH)
+    print(f"wrote {RESULTS_PATH}")
+    status = 0
+    if freeze_baseline:
+        status |= baseline.freeze_baseline(results, repo_root)
+    if gate:
+        status |= baseline.run_gate(results, repo_root)
+    return status

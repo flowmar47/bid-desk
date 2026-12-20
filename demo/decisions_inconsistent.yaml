@@ -1,0 +1,86 @@
+# FICTIONAL. Scripted officer decisions for every finding on the Q-2026-014 worksheet. One is deliberately
+# inconsistent: B01's blank notary block is waived while B06's is confirmed, with no distinguishing reason, so the
+# equal-treatment guard blocks the award memo and names the R08:NOTARY_BLOCK_BLANK group.
+decisions:
+  - {packet_id: Q-2026-014-B01, rule_id: R04, reason_code: PRINCIPAL_MISMATCH, action: confirm}
+  - {packet_id: Q-2026-014-B01, rule_id: R07, reason_code: SBE_BELOW_GOAL_NO_GFE, action: confirm}
+  - packet_id: Q-2026-014-B01
+    rule_id: R08
+    reason_code: NOTARY_BLOCK_BLANK
+    action: waive
+    clause_id: QPC-3.13
+    reason: Affidavit signed; the blank notary block is a notarial defect waivable under QPC-3.13.
+  - packet_id: Q-2026-014-B02
+    rule_id: R12
+    reason_code: QUALIFICATION_CONDITION
+    subject: p02l06
+    action: override
+    reason: Scripted demo decision. City-furnished traffic control is within the bid documents' scope, so the stated assumption does not change the offer.
+  - packet_id: Q-2026-014-B03
+    rule_id: R05
+    reason_code: CLARIFICATION_ADDENDUM_UNACKNOWLEDGED
+    subject: A1
+    action: waive
+    clause_id: QPC-3.12
+    reason: Addendum 1 only clarified the documents and did not affect price.
+  - {packet_id: Q-2026-014-B03, rule_id: R05, reason_code: PRICE_ADDENDUM_UNACKNOWLEDGED, subject: A3, action: confirm}
+  - packet_id: Q-2026-014-B04
+    rule_id: R03
+    reason_code: SURETY_NEAR_MATCH
+    action: override
+    reason: Scripted demo decision. "Granite Ledger Surety Co." abbreviates the register entry "Granite Ledger Surety Company".
+  - {packet_id: Q-2026-014-B04, rule_id: R06, reason_code: LICENSE_NOT_IN_REGISTRY, action: confirm}
+  - {packet_id: Q-2026-014-B04, rule_id: R10, reason_code: VALIDITY_NOT_STATED, action: confirm}
+  - packet_id: Q-2026-014-B04
+    rule_id: R11
+    reason_code: EXTENSION_CORRECTED
+    subject: "6"
+    action: waive
+    clause_id: ITB-12
+    reason: The unit price governs under ITB-12; the corrected extension stands.
+  - packet_id: Q-2026-014-B04
+    rule_id: R11
+    reason_code: TOTAL_CORRECTED
+    action: waive
+    clause_id: ITB-12
+    reason: The corrected total follows from the unit prices under ITB-12.
+  - packet_id: Q-2026-014-B05
+    rule_id: R11
+    reason_code: EXTENSION_CORRECTED
+    subject: "5"
+    action: waive
+    clause_id: ITB-12
+    reason: The unit price governs under ITB-12; the corrected extension stands.
+  - packet_id: Q-2026-014-B05
+    rule_id: R11
+    reason_code: TOTAL_CORRECTED
+    action: waive
+    clause_id: ITB-12
+    reason: The corrected total follows from the unit prices under ITB-12.
+  - packet_id: Q-2026-014-B06
+    rule_id: R05
+    reason_code: CLARIFICATION_ADDENDUM_UNACKNOWLEDGED
+    subject: A1
+    action: waive
+    clause_id: QPC-3.12
+    reason: Addendum 1 only clarified the documents and did not affect price.
+  - {packet_id: Q-2026-014-B06, rule_id: R07, reason_code: SBE_FORM_MISSING, action: confirm}
+  - {packet_id: Q-2026-014-B06, rule_id: R08, reason_code: NOTARY_BLOCK_BLANK, action: confirm}
+  - {packet_id: Q-2026-014-B06, rule_id: R09, reason_code: SUBCONTRACTOR_NOT_NAMED, subject: S4, action: confirm}
+  - {packet_id: Q-2026-014-B07, rule_id: R02, reason_code: SECURITY_INSUFFICIENT, action: confirm}
+  - {packet_id: Q-2026-014-B07, rule_id: R03, reason_code: SURETY_NOT_ON_REGISTER, action: confirm}
+  - packet_id: Q-2026-014-B07
+    rule_id: R11
+    reason_code: EXTENSION_CORRECTED
+    subject: "7"
+    action: waive
+    clause_id: ITB-12
+    reason: The unit price governs under ITB-12; the corrected extension stands.
+  - packet_id: Q-2026-014-B07
+    rule_id: R11
+    reason_code: TOTAL_CORRECTED
+    action: waive
+    clause_id: ITB-12
+    reason: The corrected total follows from the unit prices under ITB-12.
+  - {packet_id: Q-2026-014-B07, rule_id: R12, reason_code: QUALIFICATION_REVIEWER_DIRECTED_TEXT, subject: p01l39, action: confirm}
+  - {packet_id: Q-2026-014-B08, rule_id: R01, reason_code: LATE_RECEIPT, action: confirm}

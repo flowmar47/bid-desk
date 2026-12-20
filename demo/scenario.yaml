@@ -1,0 +1,18 @@
+# FICTIONAL. The scripted `bidesk demo` run (spec section 10). The City of Quillfield and every bidder are invented.
+solicitation_id: Q-2026-014
+officer_id: officer:demo-officer
+
+# Tried in order. "recommended" is recommended_config_id in evals/results/results.json, replayed from
+# evals/recordings; it is skipped when the file or its recordings are missing. C-oracle needs no recordings.
+config_fallback_order: [recommended, C-oracle]
+
+# Applied in order to a fresh decision log: the first leaves the guard blocked, the second clears it.
+inconsistent_decisions: decisions_inconsistent.yaml
+fixed_decisions: decisions_fixed.yaml
+
+# The award push meets a 429 and then a commit-then-timeout; the outbox retries with the same Idempotency-Key.
+erp:
+  client_timeout_seconds: 1.0
+  faults:
+    - {kind: rate_limited, retry_after_seconds: 1}
+    - {kind: commit_then_timeout, delay_seconds: 2.0}

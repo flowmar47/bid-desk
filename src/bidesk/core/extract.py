@@ -65,9 +65,10 @@ def rejected_output(result: ProviderResult) -> str:
     return free_form if isinstance(free_form, str) and free_form.strip() else "(no output)"
 
 
-def call_record(request: ExtractionRequest, result: ProviderResult) -> CallRecord:
+def call_record(report_config_id: str, request: ExtractionRequest, result: ProviderResult) -> CallRecord:
+    """Filed under the report config; the recording key still names the recording that was used."""
     return CallRecord(
-        config_id=request.config_id,
+        config_id=report_config_id,
         recording_key=request.key(),
         resolved_model_ids=result.resolved_model_ids,
         duration_api_ms=result.duration_api_ms,
@@ -83,18 +84,21 @@ def attempt(
     solicitation: Solicitation,
     provider: Provider,
     *,
-    config_id: str,
+    report_config_id: str,
+    request_config_id: str,
     model_alias: str,
     prompt_version: str,
     verifier_enabled: bool,
+    repeat: int,
 ) -> ExtractionOutcome:
     request = build_extraction_request(
         packet,
         solicitation,
-        config_id=config_id,
+        config_id=request_config_id,
         provider=provider.name,
         model_alias=model_alias,
         prompt_version=prompt_version,
+        repeat=repeat,
     )
     requests = [request]
     results = [provider.extract(request)]
@@ -105,7 +109,7 @@ def attempt(
         results.append(provider.extract(repair))
         body = parse_body(repair, results[1], packet) if results[1].error is None else results[1].error
 
-    calls = [call_record(sent, result) for sent, result in zip(requests, results, strict=True)]
+    calls = [call_record(report_config_id, sent, result) for sent, result in zip(requests, results, strict=True)]
     keys = [sent.key() for sent in requests]
     if isinstance(body, str):
         return ExtractionOutcome(
@@ -137,16 +141,21 @@ def run_extraction(
     primary result failed or carries an UNVERIFIED field or unverified qualification. Every call made is recorded, so
     replaying C2 and C3 recordings simulates routed C4 with no new calls.
 
+    Requests carry the recordings config (config.recordings_config_id() for the primary attempt, the escalation's
+    own config for the escalation) and config.repeat; every call is still reported under config.config_id.
+
     A missing or stale recording under ReplayProvider raises StaleRecording; it is not turned into FAILED_MODEL.
     """
     primary = attempt(
         packet,
         solicitation,
         provider,
-        config_id=config.config_id,
+        report_config_id=config.config_id,
+        request_config_id=config.recordings_config_id(),
         model_alias=config.model_alias,
         prompt_version=config.prompt_version,
         verifier_enabled=config.verifier_enabled,
+        repeat=config.repeat,
     )
     escalation = config.escalation
     primary_needs_review = primary.extraction is None or (
@@ -158,10 +167,12 @@ def run_extraction(
         packet,
         solicitation,
         provider,
-        config_id=escalation.config_id,
+        report_config_id=config.config_id,
+        request_config_id=escalation.config_id,
         model_alias=escalation.model_alias,
         prompt_version=escalation.prompt_version,
         verifier_enabled=config.verifier_enabled,
+        repeat=config.repeat,
     )
     return escalated.model_copy(
         update={

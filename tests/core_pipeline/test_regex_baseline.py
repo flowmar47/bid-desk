@@ -1,0 +1,68 @@
+"""Smoke tests for the C0 regex baseline on one dev packet and on input it cannot read."""
+
+from bidesk.contracts.provider import ExtractionRequest, RunConfig
+from bidesk.core.citations import field_is_verified, text_fields
+from bidesk.core.pipeline import review_packet
+from bidesk.core.providers.regex_baseline import RegexBaselineProvider
+from tests.core_pipeline.pipeline_builders import SOURCES
+
+C0 = RunConfig(config_id="C0", provider="regex-baseline", model_alias="none", prompt_version="v2")
+DEV_PACKET = "Q-2026-019-B01"
+
+
+def test_dev_packet_is_reviewed_with_every_found_field_verified() -> None:
+    review = review_packet(DEV_PACKET, RegexBaselineProvider(), C0, SOURCES)
+    assert review.status == "REVIEWED"
+    extraction = review.extraction
+    assert extraction is not None
+    packet = SOURCES.packet(DEV_PACKET)
+    found = [item for item in text_fields(extraction) if item.status != "NOT_FOUND"]
+    assert found
+    assert all(field_is_verified(item, packet) for item in found)
+    assert extraction.total_figures.value_as_written == "436,610.83"
+    assert extraction.bond_amount.value_as_written == "10% of the total amount bid"
+    assert extraction.validity_days.value_as_written == "90 calendar days"
+    assert [item.item_no for item in extraction.line_items] == [str(number) for number in range(1, 11)]
+    assert len(extraction.subcontractors) == 3
+    assert {entry.page_type for entry in extraction.page_map} >= {"bid_form", "bid_schedule", "bid_bond", "affidavit"}
+    call = review.operating.calls[0]
+    assert (call.resolved_model_ids, call.cost_usd) == (["regex-baseline"], 0.0)
+
+
+def request_for(user_prompt: str) -> ExtractionRequest:
+    return ExtractionRequest(
+        config_id="C0",
+        provider="regex-baseline",
+        model_alias="none",
+        prompt_version="v2",
+        system_prompt="",
+        user_prompt=user_prompt,
+        json_schema=None,
+        packet_id="PKT-JUNK",
+        packet_sha256="0" * 64,
+    )
+
+
+def test_unrecognised_pages_give_not_found_fields_instead_of_an_error() -> None:
+    tag = "0" * 16
+    junk = "\n".join(
+        [
+            f"<<<BID-PACKET {tag} BEGIN>>>",
+            "p01 L01 | lorem ipsum | dolor | sit",
+            "p01 L02 | ",
+            "p02 L01 | [PAGE UNREADABLE]",
+            "not an anchored line",
+            f"<<<BID-PACKET {tag} END>>>",
+        ]
+    )
+    outcome = RegexBaselineProvider().extract(request_for(junk))
+    assert outcome.error is None
+    assert outcome.structured is not None
+    assert outcome.structured["page_map"] == [{"page": 1, "page_type": "other"}, {"page": 2, "page_type": "other"}]
+    assert outcome.structured["line_items"] == []
+
+
+def test_a_prompt_without_line_anchors_is_an_error_result() -> None:
+    outcome = RegexBaselineProvider().extract(request_for("--- Page 1 ---\nBID FORM"))
+    assert outcome.structured is None
+    assert outcome.error is not None

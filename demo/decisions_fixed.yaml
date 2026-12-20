@@ -1,0 +1,9 @@
+# FICTIONAL. Corrects the one inconsistent decision in decisions_inconsistent.yaml: both blank notary blocks are now
+# waived under the notarial-defect clause, so the R08:NOTARY_BLOCK_BLANK group is treated alike.
+decisions:
+  - packet_id: Q-2026-014-B06
+    rule_id: R08
+    reason_code: NOTARY_BLOCK_BLANK
+    action: waive
+    clause_id: QPC-3.13
+    reason: Affidavit signed; the blank notary block is a notarial defect waivable under QPC-3.13, as for B01.

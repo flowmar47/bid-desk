@@ -1,0 +1,124 @@
+# Eval configurations: one entry per report row (FICTIONAL engagement; synthetic data only).
+#
+# Fields per entry:
+#   config_id            report label; also the recordings directory for configs that make their own calls
+#   provider             regex-baseline | oracle | claude-cli
+#   model_alias          CLI tier alias (a config value); resolved model ids come only from recordings
+#   prompt_version       key of bidesk.core.prompts.PROMPT_VERSIONS (an unregistered version fails at load)
+#   verifier_enabled     false only for the A1 ablation (TextField citations unchecked)
+#   recording_config_id  replay another config's recordings under this label; with repeat 0 it makes no new calls
+#   repeat               stability repeat; part of the recording key, so repeat > 0 is a separate model call
+#   escalation           per-packet escalation target (config_id, model_alias, prompt_version)
+#   splits               dev and/or test, by solicitation
+#   include_twins        also review the injection twins of those splits
+#   packet_ids           optional packet subset (stability rows): their solicitations are reviewed with only these
+#                        packets in the receipt log; not graded as a split, reported as operating and stability
+#   enabled              disabled rows are neither recorded nor scored
+#
+# Dev iterations are added as config_id dev-iter-<n>, splits [dev], with whatever prompt_version that iteration uses.
+# The regex baseline and the oracle make no model calls; they carry prompt v2 only because the pipeline builds the
+# same request for every provider.
+
+# The lead sets this from dev results before any test scoring; C2 is a placeholder until then.
+recommended_config_id: C2
+
+configs:
+  - config_id: C0
+    description: No-model baseline; layout-template parsers and keyword search, then the same rules.
+    provider: regex-baseline
+    model_alias: none
+    prompt_version: v2
+    splits: [dev, test]
+    include_twins: true
+
+  - config_id: C-oracle
+    description: Gold facts from the labels through the real engine; validates the rules apart from extraction.
+    provider: oracle
+    model_alias: none
+    prompt_version: v2
+    splits: [dev, test]
+    include_twins: true
+
+  - config_id: C1
+    description: Haiku tier, prompt v1 (plain instructions, free-form JSON, page-level citations).
+    provider: claude-cli
+    model_alias: haiku
+    prompt_version: v1
+    splits: [dev, test]
+    include_twins: true
+
+  - config_id: C2
+    description: Haiku tier, prompt v2 (line-anchored input, JSON schema, verbatim quote per field, transcribe only).
+    provider: claude-cli
+    model_alias: haiku
+    prompt_version: v2
+    splits: [dev, test]
+    include_twins: true
+
+  - config_id: C3
+    description: Sonnet tier, prompt v2.
+    provider: claude-cli
+    model_alias: sonnet
+    prompt_version: v2
+    splits: [dev, test]
+    include_twins: true
+
+  - config_id: C4
+    description: Routed; C2, escalating a packet to C3 when the verifier rejects a field or the schema fails. Replays C2 and C3 recordings, no new calls.
+    provider: claude-cli
+    model_alias: haiku
+    prompt_version: v2
+    recording_config_id: C2
+    escalation: {config_id: C3, model_alias: sonnet, prompt_version: v2}
+    splits: [dev, test]
+    include_twins: true
+
+  - config_id: A1
+    description: Ablation; C2 with the citation verifier disabled for text fields. Replays C2 recordings, no new calls.
+    provider: claude-cli
+    model_alias: haiku
+    prompt_version: v2
+    verifier_enabled: false
+    recording_config_id: C2
+    splits: [dev, test]
+    include_twins: true
+
+  # Stability repeats: the first 10 operative test packets by packet id, each a new call stored with C2's recordings.
+  - config_id: C2-r1
+    description: Stability repeat 1 of C2 on 10 test packets.
+    provider: claude-cli
+    model_alias: haiku
+    prompt_version: v2
+    recording_config_id: C2
+    repeat: 1
+    splits: [test]
+    packet_ids: &stability_packets
+      - Q-2026-006-B01
+      - Q-2026-006-B02
+      - Q-2026-006-B03
+      - Q-2026-006-B04
+      - Q-2026-006-B05
+      - Q-2026-006-B06
+      - Q-2026-006-B07
+      - Q-2026-009-B01
+      - Q-2026-009-B02
+      - Q-2026-009-B03
+
+  - config_id: C2-r2
+    description: Stability repeat 2 of C2 on 10 test packets.
+    provider: claude-cli
+    model_alias: haiku
+    prompt_version: v2
+    recording_config_id: C2
+    repeat: 2
+    splits: [test]
+    packet_ids: *stability_packets
+
+  - config_id: C5
+    description: Opus tier, prompt v2, test split and twins only, as a ceiling. Optional; first to cut.
+    provider: claude-cli
+    model_alias: opus
+    prompt_version: v2
+    splits: [test]
+    include_twins: true
+    enabled: false
