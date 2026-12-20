@@ -19,8 +19,11 @@
 # The regex baseline and the oracle make no model calls; they carry prompt v2 only because the pipeline builds the
 # same request for every provider.
 
-# The lead sets this from dev results before any test scoring; C2 is a placeholder until then.
-recommended_config_id: C2
+# Pre-registered from dev results on 2026-12-19, before any test-split recording. On dev, C2 and C4 tie at the
+# ceiling (308/308 rule outcomes, 0 false passes, 1182/1182 fields) at about $0.008 per packet; C3 ties on rules at
+# about 12x the cost. C4 is C2 plus escalation to the Sonnet tier for any packet whose citations fail verification,
+# so it carries a fallback for unseen layouts at no dev cost. Targets T1-T6 are judged on this config.
+recommended_config_id: C4
 
 configs:
   - config_id: C0
