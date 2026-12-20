@@ -23,6 +23,12 @@
 # docs/engagement/iteration-log.md, generated from results.json. Re-affirmed after any change to generation settings.
 recommended_config_id: C4
 
+# Effort rule, committed before the effort sweep (dev-iter-3 to dev-iter-6) ran. Every model config (C1, C2, C3, the
+# C4 escalation, the stability repeats, C5) gets one effort, chosen on dev from the sweep of the Haiku tier on prompt
+# v2: keep the efforts with zero false PASS on material defects, material recall equal to the sweep's best, and
+# rule-outcome accuracy within one outcome of the sweep's best; among those, take the lowest median API latency per
+# packet, and a difference under 10% goes to the lower effort.
+
 configs:
   - config_id: C0
     description: No-model baseline; layout-template parsers and keyword search, then the same rules.
@@ -137,4 +143,36 @@ configs:
     model_alias: haiku
     prompt_version: v2
     recording_config_id: C2
+    splits: [dev]
+
+  - config_id: dev-iter-3
+    description: Effort sweep, low; Haiku tier, prompt v2.
+    provider: claude-cli
+    model_alias: haiku
+    prompt_version: v2
+    effort: low
+    splits: [dev]
+
+  - config_id: dev-iter-4
+    description: Effort sweep, medium; Haiku tier, prompt v2.
+    provider: claude-cli
+    model_alias: haiku
+    prompt_version: v2
+    effort: medium
+    splits: [dev]
+
+  - config_id: dev-iter-5
+    description: Effort sweep, high; Haiku tier, prompt v2.
+    provider: claude-cli
+    model_alias: haiku
+    prompt_version: v2
+    effort: high
+    splits: [dev]
+
+  - config_id: dev-iter-6
+    description: Effort sweep, xhigh; Haiku tier, prompt v2.
+    provider: claude-cli
+    model_alias: haiku
+    prompt_version: v2
+    effort: xhigh
     splits: [dev]

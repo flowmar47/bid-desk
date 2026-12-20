@@ -1,5 +1,5 @@
 {
-  "key": "f4aa3bf2e055bdf55dd7d2a19e22024ab3923525d48bb2738f2ad9c4f7b2aff4",
+  "key": "2d19d0aad21ce4d0007cd458c31ea44514826f3bc98e8667c3a75865808e940c",
   "config_id": "null-probe",
   "model_alias": "haiku",
   "prompt_version": "null-probe",
@@ -9,7 +9,7 @@
   "packet_id": "null-probe",
   "packet_sha256": "84bc50780e47928121824fcbc399ed2382b189cfcd71aeb6cb4e7f45367f0d37",
   "repeat": 0,
-  "recorded_at": "2026-12-20T06:26:12.992924Z",
+  "recorded_at": "2026-12-20T07:59:51.476207Z",
   "result": {
     "structured": null,
     "raw": {
@@ -19,47 +19,27 @@
       "num_turns": 1,
       "stop_reason": "end_turn",
       "terminal_reason": "completed",
-      "duration_ms": 896,
-      "duration_api_ms": 883,
-      "ttft_ms": 890,
-      "total_cost_usd": 0.00019600000000000002,
+      "duration_ms": 1798,
+      "duration_api_ms": 508,
+      "ttft_ms": 1795,
+      "total_cost_usd": 0.000131,
       "usage": {
         "input_tokens": 2,
-        "cache_creation_input_tokens": 969,
-        "cache_read_input_tokens": 0,
         "output_tokens": 4,
+        "cache_creation_input_tokens": 644,
+        "cache_read_input_tokens": 0,
         "output_tokens_details": {
           "thinking_tokens": 0
-        },
-        "server_tool_use": {
-          "web_search_requests": 0,
-          "web_fetch_requests": 0
-        },
-        "service_tier": "standard",
-        "cache_creation": {
-          "ephemeral_1h_input_tokens": 969,
-          "ephemeral_5m_input_tokens": 0
-        },
-        "inference_geo": "global",
-        "iterations": [],
-        "speed": "standard",
-        "fallback_credit": null
+        }
       },
       "modelUsage": {
         "claude-haiku-5-5": {
           "inputTokens": 2,
           "outputTokens": 4,
           "cacheReadInputTokens": 0,
-          "cacheCreationInputTokens": 969,
-          "webSearchRequests": 0,
-          "costUSD": 0.00019600000000000002,
-          "contextWindow": 1000000,
-          "maxOutputTokens": 128000,
+          "cacheCreationInputTokens": 644,
           "thinkingTokens": 0,
-          "cacheCreationEphemeral5mInputTokens": 0,
-          "cacheCreationEphemeral1hInputTokens": 969,
-          "canonicalModel": "claude-haiku-5-5",
-          "provider": "firstParty",
+          "costUSD": 0.000131,
           "costBasis": "list"
         }
       },
@@ -72,14 +52,15 @@
     "usage": {
       "input_tokens": 2,
       "output_tokens": 4,
-      "cache_creation_input_tokens": 969,
+      "cache_creation_input_tokens": 644,
       "cache_read_input_tokens": 0
     },
-    "cost_usd": 0.00019600000000000002,
+    "cost_usd": 0.000131,
     "cost_basis": "list",
-    "duration_api_ms": 883,
-    "wall_ms": 1042,
+    "duration_api_ms": 508,
+    "wall_ms": 2008,
     "cli_version": "2.1.349 (Claude Code)",
-    "error": null
+    "error": null,
+    "cli_turns": 1
   }
 }
