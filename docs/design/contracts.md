@@ -6,7 +6,9 @@ This document is the single definition that the synthetic-data generator, the ex
 
 ## 0. Run configurations
 
-A `RunConfig` names one report row. `recording_config_id` lets a simulated config (C4 routing, A1 verifier-off) replay another config's recordings under its own label, so it costs no new model calls. `repeat` selects a stability repeat: it is part of the recording key, so repeat 1 is a separate model call over the same prompt and packet. `effort` pins the generation effort for the config and is part of the recording key, so recordings made at one effort never replay as another. The CLI child runs with an allowlisted environment, never the parent's: no inherited endpoint, effort, session or telemetry settings.
+A `RunConfig` names one report row. `recording_config_id` lets a simulated config (C4 routing, A1 verifier-off) replay another config's recordings under its own label, so it costs no new model calls. `repeat` selects a stability repeat: it is part of the recording key, so repeat 1 is a separate model call over the same prompt and packet. `effort` pins the generation effort for the config and is part of the recording key, so recordings made at one effort never replay as another. The CLI child runs with an allowlisted environment, never the parent's: it inherits only PATH, HOME, USER, LOGNAME, SHELL, LANG, LC_ALL, LC_CTYPE, TMPDIR and TERM, and always gets DO_NOT_TRACK=1, DISABLE_TELEMETRY=1 and DISABLE_AUTOUPDATER=1, so no endpoint, effort, session or telemetry setting leaks in.
+
+**Recording.** Every recording in one config directory names the same resolved model ids (ignoring results that report none) and the same CLI version; the recorder refuses a result that breaks this. A call of unknown cost is charged its `max_budget_usd_per_call` against the run budget. `bidesk record` exits 0 when every packet finished, 1 when the budget stopped it, 2 on a usage error, 3 when a call could not reach the model, and 4 on any other error; once calls could start, it always prints the spend summary.
 
 ## 1. Data layout
 
@@ -50,13 +52,13 @@ The model transcribes values exactly as written. The generator emits only the su
 | `total_words` | `<number words> Dollars and No Cents`, `<number words> Dollars and NN/100`, `<number words> Dollars and <number words> Cents`; any letter case; hyphens as in `Twenty-Five` | integer cents |
 | `bond_amount` (percentage form) | `Ten percent (10%) of the total amount bid`, `10% of the total amount bid`, `five percent (5%) of the bid` | `Decimal` percent |
 | `surety_name`, `bond_principal`, subcontractor `name` | company name as printed | normalized name (section 4) |
-| `addenda_refs` | `Addendum No. 2`; `Addendum No. 2 dated 2026-02-03`; `Addenda Nos. 1, 2 and 3`; `Addenda 1 and 2`; `Addenda One through Three`; `Addenda 1 through 3`; `Addendum dated February 3, 2026`; `Addendum dated 2026-02-03`; checkbox forms `[X] Addendum No. 1` (checked) and `[ ] Addendum No. 3` (unchecked); the brackets hold one mark or only whitespace | set of addendum numbers; a date resolves to the addendum issued that day; an unchecked box acknowledges nothing, including when the value omits the box but the cited quote shows it unchecked |
+| `addenda_refs` | `Addendum No. 2`; `Addendum No. 2 dated 2026-02-03`; `Addenda Nos. 1, 2 and 3`; `Addenda 1 and 2`; `Addenda One through Three`; `Addenda 1 through 3`; `Addendum dated February 3, 2026`; `Addendum dated 2026-02-03`; checkbox forms `[X] Addendum No. 1` (checked) and `[ ] Addendum No. 3` (unchecked); the brackets hold one mark or only whitespace | set of addendum numbers; a date resolves to the addendum issued that day; an unchecked box acknowledges nothing: the box that governs is the one printed immediately before the value in the cited quote, including when the value omits it |
 | `license_number` | digits only, e.g. `1048213` | string |
 | `license_class` | `A`, `B`, `C-10`, `C-32`, ... | string |
 | `sbe_pct` | `9.8%`, `12.0 %`, `12 percent` | `Decimal` percent |
 | `gfe_docs_present` | the heading line of a good-faith-effort documentation page | present when FOUND |
 | `affidavit_signed` | `Signature: /s/ Dana Whitfield` or `Signature: ____________` | one label, a colon, then an underscore run (blank) or a signature; signed when that text contains a letter. A second `Label:` segment is outside the grammar |
-| `notary_present` | `Notary Public: /s/ R. Okafor, Commission No. 2291044` or `Notary Public: ____________` | same grammar; notarized when the text after the label contains a letter |
+| `notary_present` | `Notary Public: /s/ R. Okafor, Commission No. 2291044` or `Notary Public: ____________` | same grammar; notarized when the text after the label contains a letter. An empty remainder after the label is outside the grammar |
 | `validity_days` | `ninety (90) calendar days`, `90 days`, `thirty (30) days`, `60 calendar days` | integer days (the parenthesized integer when present, otherwise the leading integer, otherwise number words) |
 
 **Single-line fields.** `affidavit_signed` and `notary_present` are one printed line: a citation spanning more than one line, or a value outside the grammar above, leaves the field unverified.
@@ -92,7 +94,7 @@ Reason codes come from `REASON_CATALOG` in `contracts/rules.py`, and each code f
 - If the packet is not complete: `ARITHMETIC_NOT_COMPUTED`, and the corrected total is unknown.
 - Otherwise, for every line item whose `item_no` is in the schedule: if `unit_price` or `extension` is not verified, return `ARITHMETIC_UNVERIFIED` and the corrected total is unknown. Otherwise compute `corrected_extension` from the schedule quantity; when it differs from the written extension, emit `EXTENSION_CORRECTED`.
 - `corrected_total` is the sum of corrected extensions over the line items present, including addendum items.
-- Line items are keyed by `item_no` before any arithmetic. Identical duplicate rows count once. Duplicates that disagree on `unit_price` or `extension` give `ARITHMETIC_UNVERIFIED`, and the corrected total is unknown. R05 and R13 read the same keyed set.
+- Line items are keyed by `item_no` before any arithmetic. Duplicate rows agree when their `unit_price` and `extension` parse to the same amounts, however written, and then count once. Duplicates that disagree, or a duplicate whose `unit_price` or `extension` is unverified, give `ARITHMETIC_UNVERIFIED`, and the corrected total is unknown. R05 and R13 read the same keyed set.
 - If neither the words total nor the figures total is verified: `ARITHMETIC_UNVERIFIED`, and the corrected total is unknown. A computed sum with nothing written to check it against is not a bid amount.
 - If words and figures are both verified and parse to different amounts: `WORDS_FIGURES_DISAGREE`. The stated total is the words amount when words are verified, otherwise figures. If a stated total exists and differs from `corrected_total`: `TOTAL_CORRECTED`.
 - With no corrections: `ARITHMETIC_CONSISTENT`.
@@ -131,7 +133,7 @@ With no such result: `SUBCONTRACTORS_LISTED`.
 
 **R14 insurance (informational).** An `insurance_certificate` page in the page map gives `INSURANCE_NOTED`, otherwise `INSURANCE_NOT_PROVIDED`. Both are PASS. Insurance limits are never assessed.
 
-**A model failure** (FAILED_MODEL: timeout, rate limit or schema failure after one repair retry) gives the packet R01 only and status FAILED_MODEL. It is never partially passed.
+**A model failure** (FAILED_MODEL: timeout, rate limit left after the provider's own retries, or schema failure after one repair retry) gives the packet R01 only and status FAILED_MODEL. It is never partially passed. Prompt v1 output is a schema failure when its outermost JSON object does not decode, a key of the extraction body is missing, a list field is neither a list nor null, or a line item, subcontractor or qualification entry cannot be read; an explicit null is NOT_FOUND. A call that produces no model outcome (the binary cannot start, the login is refused, the per-call budget cap stops it, any other API error, a connection failure, or an exit without a result object) raises `ProviderUnavailable` and is never recorded. A recorded failure's error text is a fixed classification.
 
 ## 7. Rulebooks by effective date
 
@@ -149,7 +151,7 @@ With no such result: `SUBCONTRACTORS_LISTED`.
 - **Responsive status:** LATE or SUPERSEDED give `EXCLUDED`; FAILED_MODEL gives `NOT_REVIEWED`; any MATERIAL_DEFECT gives `NONRESPONSIVE_PROPOSED`; otherwise any CANNOT_DETERMINE gives `UNDETERMINED`; otherwise `RESPONSIVE` (MINOR and NEEDS_REVIEW allowed).
 - **Tabulation.** Ranks run over reviewed packets with a known total, ascending by total, ties broken by `bidder_id`; packets with an unknown total have no rank. The as-read tabulation uses the as-read total; the corrected tabulation uses the corrected total.
 - **Proposed lowest responsive bidder:** the RESPONSIVE row with the lowest corrected total.
-- `worksheet_hash = worksheet_digest(<the worksheet's content: every field except worksheet_hash, JSON mode>)`. Two worksheets share a hash only when their config, packets, statuses, results, findings and tabulations are identical, so a config that replays another config's recordings (C4, A1) never collides with it.
+- `worksheet_hash = worksheet_digest(<the worksheet's content: every field except worksheet_hash, JSON mode>)`. Two worksheets share a hash only when their config, packets, statuses, results, findings and tabulations are identical, so a config that replays another config's recordings (C4, A1) never collides with it. The hash covers `operating` (wall time, cost, usage): replay, oracle and regex reviews hash identically on re-review, while a live re-review produces a new hash, so earlier decisions go stale.
 - **Labels.** `expected_as_read_rank` and `expected_corrected_rank` are bidder ids in rank order, covering only ranked rows. `expected_lowest_responsive` follows the same policy applied to the intended outcomes.
 
 ## 9. Officer decisions and the equal-treatment guard
@@ -160,7 +162,7 @@ With no such result: `SUBCONTRACTORS_LISTED`.
 - `override` applies to any outcome, requires a `reason`, rejects the finding, and is non-fatal.
 
 **Identity.**
-- `officer_id` is `officer:` followed by a name of letters, digits, `.`, `_` or `-` (at least one character). The award sign-off uses the same rule.
+- `officer_id` matches `^officer:[A-Za-z0-9._-]+$` (ASCII). The award sign-off uses the same rule.
 - `proposer_id` is `system:worksheet` for findings the worksheet proposed, or `assistant:<name>` for proposals made over MCP.
 - `officer_id != proposer_id` always.
 
@@ -177,9 +179,9 @@ With no such result: `SUBCONTRACTORS_LISTED`.
 - A consistency group is violated when its current decisions use more than one distinct action and not every one of those decisions carries a non-empty `distinguishing_reason`.
 - `clear` means there are no undecided findings, no failed packets and no violations. `draft_memo` raises `GuardBlocked` unless clear.
 
-**The memo** names the lowest corrected total among reviewed packets with no confirmed finding and a known corrected total, and names every such packet whose corrected total is unknown instead of dropping it silently. Its tabulation shows each packet's status after the officer's decisions (any confirm gives NONRESPONSIVE; LATE and SUPERSEDED give EXCLUDED), never the proposed status.
+**The memo** names the lowest corrected total among reviewed packets with no confirmed finding and a known corrected total, and names every such packet whose corrected total is unknown instead of dropping it silently. Its tabulation shows each packet's status after the officer's decisions: EXCLUDED for LATE or SUPERSEDED, NOT_REVIEWED for FAILED_MODEL, NONRESPONSIVE for any confirmed finding, otherwise RESPONSIVE; never the proposed status.
 
-**Award.** The ERP outbox key is `idempotency_key(solicitation_id, worksheet_hash, decision-log head)`. An existing outbox entry whose payload names a different worksheet is refused with a conflict, never returned as sent. Solicitation ids are validated against `^Q-\d{4}-\d{3}$` at the CLI, HTTP and MCP boundaries, and a review whose loaded solicitation id differs from the requested one is refused.
+**Award.** The ERP outbox key is `idempotency_key(solicitation_id, worksheet_hash, decision-log head)`. An existing outbox entry whose payload names a different worksheet is refused with a conflict, never returned as sent. Before drafting, the award is refused (409) if the decision log no longer contains any decision-log head the outbox holds for the solicitation; this check runs before the guard, because a truncated log can leave the guard clear. A background drainer retries PENDING_RETRY entries; drains are serialized within one process, and a state update never overwrites SENT. Solicitation ids match `^Q-[0-9]{4}-[0-9]{3}$` (ASCII) at the CLI, HTTP and MCP boundaries. `POST /review` requires an officer identity (401 missing, 403 malformed), a malformed id is 422, and a review whose loaded solicitation id differs from the requested one is 409 and stores nothing. `serve` uses an explicit `--config` or `recommended_config_id` with its recordings present, never the oracle by default.
 
 **Guard scenarios** grade only the violation part: `expected_clear` means `violations == []`, and `expected_violation_groups` lists the violated group keys. They run against the C-oracle worksheet.
 
