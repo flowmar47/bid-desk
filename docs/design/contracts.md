@@ -8,7 +8,7 @@ This document is the single definition that the synthetic-data generator, the ex
 
 A `RunConfig` names one report row. `recording_config_id` lets a simulated config (C4 routing, A1 verifier-off) replay another config's recordings under its own label, so it costs no new model calls. `repeat` selects a stability repeat: it is part of the recording key, so repeat 1 is a separate model call over the same prompt and packet. `effort` pins the generation effort for the config and is part of the recording key, so recordings made at one effort never replay as another. The CLI child runs with an allowlisted environment, never the parent's: it inherits only PATH, HOME, USER, LOGNAME, SHELL, LANG, LC_ALL, LC_CTYPE, TMPDIR and TERM, and always gets DO_NOT_TRACK=1, DISABLE_TELEMETRY=1 and DISABLE_AUTOUPDATER=1, so no endpoint, effort, session or telemetry setting leaks in.
 
-**Recording.** Every recording in one config directory names the same resolved model ids (ignoring results that report none) and the same CLI version; the recorder refuses a result that breaks this. A call of unknown cost is charged its `max_budget_usd_per_call` against the run budget. `bidesk record` exits 0 when every packet finished, 1 when the budget stopped it, 2 on a usage error, 3 when a call could not reach the model, and 4 on any other error; once calls could start, it always prints the spend summary.
+**Recording.** Every recording in one config directory names the same sorted tuple of resolved model ids (ignoring results that report none) and the same CLI version, read for every call; an unreadable CLI version stops the run, and the recorder refuses a result that breaks either rule. The null probe is saved only when its CLI version and resolved model match the recommended config's recordings. A call of unknown cost is charged its `max_budget_usd_per_call` against the run budget. `bidesk record` exits 0 when every packet finished, 1 when the budget stopped it, 2 on a usage error, 3 when a call could not reach the model, and 4 on any other error; once calls could start, it always prints the spend summary.
 
 ## 1. Data layout
 
@@ -52,7 +52,7 @@ The model transcribes values exactly as written. The generator emits only the su
 | `total_words` | `<number words> Dollars and No Cents`, `<number words> Dollars and NN/100`, `<number words> Dollars and <number words> Cents`; any letter case; hyphens as in `Twenty-Five` | integer cents |
 | `bond_amount` (percentage form) | `Ten percent (10%) of the total amount bid`, `10% of the total amount bid`, `five percent (5%) of the bid` | `Decimal` percent |
 | `surety_name`, `bond_principal`, subcontractor `name` | company name as printed | normalized name (section 4) |
-| `addenda_refs` | `Addendum No. 2`; `Addendum No. 2 dated 2026-02-03`; `Addenda Nos. 1, 2 and 3`; `Addenda 1 and 2`; `Addenda One through Three`; `Addenda 1 through 3`; `Addendum dated February 3, 2026`; `Addendum dated 2026-02-03`; checkbox forms `[X] Addendum No. 1` (checked) and `[ ] Addendum No. 3` (unchecked); the brackets hold one mark or only whitespace | set of addendum numbers; a date resolves to the addendum issued that day; an unchecked box acknowledges nothing: the box that governs is the one printed immediately before the value in the cited quote, including when the value omits it |
+| `addenda_refs` | `Addendum No. 2`; `Addendum No. 2 dated 2026-02-03`; `Addenda Nos. 1, 2 and 3`; `Addenda 1 and 2`; `Addenda One through Three`; `Addenda 1 through 3`; `Addendum dated February 3, 2026`; `Addendum dated 2026-02-03`; checkbox forms `[X] Addendum No. 1` (checked) and `[ ] Addendum No. 3` (unchecked); the brackets hold one mark or only whitespace | set of addendum numbers; a date resolves to the addendum issued that day; an unchecked box acknowledges nothing: the box that governs is the one printed immediately before the value on the cited packet line (read from the packet, not from the quote), matched on token boundaries; when no single cited line contains the value, the reference is unverified |
 | `license_number` | digits only, e.g. `1048213` | string |
 | `license_class` | `A`, `B`, `C-10`, `C-32`, ... | string |
 | `sbe_pct` | `9.8%`, `12.0 %`, `12 percent` | `Decimal` percent |
@@ -79,6 +79,7 @@ A `TextField` or `Qualification` is **verified** when all of these hold:
 2. `1 <= line_start <= line_end <= number of lines on the page`.
 3. After whitespace normalization of both sides (collapse runs to one space, strip), `quote` is a substring of the cited lines joined with single spaces.
 4. For a `TextField`, the whitespace-normalized `value_as_written` is a substring of the normalized `quote`.
+5. For the single-line fields `affidavit_signed` and `notary_present`, the citation is one line and the value is inside the section 3 grammar.
 
 A FOUND field that fails verification becomes `UNVERIFIED`. Quotes are never repaired. The A1 ablation (`verifier_enabled: false`) skips this check for `TextField`s only; R12 always verifies qualification citations, because an unchecked qualification would let reviewer-directed text into the record unverified. **NOT_FOUND and UNVERIFIED are different:** NOT_FOUND means the model says the item is absent (the rules propose a defect for an absent required item); UNVERIFIED means the evidence could not be checked (the rules return CANNOT_DETERMINE). Neither can ever produce PASS on its own rule.
 
@@ -88,7 +89,7 @@ Reason codes come from `REASON_CATALOG` in `contracts/rules.py`, and each code f
 
 **Receipt (R01), before any model call.** For each bidder, the operative submission is the latest receipt entry at or before `bid_opening`. Earlier entries are `SUPERSEDED`. Entries after `bid_opening` are `LATE`. LATE and SUPERSEDED packets are never sent to the model. A LATE packet gets exactly one result, R01 `LATE_RECEIPT`. Operative packets get R01 `ON_TIME`. SUPERSEDED packets get no results.
 
-**R13 completeness.** Any UNREADABLE page gives `PAGE_UNREADABLE`. The base schedule is the schedule items with `added_by_addendum: null`; if any base `item_no` is missing from `line_items`, the result is `SCHEDULE_INCOMPLETE`. Both can apply. Otherwise the result is `SCHEDULE_COMPLETE`. The packet is **complete** when R13 is PASS.
+**R13 completeness.** Any UNREADABLE page gives `PAGE_UNREADABLE`. The base schedule is the schedule items with `added_by_addendum: null`. A row is **present** only when at least one of its `quantity`, `unit_price` or `extension` is verified: an extraction that found nothing for a row is not evidence that the row was printed. If any base `item_no` has no present row, the result is `SCHEDULE_INCOMPLETE`. Both can apply. Otherwise the result is `SCHEDULE_COMPLETE`. The packet is **complete** when R13 is PASS.
 
 **R11 arithmetic.**
 - If the packet is not complete: `ARITHMETIC_NOT_COMPUTED`, and the corrected total is unknown.
@@ -109,7 +110,7 @@ Reason codes come from `REASON_CATALOG` in `contracts/rules.py`, and each code f
 **R05 addenda, one result per solicitation addendum `n`.** An addendum is acknowledged when `n` is in the union of the numbers parsed from the verified refs.
 1. Acknowledged: `ADDENDUM_ACKNOWLEDGED`.
 2. Else, if any ref is unverified: `ADDENDUM_REF_UNVERIFIED`.
-3. Else, if `adds_items` is non-empty and every one of those items is in `line_items`: `ADDENDUM_IMPLICITLY_ACKNOWLEDGED`.
+3. Else, if `adds_items` is non-empty and every one of those items has a present row (as in R13): `ADDENDUM_IMPLICITLY_ACKNOWLEDGED`.
 4. Else, if `price_affecting`: `PRICE_ADDENDUM_UNACKNOWLEDGED`.
 5. Else: `CLARIFICATION_ADDENDUM_UNACKNOWLEDGED`, waivable under the rule's `waiver_clause_id`.
 
@@ -133,7 +134,7 @@ With no such result: `SUBCONTRACTORS_LISTED`.
 
 **R14 insurance (informational).** An `insurance_certificate` page in the page map gives `INSURANCE_NOTED`, otherwise `INSURANCE_NOT_PROVIDED`. Both are PASS. Insurance limits are never assessed.
 
-**A model failure** (FAILED_MODEL: timeout, rate limit left after the provider's own retries, or schema failure after one repair retry) gives the packet R01 only and status FAILED_MODEL. It is never partially passed. Prompt v1 output is a schema failure when its outermost JSON object does not decode, a key of the extraction body is missing, a list field is neither a list nor null, or a line item, subcontractor or qualification entry cannot be read; an explicit null is NOT_FOUND. A call that produces no model outcome (the binary cannot start, the login is refused, the per-call budget cap stops it, any other API error, a connection failure, or an exit without a result object) raises `ProviderUnavailable` and is never recorded. A recorded failure's error text is a fixed classification.
+**A model failure** (FAILED_MODEL: timeout, rate limit left after the provider's own retries, or schema failure after at most one pipeline repair call; on the CLI path the CLI may also re-generate inside one call before that, without a bound this code sets, and the report discloses those re-generations) gives the packet R01 only and status FAILED_MODEL. It is never partially passed. Prompt v1 output is a schema failure when no JSON object in it decodes with every key of the extraction body, a list field is neither a list nor null, a scalar or an addenda, line item, subcontractor or qualification entry is present but has no readable value, or an entry cannot be read; an explicit null is NOT_FOUND. A v1 value carries only a page, so the parser anchors it to the one line on that page containing the value and cites that line with the whole line as its quote; when no single line contains it, the field is unverified. A call that produces no model outcome (the binary cannot start, the login is refused, the per-call budget cap stops it, any other API error, a connection failure, or an exit without a result object) raises `ProviderUnavailable` and is never recorded. A recording run also stops without saving on a rate limit, because throttling measures the account, not the model; in production a rate limit left after retries is FAILED_MODEL. A recorded failure's error text is a fixed classification.
 
 ## 7. Rulebooks by effective date
 
