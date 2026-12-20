@@ -70,7 +70,9 @@ def test_resume_skips_requests_already_recorded(
     assert f"reused {first_calls}," in capsys.readouterr().out.splitlines()[-1]
 
 
-def test_retry_failed_reruns_only_the_failed_requests(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_a_recorded_model_failure_is_a_result_and_is_never_called_again(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     root = scratch_repo(tmp_path, [DEV_C2], recommended="C2")
     failing = FakeCliRunner(error=True)
     use_fake_cli(monkeypatch, failing)
@@ -80,13 +82,9 @@ def test_retry_failed_reruns_only_the_failed_requests(tmp_path: Path, monkeypatc
 
     succeeding = FakeCliRunner()
     use_fake_cli(monkeypatch, succeeding)
-    assert record(root, limit=3) == 0
-    resumed_calls = succeeding.calls
-    assert record(root, limit=3, retry_failed=True) == 0
-
-    retried = succeeding.calls - resumed_calls
-    assert retried == 2
-    assert not any(recording.result.error for recording in stored(root))
+    assert record(root, limit=2) == 0
+    assert succeeding.calls == 0
+    assert all(recording.result.error for recording in stored(root))
 
 
 def test_budget_abort_stops_new_calls_and_exits_non_zero(

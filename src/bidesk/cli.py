@@ -559,7 +559,6 @@ def command_record(workspace: Workspace, arguments: argparse.Namespace) -> int:
         limit=arguments.limit,
         budget_usd=arguments.budget_usd,
         concurrency=arguments.concurrency,
-        retry_failed=arguments.retry_failed,
     )
 
 
@@ -625,7 +624,6 @@ def build_parser() -> argparse.ArgumentParser:
     record.add_argument("--limit", type=int)
     record.add_argument("--budget-usd", type=float, default=30.0)
     record.add_argument("--concurrency", type=int, default=6)
-    record.add_argument("--retry-failed", action="store_true")
 
     commands.add_parser("probe", help="one null-probe call to measure the CLI's fixed token overhead")
 

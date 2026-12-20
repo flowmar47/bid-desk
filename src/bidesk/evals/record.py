@@ -29,11 +29,10 @@ class BudgetedRecordingProvider:
     """Saves every new result, reuses saved ones, and refuses new calls once this run's list-price spend reaches the
     budget. The refusal is sticky. Thread safe: counters are guarded, the call itself runs outside the lock."""
 
-    def __init__(self, inner: Provider, store: RecordingStore, *, budget_usd: float, retry_failed: bool) -> None:
+    def __init__(self, inner: Provider, store: RecordingStore, *, budget_usd: float) -> None:
         self.inner = inner
         self.store = store
         self.budget_usd = budget_usd
-        self.retry_failed = retry_failed
         self.name: ProviderName = inner.name
         self.new_calls = 0
         self.reused = 0
@@ -45,11 +44,10 @@ class BudgetedRecordingProvider:
     def extract(self, request: ExtractionRequest) -> ProviderResult:
         if self.store.exists(request):
             stored = self.store.load(request).result
-            if stored.error is None or not self.retry_failed:
-                with self._lock:
-                    self.reused += 1
-                    self.failed += stored.error is not None
-                return stored
+            with self._lock:
+                self.reused += 1
+                self.failed += stored.error is not None
+            return stored
         with self._lock:
             # shortcut: calls already in flight are not reserved against the budget, so a run can overshoot it by up
             # to concurrency x the per-call cap; reserve each call's cap here if the ceiling must be strict.
@@ -84,7 +82,6 @@ def record_command(
     limit: int | None,
     budget_usd: float,
     concurrency: int,
-    retry_failed: bool,
 ) -> int:
     """Exit 0 when every packet finished, 1 when the budget stopped the run, 2 on a usage error."""
     configs = load_eval_configs(repo_root)
@@ -117,7 +114,6 @@ def record_command(
         make_cli_provider(run_config.max_budget_usd_per_call),
         RecordingStore(repo_root / RECORDINGS_PATH),
         budget_usd=budget_usd,
-        retry_failed=retry_failed,
     )
     unfinished = 0
     with ThreadPoolExecutor(max_workers=concurrency) as executor:
@@ -134,7 +130,7 @@ def record_command(
         f"of ${budget_usd:.2f} budget"
     )
     if provider.failed:
-        print("results with an error stay recorded; rerun with --retry-failed to call those requests again")
+        print("model failures stay recorded and count against the config; they are results, not retries")
     if provider.budget_exhausted:
         print(f"budget reached: {unfinished} packet(s) not finished; rerun to resume from the saved recordings")
         return 1

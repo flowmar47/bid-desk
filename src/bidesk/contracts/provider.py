@@ -10,6 +10,7 @@ from bidesk.contracts.packet import Packet, ReceiptEntry, Solicitation
 from bidesk.contracts.results import Usage
 from bidesk.contracts.rules import LicenseRegistry, SuretySnapshot
 
+Effort = Literal["low", "medium", "high", "xhigh", "max"]
 ProviderName = Literal["claude-cli", "anthropic-sdk", "replay", "regex-baseline", "oracle", "fake"]
 RECORDED_RAW_KEYS = (
     "type",
@@ -41,6 +42,7 @@ class ExtractionRequest(Contract):
     packet_id: str
     packet_sha256: str
     repeat: int = 0
+    effort: Effort | None = None
 
     def key(self) -> str:
         """Resolved model ids are recorded, not keyed: they are unknown until the call returns."""
@@ -55,6 +57,7 @@ class ExtractionRequest(Contract):
                     "json_schema": sha256_hex(canonical_json(self.json_schema)),
                     "packet_sha256": self.packet_sha256,
                     "repeat": self.repeat,
+                    "effort": self.effort,
                 }
             )
         )
@@ -97,6 +100,8 @@ class RunConfig(Contract):
     max_budget_usd_per_call: float = 0.75
     recording_config_id: str | None = None
     repeat: int = 0
+    # Generation effort, pinned per config and part of the recording key; None leaves the provider default.
+    effort: Effort | None = None
 
     def recordings_config_id(self) -> str:
         """Simulated configs (routing, ablations) replay another config's recordings under their own report label."""
@@ -120,6 +125,11 @@ class Recording(Contract):
 
 def recording_path(recordings_root: Path, config_id: str, key: str) -> Path:
     return recordings_root / config_id / f"{key}.json"
+
+
+class ProviderUnavailable(Exception):
+    """The call never reached a model: missing binary, expired login, refused budget cap. Never recorded, so a
+    later run makes the call again; only model outcomes (answers, schema failures, timeouts) are recorded."""
 
 
 class StaleRecording(Exception):

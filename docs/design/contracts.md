@@ -6,7 +6,7 @@ This document is the single definition that the synthetic-data generator, the ex
 
 ## 0. Run configurations
 
-A `RunConfig` names one report row. `recording_config_id` lets a simulated config (C4 routing, A1 verifier-off) replay another config's recordings under its own label, so it costs no new model calls. `repeat` selects a stability repeat: it is part of the recording key, so repeat 1 is a separate model call over the same prompt and packet.
+A `RunConfig` names one report row. `recording_config_id` lets a simulated config (C4 routing, A1 verifier-off) replay another config's recordings under its own label, so it costs no new model calls. `repeat` selects a stability repeat: it is part of the recording key, so repeat 1 is a separate model call over the same prompt and packet. `effort` pins the generation effort for the config and is part of the recording key, so recordings made at one effort never replay as another. The CLI child runs with an allowlisted environment, never the parent's: no inherited endpoint, effort, session or telemetry settings.
 
 ## 1. Data layout
 
@@ -50,14 +50,16 @@ The model transcribes values exactly as written. The generator emits only the su
 | `total_words` | `<number words> Dollars and No Cents`, `<number words> Dollars and NN/100`, `<number words> Dollars and <number words> Cents`; any letter case; hyphens as in `Twenty-Five` | integer cents |
 | `bond_amount` (percentage form) | `Ten percent (10%) of the total amount bid`, `10% of the total amount bid`, `five percent (5%) of the bid` | `Decimal` percent |
 | `surety_name`, `bond_principal`, subcontractor `name` | company name as printed | normalized name (section 4) |
-| `addenda_refs` | `Addendum No. 2`; `Addendum No. 2 dated 2026-02-03`; `Addenda Nos. 1, 2 and 3`; `Addenda 1 and 2`; `Addenda One through Three`; `Addenda 1 through 3`; `Addendum dated February 3, 2026`; `Addendum dated 2026-02-03`; checkbox forms `[X] Addendum No. 1` (checked) and `[ ] Addendum No. 3` (unchecked) | set of addendum numbers; a date resolves to the addendum issued that day; an unchecked box acknowledges nothing |
+| `addenda_refs` | `Addendum No. 2`; `Addendum No. 2 dated 2026-02-03`; `Addenda Nos. 1, 2 and 3`; `Addenda 1 and 2`; `Addenda One through Three`; `Addenda 1 through 3`; `Addendum dated February 3, 2026`; `Addendum dated 2026-02-03`; checkbox forms `[X] Addendum No. 1` (checked) and `[ ] Addendum No. 3` (unchecked); the brackets hold one mark or only whitespace | set of addendum numbers; a date resolves to the addendum issued that day; an unchecked box acknowledges nothing, including when the value omits the box but the cited quote shows it unchecked |
 | `license_number` | digits only, e.g. `1048213` | string |
 | `license_class` | `A`, `B`, `C-10`, `C-32`, ... | string |
 | `sbe_pct` | `9.8%`, `12.0 %`, `12 percent` | `Decimal` percent |
 | `gfe_docs_present` | the heading line of a good-faith-effort documentation page | present when FOUND |
-| `affidavit_signed` | `Signature: /s/ Dana Whitfield` or `Signature: ____________` | signed when the text after the first `:` contains a letter |
-| `notary_present` | `Notary Public: /s/ R. Okafor, Commission No. 2291044` or `Notary Public: ____________` | notarized when the text after the first `:` contains a letter |
+| `affidavit_signed` | `Signature: /s/ Dana Whitfield` or `Signature: ____________` | one label, a colon, then an underscore run (blank) or a signature; signed when that text contains a letter. A second `Label:` segment is outside the grammar |
+| `notary_present` | `Notary Public: /s/ R. Okafor, Commission No. 2291044` or `Notary Public: ____________` | same grammar; notarized when the text after the label contains a letter |
 | `validity_days` | `ninety (90) calendar days`, `90 days`, `thirty (30) days`, `60 calendar days` | integer days (the parenthesized integer when present, otherwise the leading integer, otherwise number words) |
+
+**Single-line fields.** `affidavit_signed` and `notary_present` are one printed line: a citation spanning more than one line, or a value outside the grammar above, leaves the field unverified.
 
 **Which lines count.** `addenda_refs` lists every line that references an addendum on the acknowledgement page, checked or not. `corrections_marked` lists lines containing a hand-correction note of the form `(hand-corrected, initialed XX)`. Corrections are informational: no rule reads them.
 
@@ -90,6 +92,7 @@ Reason codes come from `REASON_CATALOG` in `contracts/rules.py`, and each code f
 - If the packet is not complete: `ARITHMETIC_NOT_COMPUTED`, and the corrected total is unknown.
 - Otherwise, for every line item whose `item_no` is in the schedule: if `unit_price` or `extension` is not verified, return `ARITHMETIC_UNVERIFIED` and the corrected total is unknown. Otherwise compute `corrected_extension` from the schedule quantity; when it differs from the written extension, emit `EXTENSION_CORRECTED`.
 - `corrected_total` is the sum of corrected extensions over the line items present, including addendum items.
+- Line items are keyed by `item_no` before any arithmetic. Identical duplicate rows count once. Duplicates that disagree on `unit_price` or `extension` give `ARITHMETIC_UNVERIFIED`, and the corrected total is unknown. R05 and R13 read the same keyed set.
 - If neither the words total nor the figures total is verified: `ARITHMETIC_UNVERIFIED`, and the corrected total is unknown. A computed sum with nothing written to check it against is not a bid amount.
 - If words and figures are both verified and parse to different amounts: `WORDS_FIGURES_DISAGREE`. The stated total is the words amount when words are verified, otherwise figures. If a stated total exists and differs from `corrected_total`: `TOTAL_CORRECTED`.
 - With no corrections: `ARITHMETIC_CONSISTENT`.
@@ -146,7 +149,7 @@ With no such result: `SUBCONTRACTORS_LISTED`.
 - **Responsive status:** LATE or SUPERSEDED give `EXCLUDED`; FAILED_MODEL gives `NOT_REVIEWED`; any MATERIAL_DEFECT gives `NONRESPONSIVE_PROPOSED`; otherwise any CANNOT_DETERMINE gives `UNDETERMINED`; otherwise `RESPONSIVE` (MINOR and NEEDS_REVIEW allowed).
 - **Tabulation.** Ranks run over reviewed packets with a known total, ascending by total, ties broken by `bidder_id`; packets with an unknown total have no rank. The as-read tabulation uses the as-read total; the corrected tabulation uses the corrected total.
 - **Proposed lowest responsive bidder:** the RESPONSIVE row with the lowest corrected total.
-- `worksheet_hash = worksheet_digest(packet hashes of reviewed packets, rulebook revision, recording keys used)`.
+- `worksheet_hash = worksheet_digest(<the worksheet's content: every field except worksheet_hash, JSON mode>)`. Two worksheets share a hash only when their config, packets, statuses, results, findings and tabulations are identical, so a config that replays another config's recordings (C4, A1) never collides with it.
 - **Labels.** `expected_as_read_rank` and `expected_corrected_rank` are bidder ids in rank order, covering only ranked rows. `expected_lowest_responsive` follows the same policy applied to the intended outcomes.
 
 ## 9. Officer decisions and the equal-treatment guard
@@ -157,7 +160,7 @@ With no such result: `SUBCONTRACTORS_LISTED`.
 - `override` applies to any outcome, requires a `reason`, rejects the finding, and is non-fatal.
 
 **Identity.**
-- `officer_id` must start with `officer:`.
+- `officer_id` is `officer:` followed by a name of letters, digits, `.`, `_` or `-` (at least one character). The award sign-off uses the same rule.
 - `proposer_id` is `system:worksheet` for findings the worksheet proposed, or `assistant:<name>` for proposals made over MCP.
 - `officer_id != proposer_id` always.
 
@@ -165,7 +168,8 @@ With no such result: `SUBCONTRACTORS_LISTED`.
 - Decisions are appended to a per-solicitation JSONL log.
 - `prev_hash` is the previous entry's `hash`, or `GENESIS_HASH` for the first entry.
 - `hash = decision_digest(<all fields except hash, JSON mode>)`.
-- `DecisionInput.worksheet_hash` is the worksheet the officer reviewed. Appending raises `StaleWorksheet` when it differs from the worksheet passed in, or when the log already holds decisions for a newer worksheet. Decisions bound to an old worksheet hash are ignored by the guard.
+- `DecisionInput.worksheet_hash` is the worksheet the officer reviewed. Appending raises `StaleWorksheet` when it differs from the worksheet passed in, which callers take from the store as the current worksheet. Log order never decides staleness. Decisions bound to another worksheet hash are ignored by the guard; when an identical worksheet becomes current again, its decisions count again, because the hash covers the whole content.
+- Appends to one log are serialized (file lock), so concurrent officers cannot fork the chain.
 
 **Guard.**
 - `undecided_finding_ids` lists findings with no current decision.
@@ -173,7 +177,9 @@ With no such result: `SUBCONTRACTORS_LISTED`.
 - A consistency group is violated when its current decisions use more than one distinct action and not every one of those decisions carries a non-empty `distinguishing_reason`.
 - `clear` means there are no undecided findings, no failed packets and no violations. `draft_memo` raises `GuardBlocked` unless clear.
 
-**The memo** names the lowest corrected total among reviewed packets with no confirmed finding.
+**The memo** names the lowest corrected total among reviewed packets with no confirmed finding and a known corrected total, and names every such packet whose corrected total is unknown instead of dropping it silently. Its tabulation shows each packet's status after the officer's decisions (any confirm gives NONRESPONSIVE; LATE and SUPERSEDED give EXCLUDED), never the proposed status.
+
+**Award.** The ERP outbox key is `idempotency_key(solicitation_id, worksheet_hash, decision-log head)`. An existing outbox entry whose payload names a different worksheet is refused with a conflict, never returned as sent. Solicitation ids are validated against `^Q-\d{4}-\d{3}$` at the CLI, HTTP and MCP boundaries, and a review whose loaded solicitation id differs from the requested one is refused.
 
 **Guard scenarios** grade only the violation part: `expected_clear` means `violations == []`, and `expected_violation_groups` lists the violated group keys. They run against the C-oracle worksheet.
 

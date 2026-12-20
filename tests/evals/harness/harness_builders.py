@@ -108,7 +108,6 @@ def record(
     limit: int | None = None,
     budget_usd: float = 10.0,
     concurrency: int = 2,
-    retry_failed: bool = False,
 ) -> int:
     return record_command(
         repo_root=root,
@@ -117,5 +116,4 @@ def record(
         limit=limit,
         budget_usd=budget_usd,
         concurrency=concurrency,
-        retry_failed=retry_failed,
     )
