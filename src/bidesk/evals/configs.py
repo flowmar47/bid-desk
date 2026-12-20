@@ -9,7 +9,7 @@ from pydantic import model_validator
 
 from bidesk.contracts.base import Contract
 from bidesk.contracts.evals import Split
-from bidesk.contracts.provider import EscalationConfig, RunConfig, Sources
+from bidesk.contracts.provider import Effort, EscalationConfig, RunConfig, Sources
 from bidesk.core.prompts import PROMPT_VERSIONS
 from bidesk.core.rules.receipt import classify_receipts
 from bidesk.core.sources import FileSources
@@ -45,6 +45,7 @@ class EvalConfig(Contract):
     verifier_enabled: bool = True
     recording_config_id: str | None = None
     repeat: int = 0
+    effort: Effort | None = None
     escalation: EscalationConfig | None = None
     max_budget_usd_per_call: float = 0.75
     splits: list[Split]
@@ -63,6 +64,7 @@ class EvalConfig(Contract):
             max_budget_usd_per_call=self.max_budget_usd_per_call,
             recording_config_id=self.recording_config_id,
             repeat=self.repeat,
+            effort=self.effort,
         )
 
     def replays_only(self) -> bool:
@@ -88,18 +90,20 @@ class EvalConfigFile(Contract):
                 raise ValueError(f"{entry.config_id}: prompt version {entry.prompt_version} is not in core/prompts")
             if entry.repeat and entry.recording_config_id is None:
                 raise ValueError(f"{entry.config_id}: a repeat names the config whose recordings it extends")
-            targets = [(entry.recording_config_id, entry.model_alias, entry.prompt_version)]
+            targets = [(entry.recording_config_id, entry.model_alias, entry.prompt_version, entry.effort)]
             if (escalation := entry.escalation) is not None:
-                targets.append((escalation.config_id, escalation.model_alias, escalation.prompt_version))
-            for target_id, model_alias, prompt_version in targets:
+                targets.append(
+                    (escalation.config_id, escalation.model_alias, escalation.prompt_version, escalation.effort)
+                )
+            for target_id, model_alias, prompt_version, effort in targets:
                 if target_id is None:
                     continue
                 target = by_id.get(target_id)
                 # A replayed request carries this row's alias and prompt, so a mismatch could never find a recording.
                 if target is None or target.provider != "claude-cli" or target.recording_config_id is not None:
                     raise ValueError(f"{entry.config_id}: {target_id} must be a configured claude-cli config")
-                if (target.model_alias, target.prompt_version) != (model_alias, prompt_version):
-                    raise ValueError(f"{entry.config_id}: alias and prompt version must match {target_id}")
+                if (target.model_alias, target.prompt_version, target.effort) != (model_alias, prompt_version, effort):
+                    raise ValueError(f"{entry.config_id}: alias, prompt version and effort must match {target_id}")
         return self
 
     def find(self, config_id: str) -> EvalConfig | None:

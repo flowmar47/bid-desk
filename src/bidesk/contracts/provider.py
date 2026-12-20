@@ -88,6 +88,7 @@ class EscalationConfig(Contract):
     config_id: str
     model_alias: str
     prompt_version: str
+    effort: Effort | None = None
 
 
 class RunConfig(Contract):
