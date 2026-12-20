@@ -70,6 +70,7 @@ class CallRecord(Contract):
     cost_usd: float | None
     usage: Usage | None
     error: str | None
+    cli_turns: int | None = None
 
 
 class PacketOperating(Contract):
