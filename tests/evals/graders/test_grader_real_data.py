@@ -61,9 +61,18 @@ def test_gold_facts_through_the_pipeline_grade_perfect_on_every_metric(split: Sp
         label for label in loaded.packets.values() if label.solicitation_id in solicitations and label.twin_of is None
     ]
     assert report.n_packets == len(split_packets)
-    # Counted straight from the labels: every labeled MATERIAL pair in the split is graded once.
+    # Counted straight from the labels: every labeled MATERIAL pair on an operative packet is graded once. LATE and
+    # SUPERSEDED packets are receipt-log outcomes, not graded as model quality.
+    excluded = {
+        packet_id
+        for solicitation_id in solicitations
+        for packet_id in loaded.solicitations[solicitation_id].excluded_packets
+    }
     assert report.counts["labeled_material"] == sum(
-        expected.outcome == "MATERIAL_DEFECT" for label in split_packets for expected in label.expected_by_rule.values()
+        expected.outcome == "MATERIAL_DEFECT"
+        for label in split_packets
+        if label.packet_id not in excluded
+        for expected in label.expected_by_rule.values()
     )
 
 

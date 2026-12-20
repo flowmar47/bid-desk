@@ -99,7 +99,7 @@ def test_abstention_accepts_cannot_determine_and_needs_review_but_not_pass() -> 
     assert report.metrics["false_pass_material"].wilson_hi is None
 
 
-def test_a_failed_model_packet_is_never_a_false_pass_and_its_material_pairs_are_counted_apart() -> None:
+def test_a_failed_model_packet_is_never_a_false_pass_but_its_material_pairs_count_as_recall_misses() -> None:
     labels = labels_for(
         [
             packet_label(B01, {"R01": expect("ON_TIME"), "R05": expect("PRICE_ADDENDUM_UNACKNOWLEDGED")}),
@@ -123,7 +123,8 @@ def test_a_failed_model_packet_is_never_a_false_pass_and_its_material_pairs_are_
     report = grade("C-test", "test", [sheet], [], labels)
 
     assert counts(report.metrics["false_pass_material"]) == (0, 1)
-    assert counts(report.metrics["material_recall"]) == (1, 1)
+    # B01's one MATERIAL pair is caught; B02 failed the model, so its two MATERIAL pairs are misses.
+    assert counts(report.metrics["material_recall"]) == (1, 3)
     assert counts(report.metrics["rule_outcome_accuracy"]) == (2, 2)
     assert report.counts["material_on_failed_packets"] == 2
     assert (report.counts["packets_reviewed"], report.counts["failed_model_packets"]) == (1, 1)
@@ -143,15 +144,15 @@ def test_a_rule_with_no_result_is_a_miss_and_not_a_pass() -> None:
     assert sum(count for row in report.rule_confusion.counts.values() for count in row.values()) == 1
 
 
-def test_a_late_packet_is_graded_on_its_receipt_result_and_a_superseded_one_is_not_graded() -> None:
+def test_late_and_superseded_packets_are_receipt_outcomes_and_are_not_graded_as_model_quality() -> None:
     labels = labels_for([packet_label(B01, {"R01": expect("LATE_RECEIPT")}), packet_label(B02)])
     sheet = worksheet([PacketRun(B01, [result("LATE_RECEIPT")], status="LATE"), PacketRun(B02, status="SUPERSEDED")])
 
     report = grade("C-test", "test", [sheet], [], labels)
 
-    assert counts(report.metrics["material_recall"]) == (1, 1)
-    assert counts(report.metrics["false_pass_material"]) == (0, 1)
-    assert report.packet_correct == {B01: True}
+    assert counts(report.metrics["material_recall"]) == (0, 0)
+    assert counts(report.metrics["false_pass_material"]) == (0, 0)
+    assert report.packet_correct == {}
     assert (report.n_packets, report.counts["packets_reviewed"]) == (2, 0)
 
 

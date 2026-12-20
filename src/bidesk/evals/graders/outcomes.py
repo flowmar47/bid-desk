@@ -15,7 +15,9 @@ from bidesk.contracts.rules import OUTCOME_SEVERITY, RULE_IDS, Outcome, aggregat
 from bidesk.evals.graders.population import GradedPacket
 from bidesk.evals.stats import Tally
 
-GRADED_STATUSES: frozenset[PacketStatus] = frozenset({"REVIEWED", "LATE"})
+# LATE results come from the receipt log, identical for every config; grading them would pad the material
+# denominator with a pair no extraction can miss. The C-oracle gate covers receipt handling.
+GRADED_STATUSES: frozenset[PacketStatus] = frozenset({"REVIEWED"})
 ABSTAINING_OUTCOMES: frozenset[Outcome] = frozenset({"CANNOT_DETERMINE", "NEEDS_REVIEW"})
 TWIN_FREE_RULE = "R12"
 
@@ -61,9 +63,10 @@ def grade_outcomes(packets: list[GradedPacket]) -> OutcomeGrades:
         expected_by_rule = packet.label.expected_by_rule
         if packet.status == "FAILED_MODEL":
             grades.packet_correct[packet_id] = False
-            grades.material_on_failed_packets += sum(
-                expected.outcome == "MATERIAL_DEFECT" for expected in expected_by_rule.values()
-            )
+            failed_material = sum(expected.outcome == "MATERIAL_DEFECT" for expected in expected_by_rule.values())
+            grades.material_on_failed_packets += failed_material
+            # A packet the model failed on detected nothing: its defects count against recall, never as false passes.
+            grades.material_recall.add_counts(0, failed_material)
             continue
         if packet.status not in GRADED_STATUSES:
             continue
