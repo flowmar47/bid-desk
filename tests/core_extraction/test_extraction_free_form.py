@@ -99,9 +99,19 @@ def test_a_value_printed_on_several_lines_is_cited_at_the_first_of_them() -> Non
     )
 
 
-def test_a_line_bearing_value_printed_on_several_lines_is_unverified() -> None:
-    field = parse_free_form_extraction(free_form(affidavit_signed={"value": "Bid", "page": 1}), PACKET).affidavit_signed
-    assert field.status == "UNVERIFIED"
+@pytest.mark.parametrize("name", ["affidavit_signed", "notary_present"])
+def test_a_line_bearing_value_printed_on_several_lines_is_unverified(name: str) -> None:
+    answer: dict[str, JsonValue] = {name: {"value": "Bid", "page": 1}}
+    body = parse_free_form_extraction(free_form(**answer), PACKET)
+    assert getattr(body, name).status == "UNVERIFIED"
+
+
+def test_an_addendum_reference_printed_on_several_lines_is_unverified_and_keeps_its_page() -> None:
+    body = parse_free_form_extraction(free_form(addenda_refs=[{"value": "Bid", "page": 1}]), PACKET)
+    [reference] = body.addenda_refs
+    assert reference.status == "UNVERIFIED"
+    assert reference.citation is not None
+    assert (reference.citation.page, reference.citation.quote) == (1, "Bid")
 
 
 def test_text_without_a_json_object_is_rejected() -> None:

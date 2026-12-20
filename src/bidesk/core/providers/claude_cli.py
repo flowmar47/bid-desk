@@ -190,8 +190,8 @@ class ClaudeCLIProvider:
     session ids and credential metadata that must never be stored. Model outcomes (an answer, a timeout, a rate
     limit, a structured-output give-up) are returned, failures with a fixed error text; a recording run still stops
     on a rate limit without saving it. Anything else, including an unreadable CLI version, a missing binary, a failed
-    login, the per-call budget cap and an exit without a result object, raises ProviderUnavailable and is never
-    recorded.
+    login, the per-call budget cap, an exit without a result object and a success that names no model or bills no
+    output tokens, raises ProviderUnavailable and is never recorded.
     """
 
     name: ProviderName = "claude-cli"
@@ -299,12 +299,18 @@ class ClaudeCLIProvider:
             raise ProviderUnavailable(self._unavailable(completed, subtype, api_error_status))
         raw = recorded_raw(raw_object, failed=failed)
         model_usage = raw.get("modelUsage")
+        resolved_model_ids = list(model_usage) if isinstance(model_usage, dict) else []
+        usage = _usage(raw.get("usage"))
+        if not failed and (not resolved_model_ids or usage is None or usage.output_tokens <= 0):
+            # A refusal the CLI reports as success (a usage limit shown as the reply, say) names no model or bills no
+            # output. Read as an answer it would become a schema failure and a paid repair call on every packet.
+            raise ProviderUnavailable("claude reported success without a model's usage; no model answered")
         total_cost = raw.get("total_cost_usd")
         return ProviderResult(
             structured=_structured(raw.get("structured_output")),
             raw=raw,
-            resolved_model_ids=list(model_usage) if isinstance(model_usage, dict) else [],
-            usage=_usage(raw.get("usage")),
+            resolved_model_ids=resolved_model_ids,
+            usage=usage,
             cost_usd=float(total_cost)
             if isinstance(total_cost, int | float) and not isinstance(total_cost, bool)
             else None,

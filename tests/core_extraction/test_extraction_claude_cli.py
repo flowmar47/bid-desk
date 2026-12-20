@@ -41,6 +41,15 @@ LEAKY_TEXT = (
 )
 
 
+LIMIT_TEXT = "You have reached a usage limit for this fixture account"
+NO_TOKENS: dict[str, JsonValue] = {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+}
+
+
 def v2_request(prompt_version: str = "v2") -> ExtractionRequest:
     return build_extraction_request(
         make_packet(),
@@ -250,6 +259,18 @@ def test_warning_lines_and_stream_event_lists_are_tolerated() -> None:
         (
             CompletedCommand(1, json.dumps(cli_raw(subtype="error_max_budget_usd", is_error=True)), ""),
             "per-call budget cap of $0.75 stopped the call (error_max_budget_usd)",
+        ),
+        (
+            CompletedCommand(0, json.dumps(cli_raw(modelUsage={}, structured_output=None, result=LIMIT_TEXT)), ""),
+            "claude reported success without a model's usage",
+        ),
+        (
+            CompletedCommand(0, json.dumps(cli_raw(usage=NO_TOKENS, structured_output=None, result=LIMIT_TEXT)), ""),
+            "claude reported success without a model's usage",
+        ),
+        (
+            CompletedCommand(0, json.dumps(cli_raw(usage=None, api_error_status=429, result=LIMIT_TEXT)), ""),
+            "claude reported success without a model's usage",
         ),
         (
             CompletedCommand(0, json.dumps(cli_raw(is_error=True, api_error_status=529)), ""),

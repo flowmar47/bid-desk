@@ -196,10 +196,21 @@ def _stability(
     return grade_stability(worksheet_runs, packet_ids)
 
 
-def rulebook_digest(deployment_dir: Path) -> str:
-    """Fingerprint of every rule, register and policy file the rules read, by relative path and bytes."""
-    files = sorted(path for path in deployment_dir.rglob("*") if path.is_file() and not path.name.startswith("."))
-    contents = [[path.relative_to(deployment_dir).as_posix(), sha256_hex(path.read_bytes())] for path in files]
+def rulebook_digest(repo_root: Path, deployment_dir: Path) -> str:
+    """Fingerprint of every file the rules read besides the packet, by repo-relative path and bytes: the deployment's
+    rule, register and policy files, the solicitations and the receipt log. A solicitation's goal, license class or
+    addendum flags change rule outcomes without changing any request key, so they are fingerprinted here."""
+    data_dir = repo_root / "data"
+    files = sorted(
+        path
+        for path in (
+            *deployment_dir.rglob("*"),
+            *(data_dir / "solicitations").glob("*.json"),
+            data_dir / "receipt_log.json",
+        )
+        if path.is_file() and not path.name.startswith(".")
+    )
+    contents = [[path.relative_to(repo_root).as_posix(), sha256_hex(path.read_bytes())] for path in files]
     return sha256_hex(canonical_json(contents))
 
 
@@ -234,7 +245,7 @@ def run_eval(*, repo_root: Path, gate: bool, freeze_baseline: bool, check: bool 
             stability=_stability(enabled, runs, sources, store),
             null_probe=_latest_null_probe(store),
             labels_digest=labels_digest(labels),
-            rulebook_digest=rulebook_digest(sources.deployment_dir()),
+            rulebook_digest=rulebook_digest(repo_root, sources.deployment_dir()),
         )
     )
     status = 0

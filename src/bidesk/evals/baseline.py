@@ -14,8 +14,9 @@ REVIEW_ITEMS_TOLERANCE = 1.10
 
 class Baseline(Contract):
     """The recommended config's test metrics when the baseline was frozen, and the inputs they came from: the
-    recordings that config replayed on the test split, the labels and the rule, register and policy files. Dev
-    recordings, other configs and the null probe are not inputs to these metrics, so they are not gated."""
+    recordings that config replayed on the test split, the labels, and the rule, register, policy, solicitation and
+    receipt files. Dev recordings, other configs and the null probe are not inputs to these metrics, so they are not
+    gated."""
 
     config_id: str
     test_recordings_digest: str
@@ -115,7 +116,7 @@ def measured_gate_failures(results: Results, baseline: Baseline | None) -> list[
             baseline.test_recordings_digest,
         ),
         ("labels", measured.labels_digest, baseline.labels_digest),
-        ("rule, register and policy files", measured.rulebook_digest, baseline.rulebook_digest),
+        ("rule, register, policy, solicitation and receipt files", measured.rulebook_digest, baseline.rulebook_digest),
     ):
         if digest_now != digest_then:
             failures.append(

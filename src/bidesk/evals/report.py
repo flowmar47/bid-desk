@@ -155,7 +155,8 @@ def _method(results: Results) -> list[str]:
         f"Every number here was computed by `bidesk eval` from {source}. Replay re-checks the parsers, citation "
         "verifier, rules, guard and graders against recorded model output; it does not evaluate a prompt or model "
         "that was not recorded. The recordings digest covers each recording's content, not only its request key. "
-        f"Labels digest `{results.labels_digest[:16]}`; rulebook and register files digest "
+        f"Labels digest `{results.labels_digest[:16]}`; rule inputs digest (rule, register and policy files, "
+        "solicitations and the receipt log) "
         f"`{results.rulebook_digest[:16]}`.",
         "",
         "- Graders are deterministic code. No model judges any output, and there is no weighted composite score.",

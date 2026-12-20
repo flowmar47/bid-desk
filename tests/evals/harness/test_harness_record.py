@@ -1,3 +1,4 @@
+import json
 import subprocess
 from collections.abc import Callable
 from pathlib import Path
@@ -87,6 +88,19 @@ class RateLimitedCliRunner(FakeCliRunner):
     ) -> CompletedCommand:
         self.calls += 1
         return CompletedCommand(1, cli_json(cost_usd=0.0, error=True, api_error_status=429), "")
+
+
+class RefusedAsSuccessCliRunner(FakeCliRunner):
+    """Every call comes back as a success whose reply is a usage-limit notice: no model named, nothing billed."""
+
+    def __call__(
+        self, command: list[str], *, stdin: str, env: dict[str, str], cwd: Path, timeout_seconds: float
+    ) -> CompletedCommand:
+        self.calls += 1
+        frame = json.loads(cli_json(cost_usd=0.0))
+        frame.update(modelUsage={}, structured_output=None, result="You have reached a usage limit")
+        frame["usage"] = dict.fromkeys(frame["usage"], 0)
+        return CompletedCommand(0, json.dumps(frame), "")
 
 
 def updated_after_first_read() -> Callable[[], str]:
@@ -232,6 +246,21 @@ def test_a_rate_limit_is_not_recorded_and_stops_the_run_with_exit_3(
     output = capsys.readouterr().out
     assert "new calls 1, reused 0, failed 0; list-price estimate $0.0000" in output
     assert "stopped: rate limited (HTTP 429): throttling measures the account, not the model" in output
+
+
+@pytest.mark.parametrize("concurrency", [1, 3])
+def test_a_refusal_reported_as_success_is_not_recorded_or_repaired_and_stops_the_run(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], concurrency: int
+) -> None:
+    root = scratch_repo(tmp_path, [DEV_C2], recommended="C2")
+    runner = RefusedAsSuccessCliRunner()
+    use_fake_cli(monkeypatch, runner)
+
+    assert record(root, limit=6, concurrency=concurrency) == 3
+
+    assert runner.calls <= concurrency
+    assert not (root / RECORDINGS_PATH / "C2").exists()
+    assert "claude reported success without a model's usage" in capsys.readouterr().out
 
 
 def test_concurrent_rate_limited_calls_are_none_of_them_recorded(

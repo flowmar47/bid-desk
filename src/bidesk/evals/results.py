@@ -62,7 +62,8 @@ class ConfigRun:
 
 @dataclass(frozen=True)
 class EvaluationRun:
-    """labels_digest and rulebook_digest fingerprint the ground truth and the rule inputs graded against."""
+    """labels_digest fingerprints the ground truth; rulebook_digest fingerprints the rule inputs graded against
+    (rule, register and policy files, solicitations and the receipt log)."""
 
     configs: EvalConfigFile
     runs: list[ConfigRun]

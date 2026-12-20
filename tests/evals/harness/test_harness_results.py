@@ -1,5 +1,6 @@
 import json
 import re
+import shutil
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -98,6 +99,26 @@ def recorded_dev_repo(root: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 def evaluate(root: Path) -> tuple[int, Results]:
     status = run_eval(repo_root=root, gate=False, freeze_baseline=False)
     return status, load_results(root / RESULTS_PATH)
+
+
+@pytest.mark.parametrize("edited", ["solicitation", "receipt_log"])
+def test_a_solicitation_or_receipt_edit_moves_the_rule_inputs_digest_alone(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, edited: str
+) -> None:
+    root = recorded_dev_repo(tmp_path, monkeypatch)
+    # The scratch repo links the real data read-only, so this test edits its own copy.
+    (root / "data").unlink()
+    shutil.copytree(REPO_ROOT / "data", root / "data")
+    _, before = evaluate(root)
+
+    solicitations = sorted((root / "data" / "solicitations").glob("*.json"))
+    path = solicitations[0] if edited == "solicitation" else root / "data" / "receipt_log.json"
+    # Whitespace only: the rules read the same values, so only the fingerprint of the bytes can tell.
+    path.write_bytes(path.read_bytes() + b"\n")
+    _, after = evaluate(root)
+
+    assert after.rulebook_digest != before.rulebook_digest
+    assert (after.labels_digest, after.recordings_digest) == (before.labels_digest, before.recordings_digest)
 
 
 def test_the_recordings_digest_changes_when_a_response_changes_under_the_same_key(
@@ -211,7 +232,7 @@ def test_gate_reports_a_regression_against_the_frozen_baseline(
     for field, name in (
         ("test_recordings_digest", "C0 test-split recordings"),
         ("labels_digest", "labels"),
-        ("rulebook_digest", "rule, register and policy files"),
+        ("rulebook_digest", "rule, register, policy, solicitation and receipt files"),
     ):
         elsewhere = frozen.model_copy(update={field: "0" * 64})
         assert [failure.split(" (")[0] for failure in measured_gate_failures(results, elsewhere)] == [
