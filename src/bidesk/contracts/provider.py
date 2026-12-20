@@ -74,7 +74,7 @@ class ProviderResult(Contract):
     wall_ms: int
     cli_version: str | None
     error: str | None
-    # The CLI's num_turns: 2 is one generation; more means the CLI re-generated inside one call (structured-output retry).
+    # The CLI's num_turns: 2 is one generation; more means the CLI re-generated inside one call.
     cli_turns: int | None = None
 
 
