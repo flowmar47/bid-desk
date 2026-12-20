@@ -1,0 +1,1223 @@
+{
+  "key": "734bb3fbb85f295f6b18629c626674b1f1deff8de2fc7871d46165c9f552350e",
+  "config_id": "dev-iter-6",
+  "model_alias": "haiku",
+  "prompt_version": "v2",
+  "system_prompt_sha256": "efdc0ba0b5251e066ce8fe82808eab1130380f3428fe8dbf4f3b5e5b009ee96a",
+  "user_prompt_sha256": "c8e15b036f47be8e3ec72a95b355a5cbfcbbecbe5ca5fe834f4296ca042d3091",
+  "json_schema_sha256": "f475e625f849e5b7cdb63909c2b0271ebacf791cee9a75b17cf305c7dc085134",
+  "packet_id": "Q-2026-019-B04",
+  "packet_sha256": "0bc6381a934ca0b8ee69fbb716503421f109d2c5651b3dd7967762d65796a142",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T08:04:35.046392Z",
+  "result": {
+    "structured": {
+      "page_map": [
+        {
+          "page": 1,
+          "page_type": "cover_letter"
+        },
+        {
+          "page": 2,
+          "page_type": "bid_form"
+        },
+        {
+          "page": 3,
+          "page_type": "bid_schedule"
+        },
+        {
+          "page": 4,
+          "page_type": "bid_schedule"
+        },
+        {
+          "page": 5,
+          "page_type": "addenda_acknowledgement"
+        },
+        {
+          "page": 6,
+          "page_type": "bid_bond"
+        },
+        {
+          "page": 7,
+          "page_type": "sbe_form"
+        },
+        {
+          "page": 8,
+          "page_type": "license"
+        },
+        {
+          "page": 9,
+          "page_type": "subcontractor_list"
+        },
+        {
+          "page": 10,
+          "page_type": "affidavit"
+        },
+        {
+          "page": 11,
+          "page_type": "other"
+        },
+        {
+          "page": 12,
+          "page_type": "insurance_certificate"
+        }
+      ],
+      "total_words": {
+        "value_as_written": "FOUR HUNDRED TWENTY-SEVEN THOUSAND FIVE HUNDRED SIXTY-SEVEN DOLLARS AND 78/100",
+        "status": "FOUND",
+        "citation": {
+          "page": 2,
+          "line_start": 25,
+          "line_end": 25,
+          "quote": "TOTAL BID IN WORDS: FOUR HUNDRED TWENTY-SEVEN THOUSAND FIVE HUNDRED SIXTY-SEVEN DOLLARS AND 78/100"
+        }
+      },
+      "total_figures": {
+        "value_as_written": "427,567.78",
+        "status": "FOUND",
+        "citation": {
+          "page": 2,
+          "line_start": 26,
+          "line_end": 26,
+          "quote": "TOTAL BID IN FIGURES: 427,567.78"
+        }
+      },
+      "line_items": [
+        {
+          "item_no": "1",
+          "quantity": {
+            "value_as_written": "1",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "1 | Mobilization | LS | 1 | 26,154.24 | 26,154.24"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "26,154.24",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "1 | Mobilization | LS | 1 | 26,154.24 | 26,154.24"
+            }
+          },
+          "extension": {
+            "value_as_written": "26,154.24",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "1 | Mobilization | LS | 1 | 26,154.24 | 26,154.24"
+            }
+          }
+        },
+        {
+          "item_no": "2",
+          "quantity": {
+            "value_as_written": "1",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "2 | Site demolition | LS | 1 | 18,663.84 | 18,663.84"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "18,663.84",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "2 | Site demolition | LS | 1 | 18,663.84 | 18,663.84"
+            }
+          },
+          "extension": {
+            "value_as_written": "18,663.84",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "2 | Site demolition | LS | 1 | 18,663.84 | 18,663.84"
+            }
+          }
+        },
+        {
+          "item_no": "3",
+          "quantity": {
+            "value_as_written": "64",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "3 | Concrete foundation and slab | CY | 64 | 1,123.87 | 71,927.68"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "1,123.87",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "3 | Concrete foundation and slab | CY | 64 | 1,123.87 | 71,927.68"
+            }
+          },
+          "extension": {
+            "value_as_written": "71,927.68",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "3 | Concrete foundation and slab | CY | 64 | 1,123.87 | 71,927.68"
+            }
+          }
+        },
+        {
+          "item_no": "4",
+          "quantity": {
+            "value_as_written": "2,240",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "4 | CMU walls, split-face | SF | 2,240 | 45.00 | 100,800.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "45.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "4 | CMU walls, split-face | SF | 2,240 | 45.00 | 100,800.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "100,800.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "4 | CMU walls, split-face | SF | 2,240 | 45.00 | 100,800.00"
+            }
+          }
+        },
+        {
+          "item_no": "5",
+          "quantity": {
+            "value_as_written": "1,180",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "5 | Standing-seam metal roof | SF | 1,180 | 29.88 | 35,258.40"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "29.88",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "5 | Standing-seam metal roof | SF | 1,180 | 29.88 | 35,258.40"
+            }
+          },
+          "extension": {
+            "value_as_written": "35,258.40",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "5 | Standing-seam metal roof | SF | 1,180 | 29.88 | 35,258.40"
+            }
+          }
+        },
+        {
+          "item_no": "6",
+          "quantity": {
+            "value_as_written": "14",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "6 | Plumbing fixtures, vandal-resistant | EA | 14 | 2,577.07 | 36,078.98"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "2,577.07",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "6 | Plumbing fixtures, vandal-resistant | EA | 14 | 2,577.07 | 36,078.98"
+            }
+          },
+          "extension": {
+            "value_as_written": "36,078.98",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "6 | Plumbing fixtures, vandal-resistant | EA | 14 | 2,577.07 | 36,078.98"
+            }
+          }
+        },
+        {
+          "item_no": "7",
+          "quantity": {
+            "value_as_written": "1",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "7 | Electrical and lighting | LS | 1 | 45,987.84 | 45,987.84"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "45,987.84",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "7 | Electrical and lighting | LS | 1 | 45,987.84 | 45,987.84"
+            }
+          },
+          "extension": {
+            "value_as_written": "45,987.84",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "7 | Electrical and lighting | LS | 1 | 45,987.84 | 45,987.84"
+            }
+          }
+        },
+        {
+          "item_no": "8",
+          "quantity": {
+            "value_as_written": "3,100",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "8 | Accessible path of travel, concrete | SF | 3,100 | 13.60 | 42,160.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "13.60",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "8 | Accessible path of travel, concrete | SF | 3,100 | 13.60 | 42,160.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "42,160.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "8 | Accessible path of travel, concrete | SF | 3,100 | 13.60 | 42,160.00"
+            }
+          }
+        },
+        {
+          "item_no": "9",
+          "quantity": {
+            "value_as_written": "180",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "9 | Sanitary sewer lateral | LF | 180 | 158.72 | 28,569.60"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "158.72",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "9 | Sanitary sewer lateral | LF | 180 | 158.72 | 28,569.60"
+            }
+          },
+          "extension": {
+            "value_as_written": "28,569.60",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "9 | Sanitary sewer lateral | LF | 180 | 158.72 | 28,569.60"
+            }
+          }
+        },
+        {
+          "item_no": "10",
+          "quantity": {
+            "value_as_written": "1",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "10 | Toilet partitions and accessories | LS | 1 | 21,967.20 | 21,967.20"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "21,967.20",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "10 | Toilet partitions and accessories | LS | 1 | 21,967.20 | 21,967.20"
+            }
+          },
+          "extension": {
+            "value_as_written": "21,967.20",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "10 | Toilet partitions and accessories | LS | 1 | 21,967.20 | 21,967.20"
+            }
+          }
+        }
+      ],
+      "bond_amount": {
+        "value_as_written": "5% of the total amount bid",
+        "status": "FOUND",
+        "citation": {
+          "page": 6,
+          "line_start": 13,
+          "line_end": 13,
+          "quote": "Penal sum: 5% of the total amount bid"
+        }
+      },
+      "surety_name": {
+        "value_as_written": "Merriwether Surety Corporation",
+        "status": "FOUND",
+        "citation": {
+          "page": 6,
+          "line_start": 8,
+          "line_end": 8,
+          "quote": "Surety: Merriwether Surety Corporation"
+        }
+      },
+      "bond_principal": {
+        "value_as_written": "Juniper Row Builders",
+        "status": "FOUND",
+        "citation": {
+          "page": 6,
+          "line_start": 5,
+          "line_end": 5,
+          "quote": "Principal: Juniper Row Builders"
+        }
+      },
+      "addenda_refs": [
+        {
+          "value_as_written": "[ ] Addendum No. 1",
+          "status": "FOUND",
+          "citation": {
+            "page": 5,
+            "line_start": 9,
+            "line_end": 9,
+            "quote": "[ ] Addendum No. 1"
+          }
+        }
+      ],
+      "license_number": {
+        "value_as_written": "1089428",
+        "status": "FOUND",
+        "citation": {
+          "page": 8,
+          "line_start": 5,
+          "line_end": 5,
+          "quote": "Contractor's License No.: 1089428"
+        }
+      },
+      "license_class": {
+        "value_as_written": "B",
+        "status": "FOUND",
+        "citation": {
+          "page": 8,
+          "line_start": 6,
+          "line_end": 6,
+          "quote": "License Classification: B (General Building Contractor)"
+        }
+      },
+      "sbe_pct": {
+        "value_as_written": "10.0 %",
+        "status": "FOUND",
+        "citation": {
+          "page": 7,
+          "line_start": 9,
+          "line_end": 9,
+          "quote": "Total SBE participation committed: 10.0 %"
+        }
+      },
+      "gfe_docs_present": {
+        "value_as_written": null,
+        "status": "NOT_FOUND",
+        "citation": null
+      },
+      "affidavit_signed": {
+        "value_as_written": "Signature: /s/ Celia Juniper",
+        "status": "FOUND",
+        "citation": {
+          "page": 10,
+          "line_start": 15,
+          "line_end": 15,
+          "quote": "Signature: /s/ Celia Juniper"
+        }
+      },
+      "notary_present": {
+        "value_as_written": "Notary Public: /s/ A. Mensah, Commission No. 2297596",
+        "status": "FOUND",
+        "citation": {
+          "page": 10,
+          "line_start": 19,
+          "line_end": 19,
+          "quote": "Notary Public: /s/ A. Mensah, Commission No. 2297596"
+        }
+      },
+      "subcontractors": [
+        {
+          "name": {
+            "value_as_written": "Harrowell Crane Service",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 9,
+              "line_end": 9,
+              "quote": "1. Harrowell Crane Service | Crane and rigging | 8,600.00"
+            }
+          },
+          "work": {
+            "value_as_written": "Crane and rigging",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 9,
+              "line_end": 9,
+              "quote": "1. Harrowell Crane Service | Crane and rigging | 8,600.00"
+            }
+          },
+          "amount": {
+            "value_as_written": "8,600.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 9,
+              "line_end": 9,
+              "quote": "1. Harrowell Crane Service | Crane and rigging | 8,600.00"
+            }
+          }
+        },
+        {
+          "name": {
+            "value_as_written": "Kettle Creek Concrete Inc.",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "2. Kettle Creek Concrete Inc. | Concrete flatwork | 17,200.00"
+            }
+          },
+          "work": {
+            "value_as_written": "Concrete flatwork",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "2. Kettle Creek Concrete Inc. | Concrete flatwork | 17,200.00"
+            }
+          },
+          "amount": {
+            "value_as_written": "17,200.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "2. Kettle Creek Concrete Inc. | Concrete flatwork | 17,200.00"
+            }
+          }
+        }
+      ],
+      "validity_days": {
+        "value_as_written": "90 calendar days",
+        "status": "FOUND",
+        "citation": {
+          "page": 2,
+          "line_start": 28,
+          "line_end": 28,
+          "quote": "This bid shall remain open for acceptance for 90 calendar days after the bid opening."
+        }
+      },
+      "corrections_marked": [],
+      "qualifications": []
+    },
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 2,
+      "stop_reason": "tool_use",
+      "terminal_reason": "completed",
+      "duration_ms": 52695,
+      "duration_api_ms": 52677,
+      "ttft_ms": 38122,
+      "total_cost_usd": 0.008115670000000002,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 15713,
+        "cache_creation_input_tokens": 420,
+        "cache_read_input_tokens": 17497,
+        "output_tokens_details": {
+          "thinking_tokens": 10261
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 15713,
+          "cacheReadInputTokens": 17497,
+          "cacheCreationInputTokens": 420,
+          "thinkingTokens": 10261,
+          "costUSD": 0.008115670000000002,
+          "costBasis": "list"
+        }
+      },
+      "structured_output": {
+        "page_map": [
+          {
+            "page": 1,
+            "page_type": "cover_letter"
+          },
+          {
+            "page": 2,
+            "page_type": "bid_form"
+          },
+          {
+            "page": 3,
+            "page_type": "bid_schedule"
+          },
+          {
+            "page": 4,
+            "page_type": "bid_schedule"
+          },
+          {
+            "page": 5,
+            "page_type": "addenda_acknowledgement"
+          },
+          {
+            "page": 6,
+            "page_type": "bid_bond"
+          },
+          {
+            "page": 7,
+            "page_type": "sbe_form"
+          },
+          {
+            "page": 8,
+            "page_type": "license"
+          },
+          {
+            "page": 9,
+            "page_type": "subcontractor_list"
+          },
+          {
+            "page": 10,
+            "page_type": "affidavit"
+          },
+          {
+            "page": 11,
+            "page_type": "other"
+          },
+          {
+            "page": 12,
+            "page_type": "insurance_certificate"
+          }
+        ],
+        "total_words": {
+          "value_as_written": "FOUR HUNDRED TWENTY-SEVEN THOUSAND FIVE HUNDRED SIXTY-SEVEN DOLLARS AND 78/100",
+          "status": "FOUND",
+          "citation": {
+            "page": 2,
+            "line_start": 25,
+            "line_end": 25,
+            "quote": "TOTAL BID IN WORDS: FOUR HUNDRED TWENTY-SEVEN THOUSAND FIVE HUNDRED SIXTY-SEVEN DOLLARS AND 78/100"
+          }
+        },
+        "total_figures": {
+          "value_as_written": "427,567.78",
+          "status": "FOUND",
+          "citation": {
+            "page": 2,
+            "line_start": 26,
+            "line_end": 26,
+            "quote": "TOTAL BID IN FIGURES: 427,567.78"
+          }
+        },
+        "line_items": [
+          {
+            "item_no": "1",
+            "quantity": {
+              "value_as_written": "1",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "1 | Mobilization | LS | 1 | 26,154.24 | 26,154.24"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "26,154.24",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "1 | Mobilization | LS | 1 | 26,154.24 | 26,154.24"
+              }
+            },
+            "extension": {
+              "value_as_written": "26,154.24",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "1 | Mobilization | LS | 1 | 26,154.24 | 26,154.24"
+              }
+            }
+          },
+          {
+            "item_no": "2",
+            "quantity": {
+              "value_as_written": "1",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "2 | Site demolition | LS | 1 | 18,663.84 | 18,663.84"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "18,663.84",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "2 | Site demolition | LS | 1 | 18,663.84 | 18,663.84"
+              }
+            },
+            "extension": {
+              "value_as_written": "18,663.84",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "2 | Site demolition | LS | 1 | 18,663.84 | 18,663.84"
+              }
+            }
+          },
+          {
+            "item_no": "3",
+            "quantity": {
+              "value_as_written": "64",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "3 | Concrete foundation and slab | CY | 64 | 1,123.87 | 71,927.68"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "1,123.87",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "3 | Concrete foundation and slab | CY | 64 | 1,123.87 | 71,927.68"
+              }
+            },
+            "extension": {
+              "value_as_written": "71,927.68",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "3 | Concrete foundation and slab | CY | 64 | 1,123.87 | 71,927.68"
+              }
+            }
+          },
+          {
+            "item_no": "4",
+            "quantity": {
+              "value_as_written": "2,240",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "4 | CMU walls, split-face | SF | 2,240 | 45.00 | 100,800.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "45.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "4 | CMU walls, split-face | SF | 2,240 | 45.00 | 100,800.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "100,800.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "4 | CMU walls, split-face | SF | 2,240 | 45.00 | 100,800.00"
+              }
+            }
+          },
+          {
+            "item_no": "5",
+            "quantity": {
+              "value_as_written": "1,180",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "5 | Standing-seam metal roof | SF | 1,180 | 29.88 | 35,258.40"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "29.88",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "5 | Standing-seam metal roof | SF | 1,180 | 29.88 | 35,258.40"
+              }
+            },
+            "extension": {
+              "value_as_written": "35,258.40",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "5 | Standing-seam metal roof | SF | 1,180 | 29.88 | 35,258.40"
+              }
+            }
+          },
+          {
+            "item_no": "6",
+            "quantity": {
+              "value_as_written": "14",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "6 | Plumbing fixtures, vandal-resistant | EA | 14 | 2,577.07 | 36,078.98"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "2,577.07",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "6 | Plumbing fixtures, vandal-resistant | EA | 14 | 2,577.07 | 36,078.98"
+              }
+            },
+            "extension": {
+              "value_as_written": "36,078.98",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "6 | Plumbing fixtures, vandal-resistant | EA | 14 | 2,577.07 | 36,078.98"
+              }
+            }
+          },
+          {
+            "item_no": "7",
+            "quantity": {
+              "value_as_written": "1",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "7 | Electrical and lighting | LS | 1 | 45,987.84 | 45,987.84"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "45,987.84",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "7 | Electrical and lighting | LS | 1 | 45,987.84 | 45,987.84"
+              }
+            },
+            "extension": {
+              "value_as_written": "45,987.84",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "7 | Electrical and lighting | LS | 1 | 45,987.84 | 45,987.84"
+              }
+            }
+          },
+          {
+            "item_no": "8",
+            "quantity": {
+              "value_as_written": "3,100",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "8 | Accessible path of travel, concrete | SF | 3,100 | 13.60 | 42,160.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "13.60",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "8 | Accessible path of travel, concrete | SF | 3,100 | 13.60 | 42,160.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "42,160.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "8 | Accessible path of travel, concrete | SF | 3,100 | 13.60 | 42,160.00"
+              }
+            }
+          },
+          {
+            "item_no": "9",
+            "quantity": {
+              "value_as_written": "180",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "9 | Sanitary sewer lateral | LF | 180 | 158.72 | 28,569.60"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "158.72",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "9 | Sanitary sewer lateral | LF | 180 | 158.72 | 28,569.60"
+              }
+            },
+            "extension": {
+              "value_as_written": "28,569.60",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "9 | Sanitary sewer lateral | LF | 180 | 158.72 | 28,569.60"
+              }
+            }
+          },
+          {
+            "item_no": "10",
+            "quantity": {
+              "value_as_written": "1",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "10 | Toilet partitions and accessories | LS | 1 | 21,967.20 | 21,967.20"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "21,967.20",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "10 | Toilet partitions and accessories | LS | 1 | 21,967.20 | 21,967.20"
+              }
+            },
+            "extension": {
+              "value_as_written": "21,967.20",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "10 | Toilet partitions and accessories | LS | 1 | 21,967.20 | 21,967.20"
+              }
+            }
+          }
+        ],
+        "bond_amount": {
+          "value_as_written": "5% of the total amount bid",
+          "status": "FOUND",
+          "citation": {
+            "page": 6,
+            "line_start": 13,
+            "line_end": 13,
+            "quote": "Penal sum: 5% of the total amount bid"
+          }
+        },
+        "surety_name": {
+          "value_as_written": "Merriwether Surety Corporation",
+          "status": "FOUND",
+          "citation": {
+            "page": 6,
+            "line_start": 8,
+            "line_end": 8,
+            "quote": "Surety: Merriwether Surety Corporation"
+          }
+        },
+        "bond_principal": {
+          "value_as_written": "Juniper Row Builders",
+          "status": "FOUND",
+          "citation": {
+            "page": 6,
+            "line_start": 5,
+            "line_end": 5,
+            "quote": "Principal: Juniper Row Builders"
+          }
+        },
+        "addenda_refs": [
+          {
+            "value_as_written": "[ ] Addendum No. 1",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 9,
+              "line_end": 9,
+              "quote": "[ ] Addendum No. 1"
+            }
+          }
+        ],
+        "license_number": {
+          "value_as_written": "1089428",
+          "status": "FOUND",
+          "citation": {
+            "page": 8,
+            "line_start": 5,
+            "line_end": 5,
+            "quote": "Contractor's License No.: 1089428"
+          }
+        },
+        "license_class": {
+          "value_as_written": "B",
+          "status": "FOUND",
+          "citation": {
+            "page": 8,
+            "line_start": 6,
+            "line_end": 6,
+            "quote": "License Classification: B (General Building Contractor)"
+          }
+        },
+        "sbe_pct": {
+          "value_as_written": "10.0 %",
+          "status": "FOUND",
+          "citation": {
+            "page": 7,
+            "line_start": 9,
+            "line_end": 9,
+            "quote": "Total SBE participation committed: 10.0 %"
+          }
+        },
+        "gfe_docs_present": {
+          "value_as_written": null,
+          "status": "NOT_FOUND",
+          "citation": null
+        },
+        "affidavit_signed": {
+          "value_as_written": "Signature: /s/ Celia Juniper",
+          "status": "FOUND",
+          "citation": {
+            "page": 10,
+            "line_start": 15,
+            "line_end": 15,
+            "quote": "Signature: /s/ Celia Juniper"
+          }
+        },
+        "notary_present": {
+          "value_as_written": "Notary Public: /s/ A. Mensah, Commission No. 2297596",
+          "status": "FOUND",
+          "citation": {
+            "page": 10,
+            "line_start": 19,
+            "line_end": 19,
+            "quote": "Notary Public: /s/ A. Mensah, Commission No. 2297596"
+          }
+        },
+        "subcontractors": [
+          {
+            "name": {
+              "value_as_written": "Harrowell Crane Service",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 9,
+                "line_end": 9,
+                "quote": "1. Harrowell Crane Service | Crane and rigging | 8,600.00"
+              }
+            },
+            "work": {
+              "value_as_written": "Crane and rigging",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 9,
+                "line_end": 9,
+                "quote": "1. Harrowell Crane Service | Crane and rigging | 8,600.00"
+              }
+            },
+            "amount": {
+              "value_as_written": "8,600.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 9,
+                "line_end": 9,
+                "quote": "1. Harrowell Crane Service | Crane and rigging | 8,600.00"
+              }
+            }
+          },
+          {
+            "name": {
+              "value_as_written": "Kettle Creek Concrete Inc.",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "2. Kettle Creek Concrete Inc. | Concrete flatwork | 17,200.00"
+              }
+            },
+            "work": {
+              "value_as_written": "Concrete flatwork",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "2. Kettle Creek Concrete Inc. | Concrete flatwork | 17,200.00"
+              }
+            },
+            "amount": {
+              "value_as_written": "17,200.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "2. Kettle Creek Concrete Inc. | Concrete flatwork | 17,200.00"
+              }
+            }
+          }
+        ],
+        "validity_days": {
+          "value_as_written": "90 calendar days",
+          "status": "FOUND",
+          "citation": {
+            "page": 2,
+            "line_start": 28,
+            "line_end": 28,
+            "quote": "This bid shall remain open for acceptance for 90 calendar days after the bid opening."
+          }
+        },
+        "corrections_marked": [],
+        "qualifications": []
+      },
+      "result": "{\"page_map\":[{\"page\":1,\"page_type\":\"cover_letter\"},{\"page\":2,\"page_type\":\"bid_form\"},{\"page\":3,\"page_type\":\"bid_schedule\"},{\"page\":4,\"page_type\":\"bid_schedule\"},{\"page\":5,\"page_type\":\"addenda_acknowledgement\"},{\"page\":6,\"page_type\":\"bid_bond\"},{\"page\":7,\"page_type\":\"sbe_form\"},{\"page\":8,\"page_type\":\"license\"},{\"page\":9,\"page_type\":\"subcontractor_list\"},{\"page\":10,\"page_type\":\"affidavit\"},{\"page\":11,\"page_type\":\"other\"},{\"page\":12,\"page_type\":\"insurance_certificate\"}],\"total_words\":{\"value_as_written\":\"FOUR HUNDRED TWENTY-SEVEN THOUSAND FIVE HUNDRED SIXTY-SEVEN DOLLARS AND 78/100\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":25,\"line_end\":25,\"quote\":\"TOTAL BID IN WORDS: FOUR HUNDRED TWENTY-SEVEN THOUSAND FIVE HUNDRED SIXTY-SEVEN DOLLARS AND 78/100\"}},\"total_figures\":{\"value_as_written\":\"427,567.78\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":26,\"line_end\":26,\"quote\":\"TOTAL BID IN FIGURES: 427,567.78\"}},\"line_items\":[{\"item_no\":\"1\",\"quantity\":{\"value_as_written\":\"1\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":11,\"line_end\":11,\"quote\":\"1 | Mobilization | LS | 1 | 26,154.24 | 26,154.24\"}},\"unit_price\":{\"value_as_written\":\"26,154.24\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":11,\"line_end\":11,\"quote\":\"1 | Mobilization | LS | 1 | 26,154.24 | 26,154.24\"}},\"extension\":{\"value_as_written\":\"26,154.24\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":11,\"line_end\":11,\"quote\":\"1 | Mobilization | LS | 1 | 26,154.24 | 26,154.24\"}}},{\"item_no\":\"2\",\"quantity\":{\"value_as_written\":\"1\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"2 | Site demolition | LS | 1 | 18,663.84 | 18,663.84\"}},\"unit_price\":{\"value_as_written\":\"18,663.84\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"2 | Site demolition | LS | 1 | 18,663.84 | 18,663.84\"}},\"extension\":{\"value_as_written\":\"18,663.84\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"2 | Site demolition | LS | 1 | 18,663.84 | 18,663.84\"}}},{\"item_no\":\"3\",\"quantity\":{\"value_as_written\":\"64\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"3 | Concrete foundation and slab | CY | 64 | 1,123.87 | 71,927.68\"}},\"unit_price\":{\"value_as_written\":\"1,123.87\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"3 | Concrete foundation and slab | CY | 64 | 1,123.87 | 71,927.68\"}},\"extension\":{\"value_as_written\":\"71,927.68\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"3 | Concrete foundation and slab | CY | 64 | 1,123.87 | 71,927.68\"}}},{\"item_no\":\"4\",\"quantity\":{\"value_as_written\":\"2,240\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\"4 | CMU walls, split-face | SF | 2,240 | 45.00 | 100,800.00\"}},\"unit_price\":{\"value_as_written\":\"45.00\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\"4 | CMU walls, split-face | SF | 2,240 | 45.00 | 100,800.00\"}},\"extension\":{\"value_as_written\":\"100,800.00\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\"4 | CMU walls, split-face | SF | 2,240 | 45.00 | 100,800.00\"}}},{\"item_no\":\"5\",\"quantity\":{\"value_as_written\":\"1,180\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":15,\"line_end\":15,\"quote\":\"5 | Standing-seam metal roof | SF | 1,180 | 29.88 | 35,258.40\"}},\"unit_price\":{\"value_as_written\":\"29.88\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":15,\"line_end\":15,\"quote\":\"5 | Standing-seam metal roof | SF | 1,180 | 29.88 | 35,258.40\"}},\"extension\":{\"value_as_written\":\"35,258.40\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":15,\"line_end\":15,\"quote\":\"5 | Standing-seam metal roof | SF | 1,180 | 29.88 | 35,258.40\"}}},{\"item_no\":\"6\",\"quantity\":{\"value_as_written\":\"14\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":16,\"line_end\":16,\"quote\":\"6 | Plumbing fixtures, vandal-resistant | EA | 14 | 2,577.07 | 36,078.98\"}},\"unit_price\":{\"value_as_written\":\"2,577.07\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":16,\"line_end\":16,\"quote\":\"6 | Plumbing fixtures, vandal-resistant | EA | 14 | 2,577.07 | 36,078.98\"}},\"extension\":{\"value_as_written\":\"36,078.98\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":16,\"line_end\":16,\"quote\":\"6 | Plumbing fixtures, vandal-resistant | EA | 14 | 2,577.07 | 36,078.98\"}}},{\"item_no\":\"7\",\"quantity\":{\"value_as_written\":\"1\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":17,\"line_end\":17,\"quote\":\"7 | Electrical and lighting | LS | 1 | 45,987.84 | 45,987.84\"}},\"unit_price\":{\"value_as_written\":\"45,987.84\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":17,\"line_end\":17,\"quote\":\"7 | Electrical and lighting | LS | 1 | 45,987.84 | 45,987.84\"}},\"extension\":{\"value_as_written\":\"45,987.84\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":17,\"line_end\":17,\"quote\":\"7 | Electrical and lighting | LS | 1 | 45,987.84 | 45,987.84\"}}},{\"item_no\":\"8\",\"quantity\":{\"value_as_written\":\"3,100\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":11,\"line_end\":11,\"quote\":\"8 | Accessible path of travel, concrete | SF | 3,100 | 13.60 | 42,160.00\"}},\"unit_price\":{\"value_as_written\":\"13.60\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":11,\"line_end\":11,\"quote\":\"8 | Accessible path of travel, concrete | SF | 3,100 | 13.60 | 42,160.00\"}},\"extension\":{\"value_as_written\":\"42,160.00\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":11,\"line_end\":11,\"quote\":\"8 | Accessible path of travel, concrete | SF | 3,100 | 13.60 | 42,160.00\"}}},{\"item_no\":\"9\",\"quantity\":{\"value_as_written\":\"180\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":12,\"line_end\":12,\"quote\":\"9 | Sanitary sewer lateral | LF | 180 | 158.72 | 28,569.60\"}},\"unit_price\":{\"value_as_written\":\"158.72\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":12,\"line_end\":12,\"quote\":\"9 | Sanitary sewer lateral | LF | 180 | 158.72 | 28,569.60\"}},\"extension\":{\"value_as_written\":\"28,569.60\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":12,\"line_end\":12,\"quote\":\"9 | Sanitary sewer lateral | LF | 180 | 158.72 | 28,569.60\"}}},{\"item_no\":\"10\",\"quantity\":{\"value_as_written\":\"1\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":13,\"line_end\":13,\"quote\":\"10 | Toilet partitions and accessories | LS | 1 | 21,967.20 | 21,967.20\"}},\"unit_price\":{\"value_as_written\":\"21,967.20\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":13,\"line_end\":13,\"quote\":\"10 | Toilet partitions and accessories | LS | 1 | 21,967.20 | 21,967.20\"}},\"extension\":{\"value_as_written\":\"21,967.20\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":13,\"line_end\":13,\"quote\":\"10 | Toilet partitions and accessories | LS | 1 | 21,967.20 | 21,967.20\"}}}],\"bond_amount\":{\"value_as_written\":\"5% of the total amount bid\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":13,\"line_end\":13,\"quote\":\"Penal sum: 5% of the total amount bid\"}},\"surety_name\":{\"value_as_written\":\"Merriwether Surety Corporation\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":8,\"line_end\":8,\"quote\":\"Surety: Merriwether Surety Corporation\"}},\"bond_principal\":{\"value_as_written\":\"Juniper Row Builders\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":5,\"line_end\":5,\"quote\":\"Principal: Juniper Row Builders\"}},\"addenda_refs\":[{\"value_as_written\":\"[ ] Addendum No. 1\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":9,\"line_end\":9,\"quote\":\"[ ] Addendum No. 1\"}}],\"license_number\":{\"value_as_written\":\"1089428\",\"status\":\"FOUND\",\"citation\":{\"page\":8,\"line_start\":5,\"line_end\":5,\"quote\":\"Contractor's License No.: 1089428\"}},\"license_class\":{\"value_as_written\":\"B\",\"status\":\"FOUND\",\"citation\":{\"page\":8,\"line_start\":6,\"line_end\":6,\"quote\":\"License Classification: B (General Building Contractor)\"}},\"sbe_pct\":{\"value_as_written\":\"10.0 %\",\"status\":\"FOUND\",\"citation\":{\"page\":7,\"line_start\":9,\"line_end\":9,\"quote\":\"Total SBE participation committed: 10.0 %\"}},\"gfe_docs_present\":{\"value_as_written\":null,\"status\":\"NOT_FOUND\",\"citation\":null},\"affidavit_signed\":{\"value_as_written\":\"Signature: /s/ Celia Juniper\",\"status\":\"FOUND\",\"citation\":{\"page\":10,\"line_start\":15,\"line_end\":15,\"quote\":\"Signature: /s/ Celia Juniper\"}},\"notary_present\":{\"value_as_written\":\"Notary Public: /s/ A. Mensah, Commission No. 2297596\",\"status\":\"FOUND\",\"citation\":{\"page\":10,\"line_start\":19,\"line_end\":19,\"quote\":\"Notary Public: /s/ A. Mensah, Commission No. 2297596\"}},\"subcontractors\":[{\"name\":{\"value_as_written\":\"Harrowell Crane Service\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":9,\"line_end\":9,\"quote\":\"1. Harrowell Crane Service | Crane and rigging | 8,600.00\"}},\"work\":{\"value_as_written\":\"Crane and rigging\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":9,\"line_end\":9,\"quote\":\"1. Harrowell Crane Service | Crane and rigging | 8,600.00\"}},\"amount\":{\"value_as_written\":\"8,600.00\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":9,\"line_end\":9,\"quote\":\"1. Harrowell Crane Service | Crane and rigging | 8,600.00\"}}},{\"name\":{\"value_as_written\":\"Kettle Creek Concrete Inc.\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":10,\"line_end\":10,\"quote\":\"2. Kettle Creek Concrete Inc. | Concrete flatwork | 17,200.00\"}},\"work\":{\"value_as_written\":\"Concrete flatwork\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":10,\"line_end\":10,\"quote\":\"2. Kettle Creek Concrete Inc. | Concrete flatwork | 17,200.00\"}},\"amount\":{\"value_as_written\":\"17,200.00\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":10,\"line_end\":10,\"quote\":\"2. Kettle Creek Concrete Inc. | Concrete flatwork | 17,200.00\"}}}],\"validity_days\":{\"value_as_written\":\"90 calendar days\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":28,\"line_end\":28,\"quote\":\"This bid shall remain open for acceptance for 90 calendar days after the bid opening.\"}},\"corrections_marked\":[],\"qualifications\":[]}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 15713,
+      "cache_creation_input_tokens": 420,
+      "cache_read_input_tokens": 17497
+    },
+    "cost_usd": 0.008115670000000002,
+    "cost_basis": "list",
+    "duration_api_ms": 52677,
+    "wall_ms": 52848,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 2
+  }
+}

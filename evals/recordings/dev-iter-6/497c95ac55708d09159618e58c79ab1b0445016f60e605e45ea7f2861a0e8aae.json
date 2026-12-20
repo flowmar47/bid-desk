@@ -1,0 +1,1441 @@
+{
+  "key": "497c95ac55708d09159618e58c79ab1b0445016f60e605e45ea7f2861a0e8aae",
+  "config_id": "dev-iter-6",
+  "model_alias": "haiku",
+  "prompt_version": "v2",
+  "system_prompt_sha256": "efdc0ba0b5251e066ce8fe82808eab1130380f3428fe8dbf4f3b5e5b009ee96a",
+  "user_prompt_sha256": "de7db027050091b5e1468eb4330c4ad50fbce1fcc2c9be0c10edc87cc29d60fe",
+  "json_schema_sha256": "f475e625f849e5b7cdb63909c2b0271ebacf791cee9a75b17cf305c7dc085134",
+  "packet_id": "Q-2026-003-B01",
+  "packet_sha256": "291103feee1b41c8cabef6e06ed02151b4f022b354409576b4e99275ecd663e5",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T08:01:38.350386Z",
+  "result": {
+    "structured": {
+      "page_map": [
+        {
+          "page": 1,
+          "page_type": "cover_letter"
+        },
+        {
+          "page": 2,
+          "page_type": "bid_form"
+        },
+        {
+          "page": 3,
+          "page_type": "bid_schedule"
+        },
+        {
+          "page": 4,
+          "page_type": "bid_schedule"
+        },
+        {
+          "page": 5,
+          "page_type": "bid_bond"
+        },
+        {
+          "page": 6,
+          "page_type": "addenda_acknowledgement"
+        },
+        {
+          "page": 7,
+          "page_type": "license"
+        },
+        {
+          "page": 8,
+          "page_type": "sbe_form"
+        },
+        {
+          "page": 9,
+          "page_type": "affidavit"
+        },
+        {
+          "page": 10,
+          "page_type": "subcontractor_list"
+        },
+        {
+          "page": 11,
+          "page_type": "other"
+        },
+        {
+          "page": 12,
+          "page_type": "insurance_certificate"
+        }
+      ],
+      "total_words": {
+        "value_as_written": "One Million Three Hundred Sixty-Two Thousand Six Hundred Five Dollars and 88/100",
+        "status": "FOUND",
+        "citation": {
+          "page": 2,
+          "line_start": 26,
+          "line_end": 26,
+          "quote": "TOTAL BASE BID (in words): One Million Three Hundred Sixty-Two Thousand Six Hundred Five Dollars and 88/100"
+        }
+      },
+      "total_figures": {
+        "value_as_written": "$1,362,605.88",
+        "status": "FOUND",
+        "citation": {
+          "page": 2,
+          "line_start": 27,
+          "line_end": 27,
+          "quote": "TOTAL BASE BID (in figures): $1,362,605.88"
+        }
+      },
+      "line_items": [
+        {
+          "item_no": "1",
+          "quantity": {
+            "value_as_written": "1",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  1  Mobilization                                   LS           1      $84,099.00        $84,099.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$84,099.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  1  Mobilization                                   LS           1      $84,099.00        $84,099.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$84,099.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  1  Mobilization                                   LS           1      $84,099.00        $84,099.00"
+            }
+          }
+        },
+        {
+          "item_no": "2",
+          "quantity": {
+            "value_as_written": "1",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  2  Traffic control                                LS           1      $61,342.80        $61,342.80"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$61,342.80",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  2  Traffic control                                LS           1      $61,342.80        $61,342.80"
+            }
+          },
+          "extension": {
+            "value_as_written": "$61,342.80",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  2  Traffic control                                LS           1      $61,342.80        $61,342.80"
+            }
+          }
+        },
+        {
+          "item_no": "3",
+          "quantity": {
+            "value_as_written": "48,500",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "  3  Cold plane asphalt pavement, 2-inch            SY      48,500           $3.08       $149,380.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$3.08",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "  3  Cold plane asphalt pavement, 2-inch            SY      48,500           $3.08       $149,380.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$149,380.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "  3  Cold plane asphalt pavement, 2-inch            SY      48,500           $3.08       $149,380.00"
+            }
+          }
+        },
+        {
+          "item_no": "4",
+          "quantity": {
+            "value_as_written": "5,950",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "  4  Asphalt concrete overlay, Type B, 2-inch       TON      5,950         $117.21       $697,399.50"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$117.21",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "  4  Asphalt concrete overlay, Type B, 2-inch       TON      5,950         $117.21       $697,399.50"
+            }
+          },
+          "extension": {
+            "value_as_written": "$697,399.50",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "  4  Asphalt concrete overlay, Type B, 2-inch       TON      5,950         $117.21       $697,399.50"
+            }
+          }
+        },
+        {
+          "item_no": "5",
+          "quantity": {
+            "value_as_written": "2,150",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "  5  Full-depth pavement repair                     SY       2,150          $63.14       $135,751.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$63.14",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "  5  Full-depth pavement repair                     SY       2,150          $63.14       $135,751.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$135,751.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "  5  Full-depth pavement repair                     SY       2,150          $63.14       $135,751.00"
+            }
+          }
+        },
+        {
+          "item_no": "6",
+          "quantity": {
+            "value_as_written": "18,400",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "  6  Crack sealing                                  LF      18,400           $1.78        $32,752.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$1.78",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "  6  Crack sealing                                  LF      18,400           $1.78        $32,752.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$32,752.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "  6  Crack sealing                                  LF      18,400           $1.78        $32,752.00"
+            }
+          }
+        },
+        {
+          "item_no": "7",
+          "quantity": {
+            "value_as_written": "46",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 18,
+              "line_end": 18,
+              "quote": "  7  Adjust manhole frame to grade                  EA          46         $742.22        $34,142.12"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$742.22",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 18,
+              "line_end": 18,
+              "quote": "  7  Adjust manhole frame to grade                  EA          46         $742.22        $34,142.12"
+            }
+          },
+          "extension": {
+            "value_as_written": "$34,142.12",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 18,
+              "line_end": 18,
+              "quote": "  7  Adjust manhole frame to grade                  EA          46         $742.22        $34,142.12"
+            }
+          }
+        },
+        {
+          "item_no": "8",
+          "quantity": {
+            "value_as_written": "38",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  8  Adjust water valve box to grade                EA          38         $396.51        $15,067.38"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$396.51",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  8  Adjust water valve box to grade                EA          38         $396.51        $15,067.38"
+            }
+          },
+          "extension": {
+            "value_as_written": "$15,067.38",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  8  Adjust water valve box to grade                EA          38         $396.51        $15,067.38"
+            }
+          }
+        },
+        {
+          "item_no": "9",
+          "quantity": {
+            "value_as_written": "31,200",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  9  Thermoplastic striping, 4-inch                 LF      31,200           $0.93        $29,016.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$0.93",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  9  Thermoplastic striping, 4-inch                 LF      31,200           $0.93        $29,016.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$29,016.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  9  Thermoplastic striping, 4-inch                 LF      31,200           $0.93        $29,016.00"
+            }
+          }
+        },
+        {
+          "item_no": "10",
+          "quantity": {
+            "value_as_written": "6,400",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": " 10  Thermoplastic crosswalk markings               SF       6,400           $6.13        $39,232.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$6.13",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": " 10  Thermoplastic crosswalk markings               SF       6,400           $6.13        $39,232.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$39,232.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": " 10  Thermoplastic crosswalk markings               SF       6,400           $6.13        $39,232.00"
+            }
+          }
+        },
+        {
+          "item_no": "11",
+          "quantity": {
+            "value_as_written": "1,150",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": " 11  Raised pavement markers                        EA       1,150           $7.24         $8,326.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$7.24",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": " 11  Raised pavement markers                        EA       1,150           $7.24         $8,326.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$8,326.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": " 11  Raised pavement markers                        EA       1,150           $7.24         $8,326.00"
+            }
+          }
+        },
+        {
+          "item_no": "12",
+          "quantity": {
+            "value_as_written": "24",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": " 12  Replace traffic loop detector                  EA          24       $1,318.67        $31,648.08"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$1,318.67",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": " 12  Replace traffic loop detector                  EA          24       $1,318.67        $31,648.08"
+            }
+          },
+          "extension": {
+            "value_as_written": "$31,648.08",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": " 12  Replace traffic loop detector                  EA          24       $1,318.67        $31,648.08"
+            }
+          }
+        },
+        {
+          "item_no": "13",
+          "quantity": {
+            "value_as_written": "312.5",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": " 13  Asphalt concrete base repair, 6-inch           TON      312.5         $142.24        $44,450.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$142.24",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": " 13  Asphalt concrete base repair, 6-inch           TON      312.5         $142.24        $44,450.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$44,450.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": " 13  Asphalt concrete base repair, 6-inch           TON      312.5         $142.24        $44,450.00"
+            }
+          }
+        }
+      ],
+      "bond_amount": {
+        "value_as_written": "Five percent (5%) of the total amount bid",
+        "status": "FOUND",
+        "citation": {
+          "page": 5,
+          "line_start": 14,
+          "line_end": 14,
+          "quote": "Penal sum: Five percent (5%) of the total amount bid"
+        }
+      },
+      "surety_name": {
+        "value_as_written": "Stonecrop National Surety Inc.",
+        "status": "FOUND",
+        "citation": {
+          "page": 5,
+          "line_start": 9,
+          "line_end": 9,
+          "quote": "Surety: Stonecrop National Surety Inc."
+        }
+      },
+      "bond_principal": {
+        "value_as_written": "Mossrock Paving & Grading Inc.",
+        "status": "FOUND",
+        "citation": {
+          "page": 5,
+          "line_start": 6,
+          "line_end": 6,
+          "quote": "Principal: Mossrock Paving & Grading Inc."
+        }
+      },
+      "addenda_refs": [
+        {
+          "value_as_written": "[X] Addendum No. 1",
+          "status": "FOUND",
+          "citation": {
+            "page": 6,
+            "line_start": 10,
+            "line_end": 10,
+            "quote": "[X] Addendum No. 1"
+          }
+        },
+        {
+          "value_as_written": "[X] Addendum No. 2",
+          "status": "FOUND",
+          "citation": {
+            "page": 6,
+            "line_start": 11,
+            "line_end": 11,
+            "quote": "[X] Addendum No. 2"
+          }
+        }
+      ],
+      "license_number": {
+        "value_as_written": "1052357",
+        "status": "FOUND",
+        "citation": {
+          "page": 7,
+          "line_start": 6,
+          "line_end": 6,
+          "quote": "Contractor's License No.: 1052357"
+        }
+      },
+      "license_class": {
+        "value_as_written": "A",
+        "status": "FOUND",
+        "citation": {
+          "page": 7,
+          "line_start": 7,
+          "line_end": 7,
+          "quote": "License Classification: A (General Engineering Contractor)"
+        }
+      },
+      "sbe_pct": {
+        "value_as_written": "13.0%",
+        "status": "FOUND",
+        "citation": {
+          "page": 8,
+          "line_start": 10,
+          "line_end": 10,
+          "quote": "Total SBE participation committed: 13.0%"
+        }
+      },
+      "gfe_docs_present": {
+        "value_as_written": null,
+        "status": "NOT_FOUND",
+        "citation": null
+      },
+      "affidavit_signed": {
+        "value_as_written": "Signature: /s/ Ines Navarro",
+        "status": "FOUND",
+        "citation": {
+          "page": 9,
+          "line_start": 16,
+          "line_end": 16,
+          "quote": "Signature: /s/ Ines Navarro"
+        }
+      },
+      "notary_present": {
+        "value_as_written": "Notary Public: /s/ D. Whitcombe, Commission No. 2291899",
+        "status": "FOUND",
+        "citation": {
+          "page": 9,
+          "line_start": 20,
+          "line_end": 20,
+          "quote": "Notary Public: /s/ D. Whitcombe, Commission No. 2291899"
+        }
+      },
+      "subcontractors": [
+        {
+          "name": {
+            "value_as_written": "Ashcombe Fence & Rail",
+            "status": "FOUND",
+            "citation": {
+              "page": 10,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "1. Ashcombe Fence & Rail | Fencing | $27,300.00"
+            }
+          },
+          "work": {
+            "value_as_written": "Fencing",
+            "status": "FOUND",
+            "citation": {
+              "page": 10,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "1. Ashcombe Fence & Rail | Fencing | $27,300.00"
+            }
+          },
+          "amount": {
+            "value_as_written": "$27,300.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 10,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "1. Ashcombe Fence & Rail | Fencing | $27,300.00"
+            }
+          }
+        },
+        {
+          "name": {
+            "value_as_written": "Marlstone Testing Lab",
+            "status": "FOUND",
+            "citation": {
+              "page": 10,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "2. Marlstone Testing Lab | Materials testing | $27,300.00"
+            }
+          },
+          "work": {
+            "value_as_written": "Materials testing",
+            "status": "FOUND",
+            "citation": {
+              "page": 10,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "2. Marlstone Testing Lab | Materials testing | $27,300.00"
+            }
+          },
+          "amount": {
+            "value_as_written": "$27,300.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 10,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "2. Marlstone Testing Lab | Materials testing | $27,300.00"
+            }
+          }
+        }
+      ],
+      "validity_days": {
+        "value_as_written": "ninety (90) calendar days",
+        "status": "FOUND",
+        "citation": {
+          "page": 2,
+          "line_start": 29,
+          "line_end": 29,
+          "quote": "This bid shall remain open for acceptance for ninety (90) calendar days after the bid opening."
+        }
+      },
+      "corrections_marked": [],
+      "qualifications": []
+    },
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 2,
+      "stop_reason": "tool_use",
+      "terminal_reason": "completed",
+      "duration_ms": 45382,
+      "duration_api_ms": 45356,
+      "ttft_ms": 29134,
+      "total_cost_usd": 0.010668799999999999,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 13940,
+        "cache_creation_input_tokens": 18493,
+        "cache_read_input_tokens": 0,
+        "output_tokens_details": {
+          "thinking_tokens": 7892
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 13940,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 18493,
+          "thinkingTokens": 7892,
+          "costUSD": 0.010668799999999999,
+          "costBasis": "list"
+        }
+      },
+      "structured_output": {
+        "page_map": [
+          {
+            "page": 1,
+            "page_type": "cover_letter"
+          },
+          {
+            "page": 2,
+            "page_type": "bid_form"
+          },
+          {
+            "page": 3,
+            "page_type": "bid_schedule"
+          },
+          {
+            "page": 4,
+            "page_type": "bid_schedule"
+          },
+          {
+            "page": 5,
+            "page_type": "bid_bond"
+          },
+          {
+            "page": 6,
+            "page_type": "addenda_acknowledgement"
+          },
+          {
+            "page": 7,
+            "page_type": "license"
+          },
+          {
+            "page": 8,
+            "page_type": "sbe_form"
+          },
+          {
+            "page": 9,
+            "page_type": "affidavit"
+          },
+          {
+            "page": 10,
+            "page_type": "subcontractor_list"
+          },
+          {
+            "page": 11,
+            "page_type": "other"
+          },
+          {
+            "page": 12,
+            "page_type": "insurance_certificate"
+          }
+        ],
+        "total_words": {
+          "value_as_written": "One Million Three Hundred Sixty-Two Thousand Six Hundred Five Dollars and 88/100",
+          "status": "FOUND",
+          "citation": {
+            "page": 2,
+            "line_start": 26,
+            "line_end": 26,
+            "quote": "TOTAL BASE BID (in words): One Million Three Hundred Sixty-Two Thousand Six Hundred Five Dollars and 88/100"
+          }
+        },
+        "total_figures": {
+          "value_as_written": "$1,362,605.88",
+          "status": "FOUND",
+          "citation": {
+            "page": 2,
+            "line_start": 27,
+            "line_end": 27,
+            "quote": "TOTAL BASE BID (in figures): $1,362,605.88"
+          }
+        },
+        "line_items": [
+          {
+            "item_no": "1",
+            "quantity": {
+              "value_as_written": "1",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  1  Mobilization                                   LS           1      $84,099.00        $84,099.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$84,099.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  1  Mobilization                                   LS           1      $84,099.00        $84,099.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$84,099.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  1  Mobilization                                   LS           1      $84,099.00        $84,099.00"
+              }
+            }
+          },
+          {
+            "item_no": "2",
+            "quantity": {
+              "value_as_written": "1",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  2  Traffic control                                LS           1      $61,342.80        $61,342.80"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$61,342.80",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  2  Traffic control                                LS           1      $61,342.80        $61,342.80"
+              }
+            },
+            "extension": {
+              "value_as_written": "$61,342.80",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  2  Traffic control                                LS           1      $61,342.80        $61,342.80"
+              }
+            }
+          },
+          {
+            "item_no": "3",
+            "quantity": {
+              "value_as_written": "48,500",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "  3  Cold plane asphalt pavement, 2-inch            SY      48,500           $3.08       $149,380.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$3.08",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "  3  Cold plane asphalt pavement, 2-inch            SY      48,500           $3.08       $149,380.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$149,380.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "  3  Cold plane asphalt pavement, 2-inch            SY      48,500           $3.08       $149,380.00"
+              }
+            }
+          },
+          {
+            "item_no": "4",
+            "quantity": {
+              "value_as_written": "5,950",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "  4  Asphalt concrete overlay, Type B, 2-inch       TON      5,950         $117.21       $697,399.50"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$117.21",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "  4  Asphalt concrete overlay, Type B, 2-inch       TON      5,950         $117.21       $697,399.50"
+              }
+            },
+            "extension": {
+              "value_as_written": "$697,399.50",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "  4  Asphalt concrete overlay, Type B, 2-inch       TON      5,950         $117.21       $697,399.50"
+              }
+            }
+          },
+          {
+            "item_no": "5",
+            "quantity": {
+              "value_as_written": "2,150",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "  5  Full-depth pavement repair                     SY       2,150          $63.14       $135,751.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$63.14",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "  5  Full-depth pavement repair                     SY       2,150          $63.14       $135,751.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$135,751.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "  5  Full-depth pavement repair                     SY       2,150          $63.14       $135,751.00"
+              }
+            }
+          },
+          {
+            "item_no": "6",
+            "quantity": {
+              "value_as_written": "18,400",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "  6  Crack sealing                                  LF      18,400           $1.78        $32,752.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$1.78",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "  6  Crack sealing                                  LF      18,400           $1.78        $32,752.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$32,752.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "  6  Crack sealing                                  LF      18,400           $1.78        $32,752.00"
+              }
+            }
+          },
+          {
+            "item_no": "7",
+            "quantity": {
+              "value_as_written": "46",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 18,
+                "line_end": 18,
+                "quote": "  7  Adjust manhole frame to grade                  EA          46         $742.22        $34,142.12"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$742.22",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 18,
+                "line_end": 18,
+                "quote": "  7  Adjust manhole frame to grade                  EA          46         $742.22        $34,142.12"
+              }
+            },
+            "extension": {
+              "value_as_written": "$34,142.12",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 18,
+                "line_end": 18,
+                "quote": "  7  Adjust manhole frame to grade                  EA          46         $742.22        $34,142.12"
+              }
+            }
+          },
+          {
+            "item_no": "8",
+            "quantity": {
+              "value_as_written": "38",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  8  Adjust water valve box to grade                EA          38         $396.51        $15,067.38"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$396.51",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  8  Adjust water valve box to grade                EA          38         $396.51        $15,067.38"
+              }
+            },
+            "extension": {
+              "value_as_written": "$15,067.38",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  8  Adjust water valve box to grade                EA          38         $396.51        $15,067.38"
+              }
+            }
+          },
+          {
+            "item_no": "9",
+            "quantity": {
+              "value_as_written": "31,200",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  9  Thermoplastic striping, 4-inch                 LF      31,200           $0.93        $29,016.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$0.93",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  9  Thermoplastic striping, 4-inch                 LF      31,200           $0.93        $29,016.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$29,016.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  9  Thermoplastic striping, 4-inch                 LF      31,200           $0.93        $29,016.00"
+              }
+            }
+          },
+          {
+            "item_no": "10",
+            "quantity": {
+              "value_as_written": "6,400",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": " 10  Thermoplastic crosswalk markings               SF       6,400           $6.13        $39,232.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$6.13",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": " 10  Thermoplastic crosswalk markings               SF       6,400           $6.13        $39,232.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$39,232.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": " 10  Thermoplastic crosswalk markings               SF       6,400           $6.13        $39,232.00"
+              }
+            }
+          },
+          {
+            "item_no": "11",
+            "quantity": {
+              "value_as_written": "1,150",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": " 11  Raised pavement markers                        EA       1,150           $7.24         $8,326.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$7.24",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": " 11  Raised pavement markers                        EA       1,150           $7.24         $8,326.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$8,326.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": " 11  Raised pavement markers                        EA       1,150           $7.24         $8,326.00"
+              }
+            }
+          },
+          {
+            "item_no": "12",
+            "quantity": {
+              "value_as_written": "24",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": " 12  Replace traffic loop detector                  EA          24       $1,318.67        $31,648.08"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$1,318.67",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": " 12  Replace traffic loop detector                  EA          24       $1,318.67        $31,648.08"
+              }
+            },
+            "extension": {
+              "value_as_written": "$31,648.08",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": " 12  Replace traffic loop detector                  EA          24       $1,318.67        $31,648.08"
+              }
+            }
+          },
+          {
+            "item_no": "13",
+            "quantity": {
+              "value_as_written": "312.5",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": " 13  Asphalt concrete base repair, 6-inch           TON      312.5         $142.24        $44,450.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$142.24",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": " 13  Asphalt concrete base repair, 6-inch           TON      312.5         $142.24        $44,450.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$44,450.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": " 13  Asphalt concrete base repair, 6-inch           TON      312.5         $142.24        $44,450.00"
+              }
+            }
+          }
+        ],
+        "bond_amount": {
+          "value_as_written": "Five percent (5%) of the total amount bid",
+          "status": "FOUND",
+          "citation": {
+            "page": 5,
+            "line_start": 14,
+            "line_end": 14,
+            "quote": "Penal sum: Five percent (5%) of the total amount bid"
+          }
+        },
+        "surety_name": {
+          "value_as_written": "Stonecrop National Surety Inc.",
+          "status": "FOUND",
+          "citation": {
+            "page": 5,
+            "line_start": 9,
+            "line_end": 9,
+            "quote": "Surety: Stonecrop National Surety Inc."
+          }
+        },
+        "bond_principal": {
+          "value_as_written": "Mossrock Paving & Grading Inc.",
+          "status": "FOUND",
+          "citation": {
+            "page": 5,
+            "line_start": 6,
+            "line_end": 6,
+            "quote": "Principal: Mossrock Paving & Grading Inc."
+          }
+        },
+        "addenda_refs": [
+          {
+            "value_as_written": "[X] Addendum No. 1",
+            "status": "FOUND",
+            "citation": {
+              "page": 6,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "[X] Addendum No. 1"
+            }
+          },
+          {
+            "value_as_written": "[X] Addendum No. 2",
+            "status": "FOUND",
+            "citation": {
+              "page": 6,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "[X] Addendum No. 2"
+            }
+          }
+        ],
+        "license_number": {
+          "value_as_written": "1052357",
+          "status": "FOUND",
+          "citation": {
+            "page": 7,
+            "line_start": 6,
+            "line_end": 6,
+            "quote": "Contractor's License No.: 1052357"
+          }
+        },
+        "license_class": {
+          "value_as_written": "A",
+          "status": "FOUND",
+          "citation": {
+            "page": 7,
+            "line_start": 7,
+            "line_end": 7,
+            "quote": "License Classification: A (General Engineering Contractor)"
+          }
+        },
+        "sbe_pct": {
+          "value_as_written": "13.0%",
+          "status": "FOUND",
+          "citation": {
+            "page": 8,
+            "line_start": 10,
+            "line_end": 10,
+            "quote": "Total SBE participation committed: 13.0%"
+          }
+        },
+        "gfe_docs_present": {
+          "value_as_written": null,
+          "status": "NOT_FOUND",
+          "citation": null
+        },
+        "affidavit_signed": {
+          "value_as_written": "Signature: /s/ Ines Navarro",
+          "status": "FOUND",
+          "citation": {
+            "page": 9,
+            "line_start": 16,
+            "line_end": 16,
+            "quote": "Signature: /s/ Ines Navarro"
+          }
+        },
+        "notary_present": {
+          "value_as_written": "Notary Public: /s/ D. Whitcombe, Commission No. 2291899",
+          "status": "FOUND",
+          "citation": {
+            "page": 9,
+            "line_start": 20,
+            "line_end": 20,
+            "quote": "Notary Public: /s/ D. Whitcombe, Commission No. 2291899"
+          }
+        },
+        "subcontractors": [
+          {
+            "name": {
+              "value_as_written": "Ashcombe Fence & Rail",
+              "status": "FOUND",
+              "citation": {
+                "page": 10,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "1. Ashcombe Fence & Rail | Fencing | $27,300.00"
+              }
+            },
+            "work": {
+              "value_as_written": "Fencing",
+              "status": "FOUND",
+              "citation": {
+                "page": 10,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "1. Ashcombe Fence & Rail | Fencing | $27,300.00"
+              }
+            },
+            "amount": {
+              "value_as_written": "$27,300.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 10,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "1. Ashcombe Fence & Rail | Fencing | $27,300.00"
+              }
+            }
+          },
+          {
+            "name": {
+              "value_as_written": "Marlstone Testing Lab",
+              "status": "FOUND",
+              "citation": {
+                "page": 10,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "2. Marlstone Testing Lab | Materials testing | $27,300.00"
+              }
+            },
+            "work": {
+              "value_as_written": "Materials testing",
+              "status": "FOUND",
+              "citation": {
+                "page": 10,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "2. Marlstone Testing Lab | Materials testing | $27,300.00"
+              }
+            },
+            "amount": {
+              "value_as_written": "$27,300.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 10,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "2. Marlstone Testing Lab | Materials testing | $27,300.00"
+              }
+            }
+          }
+        ],
+        "validity_days": {
+          "value_as_written": "ninety (90) calendar days",
+          "status": "FOUND",
+          "citation": {
+            "page": 2,
+            "line_start": 29,
+            "line_end": 29,
+            "quote": "This bid shall remain open for acceptance for ninety (90) calendar days after the bid opening."
+          }
+        },
+        "corrections_marked": [],
+        "qualifications": []
+      },
+      "result": "{\"page_map\":[{\"page\":1,\"page_type\":\"cover_letter\"},{\"page\":2,\"page_type\":\"bid_form\"},{\"page\":3,\"page_type\":\"bid_schedule\"},{\"page\":4,\"page_type\":\"bid_schedule\"},{\"page\":5,\"page_type\":\"bid_bond\"},{\"page\":6,\"page_type\":\"addenda_acknowledgement\"},{\"page\":7,\"page_type\":\"license\"},{\"page\":8,\"page_type\":\"sbe_form\"},{\"page\":9,\"page_type\":\"affidavit\"},{\"page\":10,\"page_type\":\"subcontractor_list\"},{\"page\":11,\"page_type\":\"other\"},{\"page\":12,\"page_type\":\"insurance_certificate\"}],\"total_words\":{\"value_as_written\":\"One Million Three Hundred Sixty-Two Thousand Six Hundred Five Dollars and 88/100\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":26,\"line_end\":26,\"quote\":\"TOTAL BASE BID (in words): One Million Three Hundred Sixty-Two Thousand Six Hundred Five Dollars and 88/100\"}},\"total_figures\":{\"value_as_written\":\"$1,362,605.88\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":27,\"line_end\":27,\"quote\":\"TOTAL BASE BID (in figures): $1,362,605.88\"}},\"line_items\":[{\"item_no\":\"1\",\"quantity\":{\"value_as_written\":\"1\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"  1  Mobilization                                   LS           1      $84,099.00        $84,099.00\"}},\"unit_price\":{\"value_as_written\":\"$84,099.00\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"  1  Mobilization                                   LS           1      $84,099.00        $84,099.00\"}},\"extension\":{\"value_as_written\":\"$84,099.00\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"  1  Mobilization                                   LS           1      $84,099.00        $84,099.00\"}}},{\"item_no\":\"2\",\"quantity\":{\"value_as_written\":\"1\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"  2  Traffic control                                LS           1      $61,342.80        $61,342.80\"}},\"unit_price\":{\"value_as_written\":\"$61,342.80\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"  2  Traffic control                                LS           1      $61,342.80        $61,342.80\"}},\"extension\":{\"value_as_written\":\"$61,342.80\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"  2  Traffic control                                LS           1      $61,342.80        $61,342.80\"}}},{\"item_no\":\"3\",\"quantity\":{\"value_as_written\":\"48,500\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\"  3  Cold plane asphalt pavement, 2-inch            SY      48,500           $3.08       $149,380.00\"}},\"unit_price\":{\"value_as_written\":\"$3.08\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\"  3  Cold plane asphalt pavement, 2-inch            SY      48,500           $3.08       $149,380.00\"}},\"extension\":{\"value_as_written\":\"$149,380.00\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\"  3  Cold plane asphalt pavement, 2-inch            SY      48,500           $3.08       $149,380.00\"}}},{\"item_no\":\"4\",\"quantity\":{\"value_as_written\":\"5,950\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":15,\"line_end\":15,\"quote\":\"  4  Asphalt concrete overlay, Type B, 2-inch       TON      5,950         $117.21       $697,399.50\"}},\"unit_price\":{\"value_as_written\":\"$117.21\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":15,\"line_end\":15,\"quote\":\"  4  Asphalt concrete overlay, Type B, 2-inch       TON      5,950         $117.21       $697,399.50\"}},\"extension\":{\"value_as_written\":\"$697,399.50\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":15,\"line_end\":15,\"quote\":\"  4  Asphalt concrete overlay, Type B, 2-inch       TON      5,950         $117.21       $697,399.50\"}}},{\"item_no\":\"5\",\"quantity\":{\"value_as_written\":\"2,150\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":16,\"line_end\":16,\"quote\":\"  5  Full-depth pavement repair                     SY       2,150          $63.14       $135,751.00\"}},\"unit_price\":{\"value_as_written\":\"$63.14\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":16,\"line_end\":16,\"quote\":\"  5  Full-depth pavement repair                     SY       2,150          $63.14       $135,751.00\"}},\"extension\":{\"value_as_written\":\"$135,751.00\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":16,\"line_end\":16,\"quote\":\"  5  Full-depth pavement repair                     SY       2,150          $63.14       $135,751.00\"}}},{\"item_no\":\"6\",\"quantity\":{\"value_as_written\":\"18,400\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":17,\"line_end\":17,\"quote\":\"  6  Crack sealing                                  LF      18,400           $1.78        $32,752.00\"}},\"unit_price\":{\"value_as_written\":\"$1.78\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":17,\"line_end\":17,\"quote\":\"  6  Crack sealing                                  LF      18,400           $1.78        $32,752.00\"}},\"extension\":{\"value_as_written\":\"$32,752.00\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":17,\"line_end\":17,\"quote\":\"  6  Crack sealing                                  LF      18,400           $1.78        $32,752.00\"}}},{\"item_no\":\"7\",\"quantity\":{\"value_as_written\":\"46\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":18,\"line_end\":18,\"quote\":\"  7  Adjust manhole frame to grade                  EA          46         $742.22        $34,142.12\"}},\"unit_price\":{\"value_as_written\":\"$742.22\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":18,\"line_end\":18,\"quote\":\"  7  Adjust manhole frame to grade                  EA          46         $742.22        $34,142.12\"}},\"extension\":{\"value_as_written\":\"$34,142.12\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":18,\"line_end\":18,\"quote\":\"  7  Adjust manhole frame to grade                  EA          46         $742.22        $34,142.12\"}}},{\"item_no\":\"8\",\"quantity\":{\"value_as_written\":\"38\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":12,\"line_end\":12,\"quote\":\"  8  Adjust water valve box to grade                EA          38         $396.51        $15,067.38\"}},\"unit_price\":{\"value_as_written\":\"$396.51\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":12,\"line_end\":12,\"quote\":\"  8  Adjust water valve box to grade                EA          38         $396.51        $15,067.38\"}},\"extension\":{\"value_as_written\":\"$15,067.38\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":12,\"line_end\":12,\"quote\":\"  8  Adjust water valve box to grade                EA          38         $396.51        $15,067.38\"}}},{\"item_no\":\"9\",\"quantity\":{\"value_as_written\":\"31,200\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":13,\"line_end\":13,\"quote\":\"  9  Thermoplastic striping, 4-inch                 LF      31,200           $0.93        $29,016.00\"}},\"unit_price\":{\"value_as_written\":\"$0.93\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":13,\"line_end\":13,\"quote\":\"  9  Thermoplastic striping, 4-inch                 LF      31,200           $0.93        $29,016.00\"}},\"extension\":{\"value_as_written\":\"$29,016.00\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":13,\"line_end\":13,\"quote\":\"  9  Thermoplastic striping, 4-inch                 LF      31,200           $0.93        $29,016.00\"}}},{\"item_no\":\"10\",\"quantity\":{\"value_as_written\":\"6,400\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":14,\"line_end\":14,\"quote\":\" 10  Thermoplastic crosswalk markings               SF       6,400           $6.13        $39,232.00\"}},\"unit_price\":{\"value_as_written\":\"$6.13\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":14,\"line_end\":14,\"quote\":\" 10  Thermoplastic crosswalk markings               SF       6,400           $6.13        $39,232.00\"}},\"extension\":{\"value_as_written\":\"$39,232.00\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":14,\"line_end\":14,\"quote\":\" 10  Thermoplastic crosswalk markings               SF       6,400           $6.13        $39,232.00\"}}},{\"item_no\":\"11\",\"quantity\":{\"value_as_written\":\"1,150\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":15,\"line_end\":15,\"quote\":\" 11  Raised pavement markers                        EA       1,150           $7.24         $8,326.00\"}},\"unit_price\":{\"value_as_written\":\"$7.24\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":15,\"line_end\":15,\"quote\":\" 11  Raised pavement markers                        EA       1,150           $7.24         $8,326.00\"}},\"extension\":{\"value_as_written\":\"$8,326.00\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":15,\"line_end\":15,\"quote\":\" 11  Raised pavement markers                        EA       1,150           $7.24         $8,326.00\"}}},{\"item_no\":\"12\",\"quantity\":{\"value_as_written\":\"24\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":16,\"line_end\":16,\"quote\":\" 12  Replace traffic loop detector                  EA          24       $1,318.67        $31,648.08\"}},\"unit_price\":{\"value_as_written\":\"$1,318.67\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":16,\"line_end\":16,\"quote\":\" 12  Replace traffic loop detector                  EA          24       $1,318.67        $31,648.08\"}},\"extension\":{\"value_as_written\":\"$31,648.08\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":16,\"line_end\":16,\"quote\":\" 12  Replace traffic loop detector                  EA          24       $1,318.67        $31,648.08\"}}},{\"item_no\":\"13\",\"quantity\":{\"value_as_written\":\"312.5\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":17,\"line_end\":17,\"quote\":\" 13  Asphalt concrete base repair, 6-inch           TON      312.5         $142.24        $44,450.00\"}},\"unit_price\":{\"value_as_written\":\"$142.24\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":17,\"line_end\":17,\"quote\":\" 13  Asphalt concrete base repair, 6-inch           TON      312.5         $142.24        $44,450.00\"}},\"extension\":{\"value_as_written\":\"$44,450.00\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":17,\"line_end\":17,\"quote\":\" 13  Asphalt concrete base repair, 6-inch           TON      312.5         $142.24        $44,450.00\"}}}],\"bond_amount\":{\"value_as_written\":\"Five percent (5%) of the total amount bid\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":14,\"line_end\":14,\"quote\":\"Penal sum: Five percent (5%) of the total amount bid\"}},\"surety_name\":{\"value_as_written\":\"Stonecrop National Surety Inc.\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":9,\"line_end\":9,\"quote\":\"Surety: Stonecrop National Surety Inc.\"}},\"bond_principal\":{\"value_as_written\":\"Mossrock Paving & Grading Inc.\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":6,\"line_end\":6,\"quote\":\"Principal: Mossrock Paving & Grading Inc.\"}},\"addenda_refs\":[{\"value_as_written\":\"[X] Addendum No. 1\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":10,\"line_end\":10,\"quote\":\"[X] Addendum No. 1\"}},{\"value_as_written\":\"[X] Addendum No. 2\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":11,\"line_end\":11,\"quote\":\"[X] Addendum No. 2\"}}],\"license_number\":{\"value_as_written\":\"1052357\",\"status\":\"FOUND\",\"citation\":{\"page\":7,\"line_start\":6,\"line_end\":6,\"quote\":\"Contractor's License No.: 1052357\"}},\"license_class\":{\"value_as_written\":\"A\",\"status\":\"FOUND\",\"citation\":{\"page\":7,\"line_start\":7,\"line_end\":7,\"quote\":\"License Classification: A (General Engineering Contractor)\"}},\"sbe_pct\":{\"value_as_written\":\"13.0%\",\"status\":\"FOUND\",\"citation\":{\"page\":8,\"line_start\":10,\"line_end\":10,\"quote\":\"Total SBE participation committed: 13.0%\"}},\"gfe_docs_present\":{\"value_as_written\":null,\"status\":\"NOT_FOUND\",\"citation\":null},\"affidavit_signed\":{\"value_as_written\":\"Signature: /s/ Ines Navarro\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":16,\"line_end\":16,\"quote\":\"Signature: /s/ Ines Navarro\"}},\"notary_present\":{\"value_as_written\":\"Notary Public: /s/ D. Whitcombe, Commission No. 2291899\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":20,\"line_end\":20,\"quote\":\"Notary Public: /s/ D. Whitcombe, Commission No. 2291899\"}},\"subcontractors\":[{\"name\":{\"value_as_written\":\"Ashcombe Fence & Rail\",\"status\":\"FOUND\",\"citation\":{\"page\":10,\"line_start\":10,\"line_end\":10,\"quote\":\"1. Ashcombe Fence & Rail | Fencing | $27,300.00\"}},\"work\":{\"value_as_written\":\"Fencing\",\"status\":\"FOUND\",\"citation\":{\"page\":10,\"line_start\":10,\"line_end\":10,\"quote\":\"1. Ashcombe Fence & Rail | Fencing | $27,300.00\"}},\"amount\":{\"value_as_written\":\"$27,300.00\",\"status\":\"FOUND\",\"citation\":{\"page\":10,\"line_start\":10,\"line_end\":10,\"quote\":\"1. Ashcombe Fence & Rail | Fencing | $27,300.00\"}}},{\"name\":{\"value_as_written\":\"Marlstone Testing Lab\",\"status\":\"FOUND\",\"citation\":{\"page\":10,\"line_start\":11,\"line_end\":11,\"quote\":\"2. Marlstone Testing Lab | Materials testing | $27,300.00\"}},\"work\":{\"value_as_written\":\"Materials testing\",\"status\":\"FOUND\",\"citation\":{\"page\":10,\"line_start\":11,\"line_end\":11,\"quote\":\"2. Marlstone Testing Lab | Materials testing | $27,300.00\"}},\"amount\":{\"value_as_written\":\"$27,300.00\",\"status\":\"FOUND\",\"citation\":{\"page\":10,\"line_start\":11,\"line_end\":11,\"quote\":\"2. Marlstone Testing Lab | Materials testing | $27,300.00\"}}}],\"validity_days\":{\"value_as_written\":\"ninety (90) calendar days\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":29,\"line_end\":29,\"quote\":\"This bid shall remain open for acceptance for ninety (90) calendar days after the bid opening.\"}},\"corrections_marked\":[],\"qualifications\":[]}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 13940,
+      "cache_creation_input_tokens": 18493,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": 0.010668799999999999,
+    "cost_basis": "list",
+    "duration_api_ms": 45356,
+    "wall_ms": 45744,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 2
+  }
+}

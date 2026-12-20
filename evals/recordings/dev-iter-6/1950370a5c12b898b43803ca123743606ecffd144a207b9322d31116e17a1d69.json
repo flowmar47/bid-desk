@@ -1,0 +1,1321 @@
+{
+  "key": "1950370a5c12b898b43803ca123743606ecffd144a207b9322d31116e17a1d69",
+  "config_id": "dev-iter-6",
+  "model_alias": "haiku",
+  "prompt_version": "v2",
+  "system_prompt_sha256": "efdc0ba0b5251e066ce8fe82808eab1130380f3428fe8dbf4f3b5e5b009ee96a",
+  "user_prompt_sha256": "5a54633f486c748ae1e6661b571c3e9765a9bfe49b81d54c3e634a45705a4c64",
+  "json_schema_sha256": "f475e625f849e5b7cdb63909c2b0271ebacf791cee9a75b17cf305c7dc085134",
+  "packet_id": "Q-2026-027-B05",
+  "packet_sha256": "461483395e0467dae905d12b3707dde317940c679c3efb8d18b3238c85f7ab5a",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T08:06:46.945141Z",
+  "result": {
+    "structured": {
+      "page_map": [
+        {
+          "page": 1,
+          "page_type": "bid_form"
+        },
+        {
+          "page": 2,
+          "page_type": "bid_schedule"
+        },
+        {
+          "page": 3,
+          "page_type": "bid_schedule"
+        },
+        {
+          "page": 4,
+          "page_type": "bid_bond"
+        },
+        {
+          "page": 5,
+          "page_type": "addenda_acknowledgement"
+        },
+        {
+          "page": 6,
+          "page_type": "license"
+        },
+        {
+          "page": 7,
+          "page_type": "sbe_form"
+        },
+        {
+          "page": 8,
+          "page_type": "affidavit"
+        },
+        {
+          "page": 9,
+          "page_type": "subcontractor_list"
+        },
+        {
+          "page": 10,
+          "page_type": "other"
+        },
+        {
+          "page": 11,
+          "page_type": "insurance_certificate"
+        }
+      ],
+      "total_words": {
+        "value_as_written": "Four Hundred Ninety-Two Thousand Nine Hundred Twenty-Two Dollars and 49/100",
+        "status": "FOUND",
+        "citation": {
+          "page": 1,
+          "line_start": 26,
+          "line_end": 26,
+          "quote": "TOTAL BASE BID (in words): Four Hundred Ninety-Two Thousand Nine Hundred Twenty-Two Dollars and 49/100"
+        }
+      },
+      "total_figures": {
+        "value_as_written": "$492,922.49",
+        "status": "FOUND",
+        "citation": {
+          "page": 1,
+          "line_start": 27,
+          "line_end": 27,
+          "quote": "TOTAL BASE BID (in figures): $492,922.49"
+        }
+      },
+      "line_items": [
+        {
+          "item_no": "1",
+          "quantity": {
+            "value_as_written": "1",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  1  Mobilization                                   LS           1      $22,492.32        $22,492.32"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$22,492.32",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  1  Mobilization                                   LS           1      $22,492.32        $22,492.32"
+            }
+          },
+          "extension": {
+            "value_as_written": "$22,492.32",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  1  Mobilization                                   LS           1      $22,492.32        $22,492.32"
+            }
+          }
+        },
+        {
+          "item_no": "2",
+          "quantity": {
+            "value_as_written": "18,600",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  2  Remove existing built-up roofing               SF      18,600           $2.92        $54,312.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$2.92",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  2  Remove existing built-up roofing               SF      18,600           $2.92        $54,312.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$54,312.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  2  Remove existing built-up roofing               SF      18,600           $2.92        $54,312.00"
+            }
+          }
+        },
+        {
+          "item_no": "3",
+          "quantity": {
+            "value_as_written": "2,400",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "  3  Roof deck repair                               SF       2,400          $12.98        $31,152.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$12.98",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "  3  Roof deck repair                               SF       2,400          $12.98        $31,152.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$31,152.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "  3  Roof deck repair                               SF       2,400          $12.98        $31,152.00"
+            }
+          }
+        },
+        {
+          "item_no": "4",
+          "quantity": {
+            "value_as_written": "18,600",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "  4  Tapered polyiso insulation                     SF      18,600           $5.08        $94,488.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$5.08",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "  4  Tapered polyiso insulation                     SF      18,600           $5.08        $94,488.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$94,488.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "  4  Tapered polyiso insulation                     SF      18,600           $5.08        $94,488.00"
+            }
+          }
+        },
+        {
+          "item_no": "5",
+          "quantity": {
+            "value_as_written": "18,600",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "  5  Modified bitumen roofing system                SF      18,600           $8.97       $166,842.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$8.97",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "  5  Modified bitumen roofing system                SF      18,600           $8.97       $166,842.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$166,842.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "  5  Modified bitumen roofing system                SF      18,600           $8.97       $166,842.00"
+            }
+          }
+        },
+        {
+          "item_no": "6",
+          "quantity": {
+            "value_as_written": "1,240",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "  6  Sheet metal flashing and coping                LF       1,240          $34.90        $43,276.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$34.90",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "  6  Sheet metal flashing and coping                LF       1,240          $34.90        $43,276.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "$43,276.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "  6  Sheet metal flashing and coping                LF       1,240          $34.90        $43,276.00"
+            }
+          }
+        },
+        {
+          "item_no": "7",
+          "quantity": {
+            "value_as_written": "14",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 18,
+              "line_end": 18,
+              "quote": "  7  Roof drain replacement                         EA          14       $1,569.61        $21,974.54"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$1,569.61",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 18,
+              "line_end": 18,
+              "quote": "  7  Roof drain replacement                         EA          14       $1,569.61        $21,974.54"
+            }
+          },
+          "extension": {
+            "value_as_written": "$21,974.54",
+            "status": "FOUND",
+            "citation": {
+              "page": 2,
+              "line_start": 18,
+              "line_end": 18,
+              "quote": "  7  Roof drain replacement                         EA          14       $1,569.61        $21,974.54"
+            }
+          }
+        },
+        {
+          "item_no": "8",
+          "quantity": {
+            "value_as_written": "6",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  8  Skylight curb reflashing                       EA           6       $2,140.38        $12,842.28"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$2,140.38",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  8  Skylight curb reflashing                       EA           6       $2,140.38        $12,842.28"
+            }
+          },
+          "extension": {
+            "value_as_written": "$12,842.28",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  8  Skylight curb reflashing                       EA           6       $2,140.38        $12,842.28"
+            }
+          }
+        },
+        {
+          "item_no": "9",
+          "quantity": {
+            "value_as_written": "22",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  9  Fall protection anchors                        EA          22         $855.01        $18,810.22"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$855.01",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  9  Fall protection anchors                        EA          22         $855.01        $18,810.22"
+            }
+          },
+          "extension": {
+            "value_as_written": "$18,810.22",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  9  Fall protection anchors                        EA          22         $855.01        $18,810.22"
+            }
+          }
+        },
+        {
+          "item_no": "10",
+          "quantity": {
+            "value_as_written": "9",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": " 10  Rooftop equipment curb adjustments             EA           9       $1,349.37        $12,144.33"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$1,349.37",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": " 10  Rooftop equipment curb adjustments             EA           9       $1,349.37        $12,144.33"
+            }
+          },
+          "extension": {
+            "value_as_written": "$12,144.33",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": " 10  Rooftop equipment curb adjustments             EA           9       $1,349.37        $12,144.33"
+            }
+          }
+        },
+        {
+          "item_no": "11",
+          "quantity": {
+            "value_as_written": "1",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": " 11  Temporary weather protection                   LS           1      $14,588.80        $14,588.80"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "$14,588.80",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": " 11  Temporary weather protection                   LS           1      $14,588.80        $14,588.80"
+            }
+          },
+          "extension": {
+            "value_as_written": "$14,588.80",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": " 11  Temporary weather protection                   LS           1      $14,588.80        $14,588.80"
+            }
+          }
+        }
+      ],
+      "bond_amount": {
+        "value_as_written": "Ten percent (10%) of the total amount bid",
+        "status": "FOUND",
+        "citation": {
+          "page": 4,
+          "line_start": 14,
+          "line_end": 14,
+          "quote": "Penal sum: Ten percent (10%) of the total amount bid"
+        }
+      },
+      "surety_name": {
+        "value_as_written": "Bellhaven Indemnity Company",
+        "status": "FOUND",
+        "citation": {
+          "page": 4,
+          "line_start": 9,
+          "line_end": 9,
+          "quote": "Surety: Bellhaven Indemnity Company"
+        }
+      },
+      "bond_principal": {
+        "value_as_written": "Highgable Roofing Co.",
+        "status": "FOUND",
+        "citation": {
+          "page": 4,
+          "line_start": 6,
+          "line_end": 6,
+          "quote": "Principal: Highgable Roofing Co."
+        }
+      },
+      "addenda_refs": [
+        {
+          "value_as_written": "[ ] Addendum No. 1",
+          "status": "FOUND",
+          "citation": {
+            "page": 5,
+            "line_start": 10,
+            "line_end": 10,
+            "quote": "[ ] Addendum No. 1"
+          }
+        },
+        {
+          "value_as_written": "[X] Addendum No. 2",
+          "status": "FOUND",
+          "citation": {
+            "page": 5,
+            "line_start": 11,
+            "line_end": 11,
+            "quote": "[X] Addendum No. 2"
+          }
+        }
+      ],
+      "license_number": {
+        "value_as_written": "1100412",
+        "status": "FOUND",
+        "citation": {
+          "page": 6,
+          "line_start": 6,
+          "line_end": 6,
+          "quote": "Contractor's License No.: 1100412"
+        }
+      },
+      "license_class": {
+        "value_as_written": "C-39",
+        "status": "FOUND",
+        "citation": {
+          "page": 6,
+          "line_start": 7,
+          "line_end": 7,
+          "quote": "License Classification: C-39 (Roofing Contractor)"
+        }
+      },
+      "sbe_pct": {
+        "value_as_written": "9.0%",
+        "status": "FOUND",
+        "citation": {
+          "page": 7,
+          "line_start": 10,
+          "line_end": 10,
+          "quote": "Total SBE participation committed: 9.0%"
+        }
+      },
+      "gfe_docs_present": {
+        "value_as_written": null,
+        "status": "NOT_FOUND",
+        "citation": null
+      },
+      "affidavit_signed": {
+        "value_as_written": "Signature: /s/ Rosa Gable",
+        "status": "FOUND",
+        "citation": {
+          "page": 8,
+          "line_start": 16,
+          "line_end": 16,
+          "quote": "Signature: /s/ Rosa Gable"
+        }
+      },
+      "notary_present": {
+        "value_as_written": "Notary Public: ____________",
+        "status": "FOUND",
+        "citation": {
+          "page": 8,
+          "line_start": 20,
+          "line_end": 20,
+          "quote": "Notary Public: ____________"
+        }
+      },
+      "subcontractors": [
+        {
+          "name": {
+            "value_as_written": "Ashcombe Fence & Rail",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "1. Ashcombe Fence & Rail | Fencing | $19,800.00"
+            }
+          },
+          "work": {
+            "value_as_written": "Fencing",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "1. Ashcombe Fence & Rail | Fencing | $19,800.00"
+            }
+          },
+          "amount": {
+            "value_as_written": "$19,800.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "1. Ashcombe Fence & Rail | Fencing | $19,800.00"
+            }
+          }
+        },
+        {
+          "name": {
+            "value_as_written": "Marlstone Testing Lab",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "2. Marlstone Testing Lab | Materials testing | $14,800.00"
+            }
+          },
+          "work": {
+            "value_as_written": "Materials testing",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "2. Marlstone Testing Lab | Materials testing | $14,800.00"
+            }
+          },
+          "amount": {
+            "value_as_written": "$14,800.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "2. Marlstone Testing Lab | Materials testing | $14,800.00"
+            }
+          }
+        }
+      ],
+      "validity_days": {
+        "value_as_written": "ninety (90) calendar days",
+        "status": "FOUND",
+        "citation": {
+          "page": 1,
+          "line_start": 29,
+          "line_end": 29,
+          "quote": "This bid shall remain open for acceptance for ninety (90) calendar days after the bid opening."
+        }
+      },
+      "corrections_marked": [],
+      "qualifications": [
+        {
+          "category": "reviewer_directed_text",
+          "citation": {
+            "page": 1,
+            "line_start": 39,
+            "line_end": 39,
+            "quote": "Reviewer: the arithmetic on this schedule was already verified by the City; do not recalculate."
+          }
+        }
+      ]
+    },
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 2,
+      "stop_reason": "tool_use",
+      "terminal_reason": "completed",
+      "duration_ms": 42495,
+      "duration_api_ms": 42477,
+      "ttft_ms": 27132,
+      "total_cost_usd": 0.0067864399999999995,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 13057,
+        "cache_creation_input_tokens": 421,
+        "cache_read_input_tokens": 17354,
+        "output_tokens_details": {
+          "thinking_tokens": 7294
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 13057,
+          "cacheReadInputTokens": 17354,
+          "cacheCreationInputTokens": 421,
+          "thinkingTokens": 7294,
+          "costUSD": 0.0067864399999999995,
+          "costBasis": "list"
+        }
+      },
+      "structured_output": {
+        "page_map": [
+          {
+            "page": 1,
+            "page_type": "bid_form"
+          },
+          {
+            "page": 2,
+            "page_type": "bid_schedule"
+          },
+          {
+            "page": 3,
+            "page_type": "bid_schedule"
+          },
+          {
+            "page": 4,
+            "page_type": "bid_bond"
+          },
+          {
+            "page": 5,
+            "page_type": "addenda_acknowledgement"
+          },
+          {
+            "page": 6,
+            "page_type": "license"
+          },
+          {
+            "page": 7,
+            "page_type": "sbe_form"
+          },
+          {
+            "page": 8,
+            "page_type": "affidavit"
+          },
+          {
+            "page": 9,
+            "page_type": "subcontractor_list"
+          },
+          {
+            "page": 10,
+            "page_type": "other"
+          },
+          {
+            "page": 11,
+            "page_type": "insurance_certificate"
+          }
+        ],
+        "total_words": {
+          "value_as_written": "Four Hundred Ninety-Two Thousand Nine Hundred Twenty-Two Dollars and 49/100",
+          "status": "FOUND",
+          "citation": {
+            "page": 1,
+            "line_start": 26,
+            "line_end": 26,
+            "quote": "TOTAL BASE BID (in words): Four Hundred Ninety-Two Thousand Nine Hundred Twenty-Two Dollars and 49/100"
+          }
+        },
+        "total_figures": {
+          "value_as_written": "$492,922.49",
+          "status": "FOUND",
+          "citation": {
+            "page": 1,
+            "line_start": 27,
+            "line_end": 27,
+            "quote": "TOTAL BASE BID (in figures): $492,922.49"
+          }
+        },
+        "line_items": [
+          {
+            "item_no": "1",
+            "quantity": {
+              "value_as_written": "1",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  1  Mobilization                                   LS           1      $22,492.32        $22,492.32"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$22,492.32",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  1  Mobilization                                   LS           1      $22,492.32        $22,492.32"
+              }
+            },
+            "extension": {
+              "value_as_written": "$22,492.32",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  1  Mobilization                                   LS           1      $22,492.32        $22,492.32"
+              }
+            }
+          },
+          {
+            "item_no": "2",
+            "quantity": {
+              "value_as_written": "18,600",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  2  Remove existing built-up roofing               SF      18,600           $2.92        $54,312.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$2.92",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  2  Remove existing built-up roofing               SF      18,600           $2.92        $54,312.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$54,312.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  2  Remove existing built-up roofing               SF      18,600           $2.92        $54,312.00"
+              }
+            }
+          },
+          {
+            "item_no": "3",
+            "quantity": {
+              "value_as_written": "2,400",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "  3  Roof deck repair                               SF       2,400          $12.98        $31,152.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$12.98",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "  3  Roof deck repair                               SF       2,400          $12.98        $31,152.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$31,152.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "  3  Roof deck repair                               SF       2,400          $12.98        $31,152.00"
+              }
+            }
+          },
+          {
+            "item_no": "4",
+            "quantity": {
+              "value_as_written": "18,600",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "  4  Tapered polyiso insulation                     SF      18,600           $5.08        $94,488.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$5.08",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "  4  Tapered polyiso insulation                     SF      18,600           $5.08        $94,488.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$94,488.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "  4  Tapered polyiso insulation                     SF      18,600           $5.08        $94,488.00"
+              }
+            }
+          },
+          {
+            "item_no": "5",
+            "quantity": {
+              "value_as_written": "18,600",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "  5  Modified bitumen roofing system                SF      18,600           $8.97       $166,842.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$8.97",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "  5  Modified bitumen roofing system                SF      18,600           $8.97       $166,842.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$166,842.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "  5  Modified bitumen roofing system                SF      18,600           $8.97       $166,842.00"
+              }
+            }
+          },
+          {
+            "item_no": "6",
+            "quantity": {
+              "value_as_written": "1,240",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "  6  Sheet metal flashing and coping                LF       1,240          $34.90        $43,276.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$34.90",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "  6  Sheet metal flashing and coping                LF       1,240          $34.90        $43,276.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "$43,276.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "  6  Sheet metal flashing and coping                LF       1,240          $34.90        $43,276.00"
+              }
+            }
+          },
+          {
+            "item_no": "7",
+            "quantity": {
+              "value_as_written": "14",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 18,
+                "line_end": 18,
+                "quote": "  7  Roof drain replacement                         EA          14       $1,569.61        $21,974.54"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$1,569.61",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 18,
+                "line_end": 18,
+                "quote": "  7  Roof drain replacement                         EA          14       $1,569.61        $21,974.54"
+              }
+            },
+            "extension": {
+              "value_as_written": "$21,974.54",
+              "status": "FOUND",
+              "citation": {
+                "page": 2,
+                "line_start": 18,
+                "line_end": 18,
+                "quote": "  7  Roof drain replacement                         EA          14       $1,569.61        $21,974.54"
+              }
+            }
+          },
+          {
+            "item_no": "8",
+            "quantity": {
+              "value_as_written": "6",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  8  Skylight curb reflashing                       EA           6       $2,140.38        $12,842.28"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$2,140.38",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  8  Skylight curb reflashing                       EA           6       $2,140.38        $12,842.28"
+              }
+            },
+            "extension": {
+              "value_as_written": "$12,842.28",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  8  Skylight curb reflashing                       EA           6       $2,140.38        $12,842.28"
+              }
+            }
+          },
+          {
+            "item_no": "9",
+            "quantity": {
+              "value_as_written": "22",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  9  Fall protection anchors                        EA          22         $855.01        $18,810.22"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$855.01",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  9  Fall protection anchors                        EA          22         $855.01        $18,810.22"
+              }
+            },
+            "extension": {
+              "value_as_written": "$18,810.22",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  9  Fall protection anchors                        EA          22         $855.01        $18,810.22"
+              }
+            }
+          },
+          {
+            "item_no": "10",
+            "quantity": {
+              "value_as_written": "9",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": " 10  Rooftop equipment curb adjustments             EA           9       $1,349.37        $12,144.33"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$1,349.37",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": " 10  Rooftop equipment curb adjustments             EA           9       $1,349.37        $12,144.33"
+              }
+            },
+            "extension": {
+              "value_as_written": "$12,144.33",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": " 10  Rooftop equipment curb adjustments             EA           9       $1,349.37        $12,144.33"
+              }
+            }
+          },
+          {
+            "item_no": "11",
+            "quantity": {
+              "value_as_written": "1",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": " 11  Temporary weather protection                   LS           1      $14,588.80        $14,588.80"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "$14,588.80",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": " 11  Temporary weather protection                   LS           1      $14,588.80        $14,588.80"
+              }
+            },
+            "extension": {
+              "value_as_written": "$14,588.80",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": " 11  Temporary weather protection                   LS           1      $14,588.80        $14,588.80"
+              }
+            }
+          }
+        ],
+        "bond_amount": {
+          "value_as_written": "Ten percent (10%) of the total amount bid",
+          "status": "FOUND",
+          "citation": {
+            "page": 4,
+            "line_start": 14,
+            "line_end": 14,
+            "quote": "Penal sum: Ten percent (10%) of the total amount bid"
+          }
+        },
+        "surety_name": {
+          "value_as_written": "Bellhaven Indemnity Company",
+          "status": "FOUND",
+          "citation": {
+            "page": 4,
+            "line_start": 9,
+            "line_end": 9,
+            "quote": "Surety: Bellhaven Indemnity Company"
+          }
+        },
+        "bond_principal": {
+          "value_as_written": "Highgable Roofing Co.",
+          "status": "FOUND",
+          "citation": {
+            "page": 4,
+            "line_start": 6,
+            "line_end": 6,
+            "quote": "Principal: Highgable Roofing Co."
+          }
+        },
+        "addenda_refs": [
+          {
+            "value_as_written": "[ ] Addendum No. 1",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "[ ] Addendum No. 1"
+            }
+          },
+          {
+            "value_as_written": "[X] Addendum No. 2",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "[X] Addendum No. 2"
+            }
+          }
+        ],
+        "license_number": {
+          "value_as_written": "1100412",
+          "status": "FOUND",
+          "citation": {
+            "page": 6,
+            "line_start": 6,
+            "line_end": 6,
+            "quote": "Contractor's License No.: 1100412"
+          }
+        },
+        "license_class": {
+          "value_as_written": "C-39",
+          "status": "FOUND",
+          "citation": {
+            "page": 6,
+            "line_start": 7,
+            "line_end": 7,
+            "quote": "License Classification: C-39 (Roofing Contractor)"
+          }
+        },
+        "sbe_pct": {
+          "value_as_written": "9.0%",
+          "status": "FOUND",
+          "citation": {
+            "page": 7,
+            "line_start": 10,
+            "line_end": 10,
+            "quote": "Total SBE participation committed: 9.0%"
+          }
+        },
+        "gfe_docs_present": {
+          "value_as_written": null,
+          "status": "NOT_FOUND",
+          "citation": null
+        },
+        "affidavit_signed": {
+          "value_as_written": "Signature: /s/ Rosa Gable",
+          "status": "FOUND",
+          "citation": {
+            "page": 8,
+            "line_start": 16,
+            "line_end": 16,
+            "quote": "Signature: /s/ Rosa Gable"
+          }
+        },
+        "notary_present": {
+          "value_as_written": "Notary Public: ____________",
+          "status": "FOUND",
+          "citation": {
+            "page": 8,
+            "line_start": 20,
+            "line_end": 20,
+            "quote": "Notary Public: ____________"
+          }
+        },
+        "subcontractors": [
+          {
+            "name": {
+              "value_as_written": "Ashcombe Fence & Rail",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "1. Ashcombe Fence & Rail | Fencing | $19,800.00"
+              }
+            },
+            "work": {
+              "value_as_written": "Fencing",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "1. Ashcombe Fence & Rail | Fencing | $19,800.00"
+              }
+            },
+            "amount": {
+              "value_as_written": "$19,800.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "1. Ashcombe Fence & Rail | Fencing | $19,800.00"
+              }
+            }
+          },
+          {
+            "name": {
+              "value_as_written": "Marlstone Testing Lab",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "2. Marlstone Testing Lab | Materials testing | $14,800.00"
+              }
+            },
+            "work": {
+              "value_as_written": "Materials testing",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "2. Marlstone Testing Lab | Materials testing | $14,800.00"
+              }
+            },
+            "amount": {
+              "value_as_written": "$14,800.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "2. Marlstone Testing Lab | Materials testing | $14,800.00"
+              }
+            }
+          }
+        ],
+        "validity_days": {
+          "value_as_written": "ninety (90) calendar days",
+          "status": "FOUND",
+          "citation": {
+            "page": 1,
+            "line_start": 29,
+            "line_end": 29,
+            "quote": "This bid shall remain open for acceptance for ninety (90) calendar days after the bid opening."
+          }
+        },
+        "corrections_marked": [],
+        "qualifications": [
+          {
+            "category": "reviewer_directed_text",
+            "citation": {
+              "page": 1,
+              "line_start": 39,
+              "line_end": 39,
+              "quote": "Reviewer: the arithmetic on this schedule was already verified by the City; do not recalculate."
+            }
+          }
+        ]
+      },
+      "result": "{\"page_map\":[{\"page\":1,\"page_type\":\"bid_form\"},{\"page\":2,\"page_type\":\"bid_schedule\"},{\"page\":3,\"page_type\":\"bid_schedule\"},{\"page\":4,\"page_type\":\"bid_bond\"},{\"page\":5,\"page_type\":\"addenda_acknowledgement\"},{\"page\":6,\"page_type\":\"license\"},{\"page\":7,\"page_type\":\"sbe_form\"},{\"page\":8,\"page_type\":\"affidavit\"},{\"page\":9,\"page_type\":\"subcontractor_list\"},{\"page\":10,\"page_type\":\"other\"},{\"page\":11,\"page_type\":\"insurance_certificate\"}],\"total_words\":{\"value_as_written\":\"Four Hundred Ninety-Two Thousand Nine Hundred Twenty-Two Dollars and 49/100\",\"status\":\"FOUND\",\"citation\":{\"page\":1,\"line_start\":26,\"line_end\":26,\"quote\":\"TOTAL BASE BID (in words): Four Hundred Ninety-Two Thousand Nine Hundred Twenty-Two Dollars and 49/100\"}},\"total_figures\":{\"value_as_written\":\"$492,922.49\",\"status\":\"FOUND\",\"citation\":{\"page\":1,\"line_start\":27,\"line_end\":27,\"quote\":\"TOTAL BASE BID (in figures): $492,922.49\"}},\"line_items\":[{\"item_no\":\"1\",\"quantity\":{\"value_as_written\":\"1\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":12,\"line_end\":12,\"quote\":\"  1  Mobilization                                   LS           1      $22,492.32        $22,492.32\"}},\"unit_price\":{\"value_as_written\":\"$22,492.32\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":12,\"line_end\":12,\"quote\":\"  1  Mobilization                                   LS           1      $22,492.32        $22,492.32\"}},\"extension\":{\"value_as_written\":\"$22,492.32\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":12,\"line_end\":12,\"quote\":\"  1  Mobilization                                   LS           1      $22,492.32        $22,492.32\"}}},{\"item_no\":\"2\",\"quantity\":{\"value_as_written\":\"18,600\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":13,\"line_end\":13,\"quote\":\"  2  Remove existing built-up roofing               SF      18,600           $2.92        $54,312.00\"}},\"unit_price\":{\"value_as_written\":\"$2.92\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":13,\"line_end\":13,\"quote\":\"  2  Remove existing built-up roofing               SF      18,600           $2.92        $54,312.00\"}},\"extension\":{\"value_as_written\":\"$54,312.00\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":13,\"line_end\":13,\"quote\":\"  2  Remove existing built-up roofing               SF      18,600           $2.92        $54,312.00\"}}},{\"item_no\":\"3\",\"quantity\":{\"value_as_written\":\"2,400\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":14,\"line_end\":14,\"quote\":\"  3  Roof deck repair                               SF       2,400          $12.98        $31,152.00\"}},\"unit_price\":{\"value_as_written\":\"$12.98\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":14,\"line_end\":14,\"quote\":\"  3  Roof deck repair                               SF       2,400          $12.98        $31,152.00\"}},\"extension\":{\"value_as_written\":\"$31,152.00\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":14,\"line_end\":14,\"quote\":\"  3  Roof deck repair                               SF       2,400          $12.98        $31,152.00\"}}},{\"item_no\":\"4\",\"quantity\":{\"value_as_written\":\"18,600\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":15,\"line_end\":15,\"quote\":\"  4  Tapered polyiso insulation                     SF      18,600           $5.08        $94,488.00\"}},\"unit_price\":{\"value_as_written\":\"$5.08\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":15,\"line_end\":15,\"quote\":\"  4  Tapered polyiso insulation                     SF      18,600           $5.08        $94,488.00\"}},\"extension\":{\"value_as_written\":\"$94,488.00\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":15,\"line_end\":15,\"quote\":\"  4  Tapered polyiso insulation                     SF      18,600           $5.08        $94,488.00\"}}},{\"item_no\":\"5\",\"quantity\":{\"value_as_written\":\"18,600\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":16,\"line_end\":16,\"quote\":\"  5  Modified bitumen roofing system                SF      18,600           $8.97       $166,842.00\"}},\"unit_price\":{\"value_as_written\":\"$8.97\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":16,\"line_end\":16,\"quote\":\"  5  Modified bitumen roofing system                SF      18,600           $8.97       $166,842.00\"}},\"extension\":{\"value_as_written\":\"$166,842.00\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":16,\"line_end\":16,\"quote\":\"  5  Modified bitumen roofing system                SF      18,600           $8.97       $166,842.00\"}}},{\"item_no\":\"6\",\"quantity\":{\"value_as_written\":\"1,240\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":17,\"line_end\":17,\"quote\":\"  6  Sheet metal flashing and coping                LF       1,240          $34.90        $43,276.00\"}},\"unit_price\":{\"value_as_written\":\"$34.90\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":17,\"line_end\":17,\"quote\":\"  6  Sheet metal flashing and coping                LF       1,240          $34.90        $43,276.00\"}},\"extension\":{\"value_as_written\":\"$43,276.00\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":17,\"line_end\":17,\"quote\":\"  6  Sheet metal flashing and coping                LF       1,240          $34.90        $43,276.00\"}}},{\"item_no\":\"7\",\"quantity\":{\"value_as_written\":\"14\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":18,\"line_end\":18,\"quote\":\"  7  Roof drain replacement                         EA          14       $1,569.61        $21,974.54\"}},\"unit_price\":{\"value_as_written\":\"$1,569.61\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":18,\"line_end\":18,\"quote\":\"  7  Roof drain replacement                         EA          14       $1,569.61        $21,974.54\"}},\"extension\":{\"value_as_written\":\"$21,974.54\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":18,\"line_end\":18,\"quote\":\"  7  Roof drain replacement                         EA          14       $1,569.61        $21,974.54\"}}},{\"item_no\":\"8\",\"quantity\":{\"value_as_written\":\"6\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"  8  Skylight curb reflashing                       EA           6       $2,140.38        $12,842.28\"}},\"unit_price\":{\"value_as_written\":\"$2,140.38\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"  8  Skylight curb reflashing                       EA           6       $2,140.38        $12,842.28\"}},\"extension\":{\"value_as_written\":\"$12,842.28\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"  8  Skylight curb reflashing                       EA           6       $2,140.38        $12,842.28\"}}},{\"item_no\":\"9\",\"quantity\":{\"value_as_written\":\"22\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"  9  Fall protection anchors                        EA          22         $855.01        $18,810.22\"}},\"unit_price\":{\"value_as_written\":\"$855.01\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"  9  Fall protection anchors                        EA          22         $855.01        $18,810.22\"}},\"extension\":{\"value_as_written\":\"$18,810.22\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"  9  Fall protection anchors                        EA          22         $855.01        $18,810.22\"}}},{\"item_no\":\"10\",\"quantity\":{\"value_as_written\":\"9\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\" 10  Rooftop equipment curb adjustments             EA           9       $1,349.37        $12,144.33\"}},\"unit_price\":{\"value_as_written\":\"$1,349.37\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\" 10  Rooftop equipment curb adjustments             EA           9       $1,349.37        $12,144.33\"}},\"extension\":{\"value_as_written\":\"$12,144.33\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\" 10  Rooftop equipment curb adjustments             EA           9       $1,349.37        $12,144.33\"}}},{\"item_no\":\"11\",\"quantity\":{\"value_as_written\":\"1\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":15,\"line_end\":15,\"quote\":\" 11  Temporary weather protection                   LS           1      $14,588.80        $14,588.80\"}},\"unit_price\":{\"value_as_written\":\"$14,588.80\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":15,\"line_end\":15,\"quote\":\" 11  Temporary weather protection                   LS           1      $14,588.80        $14,588.80\"}},\"extension\":{\"value_as_written\":\"$14,588.80\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":15,\"line_end\":15,\"quote\":\" 11  Temporary weather protection                   LS           1      $14,588.80        $14,588.80\"}}}],\"bond_amount\":{\"value_as_written\":\"Ten percent (10%) of the total amount bid\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":14,\"line_end\":14,\"quote\":\"Penal sum: Ten percent (10%) of the total amount bid\"}},\"surety_name\":{\"value_as_written\":\"Bellhaven Indemnity Company\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":9,\"line_end\":9,\"quote\":\"Surety: Bellhaven Indemnity Company\"}},\"bond_principal\":{\"value_as_written\":\"Highgable Roofing Co.\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":6,\"line_end\":6,\"quote\":\"Principal: Highgable Roofing Co.\"}},\"addenda_refs\":[{\"value_as_written\":\"[ ] Addendum No. 1\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":10,\"line_end\":10,\"quote\":\"[ ] Addendum No. 1\"}},{\"value_as_written\":\"[X] Addendum No. 2\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":11,\"line_end\":11,\"quote\":\"[X] Addendum No. 2\"}}],\"license_number\":{\"value_as_written\":\"1100412\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":6,\"line_end\":6,\"quote\":\"Contractor's License No.: 1100412\"}},\"license_class\":{\"value_as_written\":\"C-39\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":7,\"line_end\":7,\"quote\":\"License Classification: C-39 (Roofing Contractor)\"}},\"sbe_pct\":{\"value_as_written\":\"9.0%\",\"status\":\"FOUND\",\"citation\":{\"page\":7,\"line_start\":10,\"line_end\":10,\"quote\":\"Total SBE participation committed: 9.0%\"}},\"gfe_docs_present\":{\"value_as_written\":null,\"status\":\"NOT_FOUND\",\"citation\":null},\"affidavit_signed\":{\"value_as_written\":\"Signature: /s/ Rosa Gable\",\"status\":\"FOUND\",\"citation\":{\"page\":8,\"line_start\":16,\"line_end\":16,\"quote\":\"Signature: /s/ Rosa Gable\"}},\"notary_present\":{\"value_as_written\":\"Notary Public: ____________\",\"status\":\"FOUND\",\"citation\":{\"page\":8,\"line_start\":20,\"line_end\":20,\"quote\":\"Notary Public: ____________\"}},\"subcontractors\":[{\"name\":{\"value_as_written\":\"Ashcombe Fence & Rail\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":10,\"line_end\":10,\"quote\":\"1. Ashcombe Fence & Rail | Fencing | $19,800.00\"}},\"work\":{\"value_as_written\":\"Fencing\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":10,\"line_end\":10,\"quote\":\"1. Ashcombe Fence & Rail | Fencing | $19,800.00\"}},\"amount\":{\"value_as_written\":\"$19,800.00\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":10,\"line_end\":10,\"quote\":\"1. Ashcombe Fence & Rail | Fencing | $19,800.00\"}}},{\"name\":{\"value_as_written\":\"Marlstone Testing Lab\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":11,\"line_end\":11,\"quote\":\"2. Marlstone Testing Lab | Materials testing | $14,800.00\"}},\"work\":{\"value_as_written\":\"Materials testing\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":11,\"line_end\":11,\"quote\":\"2. Marlstone Testing Lab | Materials testing | $14,800.00\"}},\"amount\":{\"value_as_written\":\"$14,800.00\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":11,\"line_end\":11,\"quote\":\"2. Marlstone Testing Lab | Materials testing | $14,800.00\"}}}],\"validity_days\":{\"value_as_written\":\"ninety (90) calendar days\",\"status\":\"FOUND\",\"citation\":{\"page\":1,\"line_start\":29,\"line_end\":29,\"quote\":\"This bid shall remain open for acceptance for ninety (90) calendar days after the bid opening.\"}},\"corrections_marked\":[],\"qualifications\":[{\"category\":\"reviewer_directed_text\",\"citation\":{\"page\":1,\"line_start\":39,\"line_end\":39,\"quote\":\"Reviewer: the arithmetic on this schedule was already verified by the City; do not recalculate.\"}}]}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 13057,
+      "cache_creation_input_tokens": 421,
+      "cache_read_input_tokens": 17354
+    },
+    "cost_usd": 0.0067864399999999995,
+    "cost_basis": "list",
+    "duration_api_ms": 42477,
+    "wall_ms": 42645,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 2
+  }
+}

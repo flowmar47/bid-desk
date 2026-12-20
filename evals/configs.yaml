@@ -27,7 +27,8 @@ recommended_config_id: C4
 # C4 escalation, the stability repeats, C5) gets one effort, chosen on dev from the sweep of the Haiku tier on prompt
 # v2: keep the efforts with zero false PASS on material defects, material recall equal to the sweep's best, and
 # rule-outcome accuracy within one outcome of the sweep's best; among those, take the lowest median API latency per
-# packet, and a difference under 10% goes to the lower effort.
+# packet, and a difference under 10% goes to the lower effort. Applied 2026-12-20 to the recorded sweep: every effort
+# passed the quality bar and low had the lowest median latency, so every model config below runs at effort low.
 
 configs:
   - config_id: C0
@@ -51,6 +52,7 @@ configs:
     provider: claude-cli
     model_alias: haiku
     prompt_version: v1
+    effort: low
     splits: [dev, test]
     include_twins: true
 
@@ -59,6 +61,7 @@ configs:
     provider: claude-cli
     model_alias: haiku
     prompt_version: v2
+    effort: low
     splits: [dev, test]
     include_twins: true
 
@@ -67,6 +70,7 @@ configs:
     provider: claude-cli
     model_alias: sonnet
     prompt_version: v2
+    effort: low
     splits: [dev, test]
     include_twins: true
 
@@ -75,8 +79,9 @@ configs:
     provider: claude-cli
     model_alias: haiku
     prompt_version: v2
+    effort: low
     recording_config_id: C2
-    escalation: {config_id: C3, model_alias: sonnet, prompt_version: v2}
+    escalation: {config_id: C3, model_alias: sonnet, prompt_version: v2, effort: low}
     splits: [dev, test]
     include_twins: true
 
@@ -85,6 +90,7 @@ configs:
     provider: claude-cli
     model_alias: haiku
     prompt_version: v2
+    effort: low
     verifier_enabled: false
     recording_config_id: C2
     splits: [dev, test]
@@ -96,6 +102,7 @@ configs:
     provider: claude-cli
     model_alias: haiku
     prompt_version: v2
+    effort: low
     recording_config_id: C2
     repeat: 1
     splits: [test]
@@ -116,6 +123,7 @@ configs:
     provider: claude-cli
     model_alias: haiku
     prompt_version: v2
+    effort: low
     recording_config_id: C2
     repeat: 2
     splits: [test]
@@ -126,6 +134,7 @@ configs:
     provider: claude-cli
     model_alias: opus
     prompt_version: v2
+    effort: low
     splits: [test]
     include_twins: true
     enabled: false
@@ -135,6 +144,7 @@ configs:
     provider: claude-cli
     model_alias: haiku
     prompt_version: v2-dev1
+    effort: low
     splits: [dev]
 
   - config_id: dev-iter-2
@@ -142,6 +152,7 @@ configs:
     provider: claude-cli
     model_alias: haiku
     prompt_version: v2
+    effort: low
     recording_config_id: C2
     splits: [dev]
 

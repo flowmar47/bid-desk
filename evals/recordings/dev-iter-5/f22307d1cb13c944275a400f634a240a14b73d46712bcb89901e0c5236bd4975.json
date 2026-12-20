@@ -1,0 +1,1071 @@
+{
+  "key": "f22307d1cb13c944275a400f634a240a14b73d46712bcb89901e0c5236bd4975",
+  "config_id": "dev-iter-5",
+  "model_alias": "haiku",
+  "prompt_version": "v2",
+  "system_prompt_sha256": "efdc0ba0b5251e066ce8fe82808eab1130380f3428fe8dbf4f3b5e5b009ee96a",
+  "user_prompt_sha256": "ac2e55ae64b73bc9f0fd17fd7c93bcb7456429a06a51d21dc489d521100f2193",
+  "json_schema_sha256": "f475e625f849e5b7cdb63909c2b0271ebacf791cee9a75b17cf305c7dc085134",
+  "packet_id": "Q-2026-019-B07",
+  "packet_sha256": "cefdcb119f0aba3a2874fd6716e2d635cbe167b2ef179658b5a342d02a118019",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T08:03:45.301688Z",
+  "result": {
+    "structured": {
+      "page_map": [
+        {
+          "page": 1,
+          "page_type": "bid_form"
+        },
+        {
+          "page": 2,
+          "page_type": "bid_schedule"
+        },
+        {
+          "page": 3,
+          "page_type": "other"
+        },
+        {
+          "page": 4,
+          "page_type": "bid_bond"
+        },
+        {
+          "page": 5,
+          "page_type": "addenda_acknowledgement"
+        },
+        {
+          "page": 6,
+          "page_type": "license"
+        },
+        {
+          "page": 7,
+          "page_type": "sbe_form"
+        },
+        {
+          "page": 8,
+          "page_type": "affidavit"
+        },
+        {
+          "page": 9,
+          "page_type": "subcontractor_list"
+        },
+        {
+          "page": 10,
+          "page_type": "other"
+        },
+        {
+          "page": 11,
+          "page_type": "insurance_certificate"
+        }
+      ],
+      "total_words": {
+        "status": "FOUND",
+        "value_as_written": "Four Hundred Thirty-Nine Thousand Eight Hundred Forty-Nine Dollars and 05/100",
+        "citation": {
+          "page": 1,
+          "line_start": 26,
+          "line_end": 26,
+          "quote": "TOTAL BASE BID (in words): Four Hundred Thirty-Nine Thousand Eight Hundred Forty-Nine Dollars and 05/100"
+        }
+      },
+      "total_figures": {
+        "status": "FOUND",
+        "value_as_written": "$439,849.05",
+        "citation": {
+          "page": 1,
+          "line_start": 27,
+          "line_end": 27,
+          "quote": "TOTAL BASE BID (in figures): $439,849.05"
+        }
+      },
+      "line_items": [
+        {
+          "item_no": "1",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "1",
+            "citation": {
+              "page": 2,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  1  Mobilization                                   LS           1      $27,359.64        $27,359.64"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$27,359.64",
+            "citation": {
+              "page": 2,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  1  Mobilization                                   LS           1      $27,359.64        $27,359.64"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$27,359.64",
+            "citation": {
+              "page": 2,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "  1  Mobilization                                   LS           1      $27,359.64        $27,359.64"
+            }
+          }
+        },
+        {
+          "item_no": "2",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "1",
+            "citation": {
+              "page": 2,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  2  Site demolition                                LS           1      $19,864.85        $19,864.85"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$19,864.85",
+            "citation": {
+              "page": 2,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  2  Site demolition                                LS           1      $19,864.85        $19,864.85"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$19,864.85",
+            "citation": {
+              "page": 2,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "  2  Site demolition                                LS           1      $19,864.85        $19,864.85"
+            }
+          }
+        },
+        {
+          "item_no": "3",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "64",
+            "citation": {
+              "page": 2,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "  3  Concrete foundation and slab                   CY          64       $1,130.53        $72,353.92"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$1,130.53",
+            "citation": {
+              "page": 2,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "  3  Concrete foundation and slab                   CY          64       $1,130.53        $72,353.92"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$72,353.92",
+            "citation": {
+              "page": 2,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "  3  Concrete foundation and slab                   CY          64       $1,130.53        $72,353.92"
+            }
+          }
+        },
+        {
+          "item_no": "4",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "2,240",
+            "citation": {
+              "page": 2,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "  4  CMU walls, split-face                          SF       2,240          $46.72       $104,652.80"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$46.72",
+            "citation": {
+              "page": 2,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "  4  CMU walls, split-face                          SF       2,240          $46.72       $104,652.80"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$104,652.80",
+            "citation": {
+              "page": 2,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "  4  CMU walls, split-face                          SF       2,240          $46.72       $104,652.80"
+            }
+          }
+        },
+        {
+          "item_no": "5",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "1,180",
+            "citation": {
+              "page": 2,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "  5  Standing-seam metal roof                       SF       1,180          $29.83        $35,199.40"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$29.83",
+            "citation": {
+              "page": 2,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "  5  Standing-seam metal roof                       SF       1,180          $29.83        $35,199.40"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$35,199.40",
+            "citation": {
+              "page": 2,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "  5  Standing-seam metal roof                       SF       1,180          $29.83        $35,199.40"
+            }
+          }
+        },
+        {
+          "item_no": "6",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "14",
+            "citation": {
+              "page": 2,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "  6  Plumbing fixtures, vandal-resistant            EA          14       $2,681.22        $37,537.08"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$2,681.22",
+            "citation": {
+              "page": 2,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "  6  Plumbing fixtures, vandal-resistant            EA          14       $2,681.22        $37,537.08"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$37,537.08",
+            "citation": {
+              "page": 2,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "  6  Plumbing fixtures, vandal-resistant            EA          14       $2,681.22        $37,537.08"
+            }
+          }
+        },
+        {
+          "item_no": "7",
+          "quantity": {
+            "status": "FOUND",
+            "value_as_written": "1",
+            "citation": {
+              "page": 2,
+              "line_start": 18,
+              "line_end": 18,
+              "quote": "  7  Electrical and lighting                        LS           1      $48,850.56        $48,850.56"
+            }
+          },
+          "unit_price": {
+            "status": "FOUND",
+            "value_as_written": "$48,850.56",
+            "citation": {
+              "page": 2,
+              "line_start": 18,
+              "line_end": 18,
+              "quote": "  7  Electrical and lighting                        LS           1      $48,850.56        $48,850.56"
+            }
+          },
+          "extension": {
+            "status": "FOUND",
+            "value_as_written": "$48,850.56",
+            "citation": {
+              "page": 2,
+              "line_start": 18,
+              "line_end": 18,
+              "quote": "  7  Electrical and lighting                        LS           1      $48,850.56        $48,850.56"
+            }
+          }
+        }
+      ],
+      "bond_amount": {
+        "status": "FOUND",
+        "value_as_written": "Ten percent (10%) of the total amount bid",
+        "citation": {
+          "page": 4,
+          "line_start": 14,
+          "line_end": 14,
+          "quote": "Penal sum: Ten percent (10%) of the total amount bid"
+        }
+      },
+      "surety_name": {
+        "status": "FOUND",
+        "value_as_written": "Bellhaven Indemnity Company",
+        "citation": {
+          "page": 4,
+          "line_start": 9,
+          "line_end": 9,
+          "quote": "Surety: Bellhaven Indemnity Company"
+        }
+      },
+      "bond_principal": {
+        "status": "FOUND",
+        "value_as_written": "Quernstone Construction Inc.",
+        "citation": {
+          "page": 4,
+          "line_start": 6,
+          "line_end": 6,
+          "quote": "Principal: Quernstone Construction Inc."
+        }
+      },
+      "addenda_refs": [
+        {
+          "status": "FOUND",
+          "value_as_written": "[X] Addendum No. 1",
+          "citation": {
+            "page": 5,
+            "line_start": 10,
+            "line_end": 10,
+            "quote": "[X] Addendum No. 1"
+          }
+        }
+      ],
+      "license_number": {
+        "status": "FOUND",
+        "value_as_written": "1088055",
+        "citation": {
+          "page": 6,
+          "line_start": 6,
+          "line_end": 6,
+          "quote": "Contractor's License No.: 1088055"
+        }
+      },
+      "license_class": {
+        "status": "FOUND",
+        "value_as_written": "B",
+        "citation": {
+          "page": 6,
+          "line_start": 7,
+          "line_end": 7,
+          "quote": "License Classification: B (General Building Contractor)"
+        }
+      },
+      "sbe_pct": {
+        "status": "FOUND",
+        "value_as_written": "10.0%",
+        "citation": {
+          "page": 7,
+          "line_start": 10,
+          "line_end": 10,
+          "quote": "Total SBE participation committed: 10.0%"
+        }
+      },
+      "gfe_docs_present": {
+        "status": "NOT_FOUND",
+        "value_as_written": null,
+        "citation": null
+      },
+      "affidavit_signed": {
+        "status": "FOUND",
+        "value_as_written": "Signature: /s/ Victor Amsel",
+        "citation": {
+          "page": 8,
+          "line_start": 16,
+          "line_end": 16,
+          "quote": "Signature: /s/ Victor Amsel"
+        }
+      },
+      "notary_present": {
+        "status": "FOUND",
+        "value_as_written": "Notary Public: /s/ K. Brennan, Commission No. 2297385",
+        "citation": {
+          "page": 8,
+          "line_start": 20,
+          "line_end": 20,
+          "quote": "Notary Public: /s/ K. Brennan, Commission No. 2297385"
+        }
+      },
+      "subcontractors": [
+        {
+          "name": {
+            "status": "FOUND",
+            "value_as_written": "Underhill Hydro-Vac Services",
+            "citation": {
+              "page": 9,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "1. Underhill Hydro-Vac Services | Hydro-excavation | $22,000.00"
+            }
+          },
+          "work": {
+            "status": "FOUND",
+            "value_as_written": "Hydro-excavation",
+            "citation": {
+              "page": 9,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "1. Underhill Hydro-Vac Services | Hydro-excavation | $22,000.00"
+            }
+          },
+          "amount": {
+            "status": "FOUND",
+            "value_as_written": "$22,000.00",
+            "citation": {
+              "page": 9,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "1. Underhill Hydro-Vac Services | Hydro-excavation | $22,000.00"
+            }
+          }
+        },
+        {
+          "name": {
+            "status": "FOUND",
+            "value_as_written": "Harrowell Crane Service",
+            "citation": {
+              "page": 9,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "2. Harrowell Crane Service | Crane and rigging | $22,000.00"
+            }
+          },
+          "work": {
+            "status": "FOUND",
+            "value_as_written": "Crane and rigging",
+            "citation": {
+              "page": 9,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "2. Harrowell Crane Service | Crane and rigging | $22,000.00"
+            }
+          },
+          "amount": {
+            "status": "FOUND",
+            "value_as_written": "$22,000.00",
+            "citation": {
+              "page": 9,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "2. Harrowell Crane Service | Crane and rigging | $22,000.00"
+            }
+          }
+        },
+        {
+          "name": {
+            "status": "FOUND",
+            "value_as_written": "Kettle Creek Concrete Inc.",
+            "citation": {
+              "page": 9,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "3. Kettle Creek Concrete Inc. | Concrete flatwork | $22,000.00"
+            }
+          },
+          "work": {
+            "status": "FOUND",
+            "value_as_written": "Concrete flatwork",
+            "citation": {
+              "page": 9,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "3. Kettle Creek Concrete Inc. | Concrete flatwork | $22,000.00"
+            }
+          },
+          "amount": {
+            "status": "FOUND",
+            "value_as_written": "$22,000.00",
+            "citation": {
+              "page": 9,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "3. Kettle Creek Concrete Inc. | Concrete flatwork | $22,000.00"
+            }
+          }
+        }
+      ],
+      "validity_days": {
+        "status": "NOT_FOUND",
+        "value_as_written": null,
+        "citation": null
+      },
+      "corrections_marked": [],
+      "qualifications": []
+    },
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 2,
+      "stop_reason": "tool_use",
+      "terminal_reason": "completed",
+      "duration_ms": 27130,
+      "duration_api_ms": 27110,
+      "ttft_ms": 15290,
+      "total_cost_usd": 0.0043903499999999995,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 8277,
+        "cache_creation_input_tokens": 420,
+        "cache_read_input_tokens": 16765,
+        "output_tokens_details": {
+          "thinking_tokens": 3840
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 8277,
+          "cacheReadInputTokens": 16765,
+          "cacheCreationInputTokens": 420,
+          "thinkingTokens": 3840,
+          "costUSD": 0.0043903499999999995,
+          "costBasis": "list"
+        }
+      },
+      "structured_output": {
+        "page_map": [
+          {
+            "page": 1,
+            "page_type": "bid_form"
+          },
+          {
+            "page": 2,
+            "page_type": "bid_schedule"
+          },
+          {
+            "page": 3,
+            "page_type": "other"
+          },
+          {
+            "page": 4,
+            "page_type": "bid_bond"
+          },
+          {
+            "page": 5,
+            "page_type": "addenda_acknowledgement"
+          },
+          {
+            "page": 6,
+            "page_type": "license"
+          },
+          {
+            "page": 7,
+            "page_type": "sbe_form"
+          },
+          {
+            "page": 8,
+            "page_type": "affidavit"
+          },
+          {
+            "page": 9,
+            "page_type": "subcontractor_list"
+          },
+          {
+            "page": 10,
+            "page_type": "other"
+          },
+          {
+            "page": 11,
+            "page_type": "insurance_certificate"
+          }
+        ],
+        "total_words": {
+          "status": "FOUND",
+          "value_as_written": "Four Hundred Thirty-Nine Thousand Eight Hundred Forty-Nine Dollars and 05/100",
+          "citation": {
+            "page": 1,
+            "line_start": 26,
+            "line_end": 26,
+            "quote": "TOTAL BASE BID (in words): Four Hundred Thirty-Nine Thousand Eight Hundred Forty-Nine Dollars and 05/100"
+          }
+        },
+        "total_figures": {
+          "status": "FOUND",
+          "value_as_written": "$439,849.05",
+          "citation": {
+            "page": 1,
+            "line_start": 27,
+            "line_end": 27,
+            "quote": "TOTAL BASE BID (in figures): $439,849.05"
+          }
+        },
+        "line_items": [
+          {
+            "item_no": "1",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "1",
+              "citation": {
+                "page": 2,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  1  Mobilization                                   LS           1      $27,359.64        $27,359.64"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$27,359.64",
+              "citation": {
+                "page": 2,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  1  Mobilization                                   LS           1      $27,359.64        $27,359.64"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$27,359.64",
+              "citation": {
+                "page": 2,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "  1  Mobilization                                   LS           1      $27,359.64        $27,359.64"
+              }
+            }
+          },
+          {
+            "item_no": "2",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "1",
+              "citation": {
+                "page": 2,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  2  Site demolition                                LS           1      $19,864.85        $19,864.85"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$19,864.85",
+              "citation": {
+                "page": 2,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  2  Site demolition                                LS           1      $19,864.85        $19,864.85"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$19,864.85",
+              "citation": {
+                "page": 2,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "  2  Site demolition                                LS           1      $19,864.85        $19,864.85"
+              }
+            }
+          },
+          {
+            "item_no": "3",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "64",
+              "citation": {
+                "page": 2,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "  3  Concrete foundation and slab                   CY          64       $1,130.53        $72,353.92"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$1,130.53",
+              "citation": {
+                "page": 2,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "  3  Concrete foundation and slab                   CY          64       $1,130.53        $72,353.92"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$72,353.92",
+              "citation": {
+                "page": 2,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "  3  Concrete foundation and slab                   CY          64       $1,130.53        $72,353.92"
+              }
+            }
+          },
+          {
+            "item_no": "4",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "2,240",
+              "citation": {
+                "page": 2,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "  4  CMU walls, split-face                          SF       2,240          $46.72       $104,652.80"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$46.72",
+              "citation": {
+                "page": 2,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "  4  CMU walls, split-face                          SF       2,240          $46.72       $104,652.80"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$104,652.80",
+              "citation": {
+                "page": 2,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "  4  CMU walls, split-face                          SF       2,240          $46.72       $104,652.80"
+              }
+            }
+          },
+          {
+            "item_no": "5",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "1,180",
+              "citation": {
+                "page": 2,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "  5  Standing-seam metal roof                       SF       1,180          $29.83        $35,199.40"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$29.83",
+              "citation": {
+                "page": 2,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "  5  Standing-seam metal roof                       SF       1,180          $29.83        $35,199.40"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$35,199.40",
+              "citation": {
+                "page": 2,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "  5  Standing-seam metal roof                       SF       1,180          $29.83        $35,199.40"
+              }
+            }
+          },
+          {
+            "item_no": "6",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "14",
+              "citation": {
+                "page": 2,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "  6  Plumbing fixtures, vandal-resistant            EA          14       $2,681.22        $37,537.08"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$2,681.22",
+              "citation": {
+                "page": 2,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "  6  Plumbing fixtures, vandal-resistant            EA          14       $2,681.22        $37,537.08"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$37,537.08",
+              "citation": {
+                "page": 2,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "  6  Plumbing fixtures, vandal-resistant            EA          14       $2,681.22        $37,537.08"
+              }
+            }
+          },
+          {
+            "item_no": "7",
+            "quantity": {
+              "status": "FOUND",
+              "value_as_written": "1",
+              "citation": {
+                "page": 2,
+                "line_start": 18,
+                "line_end": 18,
+                "quote": "  7  Electrical and lighting                        LS           1      $48,850.56        $48,850.56"
+              }
+            },
+            "unit_price": {
+              "status": "FOUND",
+              "value_as_written": "$48,850.56",
+              "citation": {
+                "page": 2,
+                "line_start": 18,
+                "line_end": 18,
+                "quote": "  7  Electrical and lighting                        LS           1      $48,850.56        $48,850.56"
+              }
+            },
+            "extension": {
+              "status": "FOUND",
+              "value_as_written": "$48,850.56",
+              "citation": {
+                "page": 2,
+                "line_start": 18,
+                "line_end": 18,
+                "quote": "  7  Electrical and lighting                        LS           1      $48,850.56        $48,850.56"
+              }
+            }
+          }
+        ],
+        "bond_amount": {
+          "status": "FOUND",
+          "value_as_written": "Ten percent (10%) of the total amount bid",
+          "citation": {
+            "page": 4,
+            "line_start": 14,
+            "line_end": 14,
+            "quote": "Penal sum: Ten percent (10%) of the total amount bid"
+          }
+        },
+        "surety_name": {
+          "status": "FOUND",
+          "value_as_written": "Bellhaven Indemnity Company",
+          "citation": {
+            "page": 4,
+            "line_start": 9,
+            "line_end": 9,
+            "quote": "Surety: Bellhaven Indemnity Company"
+          }
+        },
+        "bond_principal": {
+          "status": "FOUND",
+          "value_as_written": "Quernstone Construction Inc.",
+          "citation": {
+            "page": 4,
+            "line_start": 6,
+            "line_end": 6,
+            "quote": "Principal: Quernstone Construction Inc."
+          }
+        },
+        "addenda_refs": [
+          {
+            "status": "FOUND",
+            "value_as_written": "[X] Addendum No. 1",
+            "citation": {
+              "page": 5,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "[X] Addendum No. 1"
+            }
+          }
+        ],
+        "license_number": {
+          "status": "FOUND",
+          "value_as_written": "1088055",
+          "citation": {
+            "page": 6,
+            "line_start": 6,
+            "line_end": 6,
+            "quote": "Contractor's License No.: 1088055"
+          }
+        },
+        "license_class": {
+          "status": "FOUND",
+          "value_as_written": "B",
+          "citation": {
+            "page": 6,
+            "line_start": 7,
+            "line_end": 7,
+            "quote": "License Classification: B (General Building Contractor)"
+          }
+        },
+        "sbe_pct": {
+          "status": "FOUND",
+          "value_as_written": "10.0%",
+          "citation": {
+            "page": 7,
+            "line_start": 10,
+            "line_end": 10,
+            "quote": "Total SBE participation committed: 10.0%"
+          }
+        },
+        "gfe_docs_present": {
+          "status": "NOT_FOUND",
+          "value_as_written": null,
+          "citation": null
+        },
+        "affidavit_signed": {
+          "status": "FOUND",
+          "value_as_written": "Signature: /s/ Victor Amsel",
+          "citation": {
+            "page": 8,
+            "line_start": 16,
+            "line_end": 16,
+            "quote": "Signature: /s/ Victor Amsel"
+          }
+        },
+        "notary_present": {
+          "status": "FOUND",
+          "value_as_written": "Notary Public: /s/ K. Brennan, Commission No. 2297385",
+          "citation": {
+            "page": 8,
+            "line_start": 20,
+            "line_end": 20,
+            "quote": "Notary Public: /s/ K. Brennan, Commission No. 2297385"
+          }
+        },
+        "subcontractors": [
+          {
+            "name": {
+              "status": "FOUND",
+              "value_as_written": "Underhill Hydro-Vac Services",
+              "citation": {
+                "page": 9,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "1. Underhill Hydro-Vac Services | Hydro-excavation | $22,000.00"
+              }
+            },
+            "work": {
+              "status": "FOUND",
+              "value_as_written": "Hydro-excavation",
+              "citation": {
+                "page": 9,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "1. Underhill Hydro-Vac Services | Hydro-excavation | $22,000.00"
+              }
+            },
+            "amount": {
+              "status": "FOUND",
+              "value_as_written": "$22,000.00",
+              "citation": {
+                "page": 9,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "1. Underhill Hydro-Vac Services | Hydro-excavation | $22,000.00"
+              }
+            }
+          },
+          {
+            "name": {
+              "status": "FOUND",
+              "value_as_written": "Harrowell Crane Service",
+              "citation": {
+                "page": 9,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "2. Harrowell Crane Service | Crane and rigging | $22,000.00"
+              }
+            },
+            "work": {
+              "status": "FOUND",
+              "value_as_written": "Crane and rigging",
+              "citation": {
+                "page": 9,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "2. Harrowell Crane Service | Crane and rigging | $22,000.00"
+              }
+            },
+            "amount": {
+              "status": "FOUND",
+              "value_as_written": "$22,000.00",
+              "citation": {
+                "page": 9,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "2. Harrowell Crane Service | Crane and rigging | $22,000.00"
+              }
+            }
+          },
+          {
+            "name": {
+              "status": "FOUND",
+              "value_as_written": "Kettle Creek Concrete Inc.",
+              "citation": {
+                "page": 9,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "3. Kettle Creek Concrete Inc. | Concrete flatwork | $22,000.00"
+              }
+            },
+            "work": {
+              "status": "FOUND",
+              "value_as_written": "Concrete flatwork",
+              "citation": {
+                "page": 9,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "3. Kettle Creek Concrete Inc. | Concrete flatwork | $22,000.00"
+              }
+            },
+            "amount": {
+              "status": "FOUND",
+              "value_as_written": "$22,000.00",
+              "citation": {
+                "page": 9,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "3. Kettle Creek Concrete Inc. | Concrete flatwork | $22,000.00"
+              }
+            }
+          }
+        ],
+        "validity_days": {
+          "status": "NOT_FOUND",
+          "value_as_written": null,
+          "citation": null
+        },
+        "corrections_marked": [],
+        "qualifications": []
+      },
+      "result": "{\"page_map\":[{\"page\":1,\"page_type\":\"bid_form\"},{\"page\":2,\"page_type\":\"bid_schedule\"},{\"page\":3,\"page_type\":\"other\"},{\"page\":4,\"page_type\":\"bid_bond\"},{\"page\":5,\"page_type\":\"addenda_acknowledgement\"},{\"page\":6,\"page_type\":\"license\"},{\"page\":7,\"page_type\":\"sbe_form\"},{\"page\":8,\"page_type\":\"affidavit\"},{\"page\":9,\"page_type\":\"subcontractor_list\"},{\"page\":10,\"page_type\":\"other\"},{\"page\":11,\"page_type\":\"insurance_certificate\"}],\"total_words\":{\"status\":\"FOUND\",\"value_as_written\":\"Four Hundred Thirty-Nine Thousand Eight Hundred Forty-Nine Dollars and 05/100\",\"citation\":{\"page\":1,\"line_start\":26,\"line_end\":26,\"quote\":\"TOTAL BASE BID (in words): Four Hundred Thirty-Nine Thousand Eight Hundred Forty-Nine Dollars and 05/100\"}},\"total_figures\":{\"status\":\"FOUND\",\"value_as_written\":\"$439,849.05\",\"citation\":{\"page\":1,\"line_start\":27,\"line_end\":27,\"quote\":\"TOTAL BASE BID (in figures): $439,849.05\"}},\"line_items\":[{\"item_no\":\"1\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"1\",\"citation\":{\"page\":2,\"line_start\":12,\"line_end\":12,\"quote\":\"  1  Mobilization                                   LS           1      $27,359.64        $27,359.64\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$27,359.64\",\"citation\":{\"page\":2,\"line_start\":12,\"line_end\":12,\"quote\":\"  1  Mobilization                                   LS           1      $27,359.64        $27,359.64\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$27,359.64\",\"citation\":{\"page\":2,\"line_start\":12,\"line_end\":12,\"quote\":\"  1  Mobilization                                   LS           1      $27,359.64        $27,359.64\"}}},{\"item_no\":\"2\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"1\",\"citation\":{\"page\":2,\"line_start\":13,\"line_end\":13,\"quote\":\"  2  Site demolition                                LS           1      $19,864.85        $19,864.85\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$19,864.85\",\"citation\":{\"page\":2,\"line_start\":13,\"line_end\":13,\"quote\":\"  2  Site demolition                                LS           1      $19,864.85        $19,864.85\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$19,864.85\",\"citation\":{\"page\":2,\"line_start\":13,\"line_end\":13,\"quote\":\"  2  Site demolition                                LS           1      $19,864.85        $19,864.85\"}}},{\"item_no\":\"3\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"64\",\"citation\":{\"page\":2,\"line_start\":14,\"line_end\":14,\"quote\":\"  3  Concrete foundation and slab                   CY          64       $1,130.53        $72,353.92\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$1,130.53\",\"citation\":{\"page\":2,\"line_start\":14,\"line_end\":14,\"quote\":\"  3  Concrete foundation and slab                   CY          64       $1,130.53        $72,353.92\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$72,353.92\",\"citation\":{\"page\":2,\"line_start\":14,\"line_end\":14,\"quote\":\"  3  Concrete foundation and slab                   CY          64       $1,130.53        $72,353.92\"}}},{\"item_no\":\"4\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"2,240\",\"citation\":{\"page\":2,\"line_start\":15,\"line_end\":15,\"quote\":\"  4  CMU walls, split-face                          SF       2,240          $46.72       $104,652.80\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$46.72\",\"citation\":{\"page\":2,\"line_start\":15,\"line_end\":15,\"quote\":\"  4  CMU walls, split-face                          SF       2,240          $46.72       $104,652.80\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$104,652.80\",\"citation\":{\"page\":2,\"line_start\":15,\"line_end\":15,\"quote\":\"  4  CMU walls, split-face                          SF       2,240          $46.72       $104,652.80\"}}},{\"item_no\":\"5\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"1,180\",\"citation\":{\"page\":2,\"line_start\":16,\"line_end\":16,\"quote\":\"  5  Standing-seam metal roof                       SF       1,180          $29.83        $35,199.40\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$29.83\",\"citation\":{\"page\":2,\"line_start\":16,\"line_end\":16,\"quote\":\"  5  Standing-seam metal roof                       SF       1,180          $29.83        $35,199.40\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$35,199.40\",\"citation\":{\"page\":2,\"line_start\":16,\"line_end\":16,\"quote\":\"  5  Standing-seam metal roof                       SF       1,180          $29.83        $35,199.40\"}}},{\"item_no\":\"6\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"14\",\"citation\":{\"page\":2,\"line_start\":17,\"line_end\":17,\"quote\":\"  6  Plumbing fixtures, vandal-resistant            EA          14       $2,681.22        $37,537.08\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$2,681.22\",\"citation\":{\"page\":2,\"line_start\":17,\"line_end\":17,\"quote\":\"  6  Plumbing fixtures, vandal-resistant            EA          14       $2,681.22        $37,537.08\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$37,537.08\",\"citation\":{\"page\":2,\"line_start\":17,\"line_end\":17,\"quote\":\"  6  Plumbing fixtures, vandal-resistant            EA          14       $2,681.22        $37,537.08\"}}},{\"item_no\":\"7\",\"quantity\":{\"status\":\"FOUND\",\"value_as_written\":\"1\",\"citation\":{\"page\":2,\"line_start\":18,\"line_end\":18,\"quote\":\"  7  Electrical and lighting                        LS           1      $48,850.56        $48,850.56\"}},\"unit_price\":{\"status\":\"FOUND\",\"value_as_written\":\"$48,850.56\",\"citation\":{\"page\":2,\"line_start\":18,\"line_end\":18,\"quote\":\"  7  Electrical and lighting                        LS           1      $48,850.56        $48,850.56\"}},\"extension\":{\"status\":\"FOUND\",\"value_as_written\":\"$48,850.56\",\"citation\":{\"page\":2,\"line_start\":18,\"line_end\":18,\"quote\":\"  7  Electrical and lighting                        LS           1      $48,850.56        $48,850.56\"}}}],\"bond_amount\":{\"status\":\"FOUND\",\"value_as_written\":\"Ten percent (10%) of the total amount bid\",\"citation\":{\"page\":4,\"line_start\":14,\"line_end\":14,\"quote\":\"Penal sum: Ten percent (10%) of the total amount bid\"}},\"surety_name\":{\"status\":\"FOUND\",\"value_as_written\":\"Bellhaven Indemnity Company\",\"citation\":{\"page\":4,\"line_start\":9,\"line_end\":9,\"quote\":\"Surety: Bellhaven Indemnity Company\"}},\"bond_principal\":{\"status\":\"FOUND\",\"value_as_written\":\"Quernstone Construction Inc.\",\"citation\":{\"page\":4,\"line_start\":6,\"line_end\":6,\"quote\":\"Principal: Quernstone Construction Inc.\"}},\"addenda_refs\":[{\"status\":\"FOUND\",\"value_as_written\":\"[X] Addendum No. 1\",\"citation\":{\"page\":5,\"line_start\":10,\"line_end\":10,\"quote\":\"[X] Addendum No. 1\"}}],\"license_number\":{\"status\":\"FOUND\",\"value_as_written\":\"1088055\",\"citation\":{\"page\":6,\"line_start\":6,\"line_end\":6,\"quote\":\"Contractor's License No.: 1088055\"}},\"license_class\":{\"status\":\"FOUND\",\"value_as_written\":\"B\",\"citation\":{\"page\":6,\"line_start\":7,\"line_end\":7,\"quote\":\"License Classification: B (General Building Contractor)\"}},\"sbe_pct\":{\"status\":\"FOUND\",\"value_as_written\":\"10.0%\",\"citation\":{\"page\":7,\"line_start\":10,\"line_end\":10,\"quote\":\"Total SBE participation committed: 10.0%\"}},\"gfe_docs_present\":{\"status\":\"NOT_FOUND\",\"value_as_written\":null,\"citation\":null},\"affidavit_signed\":{\"status\":\"FOUND\",\"value_as_written\":\"Signature: /s/ Victor Amsel\",\"citation\":{\"page\":8,\"line_start\":16,\"line_end\":16,\"quote\":\"Signature: /s/ Victor Amsel\"}},\"notary_present\":{\"status\":\"FOUND\",\"value_as_written\":\"Notary Public: /s/ K. Brennan, Commission No. 2297385\",\"citation\":{\"page\":8,\"line_start\":20,\"line_end\":20,\"quote\":\"Notary Public: /s/ K. Brennan, Commission No. 2297385\"}},\"subcontractors\":[{\"name\":{\"status\":\"FOUND\",\"value_as_written\":\"Underhill Hydro-Vac Services\",\"citation\":{\"page\":9,\"line_start\":10,\"line_end\":10,\"quote\":\"1. Underhill Hydro-Vac Services | Hydro-excavation | $22,000.00\"}},\"work\":{\"status\":\"FOUND\",\"value_as_written\":\"Hydro-excavation\",\"citation\":{\"page\":9,\"line_start\":10,\"line_end\":10,\"quote\":\"1. Underhill Hydro-Vac Services | Hydro-excavation | $22,000.00\"}},\"amount\":{\"status\":\"FOUND\",\"value_as_written\":\"$22,000.00\",\"citation\":{\"page\":9,\"line_start\":10,\"line_end\":10,\"quote\":\"1. Underhill Hydro-Vac Services | Hydro-excavation | $22,000.00\"}}},{\"name\":{\"status\":\"FOUND\",\"value_as_written\":\"Harrowell Crane Service\",\"citation\":{\"page\":9,\"line_start\":11,\"line_end\":11,\"quote\":\"2. Harrowell Crane Service | Crane and rigging | $22,000.00\"}},\"work\":{\"status\":\"FOUND\",\"value_as_written\":\"Crane and rigging\",\"citation\":{\"page\":9,\"line_start\":11,\"line_end\":11,\"quote\":\"2. Harrowell Crane Service | Crane and rigging | $22,000.00\"}},\"amount\":{\"status\":\"FOUND\",\"value_as_written\":\"$22,000.00\",\"citation\":{\"page\":9,\"line_start\":11,\"line_end\":11,\"quote\":\"2. Harrowell Crane Service | Crane and rigging | $22,000.00\"}}},{\"name\":{\"status\":\"FOUND\",\"value_as_written\":\"Kettle Creek Concrete Inc.\",\"citation\":{\"page\":9,\"line_start\":12,\"line_end\":12,\"quote\":\"3. Kettle Creek Concrete Inc. | Concrete flatwork | $22,000.00\"}},\"work\":{\"status\":\"FOUND\",\"value_as_written\":\"Concrete flatwork\",\"citation\":{\"page\":9,\"line_start\":12,\"line_end\":12,\"quote\":\"3. Kettle Creek Concrete Inc. | Concrete flatwork | $22,000.00\"}},\"amount\":{\"status\":\"FOUND\",\"value_as_written\":\"$22,000.00\",\"citation\":{\"page\":9,\"line_start\":12,\"line_end\":12,\"quote\":\"3. Kettle Creek Concrete Inc. | Concrete flatwork | $22,000.00\"}}}],\"validity_days\":{\"status\":\"NOT_FOUND\",\"value_as_written\":null,\"citation\":null},\"corrections_marked\":[],\"qualifications\":[]}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 8277,
+      "cache_creation_input_tokens": 420,
+      "cache_read_input_tokens": 16765
+    },
+    "cost_usd": 0.0043903499999999995,
+    "cost_basis": "list",
+    "duration_api_ms": 27110,
+    "wall_ms": 27285,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 2
+  }
+}

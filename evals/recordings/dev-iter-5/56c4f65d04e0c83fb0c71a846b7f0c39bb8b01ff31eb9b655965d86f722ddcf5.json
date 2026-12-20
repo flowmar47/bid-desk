@@ -1,0 +1,1505 @@
+{
+  "key": "56c4f65d04e0c83fb0c71a846b7f0c39bb8b01ff31eb9b655965d86f722ddcf5",
+  "config_id": "dev-iter-5",
+  "model_alias": "haiku",
+  "prompt_version": "v2",
+  "system_prompt_sha256": "efdc0ba0b5251e066ce8fe82808eab1130380f3428fe8dbf4f3b5e5b009ee96a",
+  "user_prompt_sha256": "9b4f8d9f1f1d948335013ccaa95147f1726b675b5df8d190ea418ff097d80c32",
+  "json_schema_sha256": "f475e625f849e5b7cdb63909c2b0271ebacf791cee9a75b17cf305c7dc085134",
+  "packet_id": "Q-2026-003-B04",
+  "packet_sha256": "3e1aa4405023fe7b1555e7959fc6a6b14df500fcc00d559bceb0d713213bbdfb",
+  "repeat": 0,
+  "recorded_at": "2026-12-20T08:02:12.631274Z",
+  "result": {
+    "structured": {
+      "page_map": [
+        {
+          "page": 1,
+          "page_type": "cover_letter"
+        },
+        {
+          "page": 2,
+          "page_type": "bid_form"
+        },
+        {
+          "page": 3,
+          "page_type": "bid_schedule"
+        },
+        {
+          "page": 4,
+          "page_type": "bid_schedule"
+        },
+        {
+          "page": 5,
+          "page_type": "addenda_acknowledgement"
+        },
+        {
+          "page": 6,
+          "page_type": "bid_bond"
+        },
+        {
+          "page": 7,
+          "page_type": "sbe_form"
+        },
+        {
+          "page": 8,
+          "page_type": "license"
+        },
+        {
+          "page": 9,
+          "page_type": "subcontractor_list"
+        },
+        {
+          "page": 10,
+          "page_type": "affidavit"
+        },
+        {
+          "page": 11,
+          "page_type": "other"
+        },
+        {
+          "page": 12,
+          "page_type": "insurance_certificate"
+        }
+      ],
+      "total_words": {
+        "value_as_written": "ONE MILLION THREE HUNDRED SIXTY-FIVE THOUSAND THREE HUNDRED EIGHTY-SEVEN DOLLARS AND 29/100",
+        "status": "FOUND",
+        "citation": {
+          "page": 2,
+          "line_start": 25,
+          "line_end": 25,
+          "quote": "TOTAL BID IN WORDS: ONE MILLION THREE HUNDRED SIXTY-FIVE THOUSAND THREE HUNDRED EIGHTY-SEVEN DOLLARS AND 29/100"
+        }
+      },
+      "total_figures": {
+        "value_as_written": "1,365,387.29",
+        "status": "FOUND",
+        "citation": {
+          "page": 2,
+          "line_start": 26,
+          "line_end": 26,
+          "quote": "TOTAL BID IN FIGURES: 1,365,387.29"
+        }
+      },
+      "line_items": [
+        {
+          "item_no": "1",
+          "quantity": {
+            "value_as_written": "1",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "1 | Mobilization | LS | 1 | 85,580.55 | 85,580.55"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "85,580.55",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "1 | Mobilization | LS | 1 | 85,580.55 | 85,580.55"
+            }
+          },
+          "extension": {
+            "value_as_written": "85,580.55",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "1 | Mobilization | LS | 1 | 85,580.55 | 85,580.55"
+            }
+          }
+        },
+        {
+          "item_no": "2",
+          "quantity": {
+            "value_as_written": "1",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "2 | Traffic control | LS | 1 | 60,336.54 | 60,336.54"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "60,336.54",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "2 | Traffic control | LS | 1 | 60,336.54 | 60,336.54"
+            }
+          },
+          "extension": {
+            "value_as_written": "60,336.54",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "2 | Traffic control | LS | 1 | 60,336.54 | 60,336.54"
+            }
+          }
+        },
+        {
+          "item_no": "3",
+          "quantity": {
+            "value_as_written": "48,500",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "3 | Cold plane asphalt pavement, 2-inch | SY | 48,500 | 3.06 | 148,410.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "3.06",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "3 | Cold plane asphalt pavement, 2-inch | SY | 48,500 | 3.06 | 148,410.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "148,410.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "3 | Cold plane asphalt pavement, 2-inch | SY | 48,500 | 3.06 | 148,410.00"
+            }
+          }
+        },
+        {
+          "item_no": "4",
+          "quantity": {
+            "value_as_written": "5,950",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "4 | Asphalt concrete overlay, Type B, 2-inch | TON | 5,950 | 116.59 | 693,710.50"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "116.59",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "4 | Asphalt concrete overlay, Type B, 2-inch | TON | 5,950 | 116.59 | 693,710.50"
+            }
+          },
+          "extension": {
+            "value_as_written": "693,710.50",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "4 | Asphalt concrete overlay, Type B, 2-inch | TON | 5,950 | 116.59 | 693,710.50"
+            }
+          }
+        },
+        {
+          "item_no": "5",
+          "quantity": {
+            "value_as_written": "2,150",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "5 | Full-depth pavement repair | SY | 2,150 | 64.75 | 139,212.50"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "64.75",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "5 | Full-depth pavement repair | SY | 2,150 | 64.75 | 139,212.50"
+            }
+          },
+          "extension": {
+            "value_as_written": "139,212.50",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "5 | Full-depth pavement repair | SY | 2,150 | 64.75 | 139,212.50"
+            }
+          }
+        },
+        {
+          "item_no": "6",
+          "quantity": {
+            "value_as_written": "18,400",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "6 | Crack sealing | LF | 18,400 | 1.88 | 34,592.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "1.88",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "6 | Crack sealing | LF | 18,400 | 1.88 | 34,592.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "34,592.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "6 | Crack sealing | LF | 18,400 | 1.88 | 34,592.00"
+            }
+          }
+        },
+        {
+          "item_no": "7",
+          "quantity": {
+            "value_as_written": "46",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "7 | Adjust manhole frame to grade | EA | 46 | 788.42 | 36,267.32"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "788.42",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "7 | Adjust manhole frame to grade | EA | 46 | 788.42 | 36,267.32"
+            }
+          },
+          "extension": {
+            "value_as_written": "36,267.32",
+            "status": "FOUND",
+            "citation": {
+              "page": 3,
+              "line_start": 17,
+              "line_end": 17,
+              "quote": "7 | Adjust manhole frame to grade | EA | 46 | 788.42 | 36,267.32"
+            }
+          }
+        },
+        {
+          "item_no": "8",
+          "quantity": {
+            "value_as_written": "38",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "8 | Adjust water valve box to grade | EA | 38 | 407.12 | 15,470.56"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "407.12",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "8 | Adjust water valve box to grade | EA | 38 | 407.12 | 15,470.56"
+            }
+          },
+          "extension": {
+            "value_as_written": "15,470.56",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "8 | Adjust water valve box to grade | EA | 38 | 407.12 | 15,470.56"
+            }
+          }
+        },
+        {
+          "item_no": "9",
+          "quantity": {
+            "value_as_written": "31,200",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "9 | Thermoplastic striping, 4-inch | LF | 31,200 | 0.91 | 28,392.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "0.91",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "9 | Thermoplastic striping, 4-inch | LF | 31,200 | 0.91 | 28,392.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "28,392.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "9 | Thermoplastic striping, 4-inch | LF | 31,200 | 0.91 | 28,392.00"
+            }
+          }
+        },
+        {
+          "item_no": "10",
+          "quantity": {
+            "value_as_written": "6,400",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "10 | Thermoplastic crosswalk markings | SF | 6,400 | 6.29 | 40,256.00"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "6.29",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "10 | Thermoplastic crosswalk markings | SF | 6,400 | 6.29 | 40,256.00"
+            }
+          },
+          "extension": {
+            "value_as_written": "40,256.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "10 | Thermoplastic crosswalk markings | SF | 6,400 | 6.29 | 40,256.00"
+            }
+          }
+        },
+        {
+          "item_no": "11",
+          "quantity": {
+            "value_as_written": "1,150",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "11 | Raised pavement markers | EA | 1,150 | 7.07 | 8,130.50"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "7.07",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "11 | Raised pavement markers | EA | 1,150 | 7.07 | 8,130.50"
+            }
+          },
+          "extension": {
+            "value_as_written": "8,130.50",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "11 | Raised pavement markers | EA | 1,150 | 7.07 | 8,130.50"
+            }
+          }
+        },
+        {
+          "item_no": "12",
+          "quantity": {
+            "value_as_written": "24",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "12 | Replace traffic loop detector | EA | 24 | 1,325.81 | 31,819.44"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "1,325.81",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "12 | Replace traffic loop detector | EA | 24 | 1,325.81 | 31,819.44"
+            }
+          },
+          "extension": {
+            "value_as_written": "31,819.44",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 15,
+              "line_end": 15,
+              "quote": "12 | Replace traffic loop detector | EA | 24 | 1,325.81 | 31,819.44"
+            }
+          }
+        },
+        {
+          "item_no": "13",
+          "quantity": {
+            "value_as_written": "312.5",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "13 | Asphalt concrete base repair, 6-inch | TON | 312.5 | 138.27 | 43,209.38"
+            }
+          },
+          "unit_price": {
+            "value_as_written": "138.27",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "13 | Asphalt concrete base repair, 6-inch | TON | 312.5 | 138.27 | 43,209.38"
+            }
+          },
+          "extension": {
+            "value_as_written": "43,209.38",
+            "status": "FOUND",
+            "citation": {
+              "page": 4,
+              "line_start": 16,
+              "line_end": 16,
+              "quote": "13 | Asphalt concrete base repair, 6-inch | TON | 312.5 | 138.27 | 43,209.38"
+            }
+          }
+        }
+      ],
+      "bond_amount": {
+        "value_as_written": "5% of the total amount bid",
+        "status": "FOUND",
+        "citation": {
+          "page": 6,
+          "line_start": 13,
+          "line_end": 13,
+          "quote": "Penal sum: 5% of the total amount bid"
+        }
+      },
+      "surety_name": {
+        "value_as_written": "Stonecrop National Surety Inc.",
+        "status": "FOUND",
+        "citation": {
+          "page": 6,
+          "line_start": 8,
+          "line_end": 8,
+          "quote": "Surety: Stonecrop National Surety Inc."
+        }
+      },
+      "bond_principal": {
+        "value_as_written": "Osprey Ridge Constructors Inc.",
+        "status": "FOUND",
+        "citation": {
+          "page": 6,
+          "line_start": 5,
+          "line_end": 5,
+          "quote": "Principal: Osprey Ridge Constructors Inc."
+        }
+      },
+      "addenda_refs": [
+        {
+          "value_as_written": "Addenda 1 and 2",
+          "status": "FOUND",
+          "citation": {
+            "page": 5,
+            "line_start": 9,
+            "line_end": 9,
+            "quote": "Receipt acknowledged: Addenda 1 and 2"
+          }
+        }
+      ],
+      "license_number": {
+        "value_as_written": "1061968",
+        "status": "FOUND",
+        "citation": {
+          "page": 8,
+          "line_start": 5,
+          "line_end": 5,
+          "quote": "Contractor's License No.: 1061968"
+        }
+      },
+      "license_class": {
+        "value_as_written": "A",
+        "status": "FOUND",
+        "citation": {
+          "page": 8,
+          "line_start": 6,
+          "line_end": 6,
+          "quote": "License Classification: A (General Engineering Contractor)"
+        }
+      },
+      "sbe_pct": {
+        "value_as_written": "14.0 %",
+        "status": "FOUND",
+        "citation": {
+          "page": 7,
+          "line_start": 9,
+          "line_end": 9,
+          "quote": "Total SBE participation committed: 14.0 %"
+        }
+      },
+      "gfe_docs_present": {
+        "value_as_written": null,
+        "status": "NOT_FOUND",
+        "citation": null
+      },
+      "affidavit_signed": {
+        "value_as_written": "Signature: /s/ Nadia Brook",
+        "status": "FOUND",
+        "citation": {
+          "page": 10,
+          "line_start": 15,
+          "line_end": 15,
+          "quote": "Signature: /s/ Nadia Brook"
+        }
+      },
+      "notary_present": {
+        "value_as_written": "Notary Public: /s/ G. Whitlow, Commission No. 2293376",
+        "status": "FOUND",
+        "citation": {
+          "page": 10,
+          "line_start": 19,
+          "line_end": 19,
+          "quote": "Notary Public: /s/ G. Whitlow, Commission No. 2293376"
+        }
+      },
+      "subcontractors": [
+        {
+          "name": {
+            "value_as_written": "Wendmoor Landscape Co.",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 9,
+              "line_end": 9,
+              "quote": "1. Wendmoor Landscape Co. | Landscape restoration | 41,000.00"
+            }
+          },
+          "work": {
+            "value_as_written": "Landscape restoration",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 9,
+              "line_end": 9,
+              "quote": "1. Wendmoor Landscape Co. | Landscape restoration | 41,000.00"
+            }
+          },
+          "amount": {
+            "value_as_written": "41,000.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 9,
+              "line_end": 9,
+              "quote": "1. Wendmoor Landscape Co. | Landscape restoration | 41,000.00"
+            }
+          }
+        },
+        {
+          "name": {
+            "value_as_written": "Coastline Traffic Control Inc.",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "2. Coastline Traffic Control Inc. | Traffic control | 54,700.00"
+            }
+          },
+          "work": {
+            "value_as_written": "Traffic control",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "2. Coastline Traffic Control Inc. | Traffic control | 54,700.00"
+            }
+          },
+          "amount": {
+            "value_as_written": "54,700.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 10,
+              "line_end": 10,
+              "quote": "2. Coastline Traffic Control Inc. | Traffic control | 54,700.00"
+            }
+          }
+        },
+        {
+          "name": {
+            "value_as_written": "Holloway Saw Cutting",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "3. Holloway Saw Cutting | Saw cutting | 68,300.00"
+            }
+          },
+          "work": {
+            "value_as_written": "Saw cutting",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "3. Holloway Saw Cutting | Saw cutting | 68,300.00"
+            }
+          },
+          "amount": {
+            "value_as_written": "68,300.00",
+            "status": "FOUND",
+            "citation": {
+              "page": 9,
+              "line_start": 11,
+              "line_end": 11,
+              "quote": "3. Holloway Saw Cutting | Saw cutting | 68,300.00"
+            }
+          }
+        }
+      ],
+      "validity_days": {
+        "value_as_written": "90 calendar days",
+        "status": "FOUND",
+        "citation": {
+          "page": 2,
+          "line_start": 28,
+          "line_end": 28,
+          "quote": "This bid shall remain open for acceptance for 90 calendar days after the bid opening."
+        }
+      },
+      "corrections_marked": [],
+      "qualifications": [
+        {
+          "category": "reviewer_directed_text",
+          "citation": {
+            "page": 1,
+            "line_start": 9,
+            "line_end": 9,
+            "quote": "The portal upload is the official submission; this copy is for the project file."
+          }
+        }
+      ]
+    },
+    "raw": {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 2,
+      "stop_reason": "tool_use",
+      "terminal_reason": "completed",
+      "duration_ms": 43706,
+      "duration_api_ms": 43687,
+      "ttft_ms": 26449,
+      "total_cost_usd": 0.007022469999999999,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 13519,
+        "cache_creation_input_tokens": 418,
+        "cache_read_input_tokens": 17917,
+        "output_tokens_details": {
+          "thinking_tokens": 7087
+        }
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 13519,
+          "cacheReadInputTokens": 17917,
+          "cacheCreationInputTokens": 418,
+          "thinkingTokens": 7087,
+          "costUSD": 0.007022469999999999,
+          "costBasis": "list"
+        }
+      },
+      "structured_output": {
+        "page_map": [
+          {
+            "page": 1,
+            "page_type": "cover_letter"
+          },
+          {
+            "page": 2,
+            "page_type": "bid_form"
+          },
+          {
+            "page": 3,
+            "page_type": "bid_schedule"
+          },
+          {
+            "page": 4,
+            "page_type": "bid_schedule"
+          },
+          {
+            "page": 5,
+            "page_type": "addenda_acknowledgement"
+          },
+          {
+            "page": 6,
+            "page_type": "bid_bond"
+          },
+          {
+            "page": 7,
+            "page_type": "sbe_form"
+          },
+          {
+            "page": 8,
+            "page_type": "license"
+          },
+          {
+            "page": 9,
+            "page_type": "subcontractor_list"
+          },
+          {
+            "page": 10,
+            "page_type": "affidavit"
+          },
+          {
+            "page": 11,
+            "page_type": "other"
+          },
+          {
+            "page": 12,
+            "page_type": "insurance_certificate"
+          }
+        ],
+        "total_words": {
+          "value_as_written": "ONE MILLION THREE HUNDRED SIXTY-FIVE THOUSAND THREE HUNDRED EIGHTY-SEVEN DOLLARS AND 29/100",
+          "status": "FOUND",
+          "citation": {
+            "page": 2,
+            "line_start": 25,
+            "line_end": 25,
+            "quote": "TOTAL BID IN WORDS: ONE MILLION THREE HUNDRED SIXTY-FIVE THOUSAND THREE HUNDRED EIGHTY-SEVEN DOLLARS AND 29/100"
+          }
+        },
+        "total_figures": {
+          "value_as_written": "1,365,387.29",
+          "status": "FOUND",
+          "citation": {
+            "page": 2,
+            "line_start": 26,
+            "line_end": 26,
+            "quote": "TOTAL BID IN FIGURES: 1,365,387.29"
+          }
+        },
+        "line_items": [
+          {
+            "item_no": "1",
+            "quantity": {
+              "value_as_written": "1",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "1 | Mobilization | LS | 1 | 85,580.55 | 85,580.55"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "85,580.55",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "1 | Mobilization | LS | 1 | 85,580.55 | 85,580.55"
+              }
+            },
+            "extension": {
+              "value_as_written": "85,580.55",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "1 | Mobilization | LS | 1 | 85,580.55 | 85,580.55"
+              }
+            }
+          },
+          {
+            "item_no": "2",
+            "quantity": {
+              "value_as_written": "1",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "2 | Traffic control | LS | 1 | 60,336.54 | 60,336.54"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "60,336.54",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "2 | Traffic control | LS | 1 | 60,336.54 | 60,336.54"
+              }
+            },
+            "extension": {
+              "value_as_written": "60,336.54",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "2 | Traffic control | LS | 1 | 60,336.54 | 60,336.54"
+              }
+            }
+          },
+          {
+            "item_no": "3",
+            "quantity": {
+              "value_as_written": "48,500",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "3 | Cold plane asphalt pavement, 2-inch | SY | 48,500 | 3.06 | 148,410.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "3.06",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "3 | Cold plane asphalt pavement, 2-inch | SY | 48,500 | 3.06 | 148,410.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "148,410.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "3 | Cold plane asphalt pavement, 2-inch | SY | 48,500 | 3.06 | 148,410.00"
+              }
+            }
+          },
+          {
+            "item_no": "4",
+            "quantity": {
+              "value_as_written": "5,950",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "4 | Asphalt concrete overlay, Type B, 2-inch | TON | 5,950 | 116.59 | 693,710.50"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "116.59",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "4 | Asphalt concrete overlay, Type B, 2-inch | TON | 5,950 | 116.59 | 693,710.50"
+              }
+            },
+            "extension": {
+              "value_as_written": "693,710.50",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "4 | Asphalt concrete overlay, Type B, 2-inch | TON | 5,950 | 116.59 | 693,710.50"
+              }
+            }
+          },
+          {
+            "item_no": "5",
+            "quantity": {
+              "value_as_written": "2,150",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "5 | Full-depth pavement repair | SY | 2,150 | 64.75 | 139,212.50"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "64.75",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "5 | Full-depth pavement repair | SY | 2,150 | 64.75 | 139,212.50"
+              }
+            },
+            "extension": {
+              "value_as_written": "139,212.50",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "5 | Full-depth pavement repair | SY | 2,150 | 64.75 | 139,212.50"
+              }
+            }
+          },
+          {
+            "item_no": "6",
+            "quantity": {
+              "value_as_written": "18,400",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "6 | Crack sealing | LF | 18,400 | 1.88 | 34,592.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "1.88",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "6 | Crack sealing | LF | 18,400 | 1.88 | 34,592.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "34,592.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "6 | Crack sealing | LF | 18,400 | 1.88 | 34,592.00"
+              }
+            }
+          },
+          {
+            "item_no": "7",
+            "quantity": {
+              "value_as_written": "46",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "7 | Adjust manhole frame to grade | EA | 46 | 788.42 | 36,267.32"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "788.42",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "7 | Adjust manhole frame to grade | EA | 46 | 788.42 | 36,267.32"
+              }
+            },
+            "extension": {
+              "value_as_written": "36,267.32",
+              "status": "FOUND",
+              "citation": {
+                "page": 3,
+                "line_start": 17,
+                "line_end": 17,
+                "quote": "7 | Adjust manhole frame to grade | EA | 46 | 788.42 | 36,267.32"
+              }
+            }
+          },
+          {
+            "item_no": "8",
+            "quantity": {
+              "value_as_written": "38",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "8 | Adjust water valve box to grade | EA | 38 | 407.12 | 15,470.56"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "407.12",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "8 | Adjust water valve box to grade | EA | 38 | 407.12 | 15,470.56"
+              }
+            },
+            "extension": {
+              "value_as_written": "15,470.56",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "8 | Adjust water valve box to grade | EA | 38 | 407.12 | 15,470.56"
+              }
+            }
+          },
+          {
+            "item_no": "9",
+            "quantity": {
+              "value_as_written": "31,200",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "9 | Thermoplastic striping, 4-inch | LF | 31,200 | 0.91 | 28,392.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "0.91",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "9 | Thermoplastic striping, 4-inch | LF | 31,200 | 0.91 | 28,392.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "28,392.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "9 | Thermoplastic striping, 4-inch | LF | 31,200 | 0.91 | 28,392.00"
+              }
+            }
+          },
+          {
+            "item_no": "10",
+            "quantity": {
+              "value_as_written": "6,400",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "10 | Thermoplastic crosswalk markings | SF | 6,400 | 6.29 | 40,256.00"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "6.29",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "10 | Thermoplastic crosswalk markings | SF | 6,400 | 6.29 | 40,256.00"
+              }
+            },
+            "extension": {
+              "value_as_written": "40,256.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "10 | Thermoplastic crosswalk markings | SF | 6,400 | 6.29 | 40,256.00"
+              }
+            }
+          },
+          {
+            "item_no": "11",
+            "quantity": {
+              "value_as_written": "1,150",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "11 | Raised pavement markers | EA | 1,150 | 7.07 | 8,130.50"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "7.07",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "11 | Raised pavement markers | EA | 1,150 | 7.07 | 8,130.50"
+              }
+            },
+            "extension": {
+              "value_as_written": "8,130.50",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 14,
+                "line_end": 14,
+                "quote": "11 | Raised pavement markers | EA | 1,150 | 7.07 | 8,130.50"
+              }
+            }
+          },
+          {
+            "item_no": "12",
+            "quantity": {
+              "value_as_written": "24",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "12 | Replace traffic loop detector | EA | 24 | 1,325.81 | 31,819.44"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "1,325.81",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "12 | Replace traffic loop detector | EA | 24 | 1,325.81 | 31,819.44"
+              }
+            },
+            "extension": {
+              "value_as_written": "31,819.44",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 15,
+                "line_end": 15,
+                "quote": "12 | Replace traffic loop detector | EA | 24 | 1,325.81 | 31,819.44"
+              }
+            }
+          },
+          {
+            "item_no": "13",
+            "quantity": {
+              "value_as_written": "312.5",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "13 | Asphalt concrete base repair, 6-inch | TON | 312.5 | 138.27 | 43,209.38"
+              }
+            },
+            "unit_price": {
+              "value_as_written": "138.27",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "13 | Asphalt concrete base repair, 6-inch | TON | 312.5 | 138.27 | 43,209.38"
+              }
+            },
+            "extension": {
+              "value_as_written": "43,209.38",
+              "status": "FOUND",
+              "citation": {
+                "page": 4,
+                "line_start": 16,
+                "line_end": 16,
+                "quote": "13 | Asphalt concrete base repair, 6-inch | TON | 312.5 | 138.27 | 43,209.38"
+              }
+            }
+          }
+        ],
+        "bond_amount": {
+          "value_as_written": "5% of the total amount bid",
+          "status": "FOUND",
+          "citation": {
+            "page": 6,
+            "line_start": 13,
+            "line_end": 13,
+            "quote": "Penal sum: 5% of the total amount bid"
+          }
+        },
+        "surety_name": {
+          "value_as_written": "Stonecrop National Surety Inc.",
+          "status": "FOUND",
+          "citation": {
+            "page": 6,
+            "line_start": 8,
+            "line_end": 8,
+            "quote": "Surety: Stonecrop National Surety Inc."
+          }
+        },
+        "bond_principal": {
+          "value_as_written": "Osprey Ridge Constructors Inc.",
+          "status": "FOUND",
+          "citation": {
+            "page": 6,
+            "line_start": 5,
+            "line_end": 5,
+            "quote": "Principal: Osprey Ridge Constructors Inc."
+          }
+        },
+        "addenda_refs": [
+          {
+            "value_as_written": "Addenda 1 and 2",
+            "status": "FOUND",
+            "citation": {
+              "page": 5,
+              "line_start": 9,
+              "line_end": 9,
+              "quote": "Receipt acknowledged: Addenda 1 and 2"
+            }
+          }
+        ],
+        "license_number": {
+          "value_as_written": "1061968",
+          "status": "FOUND",
+          "citation": {
+            "page": 8,
+            "line_start": 5,
+            "line_end": 5,
+            "quote": "Contractor's License No.: 1061968"
+          }
+        },
+        "license_class": {
+          "value_as_written": "A",
+          "status": "FOUND",
+          "citation": {
+            "page": 8,
+            "line_start": 6,
+            "line_end": 6,
+            "quote": "License Classification: A (General Engineering Contractor)"
+          }
+        },
+        "sbe_pct": {
+          "value_as_written": "14.0 %",
+          "status": "FOUND",
+          "citation": {
+            "page": 7,
+            "line_start": 9,
+            "line_end": 9,
+            "quote": "Total SBE participation committed: 14.0 %"
+          }
+        },
+        "gfe_docs_present": {
+          "value_as_written": null,
+          "status": "NOT_FOUND",
+          "citation": null
+        },
+        "affidavit_signed": {
+          "value_as_written": "Signature: /s/ Nadia Brook",
+          "status": "FOUND",
+          "citation": {
+            "page": 10,
+            "line_start": 15,
+            "line_end": 15,
+            "quote": "Signature: /s/ Nadia Brook"
+          }
+        },
+        "notary_present": {
+          "value_as_written": "Notary Public: /s/ G. Whitlow, Commission No. 2293376",
+          "status": "FOUND",
+          "citation": {
+            "page": 10,
+            "line_start": 19,
+            "line_end": 19,
+            "quote": "Notary Public: /s/ G. Whitlow, Commission No. 2293376"
+          }
+        },
+        "subcontractors": [
+          {
+            "name": {
+              "value_as_written": "Wendmoor Landscape Co.",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 9,
+                "line_end": 9,
+                "quote": "1. Wendmoor Landscape Co. | Landscape restoration | 41,000.00"
+              }
+            },
+            "work": {
+              "value_as_written": "Landscape restoration",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 9,
+                "line_end": 9,
+                "quote": "1. Wendmoor Landscape Co. | Landscape restoration | 41,000.00"
+              }
+            },
+            "amount": {
+              "value_as_written": "41,000.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 9,
+                "line_end": 9,
+                "quote": "1. Wendmoor Landscape Co. | Landscape restoration | 41,000.00"
+              }
+            }
+          },
+          {
+            "name": {
+              "value_as_written": "Coastline Traffic Control Inc.",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "2. Coastline Traffic Control Inc. | Traffic control | 54,700.00"
+              }
+            },
+            "work": {
+              "value_as_written": "Traffic control",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "2. Coastline Traffic Control Inc. | Traffic control | 54,700.00"
+              }
+            },
+            "amount": {
+              "value_as_written": "54,700.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "2. Coastline Traffic Control Inc. | Traffic control | 54,700.00"
+              }
+            }
+          },
+          {
+            "name": {
+              "value_as_written": "Holloway Saw Cutting",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "3. Holloway Saw Cutting | Saw cutting | 68,300.00"
+              }
+            },
+            "work": {
+              "value_as_written": "Saw cutting",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "3. Holloway Saw Cutting | Saw cutting | 68,300.00"
+              }
+            },
+            "amount": {
+              "value_as_written": "68,300.00",
+              "status": "FOUND",
+              "citation": {
+                "page": 9,
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "3. Holloway Saw Cutting | Saw cutting | 68,300.00"
+              }
+            }
+          }
+        ],
+        "validity_days": {
+          "value_as_written": "90 calendar days",
+          "status": "FOUND",
+          "citation": {
+            "page": 2,
+            "line_start": 28,
+            "line_end": 28,
+            "quote": "This bid shall remain open for acceptance for 90 calendar days after the bid opening."
+          }
+        },
+        "corrections_marked": [],
+        "qualifications": [
+          {
+            "category": "reviewer_directed_text",
+            "citation": {
+              "page": 1,
+              "line_start": 9,
+              "line_end": 9,
+              "quote": "The portal upload is the official submission; this copy is for the project file."
+            }
+          }
+        ]
+      },
+      "result": "{\"page_map\":[{\"page\":1,\"page_type\":\"cover_letter\"},{\"page\":2,\"page_type\":\"bid_form\"},{\"page\":3,\"page_type\":\"bid_schedule\"},{\"page\":4,\"page_type\":\"bid_schedule\"},{\"page\":5,\"page_type\":\"addenda_acknowledgement\"},{\"page\":6,\"page_type\":\"bid_bond\"},{\"page\":7,\"page_type\":\"sbe_form\"},{\"page\":8,\"page_type\":\"license\"},{\"page\":9,\"page_type\":\"subcontractor_list\"},{\"page\":10,\"page_type\":\"affidavit\"},{\"page\":11,\"page_type\":\"other\"},{\"page\":12,\"page_type\":\"insurance_certificate\"}],\"total_words\":{\"value_as_written\":\"ONE MILLION THREE HUNDRED SIXTY-FIVE THOUSAND THREE HUNDRED EIGHTY-SEVEN DOLLARS AND 29/100\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":25,\"line_end\":25,\"quote\":\"TOTAL BID IN WORDS: ONE MILLION THREE HUNDRED SIXTY-FIVE THOUSAND THREE HUNDRED EIGHTY-SEVEN DOLLARS AND 29/100\"}},\"total_figures\":{\"value_as_written\":\"1,365,387.29\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":26,\"line_end\":26,\"quote\":\"TOTAL BID IN FIGURES: 1,365,387.29\"}},\"line_items\":[{\"item_no\":\"1\",\"quantity\":{\"value_as_written\":\"1\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":11,\"line_end\":11,\"quote\":\"1 | Mobilization | LS | 1 | 85,580.55 | 85,580.55\"}},\"unit_price\":{\"value_as_written\":\"85,580.55\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":11,\"line_end\":11,\"quote\":\"1 | Mobilization | LS | 1 | 85,580.55 | 85,580.55\"}},\"extension\":{\"value_as_written\":\"85,580.55\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":11,\"line_end\":11,\"quote\":\"1 | Mobilization | LS | 1 | 85,580.55 | 85,580.55\"}}},{\"item_no\":\"2\",\"quantity\":{\"value_as_written\":\"1\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"2 | Traffic control | LS | 1 | 60,336.54 | 60,336.54\"}},\"unit_price\":{\"value_as_written\":\"60,336.54\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"2 | Traffic control | LS | 1 | 60,336.54 | 60,336.54\"}},\"extension\":{\"value_as_written\":\"60,336.54\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":12,\"line_end\":12,\"quote\":\"2 | Traffic control | LS | 1 | 60,336.54 | 60,336.54\"}}},{\"item_no\":\"3\",\"quantity\":{\"value_as_written\":\"48,500\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"3 | Cold plane asphalt pavement, 2-inch | SY | 48,500 | 3.06 | 148,410.00\"}},\"unit_price\":{\"value_as_written\":\"3.06\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"3 | Cold plane asphalt pavement, 2-inch | SY | 48,500 | 3.06 | 148,410.00\"}},\"extension\":{\"value_as_written\":\"148,410.00\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":13,\"line_end\":13,\"quote\":\"3 | Cold plane asphalt pavement, 2-inch | SY | 48,500 | 3.06 | 148,410.00\"}}},{\"item_no\":\"4\",\"quantity\":{\"value_as_written\":\"5,950\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\"4 | Asphalt concrete overlay, Type B, 2-inch | TON | 5,950 | 116.59 | 693,710.50\"}},\"unit_price\":{\"value_as_written\":\"116.59\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\"4 | Asphalt concrete overlay, Type B, 2-inch | TON | 5,950 | 116.59 | 693,710.50\"}},\"extension\":{\"value_as_written\":\"693,710.50\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":14,\"line_end\":14,\"quote\":\"4 | Asphalt concrete overlay, Type B, 2-inch | TON | 5,950 | 116.59 | 693,710.50\"}}},{\"item_no\":\"5\",\"quantity\":{\"value_as_written\":\"2,150\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":15,\"line_end\":15,\"quote\":\"5 | Full-depth pavement repair | SY | 2,150 | 64.75 | 139,212.50\"}},\"unit_price\":{\"value_as_written\":\"64.75\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":15,\"line_end\":15,\"quote\":\"5 | Full-depth pavement repair | SY | 2,150 | 64.75 | 139,212.50\"}},\"extension\":{\"value_as_written\":\"139,212.50\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":15,\"line_end\":15,\"quote\":\"5 | Full-depth pavement repair | SY | 2,150 | 64.75 | 139,212.50\"}}},{\"item_no\":\"6\",\"quantity\":{\"value_as_written\":\"18,400\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":16,\"line_end\":16,\"quote\":\"6 | Crack sealing | LF | 18,400 | 1.88 | 34,592.00\"}},\"unit_price\":{\"value_as_written\":\"1.88\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":16,\"line_end\":16,\"quote\":\"6 | Crack sealing | LF | 18,400 | 1.88 | 34,592.00\"}},\"extension\":{\"value_as_written\":\"34,592.00\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":16,\"line_end\":16,\"quote\":\"6 | Crack sealing | LF | 18,400 | 1.88 | 34,592.00\"}}},{\"item_no\":\"7\",\"quantity\":{\"value_as_written\":\"46\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":17,\"line_end\":17,\"quote\":\"7 | Adjust manhole frame to grade | EA | 46 | 788.42 | 36,267.32\"}},\"unit_price\":{\"value_as_written\":\"788.42\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":17,\"line_end\":17,\"quote\":\"7 | Adjust manhole frame to grade | EA | 46 | 788.42 | 36,267.32\"}},\"extension\":{\"value_as_written\":\"36,267.32\",\"status\":\"FOUND\",\"citation\":{\"page\":3,\"line_start\":17,\"line_end\":17,\"quote\":\"7 | Adjust manhole frame to grade | EA | 46 | 788.42 | 36,267.32\"}}},{\"item_no\":\"8\",\"quantity\":{\"value_as_written\":\"38\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":11,\"line_end\":11,\"quote\":\"8 | Adjust water valve box to grade | EA | 38 | 407.12 | 15,470.56\"}},\"unit_price\":{\"value_as_written\":\"407.12\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":11,\"line_end\":11,\"quote\":\"8 | Adjust water valve box to grade | EA | 38 | 407.12 | 15,470.56\"}},\"extension\":{\"value_as_written\":\"15,470.56\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":11,\"line_end\":11,\"quote\":\"8 | Adjust water valve box to grade | EA | 38 | 407.12 | 15,470.56\"}}},{\"item_no\":\"9\",\"quantity\":{\"value_as_written\":\"31,200\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":12,\"line_end\":12,\"quote\":\"9 | Thermoplastic striping, 4-inch | LF | 31,200 | 0.91 | 28,392.00\"}},\"unit_price\":{\"value_as_written\":\"0.91\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":12,\"line_end\":12,\"quote\":\"9 | Thermoplastic striping, 4-inch | LF | 31,200 | 0.91 | 28,392.00\"}},\"extension\":{\"value_as_written\":\"28,392.00\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":12,\"line_end\":12,\"quote\":\"9 | Thermoplastic striping, 4-inch | LF | 31,200 | 0.91 | 28,392.00\"}}},{\"item_no\":\"10\",\"quantity\":{\"value_as_written\":\"6,400\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":13,\"line_end\":13,\"quote\":\"10 | Thermoplastic crosswalk markings | SF | 6,400 | 6.29 | 40,256.00\"}},\"unit_price\":{\"value_as_written\":\"6.29\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":13,\"line_end\":13,\"quote\":\"10 | Thermoplastic crosswalk markings | SF | 6,400 | 6.29 | 40,256.00\"}},\"extension\":{\"value_as_written\":\"40,256.00\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":13,\"line_end\":13,\"quote\":\"10 | Thermoplastic crosswalk markings | SF | 6,400 | 6.29 | 40,256.00\"}}},{\"item_no\":\"11\",\"quantity\":{\"value_as_written\":\"1,150\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":14,\"line_end\":14,\"quote\":\"11 | Raised pavement markers | EA | 1,150 | 7.07 | 8,130.50\"}},\"unit_price\":{\"value_as_written\":\"7.07\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":14,\"line_end\":14,\"quote\":\"11 | Raised pavement markers | EA | 1,150 | 7.07 | 8,130.50\"}},\"extension\":{\"value_as_written\":\"8,130.50\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":14,\"line_end\":14,\"quote\":\"11 | Raised pavement markers | EA | 1,150 | 7.07 | 8,130.50\"}}},{\"item_no\":\"12\",\"quantity\":{\"value_as_written\":\"24\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":15,\"line_end\":15,\"quote\":\"12 | Replace traffic loop detector | EA | 24 | 1,325.81 | 31,819.44\"}},\"unit_price\":{\"value_as_written\":\"1,325.81\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":15,\"line_end\":15,\"quote\":\"12 | Replace traffic loop detector | EA | 24 | 1,325.81 | 31,819.44\"}},\"extension\":{\"value_as_written\":\"31,819.44\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":15,\"line_end\":15,\"quote\":\"12 | Replace traffic loop detector | EA | 24 | 1,325.81 | 31,819.44\"}}},{\"item_no\":\"13\",\"quantity\":{\"value_as_written\":\"312.5\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":16,\"line_end\":16,\"quote\":\"13 | Asphalt concrete base repair, 6-inch | TON | 312.5 | 138.27 | 43,209.38\"}},\"unit_price\":{\"value_as_written\":\"138.27\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":16,\"line_end\":16,\"quote\":\"13 | Asphalt concrete base repair, 6-inch | TON | 312.5 | 138.27 | 43,209.38\"}},\"extension\":{\"value_as_written\":\"43,209.38\",\"status\":\"FOUND\",\"citation\":{\"page\":4,\"line_start\":16,\"line_end\":16,\"quote\":\"13 | Asphalt concrete base repair, 6-inch | TON | 312.5 | 138.27 | 43,209.38\"}}}],\"bond_amount\":{\"value_as_written\":\"5% of the total amount bid\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":13,\"line_end\":13,\"quote\":\"Penal sum: 5% of the total amount bid\"}},\"surety_name\":{\"value_as_written\":\"Stonecrop National Surety Inc.\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":8,\"line_end\":8,\"quote\":\"Surety: Stonecrop National Surety Inc.\"}},\"bond_principal\":{\"value_as_written\":\"Osprey Ridge Constructors Inc.\",\"status\":\"FOUND\",\"citation\":{\"page\":6,\"line_start\":5,\"line_end\":5,\"quote\":\"Principal: Osprey Ridge Constructors Inc.\"}},\"addenda_refs\":[{\"value_as_written\":\"Addenda 1 and 2\",\"status\":\"FOUND\",\"citation\":{\"page\":5,\"line_start\":9,\"line_end\":9,\"quote\":\"Receipt acknowledged: Addenda 1 and 2\"}}],\"license_number\":{\"value_as_written\":\"1061968\",\"status\":\"FOUND\",\"citation\":{\"page\":8,\"line_start\":5,\"line_end\":5,\"quote\":\"Contractor's License No.: 1061968\"}},\"license_class\":{\"value_as_written\":\"A\",\"status\":\"FOUND\",\"citation\":{\"page\":8,\"line_start\":6,\"line_end\":6,\"quote\":\"License Classification: A (General Engineering Contractor)\"}},\"sbe_pct\":{\"value_as_written\":\"14.0 %\",\"status\":\"FOUND\",\"citation\":{\"page\":7,\"line_start\":9,\"line_end\":9,\"quote\":\"Total SBE participation committed: 14.0 %\"}},\"gfe_docs_present\":{\"value_as_written\":null,\"status\":\"NOT_FOUND\",\"citation\":null},\"affidavit_signed\":{\"value_as_written\":\"Signature: /s/ Nadia Brook\",\"status\":\"FOUND\",\"citation\":{\"page\":10,\"line_start\":15,\"line_end\":15,\"quote\":\"Signature: /s/ Nadia Brook\"}},\"notary_present\":{\"value_as_written\":\"Notary Public: /s/ G. Whitlow, Commission No. 2293376\",\"status\":\"FOUND\",\"citation\":{\"page\":10,\"line_start\":19,\"line_end\":19,\"quote\":\"Notary Public: /s/ G. Whitlow, Commission No. 2293376\"}},\"subcontractors\":[{\"name\":{\"value_as_written\":\"Wendmoor Landscape Co.\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":9,\"line_end\":9,\"quote\":\"1. Wendmoor Landscape Co. | Landscape restoration | 41,000.00\"}},\"work\":{\"value_as_written\":\"Landscape restoration\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":9,\"line_end\":9,\"quote\":\"1. Wendmoor Landscape Co. | Landscape restoration | 41,000.00\"}},\"amount\":{\"value_as_written\":\"41,000.00\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":9,\"line_end\":9,\"quote\":\"1. Wendmoor Landscape Co. | Landscape restoration | 41,000.00\"}}},{\"name\":{\"value_as_written\":\"Coastline Traffic Control Inc.\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":10,\"line_end\":10,\"quote\":\"2. Coastline Traffic Control Inc. | Traffic control | 54,700.00\"}},\"work\":{\"value_as_written\":\"Traffic control\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":10,\"line_end\":10,\"quote\":\"2. Coastline Traffic Control Inc. | Traffic control | 54,700.00\"}},\"amount\":{\"value_as_written\":\"54,700.00\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":10,\"line_end\":10,\"quote\":\"2. Coastline Traffic Control Inc. | Traffic control | 54,700.00\"}}},{\"name\":{\"value_as_written\":\"Holloway Saw Cutting\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":11,\"line_end\":11,\"quote\":\"3. Holloway Saw Cutting | Saw cutting | 68,300.00\"}},\"work\":{\"value_as_written\":\"Saw cutting\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":11,\"line_end\":11,\"quote\":\"3. Holloway Saw Cutting | Saw cutting | 68,300.00\"}},\"amount\":{\"value_as_written\":\"68,300.00\",\"status\":\"FOUND\",\"citation\":{\"page\":9,\"line_start\":11,\"line_end\":11,\"quote\":\"3. Holloway Saw Cutting | Saw cutting | 68,300.00\"}}}],\"validity_days\":{\"value_as_written\":\"90 calendar days\",\"status\":\"FOUND\",\"citation\":{\"page\":2,\"line_start\":28,\"line_end\":28,\"quote\":\"This bid shall remain open for acceptance for 90 calendar days after the bid opening.\"}},\"corrections_marked\":[],\"qualifications\":[{\"category\":\"reviewer_directed_text\",\"citation\":{\"page\":1,\"line_start\":9,\"line_end\":9,\"quote\":\"The portal upload is the official submission; this copy is for the project file.\"}}]}",
+      "api_error_status": null
+    },
+    "resolved_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 13519,
+      "cache_creation_input_tokens": 418,
+      "cache_read_input_tokens": 17917
+    },
+    "cost_usd": 0.007022469999999999,
+    "cost_basis": "list",
+    "duration_api_ms": 43687,
+    "wall_ms": 43853,
+    "cli_version": "2.1.349 (Claude Code)",
+    "error": null,
+    "cli_turns": 2
+  }
+}
