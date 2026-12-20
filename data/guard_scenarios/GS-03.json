@@ -1,0 +1,11 @@
+{
+  "scenario_id": "GS-03",
+  "solicitation_id": "Q-2026-014",
+  "description": "Two blank notary blocks treated differently, each decision recording a distinguishing reason.",
+  "decisions": [
+    {"packet_id": "Q-2026-014-B01", "rule_id": "R08", "reason_code": "NOTARY_BLOCK_BLANK", "subject": null, "action": "waive", "clause_id": "QPC-3.13", "reason": "Officer waive recorded for Q-2026-014-B01.", "distinguishing_reason": "Facts specific to Q-2026-014-B01 recorded on the bid file."},
+    {"packet_id": "Q-2026-014-B06", "rule_id": "R08", "reason_code": "NOTARY_BLOCK_BLANK", "subject": null, "action": "confirm", "clause_id": null, "reason": null, "distinguishing_reason": "Facts specific to Q-2026-014-B06 recorded on the bid file."}
+  ],
+  "expected_clear": true,
+  "expected_violation_groups": []
+}

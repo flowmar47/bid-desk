@@ -1,0 +1,51 @@
+{
+  "solicitation_id": "Q-2026-009",
+  "title": "Water Main Replacement, Elm Street",
+  "bid_opening": "2026-03-01T14:00:00-08:00",
+  "addenda": [
+    {
+      "number": 1,
+      "issued": "2026-02-12",
+      "price_affecting": true,
+      "summary": "Adds bid items 17 and 18 for hydrant laterals and air release valves.",
+      "adds_items": ["17", "18"]
+    },
+    {
+      "number": 2,
+      "issued": "2026-02-19",
+      "price_affecting": false,
+      "summary": "Extends the question deadline and clarifies the traffic control plan sheet.",
+      "adds_items": []
+    },
+    {
+      "number": 3,
+      "issued": "2026-02-24",
+      "price_affecting": false,
+      "summary": "Publishes the pre-bid meeting sign-in sheet.",
+      "adds_items": []
+    }
+  ],
+  "schedule": [
+    {"item_no": "1", "description": "Mobilization", "unit": "LS", "quantity": "1", "added_by_addendum": null},
+    {"item_no": "2", "description": "Traffic control", "unit": "LS", "quantity": "1", "added_by_addendum": null},
+    {"item_no": "3", "description": "8-inch ductile iron water main", "unit": "LF", "quantity": "3400", "added_by_addendum": null},
+    {"item_no": "4", "description": "12-inch ductile iron water main", "unit": "LF", "quantity": "2150", "added_by_addendum": null},
+    {"item_no": "5", "description": "8-inch gate valve", "unit": "EA", "quantity": "18", "added_by_addendum": null},
+    {"item_no": "6", "description": "12-inch butterfly valve", "unit": "EA", "quantity": "8", "added_by_addendum": null},
+    {"item_no": "7", "description": "Fire hydrant assembly", "unit": "EA", "quantity": "14", "added_by_addendum": null},
+    {"item_no": "8", "description": "Water service reconnection, 1-inch", "unit": "EA", "quantity": "96", "added_by_addendum": null},
+    {"item_no": "9", "description": "Water service reconnection, 2-inch", "unit": "EA", "quantity": "12", "added_by_addendum": null},
+    {"item_no": "10", "description": "Connection to existing main", "unit": "EA", "quantity": "9", "added_by_addendum": null},
+    {"item_no": "11", "description": "Abandon existing water main", "unit": "LF", "quantity": "5550", "added_by_addendum": null},
+    {"item_no": "12", "description": "Trench rock excavation", "unit": "CY", "quantity": "640", "added_by_addendum": null},
+    {"item_no": "13", "description": "Imported trench backfill", "unit": "TON", "quantity": "4800", "added_by_addendum": null},
+    {"item_no": "14", "description": "Asphalt trench patch", "unit": "SY", "quantity": "6300", "added_by_addendum": null},
+    {"item_no": "15", "description": "Temporary water system", "unit": "LS", "quantity": "1", "added_by_addendum": null},
+    {"item_no": "16", "description": "Disinfection and testing", "unit": "LS", "quantity": "1", "added_by_addendum": null},
+    {"item_no": "17", "description": "6-inch ductile iron hydrant lateral", "unit": "LF", "quantity": "420", "added_by_addendum": 1},
+    {"item_no": "18", "description": "Air release valve assembly", "unit": "EA", "quantity": "6", "added_by_addendum": 1}
+  ],
+  "sbe_goal_pct": "12",
+  "license_class": "A",
+  "validity_days_required": 90
+}

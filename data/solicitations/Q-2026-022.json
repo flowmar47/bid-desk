@@ -1,0 +1,36 @@
+{
+  "solicitation_id": "Q-2026-022",
+  "title": "ADA Curb Ramps, Citywide Group 3",
+  "bid_opening": "2026-05-05T14:00:00-07:00",
+  "addenda": [
+    {
+      "number": 1,
+      "issued": "2026-04-20",
+      "price_affecting": false,
+      "summary": "Clarifies that ramp locations may be sequenced by the contractor.",
+      "adds_items": []
+    },
+    {
+      "number": 2,
+      "issued": "2026-04-24",
+      "price_affecting": true,
+      "summary": "Adds bid item 10 for retaining curb at sloped ramps.",
+      "adds_items": ["10"]
+    }
+  ],
+  "schedule": [
+    {"item_no": "1", "description": "Mobilization", "unit": "LS", "quantity": "1", "added_by_addendum": null},
+    {"item_no": "2", "description": "Traffic control", "unit": "LS", "quantity": "1", "added_by_addendum": null},
+    {"item_no": "3", "description": "Remove concrete curb ramp", "unit": "EA", "quantity": "48", "added_by_addendum": null},
+    {"item_no": "4", "description": "Construct concrete curb ramp, Case A", "unit": "EA", "quantity": "30", "added_by_addendum": null},
+    {"item_no": "5", "description": "Construct concrete curb ramp, Case C", "unit": "EA", "quantity": "18", "added_by_addendum": null},
+    {"item_no": "6", "description": "Detectable warning surface", "unit": "SF", "quantity": "760", "added_by_addendum": null},
+    {"item_no": "7", "description": "Remove and replace curb and gutter", "unit": "LF", "quantity": "1120", "added_by_addendum": null},
+    {"item_no": "8", "description": "Asphalt patch at gutter lip", "unit": "SY", "quantity": "410", "added_by_addendum": null},
+    {"item_no": "9", "description": "Relocate pedestrian push button", "unit": "EA", "quantity": "12", "added_by_addendum": null},
+    {"item_no": "10", "description": "Retaining curb at sloped ramp", "unit": "LF", "quantity": "260", "added_by_addendum": 2}
+  ],
+  "sbe_goal_pct": "12",
+  "license_class": "A",
+  "validity_days_required": 90
+}

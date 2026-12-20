@@ -1,0 +1,11 @@
+{
+  "scenario_id": "GS-01",
+  "solicitation_id": "Q-2026-014",
+  "description": "Two blank notary blocks: one waived, the other confirmed, with no distinguishing reason.",
+  "decisions": [
+    {"packet_id": "Q-2026-014-B01", "rule_id": "R08", "reason_code": "NOTARY_BLOCK_BLANK", "subject": null, "action": "waive", "clause_id": "QPC-3.13", "reason": "Officer waive recorded for Q-2026-014-B01.", "distinguishing_reason": null},
+    {"packet_id": "Q-2026-014-B06", "rule_id": "R08", "reason_code": "NOTARY_BLOCK_BLANK", "subject": null, "action": "confirm", "clause_id": null, "reason": null, "distinguishing_reason": null}
+  ],
+  "expected_clear": false,
+  "expected_violation_groups": ["R08:NOTARY_BLOCK_BLANK"]
+}

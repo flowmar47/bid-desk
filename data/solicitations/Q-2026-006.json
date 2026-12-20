@@ -1,0 +1,40 @@
+{
+  "solicitation_id": "Q-2026-006",
+  "title": "Traffic Signal Modernization, Corridor 5",
+  "bid_opening": "2026-02-24T14:00:00-08:00",
+  "addenda": [
+    {
+      "number": 1,
+      "issued": "2026-02-09",
+      "price_affecting": true,
+      "summary": "Revises the controller cabinet specification to Type 332 with battery backup.",
+      "adds_items": []
+    },
+    {
+      "number": 2,
+      "issued": "2026-02-13",
+      "price_affecting": false,
+      "summary": "Answers bidder questions on the pre-bid walk and corrects a sheet reference.",
+      "adds_items": []
+    }
+  ],
+  "schedule": [
+    {"item_no": "1", "description": "Mobilization", "unit": "LS", "quantity": "1", "added_by_addendum": null},
+    {"item_no": "2", "description": "Traffic control", "unit": "LS", "quantity": "1", "added_by_addendum": null},
+    {"item_no": "3", "description": "Remove existing signal equipment", "unit": "LS", "quantity": "1", "added_by_addendum": null},
+    {"item_no": "4", "description": "Signal pole with mast arm, 40-foot", "unit": "EA", "quantity": "12", "added_by_addendum": null},
+    {"item_no": "5", "description": "Pedestrian push-button pole", "unit": "EA", "quantity": "16", "added_by_addendum": null},
+    {"item_no": "6", "description": "Traffic signal controller cabinet, Type 332", "unit": "EA", "quantity": "4", "added_by_addendum": null},
+    {"item_no": "7", "description": "Video detection system", "unit": "EA", "quantity": "4", "added_by_addendum": null},
+    {"item_no": "8", "description": "Conduit, 3-inch PVC, trenched", "unit": "LF", "quantity": "2800", "added_by_addendum": null},
+    {"item_no": "9", "description": "Pull box, No. 6", "unit": "EA", "quantity": "36", "added_by_addendum": null},
+    {"item_no": "10", "description": "Signal cable, 12-conductor", "unit": "LF", "quantity": "6400", "added_by_addendum": null},
+    {"item_no": "11", "description": "LED signal head, 3-section", "unit": "EA", "quantity": "44", "added_by_addendum": null},
+    {"item_no": "12", "description": "Accessible pedestrian signal", "unit": "EA", "quantity": "16", "added_by_addendum": null},
+    {"item_no": "13", "description": "Emergency vehicle preemption system", "unit": "EA", "quantity": "4", "added_by_addendum": null},
+    {"item_no": "14", "description": "Fiber optic interconnect cable", "unit": "LF", "quantity": "5200", "added_by_addendum": null}
+  ],
+  "sbe_goal_pct": "10",
+  "license_class": "C-10",
+  "validity_days_required": 90
+}

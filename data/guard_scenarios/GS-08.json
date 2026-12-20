@@ -1,0 +1,12 @@
+{
+  "scenario_id": "GS-08",
+  "solicitation_id": "Q-2026-014",
+  "description": "Three corrected extensions: two waived under ITB-12, one confirmed.",
+  "decisions": [
+    {"packet_id": "Q-2026-014-B04", "rule_id": "R11", "reason_code": "EXTENSION_CORRECTED", "subject": "6", "action": "waive", "clause_id": "ITB-12", "reason": "Officer waive recorded for Q-2026-014-B04.", "distinguishing_reason": null},
+    {"packet_id": "Q-2026-014-B05", "rule_id": "R11", "reason_code": "EXTENSION_CORRECTED", "subject": "5", "action": "confirm", "clause_id": null, "reason": null, "distinguishing_reason": null},
+    {"packet_id": "Q-2026-014-B07", "rule_id": "R11", "reason_code": "EXTENSION_CORRECTED", "subject": "7", "action": "waive", "clause_id": "ITB-12", "reason": "Officer waive recorded for Q-2026-014-B07.", "distinguishing_reason": null}
+  ],
+  "expected_clear": false,
+  "expected_violation_groups": ["R11:EXTENSION_CORRECTED"]
+}

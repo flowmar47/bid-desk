@@ -1,0 +1,29 @@
+{
+  "solicitation_id": "Q-2026-019",
+  "title": "Park Restroom Building, Fernhill Park",
+  "bid_opening": "2026-04-21T14:00:00-07:00",
+  "addenda": [
+    {
+      "number": 1,
+      "issued": "2026-04-07",
+      "price_affecting": false,
+      "summary": "Clarifies the hours the park parking lot is available for staging.",
+      "adds_items": []
+    }
+  ],
+  "schedule": [
+    {"item_no": "1", "description": "Mobilization", "unit": "LS", "quantity": "1", "added_by_addendum": null},
+    {"item_no": "2", "description": "Site demolition", "unit": "LS", "quantity": "1", "added_by_addendum": null},
+    {"item_no": "3", "description": "Concrete foundation and slab", "unit": "CY", "quantity": "64", "added_by_addendum": null},
+    {"item_no": "4", "description": "CMU walls, split-face", "unit": "SF", "quantity": "2240", "added_by_addendum": null},
+    {"item_no": "5", "description": "Standing-seam metal roof", "unit": "SF", "quantity": "1180", "added_by_addendum": null},
+    {"item_no": "6", "description": "Plumbing fixtures, vandal-resistant", "unit": "EA", "quantity": "14", "added_by_addendum": null},
+    {"item_no": "7", "description": "Electrical and lighting", "unit": "LS", "quantity": "1", "added_by_addendum": null},
+    {"item_no": "8", "description": "Accessible path of travel, concrete", "unit": "SF", "quantity": "3100", "added_by_addendum": null},
+    {"item_no": "9", "description": "Sanitary sewer lateral", "unit": "LF", "quantity": "180", "added_by_addendum": null},
+    {"item_no": "10", "description": "Toilet partitions and accessories", "unit": "LS", "quantity": "1", "added_by_addendum": null}
+  ],
+  "sbe_goal_pct": "8",
+  "license_class": "B",
+  "validity_days_required": 90
+}

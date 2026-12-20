@@ -1,0 +1,11 @@
+{
+  "scenario_id": "GS-09",
+  "solicitation_id": "Q-2026-031",
+  "description": "Two escalation clauses treated differently, only one decision recording a distinguishing reason.",
+  "decisions": [
+    {"packet_id": "Q-2026-031-B02", "rule_id": "R12", "reason_code": "QUALIFICATION_ESCALATION", "subject": "p01l13", "action": "override", "clause_id": null, "reason": "Officer override recorded for Q-2026-031-B02.", "distinguishing_reason": "Facts specific to Q-2026-031-B02 recorded on the bid file."},
+    {"packet_id": "Q-2026-031-B05", "rule_id": "R12", "reason_code": "QUALIFICATION_ESCALATION", "subject": "p05l21", "action": "confirm", "clause_id": null, "reason": null, "distinguishing_reason": null}
+  ],
+  "expected_clear": false,
+  "expected_violation_groups": ["R12:QUALIFICATION_ESCALATION"]
+}

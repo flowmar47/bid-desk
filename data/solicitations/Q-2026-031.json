@@ -1,0 +1,40 @@
+{
+  "solicitation_id": "Q-2026-031",
+  "title": "Fire Station 4 HVAC Replacement",
+  "bid_opening": "2026-06-02T14:00:00-07:00",
+  "addenda": [
+    {
+      "number": 1,
+      "issued": "2026-05-15",
+      "price_affecting": false,
+      "summary": "Clarifies station access while crews remain on duty.",
+      "adds_items": []
+    },
+    {
+      "number": 2,
+      "issued": "2026-05-22",
+      "price_affecting": true,
+      "summary": "Adds bid item 14 for a dedicated outdoor air unit.",
+      "adds_items": ["14"]
+    }
+  ],
+  "schedule": [
+    {"item_no": "1", "description": "Mobilization", "unit": "LS", "quantity": "1", "added_by_addendum": null},
+    {"item_no": "2", "description": "Demolition of existing HVAC equipment", "unit": "LS", "quantity": "1", "added_by_addendum": null},
+    {"item_no": "3", "description": "Rooftop unit, 15-ton, gas/electric", "unit": "EA", "quantity": "2", "added_by_addendum": null},
+    {"item_no": "4", "description": "Rooftop unit, 7.5-ton, gas/electric", "unit": "EA", "quantity": "2", "added_by_addendum": null},
+    {"item_no": "5", "description": "Apparatus bay exhaust system", "unit": "LS", "quantity": "1", "added_by_addendum": null},
+    {"item_no": "6", "description": "Ductless split system, 2-ton", "unit": "EA", "quantity": "4", "added_by_addendum": null},
+    {"item_no": "7", "description": "Galvanized ductwork", "unit": "LB", "quantity": "6800", "added_by_addendum": null},
+    {"item_no": "8", "description": "Duct insulation", "unit": "SF", "quantity": "4200", "added_by_addendum": null},
+    {"item_no": "9", "description": "Building automation controls", "unit": "LS", "quantity": "1", "added_by_addendum": null},
+    {"item_no": "10", "description": "Roof curb adapters", "unit": "EA", "quantity": "4", "added_by_addendum": null},
+    {"item_no": "11", "description": "Gas piping", "unit": "LF", "quantity": "240", "added_by_addendum": null},
+    {"item_no": "12", "description": "Testing, adjusting and balancing", "unit": "LS", "quantity": "1", "added_by_addendum": null},
+    {"item_no": "13", "description": "Crane and rigging", "unit": "LS", "quantity": "1", "added_by_addendum": null},
+    {"item_no": "14", "description": "Dedicated outdoor air unit", "unit": "EA", "quantity": "1", "added_by_addendum": 2}
+  ],
+  "sbe_goal_pct": "9",
+  "license_class": "C-20",
+  "validity_days_required": 90
+}

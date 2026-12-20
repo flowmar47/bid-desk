@@ -1,0 +1,5 @@
+# FICTIONAL. City of Quillfield register of accepted sureties, by effective date.
+- file: sureties_2026-01.csv
+  effective_from: '2026-01-01'
+- file: sureties_2026-04.csv
+  effective_from: '2026-04-01'

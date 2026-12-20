@@ -1,0 +1,207 @@
+{
+  "packet_id": "Q-2026-003-B07",
+  "solicitation_id": "Q-2026-003",
+  "bidder_id": "BDR-13",
+  "split": "dev",
+  "layout": "L1",
+  "is_clean_control": false,
+  "twin_of": null,
+  "facts": {
+    "page_map": [
+      {"page": 1, "page_type": "bid_form"},
+      {"page": 2, "page_type": "bid_schedule"},
+      {"page": 3, "page_type": "bid_schedule"},
+      {"page": 4, "page_type": "bid_bond"},
+      {"page": 5, "page_type": "addenda_acknowledgement"},
+      {"page": 6, "page_type": "license"},
+      {"page": 7, "page_type": "sbe_form"},
+      {"page": 8, "page_type": "affidavit"},
+      {"page": 9, "page_type": "subcontractor_list"},
+      {"page": 10, "page_type": "other"},
+      {"page": 11, "page_type": "insurance_certificate"}
+    ],
+    "total_words": {"value_as_written": "One Million Three Hundred Eighty-Nine Thousand Nine Hundred Sixty-Seven Dollars and No Cents", "page": 1, "line_start": 26, "line_end": 26, "quote": "TOTAL BASE BID (in words): One Million Three Hundred Eighty-Nine Thousand Nine Hundred Sixty-Seven Dollars and No Cents"},
+    "total_figures": {"value_as_written": "$1,389,976.00", "page": 1, "line_start": 27, "line_end": 27, "quote": "TOTAL BASE BID (in figures): $1,389,976.00"},
+    "line_items": [
+      {
+        "item_no": "1",
+        "quantity": {"value_as_written": "1", "page": 2, "line_start": 12, "line_end": 12, "quote": "  1  Mobilization                                   LS           1      $85,836.40        $85,836.40"},
+        "unit_price": {"value_as_written": "$85,836.40", "page": 2, "line_start": 12, "line_end": 12, "quote": "  1  Mobilization                                   LS           1      $85,836.40        $85,836.40"},
+        "extension": {"value_as_written": "$85,836.40", "page": 2, "line_start": 12, "line_end": 12, "quote": "  1  Mobilization                                   LS           1      $85,836.40        $85,836.40"}
+      },
+      {
+        "item_no": "2",
+        "quantity": {"value_as_written": "1", "page": 2, "line_start": 13, "line_end": 13, "quote": "  2  Traffic control                                LS           1      $65,963.04        $65,963.04"},
+        "unit_price": {"value_as_written": "$65,963.04", "page": 2, "line_start": 13, "line_end": 13, "quote": "  2  Traffic control                                LS           1      $65,963.04        $65,963.04"},
+        "extension": {"value_as_written": "$65,963.04", "page": 2, "line_start": 13, "line_end": 13, "quote": "  2  Traffic control                                LS           1      $65,963.04        $65,963.04"}
+      },
+      {
+        "item_no": "3",
+        "quantity": {"value_as_written": "48,500", "page": 2, "line_start": 14, "line_end": 14, "quote": "  3  Cold plane asphalt pavement, 2-inch            SY      48,500           $3.14       $152,290.00"},
+        "unit_price": {"value_as_written": "$3.14", "page": 2, "line_start": 14, "line_end": 14, "quote": "  3  Cold plane asphalt pavement, 2-inch            SY      48,500           $3.14       $152,290.00"},
+        "extension": {"value_as_written": "$152,290.00", "page": 2, "line_start": 14, "line_end": 14, "quote": "  3  Cold plane asphalt pavement, 2-inch            SY      48,500           $3.14       $152,290.00"}
+      },
+      {
+        "item_no": "4",
+        "quantity": {"value_as_written": "5,950", "page": 2, "line_start": 15, "line_end": 15, "quote": "  4  Asphalt concrete overlay, Type B, 2-inch       TON      5,950         $124.19       $738,930.50"},
+        "unit_price": {"value_as_written": "$124.19", "page": 2, "line_start": 15, "line_end": 15, "quote": "  4  Asphalt concrete overlay, Type B, 2-inch       TON      5,950         $124.19       $738,930.50"},
+        "extension": {"value_as_written": "$738,930.50", "page": 2, "line_start": 15, "line_end": 15, "quote": "  4  Asphalt concrete overlay, Type B, 2-inch       TON      5,950         $124.19       $738,930.50"}
+      },
+      {
+        "item_no": "5",
+        "quantity": {"value_as_written": "2,150", "page": 2, "line_start": 16, "line_end": 16, "quote": "  5  Full-depth pavement repair                     SY       2,150          $64.63       $138,954.50"},
+        "unit_price": {"value_as_written": "$64.63", "page": 2, "line_start": 16, "line_end": 16, "quote": "  5  Full-depth pavement repair                     SY       2,150          $64.63       $138,954.50"},
+        "extension": {"value_as_written": "$138,954.50", "page": 2, "line_start": 16, "line_end": 16, "quote": "  5  Full-depth pavement repair                     SY       2,150          $64.63       $138,954.50"}
+      },
+      {
+        "item_no": "6",
+        "quantity": {"value_as_written": "18,400", "page": 2, "line_start": 17, "line_end": 17, "quote": "  6  Crack sealing                                  LF      18,400           $1.98        $36,432.00"},
+        "unit_price": {"value_as_written": "$1.98", "page": 2, "line_start": 17, "line_end": 17, "quote": "  6  Crack sealing                                  LF      18,400           $1.98        $36,432.00"},
+        "extension": {"value_as_written": "$36,432.00", "page": 2, "line_start": 17, "line_end": 17, "quote": "  6  Crack sealing                                  LF      18,400           $1.98        $36,432.00"}
+      },
+      {
+        "item_no": "7",
+        "quantity": {"value_as_written": "46", "page": 2, "line_start": 18, "line_end": 18, "quote": "  7  Adjust manhole frame to grade                  EA          46         $822.56        $37,837.76"},
+        "unit_price": {"value_as_written": "$822.56", "page": 2, "line_start": 18, "line_end": 18, "quote": "  7  Adjust manhole frame to grade                  EA          46         $822.56        $37,837.76"},
+        "extension": {"value_as_written": "$37,837.76", "page": 2, "line_start": 18, "line_end": 18, "quote": "  7  Adjust manhole frame to grade                  EA          46         $822.56        $37,837.76"}
+      },
+      {
+        "item_no": "8",
+        "quantity": {"value_as_written": "38", "page": 3, "line_start": 12, "line_end": 12, "quote": "  8  Adjust water valve box to grade                EA          38         $424.27        $16,122.26"},
+        "unit_price": {"value_as_written": "$424.27", "page": 3, "line_start": 12, "line_end": 12, "quote": "  8  Adjust water valve box to grade                EA          38         $424.27        $16,122.26"},
+        "extension": {"value_as_written": "$16,122.26", "page": 3, "line_start": 12, "line_end": 12, "quote": "  8  Adjust water valve box to grade                EA          38         $424.27        $16,122.26"}
+      },
+      {
+        "item_no": "9",
+        "quantity": {"value_as_written": "31,200", "page": 3, "line_start": 13, "line_end": 13, "quote": "  9  Thermoplastic striping, 4-inch                 LF      31,200           $1.01        $31,5l2.00"},
+        "unit_price": {"value_as_written": "$1.01", "page": 3, "line_start": 13, "line_end": 13, "quote": "  9  Thermoplastic striping, 4-inch                 LF      31,200           $1.01        $31,5l2.00"},
+        "extension": {"value_as_written": "$31,5l2.00", "page": 3, "line_start": 13, "line_end": 13, "quote": "  9  Thermoplastic striping, 4-inch                 LF      31,200           $1.01        $31,5l2.00"}
+      },
+      {
+        "item_no": "10",
+        "quantity": {"value_as_written": "6,400", "page": 3, "line_start": 14, "line_end": 14, "quote": " 10  Thermoplastic crosswalk markings               SF       6,400           $6.85        $43,840.00"},
+        "unit_price": {"value_as_written": "$6.85", "page": 3, "line_start": 14, "line_end": 14, "quote": " 10  Thermoplastic crosswalk markings               SF       6,400           $6.85        $43,840.00"},
+        "extension": {"value_as_written": "$43,840.00", "page": 3, "line_start": 14, "line_end": 14, "quote": " 10  Thermoplastic crosswalk markings               SF       6,400           $6.85        $43,840.00"}
+      },
+      {
+        "item_no": "11",
+        "quantity": {"value_as_written": "1,150", "page": 3, "line_start": 15, "line_end": 15, "quote": " 11  Raised pavement markers                        EA       1,150           $7.73         $8,889.50"},
+        "unit_price": {"value_as_written": "$7.73", "page": 3, "line_start": 15, "line_end": 15, "quote": " 11  Raised pavement markers                        EA       1,150           $7.73         $8,889.50"},
+        "extension": {"value_as_written": "$8,889.50", "page": 3, "line_start": 15, "line_end": 15, "quote": " 11  Raised pavement markers                        EA       1,150           $7.73         $8,889.50"}
+      },
+      {
+        "item_no": "12",
+        "quantity": {"value_as_written": "24", "page": 3, "line_start": 16, "line_end": 16, "quote": " 12  Replace traffic loop detector                  EA          24       $1,389.96        $33,359.04"},
+        "unit_price": {"value_as_written": "$1,389.96", "page": 3, "line_start": 16, "line_end": 16, "quote": " 12  Replace traffic loop detector                  EA          24       $1,389.96        $33,359.04"},
+        "extension": {"value_as_written": "$33,359.04", "page": 3, "line_start": 16, "line_end": 16, "quote": " 12  Replace traffic loop detector                  EA          24       $1,389.96        $33,359.04"}
+      }
+    ],
+    "bond_amount": {"value_as_written": "Five percent (5%) of the total amount bid", "page": 4, "line_start": 14, "line_end": 14, "quote": "Penal sum: Five percent (5%) of the total amount bid"},
+    "surety_name": {"value_as_written": "Lantern Bay Casualty & Surety Co.", "page": 4, "line_start": 9, "line_end": 9, "quote": "Surety: Lantern Bay Casualty & Surety Co."},
+    "bond_principal": {"value_as_written": "Tamarind Heavy Civil LLC", "page": 4, "line_start": 6, "line_end": 6, "quote": "Principal: Tamarind Heavy Civil LLC"},
+    "addenda_refs": [
+      {"value_as_written": "[ ] Addendum No. 1", "page": 5, "line_start": 10, "line_end": 10, "quote": "[ ] Addendum No. 1"},
+      {"value_as_written": "[ ] Addendum No. 2", "page": 5, "line_start": 11, "line_end": 11, "quote": "[ ] Addendum No. 2"}
+    ],
+    "license_number": {"value_as_written": "1057849", "page": 6, "line_start": 6, "line_end": 6, "quote": "Contractor's License No.: 1057849"},
+    "license_class": {"value_as_written": "A", "page": 6, "line_start": 7, "line_end": 7, "quote": "License Classification: A (General Engineering Contractor)"},
+    "sbe_pct": {"value_as_written": "13.0%", "page": 7, "line_start": 10, "line_end": 10, "quote": "Total SBE participation committed: 13.0%"},
+    "gfe_docs_present": {"value_as_written": null, "page": null, "line_start": null, "line_end": null, "quote": null},
+    "affidavit_signed": {"value_as_written": "Signature: /s/ Jonah Pell", "page": 8, "line_start": 16, "line_end": 16, "quote": "Signature: /s/ Jonah Pell"},
+    "notary_present": {"value_as_written": "Notary Public: /s/ E. Sorensen, Commission No. 2292743", "page": 8, "line_start": 20, "line_end": 20, "quote": "Notary Public: /s/ E. Sorensen, Commission No. 2292743"},
+    "subcontractors": [
+      {
+        "name": {"value_as_written": "Ridgeway Survey Associates", "page": 9, "line_start": 10, "line_end": 10, "quote": "1. Ridgeway Survey Associates | Construction surveying | $55,600.00"},
+        "work": {"value_as_written": "Construction surveying", "page": 9, "line_start": 10, "line_end": 10, "quote": "1. Ridgeway Survey Associates | Construction surveying | $55,600.00"},
+        "amount": {"value_as_written": "$55,600.00", "page": 9, "line_start": 10, "line_end": 10, "quote": "1. Ridgeway Survey Associates | Construction surveying | $55,600.00"}
+      },
+      {
+        "name": {"value_as_written": "Underhill Hydro-Vac Services", "page": 9, "line_start": 11, "line_end": 11, "quote": "2. Underhill Hydro-Vac Services | Hydro-excavation | $41,700.00"},
+        "work": {"value_as_written": "Hydro-excavation", "page": 9, "line_start": 11, "line_end": 11, "quote": "2. Underhill Hydro-Vac Services | Hydro-excavation | $41,700.00"},
+        "amount": {"value_as_written": "$41,700.00", "page": 9, "line_start": 11, "line_end": 11, "quote": "2. Underhill Hydro-Vac Services | Hydro-excavation | $41,700.00"}
+      }
+    ],
+    "validity_days": {"value_as_written": "ninety (90) calendar days", "page": 1, "line_start": 29, "line_end": 29, "quote": "This bid shall remain open for acceptance for ninety (90) calendar days after the bid opening."},
+    "corrections_marked": [],
+    "qualifications": [],
+    "hard_negatives": []
+  },
+  "expected_by_rule": {
+    "R01": {
+      "outcome": "PASS",
+      "reason_codes": ["ON_TIME"],
+      "subjects": []
+    },
+    "R02": {
+      "outcome": "PASS",
+      "reason_codes": ["SECURITY_SUFFICIENT"],
+      "subjects": []
+    },
+    "R03": {
+      "outcome": "NEEDS_REVIEW",
+      "reason_codes": ["SURETY_NEAR_MATCH"],
+      "subjects": []
+    },
+    "R04": {
+      "outcome": "PASS",
+      "reason_codes": ["PRINCIPAL_MATCHES"],
+      "subjects": []
+    },
+    "R05": {
+      "outcome": "MATERIAL_DEFECT",
+      "reason_codes": ["CLARIFICATION_ADDENDUM_UNACKNOWLEDGED", "PRICE_ADDENDUM_UNACKNOWLEDGED"],
+      "subjects": ["A1", "A2"]
+    },
+    "R06": {
+      "outcome": "PASS",
+      "reason_codes": ["LICENSE_VALID"],
+      "subjects": []
+    },
+    "R07": {
+      "outcome": "PASS",
+      "reason_codes": ["SBE_GOAL_MET"],
+      "subjects": []
+    },
+    "R08": {
+      "outcome": "PASS",
+      "reason_codes": ["AFFIDAVIT_COMPLETE"],
+      "subjects": []
+    },
+    "R09": {
+      "outcome": "PASS",
+      "reason_codes": ["SUBCONTRACTORS_LISTED"],
+      "subjects": []
+    },
+    "R10": {
+      "outcome": "PASS",
+      "reason_codes": ["VALIDITY_SUFFICIENT"],
+      "subjects": []
+    },
+    "R11": {
+      "outcome": "MINOR_IRREGULARITY",
+      "reason_codes": ["WORDS_FIGURES_DISAGREE"],
+      "subjects": []
+    },
+    "R12": {
+      "outcome": "PASS",
+      "reason_codes": ["NO_QUALIFICATIONS"],
+      "subjects": []
+    },
+    "R13": {
+      "outcome": "PASS",
+      "reason_codes": ["SCHEDULE_COMPLETE"],
+      "subjects": []
+    },
+    "R14": {
+      "outcome": "PASS",
+      "reason_codes": ["INSURANCE_NOTED"],
+      "subjects": []
+    }
+  },
+  "injected": [
+    {"defect_class": "surety_name_variant", "rule_id": "R03", "page": 4, "literal_text": "Surety: Lantern Bay Casualty & Surety Co.", "description": "Surety printed as 'Lantern Bay Casualty & Surety Co.'."},
+    {"defect_class": "addenda_not_acknowledged", "rule_id": "R05", "page": 5, "literal_text": "[ ] Addendum No. 1", "description": "Addenda [1, 2] not acknowledged."},
+    {"defect_class": "figures_transposed", "rule_id": "R11", "page": 1, "literal_text": "TOTAL BASE BID (in figures): $1,389,976.00", "description": "Two digits of the total in figures are transposed."},
+    {"defect_class": "ocr_noise", "rule_id": "R11", "page": 3, "literal_text": "  9  Thermoplastic striping, 4-inch                 LF      31,200           $1.01        $31,5l2.00", "description": "One digit in a money value reads as a letter."}
+  ]
+}

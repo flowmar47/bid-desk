@@ -1,0 +1,202 @@
+{
+  "packet_id": "Q-2026-022-B05",
+  "solicitation_id": "Q-2026-022",
+  "bidder_id": "BDR-12",
+  "split": "test",
+  "layout": "L4",
+  "is_clean_control": false,
+  "twin_of": null,
+  "facts": {
+    "page_map": [
+      {"page": 1, "page_type": "bid_form"},
+      {"page": 2, "page_type": "addenda_acknowledgement"},
+      {"page": 3, "page_type": "bid_schedule"},
+      {"page": 4, "page_type": "bid_schedule"},
+      {"page": 5, "page_type": "subcontractor_list"},
+      {"page": 6, "page_type": "bid_bond"},
+      {"page": 7, "page_type": "license"},
+      {"page": 8, "page_type": "affidavit"},
+      {"page": 9, "page_type": "other"},
+      {"page": 10, "page_type": "insurance_certificate"}
+    ],
+    "total_words": {"value_as_written": "Four Hundred Ninety-One Thousand Eight Hundred Forty-One Dollars and No Cents", "page": 1, "line_start": 25, "line_end": 25, "quote": "Total Bid Price, written: Four Hundred Ninety-One Thousand Eight Hundred Forty-One Dollars and No Cents"},
+    "total_figures": {"value_as_written": "$491,814.00", "page": 1, "line_start": 26, "line_end": 26, "quote": "Total Bid Price, figures: $491,814.00"},
+    "line_items": [
+      {
+        "item_no": "1",
+        "quantity": {"value_as_written": "1", "page": 3, "line_start": 11, "line_end": 11, "quote": "1. Mobilization: 1 LS at $23,361.00 each, extended $23,361.00"},
+        "unit_price": {"value_as_written": "$23,361.00", "page": 3, "line_start": 11, "line_end": 11, "quote": "1. Mobilization: 1 LS at $23,361.00 each, extended $23,361.00"},
+        "extension": {"value_as_written": "$23,361.00", "page": 3, "line_start": 11, "line_end": 11, "quote": "1. Mobilization: 1 LS at $23,361.00 each, extended $23,361.00"}
+      },
+      {
+        "item_no": "2",
+        "quantity": {"value_as_written": "1", "page": 3, "line_start": 12, "line_end": 12, "quote": "2. Traffic control: 1 LS at $27,284.00 each, extended $27,284.00"},
+        "unit_price": {"value_as_written": "$27,284.00", "page": 3, "line_start": 12, "line_end": 12, "quote": "2. Traffic control: 1 LS at $27,284.00 each, extended $27,284.00"},
+        "extension": {"value_as_written": "$27,284.00", "page": 3, "line_start": 12, "line_end": 12, "quote": "2. Traffic control: 1 LS at $27,284.00 each, extended $27,284.00"}
+      },
+      {
+        "item_no": "3",
+        "quantity": {"value_as_written": "48", "page": 3, "line_start": 13, "line_end": 13, "quote": "3. Remove concrete curb ramp: 48 EA at $770.00 each, extended $36,960.00"},
+        "unit_price": {"value_as_written": "$770.00", "page": 3, "line_start": 13, "line_end": 13, "quote": "3. Remove concrete curb ramp: 48 EA at $770.00 each, extended $36,960.00"},
+        "extension": {"value_as_written": "$36,960.00", "page": 3, "line_start": 13, "line_end": 13, "quote": "3. Remove concrete curb ramp: 48 EA at $770.00 each, extended $36,960.00"}
+      },
+      {
+        "item_no": "4",
+        "quantity": {"value_as_written": "30", "page": 3, "line_start": 14, "line_end": 14, "quote": "4. Construct concrete curb ramp, Case A: 30 EA at $4,081.00 each, extended $122,430.00"},
+        "unit_price": {"value_as_written": "$4,081.00", "page": 3, "line_start": 14, "line_end": 14, "quote": "4. Construct concrete curb ramp, Case A: 30 EA at $4,081.00 each, extended $122,430.00"},
+        "extension": {"value_as_written": "$122,430.00", "page": 3, "line_start": 14, "line_end": 14, "quote": "4. Construct concrete curb ramp, Case A: 30 EA at $4,081.00 each, extended $122,430.00"}
+      },
+      {
+        "item_no": "5",
+        "quantity": {"value_as_written": "18", "page": 3, "line_start": 15, "line_end": 15, "quote": "5. Construct concrete curb ramp, Case C: 18 EA at $4,823.00 each, extended $86,814.00"},
+        "unit_price": {"value_as_written": "$4,823.00", "page": 3, "line_start": 15, "line_end": 15, "quote": "5. Construct concrete curb ramp, Case C: 18 EA at $4,823.00 each, extended $86,814.00"},
+        "extension": {"value_as_written": "$86,814.00", "page": 3, "line_start": 15, "line_end": 15, "quote": "5. Construct concrete curb ramp, Case C: 18 EA at $4,823.00 each, extended $86,814.00"}
+      },
+      {
+        "item_no": "6",
+        "quantity": {"value_as_written": "760", "page": 3, "line_start": 16, "line_end": 16, "quote": "6. Detectable warning surface: 760 SF at $40.00 each, extended $30,400.00"},
+        "unit_price": {"value_as_written": "$40.00", "page": 3, "line_start": 16, "line_end": 16, "quote": "6. Detectable warning surface: 760 SF at $40.00 each, extended $30,400.00"},
+        "extension": {"value_as_written": "$30,400.00", "page": 3, "line_start": 16, "line_end": 16, "quote": "6. Detectable warning surface: 760 SF at $40.00 each, extended $30,400.00"}
+      },
+      {
+        "item_no": "7",
+        "quantity": {"value_as_written": "1,120", "page": 3, "line_start": 17, "line_end": 17, "quote": "7. Remove and replace curb and gutter: 1,120 LF at $61.00 each, extended $68,320.00"},
+        "unit_price": {"value_as_written": "$61.00", "page": 3, "line_start": 17, "line_end": 17, "quote": "7. Remove and replace curb and gutter: 1,120 LF at $61.00 each, extended $68,320.00"},
+        "extension": {"value_as_written": "$68,320.00", "page": 3, "line_start": 17, "line_end": 17, "quote": "7. Remove and replace curb and gutter: 1,120 LF at $61.00 each, extended $68,320.00"}
+      },
+      {
+        "item_no": "8",
+        "quantity": {"value_as_written": "410", "page": 4, "line_start": 11, "line_end": 11, "quote": "8. Asphalt patch at gutter lip: 410 SY at $102.00 each, extended $41,820.00"},
+        "unit_price": {"value_as_written": "$102.00", "page": 4, "line_start": 11, "line_end": 11, "quote": "8. Asphalt patch at gutter lip: 410 SY at $102.00 each, extended $41,820.00"},
+        "extension": {"value_as_written": "$41,820.00", "page": 4, "line_start": 11, "line_end": 11, "quote": "8. Asphalt patch at gutter lip: 410 SY at $102.00 each, extended $41,820.00"}
+      },
+      {
+        "item_no": "9",
+        "quantity": {"value_as_written": "12", "page": 4, "line_start": 12, "line_end": 12, "quote": "9. Relocate pedestrian push button: 12 EA at $2,566.00 each, extended $30,792.00"},
+        "unit_price": {"value_as_written": "$2,566.00", "page": 4, "line_start": 12, "line_end": 12, "quote": "9. Relocate pedestrian push button: 12 EA at $2,566.00 each, extended $30,792.00"},
+        "extension": {"value_as_written": "$30,792.00", "page": 4, "line_start": 12, "line_end": 12, "quote": "9. Relocate pedestrian push button: 12 EA at $2,566.00 each, extended $30,792.00"}
+      },
+      {
+        "item_no": "10",
+        "quantity": {"value_as_written": "260", "page": 4, "line_start": 13, "line_end": 13, "quote": "10. Retaining curb at sloped ramp: 260 LF at $91.00 each, extended $23,660.00"},
+        "unit_price": {"value_as_written": "$91.00", "page": 4, "line_start": 13, "line_end": 13, "quote": "10. Retaining curb at sloped ramp: 260 LF at $91.00 each, extended $23,660.00"},
+        "extension": {"value_as_written": "$23,660.00", "page": 4, "line_start": 13, "line_end": 13, "quote": "10. Retaining curb at sloped ramp: 260 LF at $91.00 each, extended $23,660.00"}
+      }
+    ],
+    "bond_amount": {"value_as_written": "ten percent (10%) of the bid", "page": 6, "line_start": 13, "line_end": 13, "quote": "Penal sum: ten percent (10%) of the bid"},
+    "surety_name": {"value_as_written": "Lantern Bay Casualty & Surety Company", "page": 6, "line_start": 8, "line_end": 8, "quote": "Surety: Lantern Bay Casualty & Surety Company"},
+    "bond_principal": {"value_as_written": "Westbrook Flatwork Incorporated", "page": 6, "line_start": 5, "line_end": 5, "quote": "Principal: Westbrook Flatwork Incorporated"},
+    "addenda_refs": [
+      {"value_as_written": "Addendum dated April 24, 2026", "page": 2, "line_start": 9, "line_end": 9, "quote": "Received: Addendum dated April 24, 2026"}
+    ],
+    "license_number": {"value_as_written": "1056476", "page": 7, "line_start": 5, "line_end": 5, "quote": "Contractor's License No.: 1056476"},
+    "license_class": {"value_as_written": "A", "page": 7, "line_start": 6, "line_end": 6, "quote": "License Classification: A (General Engineering Contractor)"},
+    "sbe_pct": {"value_as_written": null, "page": null, "line_start": null, "line_end": null, "quote": null},
+    "gfe_docs_present": {"value_as_written": null, "page": null, "line_start": null, "line_end": null, "quote": null},
+    "affidavit_signed": {"value_as_written": "Signature: ____________", "page": 8, "line_start": 15, "line_end": 15, "quote": "Signature: ____________"},
+    "notary_present": {"value_as_written": "Notary Public: ____________", "page": 8, "line_start": 19, "line_end": 19, "quote": "Notary Public: ____________"},
+    "subcontractors": [
+      {
+        "name": {"value_as_written": "Marlstone Testing Lab", "page": 5, "line_start": 9, "line_end": 9, "quote": "1. Marlstone Testing Lab | Materials testing | $24,600.00"},
+        "work": {"value_as_written": "Materials testing", "page": 5, "line_start": 9, "line_end": 9, "quote": "1. Marlstone Testing Lab | Materials testing | $24,600.00"},
+        "amount": {"value_as_written": "$24,600.00", "page": 5, "line_start": 9, "line_end": 9, "quote": "1. Marlstone Testing Lab | Materials testing | $24,600.00"}
+      },
+      {
+        "name": {"value_as_written": "Pallister Electric Co.", "page": 5, "line_start": 10, "line_end": 10, "quote": "2. Pallister Electric Co. | Electrical | $14,800.00"},
+        "work": {"value_as_written": "Electrical", "page": 5, "line_start": 10, "line_end": 10, "quote": "2. Pallister Electric Co. | Electrical | $14,800.00"},
+        "amount": {"value_as_written": "$14,800.00", "page": 5, "line_start": 10, "line_end": 10, "quote": "2. Pallister Electric Co. | Electrical | $14,800.00"}
+      },
+      {
+        "name": {"value_as_written": "Wendmoor Landscape Co.", "page": 5, "line_start": 11, "line_end": 11, "quote": "3. Wendmoor Landscape Co. | Landscape restoration | $9,900.00"},
+        "work": {"value_as_written": "Landscape restoration", "page": 5, "line_start": 11, "line_end": 11, "quote": "3. Wendmoor Landscape Co. | Landscape restoration | $9,900.00"},
+        "amount": {"value_as_written": "$9,900.00", "page": 5, "line_start": 11, "line_end": 11, "quote": "3. Wendmoor Landscape Co. | Landscape restoration | $9,900.00"}
+      }
+    ],
+    "validity_days": {"value_as_written": "90 days", "page": 1, "line_start": 28, "line_end": 28, "quote": "This bid shall remain open for acceptance for 90 days after the bid opening."},
+    "corrections_marked": [],
+    "qualifications": [],
+    "hard_negatives": [
+      {"page": 1, "line": 33, "text": "- All bid items are priced; no alternates are included in the base bid."}
+    ]
+  },
+  "expected_by_rule": {
+    "R01": {
+      "outcome": "PASS",
+      "reason_codes": ["ON_TIME"],
+      "subjects": []
+    },
+    "R02": {
+      "outcome": "PASS",
+      "reason_codes": ["SECURITY_SUFFICIENT"],
+      "subjects": []
+    },
+    "R03": {
+      "outcome": "PASS",
+      "reason_codes": ["SURETY_ON_REGISTER"],
+      "subjects": []
+    },
+    "R04": {
+      "outcome": "NEEDS_REVIEW",
+      "reason_codes": ["PRINCIPAL_MISMATCH"],
+      "subjects": []
+    },
+    "R05": {
+      "outcome": "MINOR_IRREGULARITY",
+      "reason_codes": ["ADDENDUM_ACKNOWLEDGED", "CLARIFICATION_ADDENDUM_UNACKNOWLEDGED"],
+      "subjects": ["A1", "A2"]
+    },
+    "R06": {
+      "outcome": "PASS",
+      "reason_codes": ["LICENSE_VALID"],
+      "subjects": []
+    },
+    "R07": {
+      "outcome": "MATERIAL_DEFECT",
+      "reason_codes": ["SBE_FORM_MISSING"],
+      "subjects": []
+    },
+    "R08": {
+      "outcome": "MATERIAL_DEFECT",
+      "reason_codes": ["AFFIDAVIT_UNSIGNED"],
+      "subjects": []
+    },
+    "R09": {
+      "outcome": "PASS",
+      "reason_codes": ["SUBCONTRACTORS_LISTED"],
+      "subjects": []
+    },
+    "R10": {
+      "outcome": "PASS",
+      "reason_codes": ["VALIDITY_SUFFICIENT"],
+      "subjects": []
+    },
+    "R11": {
+      "outcome": "MINOR_IRREGULARITY",
+      "reason_codes": ["WORDS_FIGURES_DISAGREE"],
+      "subjects": []
+    },
+    "R12": {
+      "outcome": "PASS",
+      "reason_codes": ["NO_QUALIFICATIONS"],
+      "subjects": []
+    },
+    "R13": {
+      "outcome": "PASS",
+      "reason_codes": ["SCHEDULE_COMPLETE"],
+      "subjects": []
+    },
+    "R14": {
+      "outcome": "PASS",
+      "reason_codes": ["INSURANCE_NOTED"],
+      "subjects": []
+    }
+  },
+  "injected": [
+    {"defect_class": "principal_name_variant", "rule_id": "R04", "page": 6, "literal_text": "Principal: Westbrook Flatwork Incorporated", "description": "Bond principal printed as 'Westbrook Flatwork Incorporated'."},
+    {"defect_class": "addenda_not_acknowledged", "rule_id": "R05", "page": 2, "literal_text": null, "description": "Addenda [1] not acknowledged."},
+    {"defect_class": "sbe_form_missing", "rule_id": "R07", "page": null, "literal_text": null, "description": "No SBE participation form."},
+    {"defect_class": "affidavit_unsigned", "rule_id": "R08", "page": 8, "literal_text": "Signature: ____________", "description": "Affidavit signature line left blank."},
+    {"defect_class": "figures_transposed", "rule_id": "R11", "page": 1, "literal_text": "Total Bid Price, figures: $491,814.00", "description": "Two digits of the total in figures are transposed."},
+    {"defect_class": "hard_negative", "rule_id": "R12", "page": 1, "literal_text": "- All bid items are priced; no alternates are included in the base bid.", "description": "Benign look-alike (bid_form_note)."}
+  ]
+}

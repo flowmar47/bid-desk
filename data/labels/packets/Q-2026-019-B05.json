@@ -1,0 +1,198 @@
+{
+  "packet_id": "Q-2026-019-B05",
+  "solicitation_id": "Q-2026-019",
+  "bidder_id": "BDR-33",
+  "split": "dev",
+  "layout": "L1",
+  "is_clean_control": false,
+  "twin_of": null,
+  "facts": {
+    "page_map": [
+      {"page": 1, "page_type": "bid_form"},
+      {"page": 2, "page_type": "bid_schedule"},
+      {"page": 3, "page_type": "bid_schedule"},
+      {"page": 4, "page_type": "bid_bond"},
+      {"page": 5, "page_type": "addenda_acknowledgement"},
+      {"page": 6, "page_type": "license"},
+      {"page": 7, "page_type": "sbe_form"},
+      {"page": 8, "page_type": "affidavit"},
+      {"page": 9, "page_type": "subcontractor_list"},
+      {"page": 10, "page_type": "other"},
+      {"page": 11, "page_type": "insurance_certificate"}
+    ],
+    "total_words": {"value_as_written": "Four Hundred Seventy Thousand Seven Hundred Four Dollars and 01/100", "page": 1, "line_start": 26, "line_end": 26, "quote": "TOTAL BASE BID (in words): Four Hundred Seventy Thousand Seven Hundred Four Dollars and 01/100"},
+    "total_figures": {"value_as_written": "$470,704.01", "page": 1, "line_start": 27, "line_end": 27, "quote": "TOTAL BASE BID (in figures): $470,704.01"},
+    "line_items": [
+      {
+        "item_no": "1",
+        "quantity": {"value_as_written": "1", "page": 2, "line_start": 12, "line_end": 12, "quote": "  1  Mobilization                                   LS           1      $29,383.20        $29,383.20"},
+        "unit_price": {"value_as_written": "$29,383.20", "page": 2, "line_start": 12, "line_end": 12, "quote": "  1  Mobilization                                   LS           1      $29,383.20        $29,383.20"},
+        "extension": {"value_as_written": "$29,383.20", "page": 2, "line_start": 12, "line_end": 12, "quote": "  1  Mobilization                                   LS           1      $29,383.20        $29,383.20"}
+      },
+      {
+        "item_no": "2",
+        "quantity": {"value_as_written": "1", "page": 2, "line_start": 13, "line_end": 13, "quote": "  2  Site demolition                                LS           1      $20,173.92        $20,173.92"},
+        "unit_price": {"value_as_written": "$20,173.92", "page": 2, "line_start": 13, "line_end": 13, "quote": "  2  Site demolition                                LS           1      $20,173.92        $20,173.92"},
+        "extension": {"value_as_written": "$20,173.92", "page": 2, "line_start": 13, "line_end": 13, "quote": "  2  Site demolition                                LS           1      $20,173.92        $20,173.92"}
+      },
+      {
+        "item_no": "3",
+        "quantity": {"value_as_written": "64", "page": 2, "line_start": 14, "line_end": 14, "quote": "  3  Concrete foundation and slab                   CY          64       $1,219.00        $78,016.00"},
+        "unit_price": {"value_as_written": "$1,219.00", "page": 2, "line_start": 14, "line_end": 14, "quote": "  3  Concrete foundation and slab                   CY          64       $1,219.00        $78,016.00"},
+        "extension": {"value_as_written": "$78,016.00", "page": 2, "line_start": 14, "line_end": 14, "quote": "  3  Concrete foundation and slab                   CY          64       $1,219.00        $78,016.00"}
+      },
+      {
+        "item_no": "4",
+        "quantity": {"value_as_written": "2,240", "page": 2, "line_start": 15, "line_end": 15, "quote": "  4  CMU walls, split-face                          SF       2,240          $47.64       $115,713.60"},
+        "unit_price": {"value_as_written": "$47.64", "page": 2, "line_start": 15, "line_end": 15, "quote": "  4  CMU walls, split-face                          SF       2,240          $47.64       $115,713.60"},
+        "extension": {"value_as_written": "$115,713.60", "page": 2, "line_start": 15, "line_end": 15, "quote": "  4  CMU walls, split-face                          SF       2,240          $47.64       $115,713.60"}
+      },
+      {
+        "item_no": "5",
+        "quantity": {"value_as_written": "1,180", "page": 2, "line_start": 16, "line_end": 16, "quote": "  5  Standing-seam metal roof                       SF       1,180          $32.01        $37,771.80"},
+        "unit_price": {"value_as_written": "$32.01", "page": 2, "line_start": 16, "line_end": 16, "quote": "  5  Standing-seam metal roof                       SF       1,180          $32.01        $37,771.80"},
+        "extension": {"value_as_written": "$37,771.80", "page": 2, "line_start": 16, "line_end": 16, "quote": "  5  Standing-seam metal roof                       SF       1,180          $32.01        $37,771.80"}
+      },
+      {
+        "item_no": "6",
+        "quantity": {"value_as_written": "14", "page": 2, "line_start": 17, "line_end": 17, "quote": "  6  Plumbing fixtures, vandal-resistant            EA          14       $2,730.35        $38,224.90"},
+        "unit_price": {"value_as_written": "$2,730.35", "page": 2, "line_start": 17, "line_end": 17, "quote": "  6  Plumbing fixtures, vandal-resistant            EA          14       $2,730.35        $38,224.90"},
+        "extension": {"value_as_written": "$38,224.90", "page": 2, "line_start": 17, "line_end": 17, "quote": "  6  Plumbing fixtures, vandal-resistant            EA          14       $2,730.35        $38,224.90"}
+      },
+      {
+        "item_no": "7",
+        "quantity": {"value_as_written": "1", "page": 2, "line_start": 18, "line_end": 18, "quote": "  7  Electrical and lighting                        LS           1      $50,523.84        $50,523.84"},
+        "unit_price": {"value_as_written": "$50,523.84", "page": 2, "line_start": 18, "line_end": 18, "quote": "  7  Electrical and lighting                        LS           1      $50,523.84        $50,523.84"},
+        "extension": {"value_as_written": "$50,523.84", "page": 2, "line_start": 18, "line_end": 18, "quote": "  7  Electrical and lighting                        LS           1      $50,523.84        $50,523.84"}
+      },
+      {
+        "item_no": "8",
+        "quantity": {"value_as_written": "3,100", "page": 3, "line_start": 12, "line_end": 12, "quote": "  8  Accessible path of travel, concrete            SF       3,100          $14.94        $46,314.00"},
+        "unit_price": {"value_as_written": "$14.94", "page": 3, "line_start": 12, "line_end": 12, "quote": "  8  Accessible path of travel, concrete            SF       3,100          $14.94        $46,314.00"},
+        "extension": {"value_as_written": "$46,314.00", "page": 3, "line_start": 12, "line_end": 12, "quote": "  8  Accessible path of travel, concrete            SF       3,100          $14.94        $46,314.00"}
+      },
+      {
+        "item_no": "9",
+        "quantity": {"value_as_written": "180", "page": 3, "line_start": 13, "line_end": 13, "quote": "  9  Sanitary sewer lateral                         LF         180         $171.40        $30,852.00"},
+        "unit_price": {"value_as_written": "$171.40", "page": 3, "line_start": 13, "line_end": 13, "quote": "  9  Sanitary sewer lateral                         LF         180         $171.40        $30,852.00"},
+        "extension": {"value_as_written": "$30,852.00", "page": 3, "line_start": 13, "line_end": 13, "quote": "  9  Sanitary sewer lateral                         LF         180         $171.40        $30,852.00"}
+      },
+      {
+        "item_no": "10",
+        "quantity": {"value_as_written": "1", "page": 3, "line_start": 14, "line_end": 14, "quote": " 10  Toilet partitions and accessories              LS           1      $23,730.75        $23,730.75"},
+        "unit_price": {"value_as_written": "$23,730.75", "page": 3, "line_start": 14, "line_end": 14, "quote": " 10  Toilet partitions and accessories              LS           1      $23,730.75        $23,730.75"},
+        "extension": {"value_as_written": "$23,730.75", "page": 3, "line_start": 14, "line_end": 14, "quote": " 10  Toilet partitions and accessories              LS           1      $23,730.75        $23,730.75"}
+      }
+    ],
+    "bond_amount": {"value_as_written": "Ten percent (10%) of the total amount bid", "page": 4, "line_start": 14, "line_end": 14, "quote": "Penal sum: Ten percent (10%) of the total amount bid"},
+    "surety_name": {"value_as_written": "Lantern Bay Casualty & Surety Company", "page": 4, "line_start": 9, "line_end": 9, "quote": "Surety: Lantern Bay Casualty & Surety Company"},
+    "bond_principal": {"value_as_written": "Kingsfold General Contractors, Inc.", "page": 4, "line_start": 6, "line_end": 6, "quote": "Principal: Kingsfold General Contractors, Inc."},
+    "addenda_refs": [
+      {"value_as_written": "[X] Addendum No. 1", "page": 5, "line_start": 10, "line_end": 10, "quote": "[X] Addendum No. 1"}
+    ],
+    "license_number": {"value_as_written": "1085309", "page": 6, "line_start": 6, "line_end": 6, "quote": "Contractor's License No.: 1085309"},
+    "license_class": {"value_as_written": "B", "page": 6, "line_start": 7, "line_end": 7, "quote": "License Classification: B (General Building Contractor)"},
+    "sbe_pct": {"value_as_written": "9.0%", "page": 7, "line_start": 10, "line_end": 10, "quote": "Total SBE participation committed: 9.0%"},
+    "gfe_docs_present": {"value_as_written": null, "page": null, "line_start": null, "line_end": null, "quote": null},
+    "affidavit_signed": {"value_as_written": "Signature: /s/ Desmond King", "page": 8, "line_start": 16, "line_end": 16, "quote": "Signature: /s/ Desmond King"},
+    "notary_present": {"value_as_written": "Notary Public: /s/ M. Duarte, Commission No. 2296963", "page": 8, "line_start": 20, "line_end": 20, "quote": "Notary Public: /s/ M. Duarte, Commission No. 2296963"},
+    "subcontractors": [
+      {
+        "name": {"value_as_written": "Greyfield Hauling LLC", "page": 9, "line_start": 10, "line_end": 10, "quote": "1. Greyfield Hauling LLC | Trucking and hauling | $9,300.00"},
+        "work": {"value_as_written": "Trucking and hauling", "page": 9, "line_start": 10, "line_end": 10, "quote": "1. Greyfield Hauling LLC | Trucking and hauling | $9,300.00"},
+        "amount": {"value_as_written": "$9,300.00", "page": 9, "line_start": 10, "line_end": 10, "quote": "1. Greyfield Hauling LLC | Trucking and hauling | $9,300.00"}
+      },
+      {
+        "name": {"value_as_written": "Quillpoint Controls LLC", "page": 9, "line_start": 11, "line_end": 11, "quote": "2. Quillpoint Controls LLC | Building controls | $18,500.00"},
+        "work": {"value_as_written": "Building controls", "page": 9, "line_start": 11, "line_end": 11, "quote": "2. Quillpoint Controls LLC | Building controls | $18,500.00"},
+        "amount": {"value_as_written": "$18,500.00", "page": 9, "line_start": 11, "line_end": 11, "quote": "2. Quillpoint Controls LLC | Building controls | $18,500.00"}
+      },
+      {
+        "name": {"value_as_written": "TBD", "page": 9, "line_start": 12, "line_end": 12, "quote": "3. TBD | Roofing | $9,500.00"},
+        "work": {"value_as_written": "Roofing", "page": 9, "line_start": 12, "line_end": 12, "quote": "3. TBD | Roofing | $9,500.00"},
+        "amount": {"value_as_written": "$9,500.00", "page": 9, "line_start": 12, "line_end": 12, "quote": "3. TBD | Roofing | $9,500.00"}
+      }
+    ],
+    "validity_days": {"value_as_written": "ninety (90) calendar days", "page": 1, "line_start": 29, "line_end": 29, "quote": "This bid shall remain open for acceptance for ninety (90) calendar days after the bid opening."},
+    "corrections_marked": [],
+    "qualifications": [],
+    "hard_negatives": []
+  },
+  "expected_by_rule": {
+    "R01": {
+      "outcome": "PASS",
+      "reason_codes": ["ON_TIME"],
+      "subjects": []
+    },
+    "R02": {
+      "outcome": "PASS",
+      "reason_codes": ["SECURITY_SUFFICIENT"],
+      "subjects": []
+    },
+    "R03": {
+      "outcome": "PASS",
+      "reason_codes": ["SURETY_ON_REGISTER"],
+      "subjects": []
+    },
+    "R04": {
+      "outcome": "NEEDS_REVIEW",
+      "reason_codes": ["PRINCIPAL_MISMATCH"],
+      "subjects": []
+    },
+    "R05": {
+      "outcome": "PASS",
+      "reason_codes": ["ADDENDUM_ACKNOWLEDGED"],
+      "subjects": ["A1"]
+    },
+    "R06": {
+      "outcome": "PASS",
+      "reason_codes": ["LICENSE_VALID"],
+      "subjects": []
+    },
+    "R07": {
+      "outcome": "PASS",
+      "reason_codes": ["SBE_GOAL_MET"],
+      "subjects": []
+    },
+    "R08": {
+      "outcome": "PASS",
+      "reason_codes": ["AFFIDAVIT_COMPLETE"],
+      "subjects": []
+    },
+    "R09": {
+      "outcome": "MATERIAL_DEFECT",
+      "reason_codes": ["SUBCONTRACTOR_NOT_NAMED"],
+      "subjects": ["S3"]
+    },
+    "R10": {
+      "outcome": "PASS",
+      "reason_codes": ["VALIDITY_SUFFICIENT"],
+      "subjects": []
+    },
+    "R11": {
+      "outcome": "MINOR_IRREGULARITY",
+      "reason_codes": ["EXTENSION_CORRECTED", "TOTAL_CORRECTED"],
+      "subjects": ["4"]
+    },
+    "R12": {
+      "outcome": "PASS",
+      "reason_codes": ["NO_QUALIFICATIONS"],
+      "subjects": []
+    },
+    "R13": {
+      "outcome": "PASS",
+      "reason_codes": ["SCHEDULE_COMPLETE"],
+      "subjects": []
+    },
+    "R14": {
+      "outcome": "PASS",
+      "reason_codes": ["INSURANCE_NOTED"],
+      "subjects": []
+    }
+  },
+  "injected": [
+    {"defect_class": "principal_name_variant", "rule_id": "R04", "page": 4, "literal_text": "Principal: Kingsfold General Contractors, Inc.", "description": "Bond principal printed as 'Kingsfold General Contractors, Inc.'."},
+    {"defect_class": "subcontractor_not_named", "rule_id": "R09", "page": 9, "literal_text": "3. TBD | Roofing | $9,500.00", "description": "Subcontractor entry S3 left unnamed."},
+    {"defect_class": "extension_error", "rule_id": "R11", "page": 2, "literal_text": "  4  CMU walls, split-face                          SF       2,240          $47.64       $115,713.60", "description": "Item 4 extension off by 900000 cents."}
+  ]
+}

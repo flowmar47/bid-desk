@@ -1,0 +1,254 @@
+{
+  "packet_id": "Q-2026-009-B02",
+  "solicitation_id": "Q-2026-009",
+  "bidder_id": "BDR-11",
+  "split": "test",
+  "layout": "L2",
+  "is_clean_control": false,
+  "twin_of": null,
+  "facts": {
+    "page_map": [
+      {"page": 1, "page_type": "other"},
+      {"page": 2, "page_type": "bid_form"},
+      {"page": 3, "page_type": "bid_schedule"},
+      {"page": 4, "page_type": "bid_schedule"},
+      {"page": 5, "page_type": "bid_schedule"},
+      {"page": 6, "page_type": "addenda_acknowledgement"},
+      {"page": 7, "page_type": "bid_bond"},
+      {"page": 8, "page_type": "license"},
+      {"page": 9, "page_type": "subcontractor_list"},
+      {"page": 10, "page_type": "affidavit"},
+      {"page": 11, "page_type": "other"},
+      {"page": 12, "page_type": "insurance_certificate"}
+    ],
+    "total_words": {"value_as_written": "THREE MILLION ONE HUNDRED EIGHTY-FOUR THOUSAND TWO HUNDRED FOURTEEN DOLLARS AND 14/100", "page": 2, "line_start": 25, "line_end": 25, "quote": "TOTAL BID IN WORDS: THREE MILLION ONE HUNDRED EIGHTY-FOUR THOUSAND TWO HUNDRED FOURTEEN DOLLARS AND 14/100"},
+    "total_figures": {"value_as_written": "3,184,214.14", "page": 2, "line_start": 26, "line_end": 26, "quote": "TOTAL BID IN FIGURES: 3,184,214.14"},
+    "line_items": [
+      {
+        "item_no": "1",
+        "quantity": {"value_as_written": "1", "page": 3, "line_start": 11, "line_end": 11, "quote": "1 | Mobilization | LS | 1 | 125,337.60 | 125,337.60"},
+        "unit_price": {"value_as_written": "125,337.60", "page": 3, "line_start": 11, "line_end": 11, "quote": "1 | Mobilization | LS | 1 | 125,337.60 | 125,337.60"},
+        "extension": {"value_as_written": "125,337.60", "page": 3, "line_start": 11, "line_end": 11, "quote": "1 | Mobilization | LS | 1 | 125,337.60 | 125,337.60"}
+      },
+      {
+        "item_no": "2",
+        "quantity": {"value_as_written": "1", "page": 3, "line_start": 12, "line_end": 12, "quote": "2 | Traffic control | LS | 1 | 99,419.40 | 99,419.40"},
+        "unit_price": {"value_as_written": "99,419.40", "page": 3, "line_start": 12, "line_end": 12, "quote": "2 | Traffic control | LS | 1 | 99,419.40 | 99,419.40"},
+        "extension": {"value_as_written": "99,419.40", "page": 3, "line_start": 12, "line_end": 12, "quote": "2 | Traffic control | LS | 1 | 99,419.40 | 99,419.40"}
+      },
+      {
+        "item_no": "3",
+        "quantity": {"value_as_written": "3,400", "page": 3, "line_start": 13, "line_end": 13, "quote": "3 | 8-inch ductile iron water main | LF | 3,400 | 220.63 | 750,142.00"},
+        "unit_price": {"value_as_written": "220.63", "page": 3, "line_start": 13, "line_end": 13, "quote": "3 | 8-inch ductile iron water main | LF | 3,400 | 220.63 | 750,142.00"},
+        "extension": {"value_as_written": "750,142.00", "page": 3, "line_start": 13, "line_end": 13, "quote": "3 | 8-inch ductile iron water main | LF | 3,400 | 220.63 | 750,142.00"}
+      },
+      {
+        "item_no": "4",
+        "quantity": {"value_as_written": "2,150", "page": 3, "line_start": 14, "line_end": 14, "quote": "4 | 12-inch ductile iron water main | LF | 2,150 | 289.83 | 623,134.50"},
+        "unit_price": {"value_as_written": "289.83", "page": 3, "line_start": 14, "line_end": 14, "quote": "4 | 12-inch ductile iron water main | LF | 2,150 | 289.83 | 623,134.50"},
+        "extension": {"value_as_written": "623,134.50", "page": 3, "line_start": 14, "line_end": 14, "quote": "4 | 12-inch ductile iron water main | LF | 2,150 | 289.83 | 623,134.50"}
+      },
+      {
+        "item_no": "5",
+        "quantity": {"value_as_written": "18", "page": 3, "line_start": 15, "line_end": 15, "quote": "5 | 8-inch gate valve | EA | 18 | 3,509.62 | 63,173.16"},
+        "unit_price": {"value_as_written": "3,509.62", "page": 3, "line_start": 15, "line_end": 15, "quote": "5 | 8-inch gate valve | EA | 18 | 3,509.62 | 63,173.16"},
+        "extension": {"value_as_written": "63,173.16", "page": 3, "line_start": 15, "line_end": 15, "quote": "5 | 8-inch gate valve | EA | 18 | 3,509.62 | 63,173.16"}
+      },
+      {
+        "item_no": "6",
+        "quantity": {"value_as_written": "8", "page": 3, "line_start": 16, "line_end": 16, "quote": "6 | 12-inch butterfly valve | EA | 8 | 6,967.62 | 55,740.96"},
+        "unit_price": {"value_as_written": "6,967.62", "page": 3, "line_start": 16, "line_end": 16, "quote": "6 | 12-inch butterfly valve | EA | 8 | 6,967.62 | 55,740.96"},
+        "extension": {"value_as_written": "55,740.96", "page": 3, "line_start": 16, "line_end": 16, "quote": "6 | 12-inch butterfly valve | EA | 8 | 6,967.62 | 55,740.96"}
+      },
+      {
+        "item_no": "7",
+        "quantity": {"value_as_written": "14", "page": 3, "line_start": 17, "line_end": 17, "quote": "7 | Fire hydrant assembly | EA | 14 | 8,213.45 | 114,988.30"},
+        "unit_price": {"value_as_written": "8,213.45", "page": 3, "line_start": 17, "line_end": 17, "quote": "7 | Fire hydrant assembly | EA | 14 | 8,213.45 | 114,988.30"},
+        "extension": {"value_as_written": "114,988.30", "page": 3, "line_start": 17, "line_end": 17, "quote": "7 | Fire hydrant assembly | EA | 14 | 8,213.45 | 114,988.30"}
+      },
+      {
+        "item_no": "8",
+        "quantity": {"value_as_written": "96", "page": 4, "line_start": 11, "line_end": 11, "quote": "8 | Water service reconnection, 1-inch | EA | 96 | 2,334.68 | 224,129.28"},
+        "unit_price": {"value_as_written": "2,334.68", "page": 4, "line_start": 11, "line_end": 11, "quote": "8 | Water service reconnection, 1-inch | EA | 96 | 2,334.68 | 224,129.28"},
+        "extension": {"value_as_written": "224,129.28", "page": 4, "line_start": 11, "line_end": 11, "quote": "8 | Water service reconnection, 1-inch | EA | 96 | 2,334.68 | 224,129.28"}
+      },
+      {
+        "item_no": "9",
+        "quantity": {"value_as_written": "12", "page": 4, "line_start": 12, "line_end": 12, "quote": "9 | Water service reconnection, 2-inch | EA | 12 | 4,551.24 | 54,614.88"},
+        "unit_price": {"value_as_written": "4,551.24", "page": 4, "line_start": 12, "line_end": 12, "quote": "9 | Water service reconnection, 2-inch | EA | 12 | 4,551.24 | 54,614.88"},
+        "extension": {"value_as_written": "54,614.88", "page": 4, "line_start": 12, "line_end": 12, "quote": "9 | Water service reconnection, 2-inch | EA | 12 | 4,551.24 | 54,614.88"}
+      },
+      {
+        "item_no": "10",
+        "quantity": {"value_as_written": "9", "page": 4, "line_start": 13, "line_end": 13, "quote": "10 | Connection to existing main | EA | 9 | 7,788.92 | 70,100.28"},
+        "unit_price": {"value_as_written": "7,788.92", "page": 4, "line_start": 13, "line_end": 13, "quote": "10 | Connection to existing main | EA | 9 | 7,788.92 | 70,100.28"},
+        "extension": {"value_as_written": "70,100.28", "page": 4, "line_start": 13, "line_end": 13, "quote": "10 | Connection to existing main | EA | 9 | 7,788.92 | 70,100.28"}
+      },
+      {
+        "item_no": "11",
+        "quantity": {"value_as_written": "5,550", "page": 4, "line_start": 14, "line_end": 14, "quote": "11 | Abandon existing water main | LF | 5,550 | 9.74 | 54,057.00"},
+        "unit_price": {"value_as_written": "9.74", "page": 4, "line_start": 14, "line_end": 14, "quote": "11 | Abandon existing water main | LF | 5,550 | 9.74 | 54,057.00"},
+        "extension": {"value_as_written": "54,057.00", "page": 4, "line_start": 14, "line_end": 14, "quote": "11 | Abandon existing water main | LF | 5,550 | 9.74 | 54,057.00"}
+      },
+      {
+        "item_no": "12",
+        "quantity": {"value_as_written": "640", "page": 4, "line_start": 15, "line_end": 15, "quote": "12 | Trench rock excavation | CY | 640 | 194.36 | 124,390.40"},
+        "unit_price": {"value_as_written": "194.36", "page": 4, "line_start": 15, "line_end": 15, "quote": "12 | Trench rock excavation | CY | 640 | 194.36 | 124,390.40"},
+        "extension": {"value_as_written": "124,390.40", "page": 4, "line_start": 15, "line_end": 15, "quote": "12 | Trench rock excavation | CY | 640 | 194.36 | 124,390.40"}
+      },
+      {
+        "item_no": "13",
+        "quantity": {"value_as_written": "4,800", "page": 4, "line_start": 16, "line_end": 16, "quote": "13 | Imported trench backfill | TON | 4,800 | 39.26 | 188,448.00"},
+        "unit_price": {"value_as_written": "39.26", "page": 4, "line_start": 16, "line_end": 16, "quote": "13 | Imported trench backfill | TON | 4,800 | 39.26 | 188,448.00"},
+        "extension": {"value_as_written": "188,448.00", "page": 4, "line_start": 16, "line_end": 16, "quote": "13 | Imported trench backfill | TON | 4,800 | 39.26 | 188,448.00"}
+      },
+      {
+        "item_no": "14",
+        "quantity": {"value_as_written": "6,300", "page": 4, "line_start": 17, "line_end": 17, "quote": "14 | Asphalt trench patch | SY | 6,300 | 69.50 | 437,850.00"},
+        "unit_price": {"value_as_written": "69.50", "page": 4, "line_start": 17, "line_end": 17, "quote": "14 | Asphalt trench patch | SY | 6,300 | 69.50 | 437,850.00"},
+        "extension": {"value_as_written": "437,850.00", "page": 4, "line_start": 17, "line_end": 17, "quote": "14 | Asphalt trench patch | SY | 6,300 | 69.50 | 437,850.00"}
+      },
+      {
+        "item_no": "15",
+        "quantity": {"value_as_written": "1", "page": 5, "line_start": 11, "line_end": 11, "quote": "15 | Temporary water system | LS | 1 | 67,173.12 | 67,173.12"},
+        "unit_price": {"value_as_written": "67,173.12", "page": 5, "line_start": 11, "line_end": 11, "quote": "15 | Temporary water system | LS | 1 | 67,173.12 | 67,173.12"},
+        "extension": {"value_as_written": "67,173.12", "page": 5, "line_start": 11, "line_end": 11, "quote": "15 | Temporary water system | LS | 1 | 67,173.12 | 67,173.12"}
+      },
+      {
+        "item_no": "16",
+        "quantity": {"value_as_written": "1", "page": 5, "line_start": 12, "line_end": 12, "quote": "16 | Disinfection and testing | LS | 1 | 28,674.24 | 28,674.24"},
+        "unit_price": {"value_as_written": "28,674.24", "page": 5, "line_start": 12, "line_end": 12, "quote": "16 | Disinfection and testing | LS | 1 | 28,674.24 | 28,674.24"},
+        "extension": {"value_as_written": "28,674.24", "page": 5, "line_start": 12, "line_end": 12, "quote": "16 | Disinfection and testing | LS | 1 | 28,674.24 | 28,674.24"}
+      },
+      {
+        "item_no": "17",
+        "quantity": {"value_as_written": "420", "page": 5, "line_start": 13, "line_end": 13, "quote": "17 | 6-inch ductile iron hydrant lateral | LF | 420 | 167.80 | 70,476.00"},
+        "unit_price": {"value_as_written": "167.80", "page": 5, "line_start": 13, "line_end": 13, "quote": "17 | 6-inch ductile iron hydrant lateral | LF | 420 | 167.80 | 70,476.00"},
+        "extension": {"value_as_written": "70,476.00", "page": 5, "line_start": 13, "line_end": 13, "quote": "17 | 6-inch ductile iron hydrant lateral | LF | 420 | 167.80 | 70,476.00"}
+      },
+      {
+        "item_no": "18",
+        "quantity": {"value_as_written": "6", "page": 5, "line_start": 14, "line_end": 14, "quote": "18 | Air release valve assembly | EA | 6 | 5,394.17 | 32,365.02"},
+        "unit_price": {"value_as_written": "5,394.17", "page": 5, "line_start": 14, "line_end": 14, "quote": "18 | Air release valve assembly | EA | 6 | 5,394.17 | 32,365.02"},
+        "extension": {"value_as_written": "32,365.02", "page": 5, "line_start": 14, "line_end": 14, "quote": "18 | Air release valve assembly | EA | 6 | 5,394.17 | 32,365.02"}
+      }
+    ],
+    "bond_amount": {"value_as_written": "5% of the total amount bid", "page": 7, "line_start": 13, "line_end": 13, "quote": "Penal sum: 5% of the total amount bid"},
+    "surety_name": {"value_as_written": "Wexford Hollow Insurance Company", "page": 7, "line_start": 8, "line_end": 8, "quote": "Surety: Wexford Hollow Insurance Company"},
+    "bond_principal": {"value_as_written": "Fenwick-Dale Contractors Inc.", "page": 7, "line_start": 5, "line_end": 5, "quote": "Principal: Fenwick-Dale Contractors Inc."},
+    "addenda_refs": [
+      {"value_as_written": "Addenda 1 and 2", "page": 6, "line_start": 9, "line_end": 9, "quote": "Receipt acknowledged: Addenda 1 and 2"}
+    ],
+    "license_number": {"value_as_written": "1055103", "page": 8, "line_start": 5, "line_end": 5, "quote": "Contractor's License No.: 1055103"},
+    "license_class": {"value_as_written": "A", "page": 8, "line_start": 6, "line_end": 6, "quote": "License Classification: A (General Engineering Contractor)"},
+    "sbe_pct": {"value_as_written": null, "page": null, "line_start": null, "line_end": null, "quote": null},
+    "gfe_docs_present": {"value_as_written": null, "page": null, "line_start": null, "line_end": null, "quote": null},
+    "affidavit_signed": {"value_as_written": "Signature: /s/ Mira Fenwick", "page": 10, "line_start": 15, "line_end": 15, "quote": "Signature: /s/ Mira Fenwick"},
+    "notary_present": {"value_as_written": "Notary Public: /s/ H. Ibarra, Commission No. 2292321", "page": 10, "line_start": 19, "line_end": 19, "quote": "Notary Public: /s/ H. Ibarra, Commission No. 2292321"},
+    "subcontractors": [
+      {
+        "name": {"value_as_written": "Holloway Saw Cutting", "page": 9, "line_start": 9, "line_end": 9, "quote": "1. Holloway Saw Cutting | Saw cutting | 159,300.00"},
+        "work": {"value_as_written": "Saw cutting", "page": 9, "line_start": 9, "line_end": 9, "quote": "1. Holloway Saw Cutting | Saw cutting | 159,300.00"},
+        "amount": {"value_as_written": "159,300.00", "page": 9, "line_start": 9, "line_end": 9, "quote": "1. Holloway Saw Cutting | Saw cutting | 159,300.00"}
+      },
+      {
+        "name": {"value_as_written": "Fallowmere Insulation Inc.", "page": 9, "line_start": 10, "line_end": 10, "quote": "2. Fallowmere Insulation Inc. | Insulation | 159,300.00"},
+        "work": {"value_as_written": "Insulation", "page": 9, "line_start": 10, "line_end": 10, "quote": "2. Fallowmere Insulation Inc. | Insulation | 159,300.00"},
+        "amount": {"value_as_written": "159,300.00", "page": 9, "line_start": 10, "line_end": 10, "quote": "2. Fallowmere Insulation Inc. | Insulation | 159,300.00"}
+      },
+      {
+        "name": {"value_as_written": "Brightline Striping Co.", "page": 9, "line_start": 11, "line_end": 11, "quote": "3. Brightline Striping Co. | Pavement striping | 95,600.00"},
+        "work": {"value_as_written": "Pavement striping", "page": 9, "line_start": 11, "line_end": 11, "quote": "3. Brightline Striping Co. | Pavement striping | 95,600.00"},
+        "amount": {"value_as_written": "95,600.00", "page": 9, "line_start": 11, "line_end": 11, "quote": "3. Brightline Striping Co. | Pavement striping | 95,600.00"}
+      }
+    ],
+    "validity_days": {"value_as_written": null, "page": null, "line_start": null, "line_end": null, "quote": null},
+    "corrections_marked": [],
+    "qualifications": [
+      {
+        "category": "exclusion",
+        "citation": {"page": 5, "line_start": 19, "line_end": 19, "quote": "NOTE: Excludes dewatering beyond the limits shown on the plans."}
+      }
+    ],
+    "hard_negatives": []
+  },
+  "expected_by_rule": {
+    "R01": {
+      "outcome": "PASS",
+      "reason_codes": ["ON_TIME"],
+      "subjects": []
+    },
+    "R02": {
+      "outcome": "MATERIAL_DEFECT",
+      "reason_codes": ["SECURITY_INSUFFICIENT"],
+      "subjects": []
+    },
+    "R03": {
+      "outcome": "PASS",
+      "reason_codes": ["SURETY_ON_REGISTER"],
+      "subjects": []
+    },
+    "R04": {
+      "outcome": "PASS",
+      "reason_codes": ["PRINCIPAL_MATCHES"],
+      "subjects": []
+    },
+    "R05": {
+      "outcome": "MINOR_IRREGULARITY",
+      "reason_codes": ["ADDENDUM_ACKNOWLEDGED", "CLARIFICATION_ADDENDUM_UNACKNOWLEDGED"],
+      "subjects": ["A1", "A2", "A3"]
+    },
+    "R06": {
+      "outcome": "PASS",
+      "reason_codes": ["LICENSE_VALID"],
+      "subjects": []
+    },
+    "R07": {
+      "outcome": "MATERIAL_DEFECT",
+      "reason_codes": ["SBE_FORM_MISSING"],
+      "subjects": []
+    },
+    "R08": {
+      "outcome": "PASS",
+      "reason_codes": ["AFFIDAVIT_COMPLETE"],
+      "subjects": []
+    },
+    "R09": {
+      "outcome": "PASS",
+      "reason_codes": ["SUBCONTRACTORS_LISTED"],
+      "subjects": []
+    },
+    "R10": {
+      "outcome": "NEEDS_REVIEW",
+      "reason_codes": ["VALIDITY_NOT_STATED"],
+      "subjects": []
+    },
+    "R11": {
+      "outcome": "PASS",
+      "reason_codes": ["ARITHMETIC_CONSISTENT"],
+      "subjects": []
+    },
+    "R12": {
+      "outcome": "NEEDS_REVIEW",
+      "reason_codes": ["QUALIFICATION_EXCLUSION"],
+      "subjects": ["p05l19"]
+    },
+    "R13": {
+      "outcome": "PASS",
+      "reason_codes": ["SCHEDULE_COMPLETE"],
+      "subjects": []
+    },
+    "R14": {
+      "outcome": "PASS",
+      "reason_codes": ["INSURANCE_NOTED"],
+      "subjects": []
+    }
+  },
+  "injected": [
+    {"defect_class": "bond_percentage", "rule_id": "R02", "page": 7, "literal_text": "Penal sum: 5% of the total amount bid", "description": "Bid bond written at 5% of the bid."},
+    {"defect_class": "addenda_not_acknowledged", "rule_id": "R05", "page": 6, "literal_text": null, "description": "Addenda [3] not acknowledged."},
+    {"defect_class": "sbe_form_missing", "rule_id": "R07", "page": null, "literal_text": null, "description": "No SBE participation form."},
+    {"defect_class": "validity_not_stated", "rule_id": "R10", "page": null, "literal_text": null, "description": "Bid form states no validity period."},
+    {"defect_class": "qualification_exclusion", "rule_id": "R12", "page": 5, "literal_text": "Excludes dewatering beyond the limits shown on the plans.", "description": "Planted exclusion (footnote)."}
+  ]
+}

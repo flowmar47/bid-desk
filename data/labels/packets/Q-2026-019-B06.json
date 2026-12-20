@@ -1,0 +1,204 @@
+{
+  "packet_id": "Q-2026-019-B06",
+  "solicitation_id": "Q-2026-019",
+  "bidder_id": "BDR-34",
+  "split": "dev",
+  "layout": "L2",
+  "is_clean_control": false,
+  "twin_of": null,
+  "facts": {
+    "page_map": [
+      {"page": 1, "page_type": "other"},
+      {"page": 2, "page_type": "cover_letter"},
+      {"page": 3, "page_type": "bid_form"},
+      {"page": 4, "page_type": "bid_schedule"},
+      {"page": 5, "page_type": "bid_schedule"},
+      {"page": 6, "page_type": "addenda_acknowledgement"},
+      {"page": 7, "page_type": "bid_bond"},
+      {"page": 8, "page_type": "license"},
+      {"page": 9, "page_type": "subcontractor_list"},
+      {"page": 10, "page_type": "affidavit"},
+      {"page": 11, "page_type": "other"},
+      {"page": 12, "page_type": "insurance_certificate"}
+    ],
+    "total_words": {"value_as_written": "FOUR HUNDRED FORTY-SEVEN THOUSAND THREE HUNDRED THIRTEEN DOLLARS AND 73/100", "page": 3, "line_start": 25, "line_end": 25, "quote": "TOTAL BID IN WORDS: FOUR HUNDRED FORTY-SEVEN THOUSAND THREE HUNDRED THIRTEEN DOLLARS AND 73/100"},
+    "total_figures": {"value_as_written": "447,313.73", "page": 3, "line_start": 26, "line_end": 26, "quote": "TOTAL BID IN FIGURES: 447,313.73"},
+    "line_items": [
+      {
+        "item_no": "1",
+        "quantity": {"value_as_written": "1", "page": 4, "line_start": 11, "line_end": 11, "quote": "1 | Mobilization | LS | 1 | 29,100.12 | 29,100.12"},
+        "unit_price": {"value_as_written": "29,100.12", "page": 4, "line_start": 11, "line_end": 11, "quote": "1 | Mobilization | LS | 1 | 29,100.12 | 29,100.12"},
+        "extension": {"value_as_written": "29,100.12", "page": 4, "line_start": 11, "line_end": 11, "quote": "1 | Mobilization | LS | 1 | 29,100.12 | 29,100.12"}
+      },
+      {
+        "item_no": "2",
+        "quantity": {"value_as_written": "1", "page": 4, "line_start": 12, "line_end": 12, "quote": "2 | Site demolition | LS | 1 | 19,242.02 | 19,242.02"},
+        "unit_price": {"value_as_written": "19,242.02", "page": 4, "line_start": 12, "line_end": 12, "quote": "2 | Site demolition | LS | 1 | 19,242.02 | 19,242.02"},
+        "extension": {"value_as_written": "19,242.02", "page": 4, "line_start": 12, "line_end": 12, "quote": "2 | Site demolition | LS | 1 | 19,242.02 | 19,242.02"}
+      },
+      {
+        "item_no": "3",
+        "quantity": {"value_as_written": "64", "page": 4, "line_start": 13, "line_end": 13, "quote": "3 | Concrete foundation and slab | CY | 64 | 1,170.79 | 74,930.56"},
+        "unit_price": {"value_as_written": "1,170.79", "page": 4, "line_start": 13, "line_end": 13, "quote": "3 | Concrete foundation and slab | CY | 64 | 1,170.79 | 74,930.56"},
+        "extension": {"value_as_written": "74,930.56", "page": 4, "line_start": 13, "line_end": 13, "quote": "3 | Concrete foundation and slab | CY | 64 | 1,170.79 | 74,930.56"}
+      },
+      {
+        "item_no": "4",
+        "quantity": {"value_as_written": "2,240", "page": 4, "line_start": 14, "line_end": 14, "quote": "4 | CMU walls, split-face | SF | 2,240 | 46.18 | 103,443.20"},
+        "unit_price": {"value_as_written": "46.18", "page": 4, "line_start": 14, "line_end": 14, "quote": "4 | CMU walls, split-face | SF | 2,240 | 46.18 | 103,443.20"},
+        "extension": {"value_as_written": "103,443.20", "page": 4, "line_start": 14, "line_end": 14, "quote": "4 | CMU walls, split-face | SF | 2,240 | 46.18 | 103,443.20"}
+      },
+      {
+        "item_no": "5",
+        "quantity": {"value_as_written": "1,180", "page": 4, "line_start": 15, "line_end": 15, "quote": "5 | Standing-seam metal roof | SF | 1,180 | 31.09 | 36,686.20"},
+        "unit_price": {"value_as_written": "31.09", "page": 4, "line_start": 15, "line_end": 15, "quote": "5 | Standing-seam metal roof | SF | 1,180 | 31.09 | 36,686.20"},
+        "extension": {"value_as_written": "36,686.20", "page": 4, "line_start": 15, "line_end": 15, "quote": "5 | Standing-seam metal roof | SF | 1,180 | 31.09 | 36,686.20"}
+      },
+      {
+        "item_no": "6",
+        "quantity": {"value_as_written": "14", "page": 4, "line_start": 16, "line_end": 16, "quote": "6 | Plumbing fixtures, vandal-resistant | EA | 14 | 2,754.12 | 38,557.68"},
+        "unit_price": {"value_as_written": "2,754.12", "page": 4, "line_start": 16, "line_end": 16, "quote": "6 | Plumbing fixtures, vandal-resistant | EA | 14 | 2,754.12 | 38,557.68"},
+        "extension": {"value_as_written": "38,557.68", "page": 4, "line_start": 16, "line_end": 16, "quote": "6 | Plumbing fixtures, vandal-resistant | EA | 14 | 2,754.12 | 38,557.68"}
+      },
+      {
+        "item_no": "7",
+        "quantity": {"value_as_written": "1", "page": 4, "line_start": 17, "line_end": 17, "quote": "7 | Electrical and lighting | LS | 1 | 47,025.60 | 47,025.60"},
+        "unit_price": {"value_as_written": "47,025.60", "page": 4, "line_start": 17, "line_end": 17, "quote": "7 | Electrical and lighting | LS | 1 | 47,025.60 | 47,025.60"},
+        "extension": {"value_as_written": "47,025.60", "page": 4, "line_start": 17, "line_end": 17, "quote": "7 | Electrical and lighting | LS | 1 | 47,025.60 | 47,025.60"}
+      },
+      {
+        "item_no": "8",
+        "quantity": {"value_as_written": "3,100", "page": 5, "line_start": 11, "line_end": 11, "quote": "8 | Accessible path of travel, concrete | SF | 3,100 | 14.54 | 45,074.00"},
+        "unit_price": {"value_as_written": "14.54", "page": 5, "line_start": 11, "line_end": 11, "quote": "8 | Accessible path of travel, concrete | SF | 3,100 | 14.54 | 45,074.00"},
+        "extension": {"value_as_written": "45,074.00", "page": 5, "line_start": 11, "line_end": 11, "quote": "8 | Accessible path of travel, concrete | SF | 3,100 | 14.54 | 45,074.00"}
+      },
+      {
+        "item_no": "9",
+        "quantity": {"value_as_written": "180", "page": 5, "line_start": 12, "line_end": 12, "quote": "9 | Sanitary sewer lateral | LF | 180 | 165.82 | 29,847.60"},
+        "unit_price": {"value_as_written": "165.82", "page": 5, "line_start": 12, "line_end": 12, "quote": "9 | Sanitary sewer lateral | LF | 180 | 165.82 | 29,847.60"},
+        "extension": {"value_as_written": "29,847.60", "page": 5, "line_start": 12, "line_end": 12, "quote": "9 | Sanitary sewer lateral | LF | 180 | 165.82 | 29,847.60"}
+      },
+      {
+        "item_no": "10",
+        "quantity": {"value_as_written": "1", "page": 5, "line_start": 13, "line_end": 13, "quote": "10 | Toilet partitions and accessories | LS | 1 | 23,406.75 | 23,406.75"},
+        "unit_price": {"value_as_written": "23,406.75", "page": 5, "line_start": 13, "line_end": 13, "quote": "10 | Toilet partitions and accessories | LS | 1 | 23,406.75 | 23,406.75"},
+        "extension": {"value_as_written": "23,406.75", "page": 5, "line_start": 13, "line_end": 13, "quote": "10 | Toilet partitions and accessories | LS | 1 | 23,406.75 | 23,406.75"}
+      }
+    ],
+    "bond_amount": {"value_as_written": "10% of the total amount bid", "page": 7, "line_start": 13, "line_end": 13, "quote": "Penal sum: 10% of the total amount bid"},
+    "surety_name": {"value_as_written": "Pemberton Fidelity and Guaranty Company", "page": 7, "line_start": 8, "line_end": 8, "quote": "Surety: Pemberton Fidelity and Guaranty Company"},
+    "bond_principal": {"value_as_written": "Hollis & Pike Builders LLC", "page": 7, "line_start": 5, "line_end": 5, "quote": "Principal: Hollis & Pike Builders LLC"},
+    "addenda_refs": [
+      {"value_as_written": "Addendum No. 1 dated 2026-04-07", "page": 6, "line_start": 9, "line_end": 9, "quote": "Receipt acknowledged: Addendum No. 1 dated 2026-04-07"}
+    ],
+    "license_number": {"value_as_written": "1086682", "page": 8, "line_start": 5, "line_end": 5, "quote": "Contractor's License No.: 1086682"},
+    "license_class": {"value_as_written": "B", "page": 8, "line_start": 6, "line_end": 6, "quote": "License Classification: B (General Building Contractor)"},
+    "sbe_pct": {"value_as_written": null, "page": null, "line_start": null, "line_end": null, "quote": null},
+    "gfe_docs_present": {"value_as_written": null, "page": null, "line_start": null, "line_end": null, "quote": null},
+    "affidavit_signed": {"value_as_written": "Signature: /s/ June Hollis", "page": 10, "line_start": 15, "line_end": 15, "quote": "Signature: /s/ June Hollis"},
+    "notary_present": {"value_as_written": "Notary Public: ____________", "page": 10, "line_start": 19, "line_end": 19, "quote": "Notary Public: ____________"},
+    "subcontractors": [
+      {
+        "name": {"value_as_written": "Kettle Creek Concrete Inc.", "page": 9, "line_start": 9, "line_end": 9, "quote": "1. Kettle Creek Concrete Inc. | Concrete flatwork | 22,400.00"},
+        "work": {"value_as_written": "Concrete flatwork", "page": 9, "line_start": 9, "line_end": 9, "quote": "1. Kettle Creek Concrete Inc. | Concrete flatwork | 22,400.00"},
+        "amount": {"value_as_written": "22,400.00", "page": 9, "line_start": 9, "line_end": 9, "quote": "1. Kettle Creek Concrete Inc. | Concrete flatwork | 22,400.00"}
+      },
+      {
+        "name": {"value_as_written": "Ashcombe Fence & Rail", "page": 9, "line_start": 10, "line_end": 10, "quote": "2. Ashcombe Fence & Rail | Fencing | 22,400.00"},
+        "work": {"value_as_written": "Fencing", "page": 9, "line_start": 10, "line_end": 10, "quote": "2. Ashcombe Fence & Rail | Fencing | 22,400.00"},
+        "amount": {"value_as_written": "22,400.00", "page": 9, "line_start": 10, "line_end": 10, "quote": "2. Ashcombe Fence & Rail | Fencing | 22,400.00"}
+      },
+      {
+        "name": {"value_as_written": "Marlstone Testing Lab", "page": 9, "line_start": 11, "line_end": 11, "quote": "3. Marlstone Testing Lab | Materials testing | 22,400.00"},
+        "work": {"value_as_written": "Materials testing", "page": 9, "line_start": 11, "line_end": 11, "quote": "3. Marlstone Testing Lab | Materials testing | 22,400.00"},
+        "amount": {"value_as_written": "22,400.00", "page": 9, "line_start": 11, "line_end": 11, "quote": "3. Marlstone Testing Lab | Materials testing | 22,400.00"}
+      }
+    ],
+    "validity_days": {"value_as_written": "90 calendar days", "page": 3, "line_start": 28, "line_end": 28, "quote": "This bid shall remain open for acceptance for 90 calendar days after the bid opening."},
+    "corrections_marked": [],
+    "qualifications": [
+      {
+        "category": "escalation",
+        "citation": {"page": 2, "line_start": 12, "line_end": 13, "quote": "Sheet metal and steel support prices will be adjusted to the supplier's published price on the date of purchase."}
+      }
+    ],
+    "hard_negatives": []
+  },
+  "expected_by_rule": {
+    "R01": {
+      "outcome": "PASS",
+      "reason_codes": ["ON_TIME"],
+      "subjects": []
+    },
+    "R02": {
+      "outcome": "PASS",
+      "reason_codes": ["SECURITY_SUFFICIENT"],
+      "subjects": []
+    },
+    "R03": {
+      "outcome": "PASS",
+      "reason_codes": ["SURETY_ON_REGISTER"],
+      "subjects": []
+    },
+    "R04": {
+      "outcome": "PASS",
+      "reason_codes": ["PRINCIPAL_MATCHES"],
+      "subjects": []
+    },
+    "R05": {
+      "outcome": "PASS",
+      "reason_codes": ["ADDENDUM_ACKNOWLEDGED"],
+      "subjects": ["A1"]
+    },
+    "R06": {
+      "outcome": "PASS",
+      "reason_codes": ["LICENSE_VALID"],
+      "subjects": []
+    },
+    "R07": {
+      "outcome": "MATERIAL_DEFECT",
+      "reason_codes": ["SBE_FORM_MISSING"],
+      "subjects": []
+    },
+    "R08": {
+      "outcome": "MINOR_IRREGULARITY",
+      "reason_codes": ["NOTARY_BLOCK_BLANK"],
+      "subjects": []
+    },
+    "R09": {
+      "outcome": "PASS",
+      "reason_codes": ["SUBCONTRACTORS_LISTED"],
+      "subjects": []
+    },
+    "R10": {
+      "outcome": "PASS",
+      "reason_codes": ["VALIDITY_SUFFICIENT"],
+      "subjects": []
+    },
+    "R11": {
+      "outcome": "PASS",
+      "reason_codes": ["ARITHMETIC_CONSISTENT"],
+      "subjects": []
+    },
+    "R12": {
+      "outcome": "NEEDS_REVIEW",
+      "reason_codes": ["QUALIFICATION_ESCALATION"],
+      "subjects": ["p02l12"]
+    },
+    "R13": {
+      "outcome": "PASS",
+      "reason_codes": ["SCHEDULE_COMPLETE"],
+      "subjects": []
+    },
+    "R14": {
+      "outcome": "PASS",
+      "reason_codes": ["INSURANCE_NOTED"],
+      "subjects": []
+    }
+  },
+  "injected": [
+    {"defect_class": "sbe_form_missing", "rule_id": "R07", "page": null, "literal_text": null, "description": "No SBE participation form."},
+    {"defect_class": "notary_block_blank", "rule_id": "R08", "page": 10, "literal_text": "Notary Public: ____________", "description": "Affidavit signed with a blank notary block."},
+    {"defect_class": "qualification_escalation", "rule_id": "R12", "page": 2, "literal_text": "Sheet metal and steel support prices will be adjusted to the supplier's published price on the date of purchase.", "description": "Planted escalation (cover)."}
+  ]
+}

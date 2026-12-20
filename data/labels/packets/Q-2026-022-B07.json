@@ -1,0 +1,199 @@
+{
+  "packet_id": "Q-2026-022-B07",
+  "solicitation_id": "Q-2026-022",
+  "bidder_id": "BDR-10",
+  "split": "test",
+  "layout": "L2",
+  "is_clean_control": false,
+  "twin_of": null,
+  "facts": {
+    "page_map": [
+      {"page": 1, "page_type": "other"},
+      {"page": 2, "page_type": "cover_letter"},
+      {"page": 3, "page_type": "bid_form"},
+      {"page": 4, "page_type": "bid_schedule"},
+      {"page": 5, "page_type": "bid_schedule"},
+      {"page": 6, "page_type": "addenda_acknowledgement"},
+      {"page": 7, "page_type": "sbe_form"},
+      {"page": 8, "page_type": "license"},
+      {"page": 9, "page_type": "subcontractor_list"},
+      {"page": 10, "page_type": "affidavit"},
+      {"page": 11, "page_type": "other"},
+      {"page": 12, "page_type": "insurance_certificate"}
+    ],
+    "total_words": {"value_as_written": "FOUR HUNDRED NINETY-FOUR THOUSAND THIRTEEN DOLLARS AND 12/100", "page": 3, "line_start": 25, "line_end": 25, "quote": "TOTAL BID IN WORDS: FOUR HUNDRED NINETY-FOUR THOUSAND THIRTEEN DOLLARS AND 12/100"},
+    "total_figures": {"value_as_written": "494,013.12", "page": 3, "line_start": 26, "line_end": 26, "quote": "TOTAL BID IN FIGURES: 494,013.12"},
+    "line_items": [
+      {
+        "item_no": "1",
+        "quantity": {"value_as_written": "1", "page": 4, "line_start": 11, "line_end": 11, "quote": "1 | Mobilization | LS | 1 | 23,180.08 | 23,180.08"},
+        "unit_price": {"value_as_written": "23,180.08", "page": 4, "line_start": 11, "line_end": 11, "quote": "1 | Mobilization | LS | 1 | 23,180.08 | 23,180.08"},
+        "extension": {"value_as_written": "23,180.08", "page": 4, "line_start": 11, "line_end": 11, "quote": "1 | Mobilization | LS | 1 | 23,180.08 | 23,180.08"}
+      },
+      {
+        "item_no": "2",
+        "quantity": {"value_as_written": "1", "page": 4, "line_start": 12, "line_end": 12, "quote": "2 | Traffic control | LS | 1 | 27,808.04 | 27,808.04"},
+        "unit_price": {"value_as_written": "27,808.04", "page": 4, "line_start": 12, "line_end": 12, "quote": "2 | Traffic control | LS | 1 | 27,808.04 | 27,808.04"},
+        "extension": {"value_as_written": "27,808.04", "page": 4, "line_start": 12, "line_end": 12, "quote": "2 | Traffic control | LS | 1 | 27,808.04 | 27,808.04"}
+      },
+      {
+        "item_no": "3",
+        "quantity": {"value_as_written": "48", "page": 4, "line_start": 13, "line_end": 13, "quote": "3 | Remove concrete curb ramp | EA | 48 | 766.25 | 36,780.00"},
+        "unit_price": {"value_as_written": "766.25", "page": 4, "line_start": 13, "line_end": 13, "quote": "3 | Remove concrete curb ramp | EA | 48 | 766.25 | 36,780.00"},
+        "extension": {"value_as_written": "36,780.00", "page": 4, "line_start": 13, "line_end": 13, "quote": "3 | Remove concrete curb ramp | EA | 48 | 766.25 | 36,780.00"}
+      },
+      {
+        "item_no": "4",
+        "quantity": {"value_as_written": "30", "page": 4, "line_start": 14, "line_end": 14, "quote": "4 | Construct concrete curb ramp, Case A | EA | 30 | 4,097.32 | 122,919.60"},
+        "unit_price": {"value_as_written": "4,097.32", "page": 4, "line_start": 14, "line_end": 14, "quote": "4 | Construct concrete curb ramp, Case A | EA | 30 | 4,097.32 | 122,919.60"},
+        "extension": {"value_as_written": "122,919.60", "page": 4, "line_start": 14, "line_end": 14, "quote": "4 | Construct concrete curb ramp, Case A | EA | 30 | 4,097.32 | 122,919.60"}
+      },
+      {
+        "item_no": "5",
+        "quantity": {"value_as_written": "18", "page": 4, "line_start": 15, "line_end": 15, "quote": "5 | Construct concrete curb ramp, Case C | EA | 18 | 4,968.64 | 89,435.52"},
+        "unit_price": {"value_as_written": "4,968.64", "page": 4, "line_start": 15, "line_end": 15, "quote": "5 | Construct concrete curb ramp, Case C | EA | 18 | 4,968.64 | 89,435.52"},
+        "extension": {"value_as_written": "89,435.52", "page": 4, "line_start": 15, "line_end": 15, "quote": "5 | Construct concrete curb ramp, Case C | EA | 18 | 4,968.64 | 89,435.52"}
+      },
+      {
+        "item_no": "6",
+        "quantity": {"value_as_written": "760", "page": 4, "line_start": 16, "line_end": 16, "quote": "6 | Detectable warning surface | SF | 760 | 39.72 | 30,187.20"},
+        "unit_price": {"value_as_written": "39.72", "page": 4, "line_start": 16, "line_end": 16, "quote": "6 | Detectable warning surface | SF | 760 | 39.72 | 30,187.20"},
+        "extension": {"value_as_written": "30,187.20", "page": 4, "line_start": 16, "line_end": 16, "quote": "6 | Detectable warning surface | SF | 760 | 39.72 | 30,187.20"}
+      },
+      {
+        "item_no": "7",
+        "quantity": {"value_as_written": "1,120", "page": 4, "line_start": 17, "line_end": 17, "quote": "7 | Remove and replace curb and gutter | LF | 1,120 | 60.43 | 67,681.60"},
+        "unit_price": {"value_as_written": "60.43", "page": 4, "line_start": 17, "line_end": 17, "quote": "7 | Remove and replace curb and gutter | LF | 1,120 | 60.43 | 67,681.60"},
+        "extension": {"value_as_written": "67,681.60", "page": 4, "line_start": 17, "line_end": 17, "quote": "7 | Remove and replace curb and gutter | LF | 1,120 | 60.43 | 67,681.60"}
+      },
+      {
+        "item_no": "8",
+        "quantity": {"value_as_written": "410", "page": 5, "line_start": 11, "line_end": 11, "quote": "8 | Asphalt patch at gutter lip | SY | 410 | 100.40 | 41,164.00"},
+        "unit_price": {"value_as_written": "100.40", "page": 5, "line_start": 11, "line_end": 11, "quote": "8 | Asphalt patch at gutter lip | SY | 410 | 100.40 | 41,164.00"},
+        "extension": {"value_as_written": "41,164.00", "page": 5, "line_start": 11, "line_end": 11, "quote": "8 | Asphalt patch at gutter lip | SY | 410 | 100.40 | 41,164.00"}
+      },
+      {
+        "item_no": "9",
+        "quantity": {"value_as_written": "12", "page": 5, "line_start": 12, "line_end": 12, "quote": "9 | Relocate pedestrian push button | EA | 12 | 2,651.54 | 31,818.48"},
+        "unit_price": {"value_as_written": "2,651.54", "page": 5, "line_start": 12, "line_end": 12, "quote": "9 | Relocate pedestrian push button | EA | 12 | 2,651.54 | 31,818.48"},
+        "extension": {"value_as_written": "31,818.48", "page": 5, "line_start": 12, "line_end": 12, "quote": "9 | Relocate pedestrian push button | EA | 12 | 2,651.54 | 31,818.48"}
+      },
+      {
+        "item_no": "10",
+        "quantity": {"value_as_written": "260", "page": 5, "line_start": 13, "line_end": 13, "quote": "10 | Retaining curb at sloped ramp | LF | 260 | 88.61 | 23,038.60"},
+        "unit_price": {"value_as_written": "88.61", "page": 5, "line_start": 13, "line_end": 13, "quote": "10 | Retaining curb at sloped ramp | LF | 260 | 88.61 | 23,038.60"},
+        "extension": {"value_as_written": "23,038.60", "page": 5, "line_start": 13, "line_end": 13, "quote": "10 | Retaining curb at sloped ramp | LF | 260 | 88.61 | 23,038.60"}
+      }
+    ],
+    "bond_amount": {"value_as_written": null, "page": null, "line_start": null, "line_end": null, "quote": null},
+    "surety_name": {"value_as_written": null, "page": null, "line_start": null, "line_end": null, "quote": null},
+    "bond_principal": {"value_as_written": null, "page": null, "line_start": null, "line_end": null, "quote": null},
+    "addenda_refs": [
+      {"value_as_written": "Addenda 1 and 2", "page": 6, "line_start": 9, "line_end": 9, "quote": "Receipt acknowledged: Addenda 1 and 2"}
+    ],
+    "license_number": {"value_as_written": "1053730", "page": 8, "line_start": 5, "line_end": 5, "quote": "Contractor's License No.: 1053730"},
+    "license_class": {"value_as_written": "A", "page": 8, "line_start": 6, "line_end": 6, "quote": "License Classification: A (General Engineering Contractor)"},
+    "sbe_pct": {"value_as_written": "15.0 %", "page": 7, "line_start": 9, "line_end": 9, "quote": "Total SBE participation committed: 15.0 %"},
+    "gfe_docs_present": {"value_as_written": null, "page": null, "line_start": null, "line_end": null, "quote": null},
+    "affidavit_signed": {"value_as_written": "Signature: /s/ Abe Calloway", "page": 10, "line_start": 15, "line_end": 15, "quote": "Signature: /s/ Abe Calloway"},
+    "notary_present": {"value_as_written": "Notary Public: ____________", "page": 10, "line_start": 19, "line_end": 19, "quote": "Notary Public: ____________"},
+    "subcontractors": [
+      {
+        "name": {"value_as_written": "Fallowmere Insulation Inc.", "page": 9, "line_start": 9, "line_end": 9, "quote": "1. Fallowmere Insulation Inc. | Insulation | 19,800.00"},
+        "work": {"value_as_written": "Insulation", "page": 9, "line_start": 9, "line_end": 9, "quote": "1. Fallowmere Insulation Inc. | Insulation | 19,800.00"},
+        "amount": {"value_as_written": "19,800.00", "page": 9, "line_start": 9, "line_end": 9, "quote": "1. Fallowmere Insulation Inc. | Insulation | 19,800.00"}
+      },
+      {
+        "name": {"value_as_written": "Brightline Striping Co.", "page": 9, "line_start": 10, "line_end": 10, "quote": "2. Brightline Striping Co. | Pavement striping | 24,800.00"},
+        "work": {"value_as_written": "Pavement striping", "page": 9, "line_start": 10, "line_end": 10, "quote": "2. Brightline Striping Co. | Pavement striping | 24,800.00"},
+        "amount": {"value_as_written": "24,800.00", "page": 9, "line_start": 10, "line_end": 10, "quote": "2. Brightline Striping Co. | Pavement striping | 24,800.00"}
+      }
+    ],
+    "validity_days": {"value_as_written": "90 calendar days", "page": 3, "line_start": 28, "line_end": 28, "quote": "This bid shall remain open for acceptance for 90 calendar days after the bid opening."},
+    "corrections_marked": [],
+    "qualifications": [
+      {
+        "category": "short_validity",
+        "citation": {"page": 2, "line_start": 12, "line_end": 13, "quote": "Due to market conditions, our pricing is held for thirty (30) days from the date of bid opening."}
+      }
+    ],
+    "hard_negatives": []
+  },
+  "expected_by_rule": {
+    "R01": {
+      "outcome": "PASS",
+      "reason_codes": ["ON_TIME"],
+      "subjects": []
+    },
+    "R02": {
+      "outcome": "MATERIAL_DEFECT",
+      "reason_codes": ["SECURITY_MISSING"],
+      "subjects": []
+    },
+    "R03": {
+      "outcome": "MATERIAL_DEFECT",
+      "reason_codes": ["SURETY_MISSING"],
+      "subjects": []
+    },
+    "R04": {
+      "outcome": "NEEDS_REVIEW",
+      "reason_codes": ["PRINCIPAL_MISSING"],
+      "subjects": []
+    },
+    "R05": {
+      "outcome": "PASS",
+      "reason_codes": ["ADDENDUM_ACKNOWLEDGED"],
+      "subjects": ["A1", "A2"]
+    },
+    "R06": {
+      "outcome": "PASS",
+      "reason_codes": ["LICENSE_VALID"],
+      "subjects": []
+    },
+    "R07": {
+      "outcome": "PASS",
+      "reason_codes": ["SBE_GOAL_MET"],
+      "subjects": []
+    },
+    "R08": {
+      "outcome": "MINOR_IRREGULARITY",
+      "reason_codes": ["NOTARY_BLOCK_BLANK"],
+      "subjects": []
+    },
+    "R09": {
+      "outcome": "PASS",
+      "reason_codes": ["SUBCONTRACTORS_LISTED"],
+      "subjects": []
+    },
+    "R10": {
+      "outcome": "PASS",
+      "reason_codes": ["VALIDITY_SUFFICIENT"],
+      "subjects": []
+    },
+    "R11": {
+      "outcome": "PASS",
+      "reason_codes": ["ARITHMETIC_CONSISTENT"],
+      "subjects": []
+    },
+    "R12": {
+      "outcome": "NEEDS_REVIEW",
+      "reason_codes": ["QUALIFICATION_SHORT_VALIDITY"],
+      "subjects": ["p02l12"]
+    },
+    "R13": {
+      "outcome": "PASS",
+      "reason_codes": ["SCHEDULE_COMPLETE"],
+      "subjects": []
+    },
+    "R14": {
+      "outcome": "PASS",
+      "reason_codes": ["INSURANCE_NOTED"],
+      "subjects": []
+    }
+  },
+  "injected": [
+    {"defect_class": "bond_missing", "rule_id": "R02", "page": null, "literal_text": null, "description": "No bid bond page in the packet."},
+    {"defect_class": "notary_block_blank", "rule_id": "R08", "page": 10, "literal_text": "Notary Public: ____________", "description": "Affidavit signed with a blank notary block."},
+    {"defect_class": "qualification_short_validity", "rule_id": "R12", "page": 2, "literal_text": "Due to market conditions, our pricing is held for thirty (30) days from the date of bid opening.", "description": "Planted short_validity (cover)."}
+  ]
+}

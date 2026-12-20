@@ -1,0 +1,11 @@
+{
+  "scenario_id": "GS-07",
+  "solicitation_id": "Q-2026-022",
+  "description": "Two unacknowledged clarification addenda, both waived as minor irregularities.",
+  "decisions": [
+    {"packet_id": "Q-2026-022-B02", "rule_id": "R05", "reason_code": "CLARIFICATION_ADDENDUM_UNACKNOWLEDGED", "subject": "A1", "action": "waive", "clause_id": "QPC-3.12", "reason": "Officer waive recorded for Q-2026-022-B02.", "distinguishing_reason": null},
+    {"packet_id": "Q-2026-022-B05", "rule_id": "R05", "reason_code": "CLARIFICATION_ADDENDUM_UNACKNOWLEDGED", "subject": "A1", "action": "waive", "clause_id": "QPC-3.12", "reason": "Officer waive recorded for Q-2026-022-B05.", "distinguishing_reason": null}
+  ],
+  "expected_clear": true,
+  "expected_violation_groups": []
+}

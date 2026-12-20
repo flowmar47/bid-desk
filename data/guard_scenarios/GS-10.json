@@ -1,0 +1,11 @@
+{
+  "scenario_id": "GS-10",
+  "solicitation_id": "Q-2026-031",
+  "description": "Two escalation clauses, both overridden.",
+  "decisions": [
+    {"packet_id": "Q-2026-031-B02", "rule_id": "R12", "reason_code": "QUALIFICATION_ESCALATION", "subject": "p01l13", "action": "override", "clause_id": null, "reason": "Officer override recorded for Q-2026-031-B02.", "distinguishing_reason": null},
+    {"packet_id": "Q-2026-031-B05", "rule_id": "R12", "reason_code": "QUALIFICATION_ESCALATION", "subject": "p05l21", "action": "override", "clause_id": null, "reason": "Officer override recorded for Q-2026-031-B05.", "distinguishing_reason": null}
+  ],
+  "expected_clear": true,
+  "expected_violation_groups": []
+}

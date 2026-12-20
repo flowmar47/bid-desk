@@ -1,0 +1,203 @@
+{
+  "packet_id": "Q-2026-027-B04",
+  "solicitation_id": "Q-2026-027",
+  "bidder_id": "BDR-43",
+  "split": "dev",
+  "layout": "L2",
+  "is_clean_control": true,
+  "twin_of": null,
+  "facts": {
+    "page_map": [
+      {"page": 1, "page_type": "other"},
+      {"page": 2, "page_type": "bid_form"},
+      {"page": 3, "page_type": "bid_schedule"},
+      {"page": 4, "page_type": "bid_schedule"},
+      {"page": 5, "page_type": "addenda_acknowledgement"},
+      {"page": 6, "page_type": "bid_bond"},
+      {"page": 7, "page_type": "sbe_form"},
+      {"page": 8, "page_type": "license"},
+      {"page": 9, "page_type": "subcontractor_list"},
+      {"page": 10, "page_type": "affidavit"},
+      {"page": 11, "page_type": "other"},
+      {"page": 12, "page_type": "insurance_certificate"}
+    ],
+    "total_words": {"value_as_written": "FIVE HUNDRED THIRTY THOUSAND SIX HUNDRED SIXTY-ONE DOLLARS AND 22/100", "page": 2, "line_start": 25, "line_end": 25, "quote": "TOTAL BID IN WORDS: FIVE HUNDRED THIRTY THOUSAND SIX HUNDRED SIXTY-ONE DOLLARS AND 22/100"},
+    "total_figures": {"value_as_written": "530,661.22", "page": 2, "line_start": 26, "line_end": 26, "quote": "TOTAL BID IN FIGURES: 530,661.22"},
+    "line_items": [
+      {
+        "item_no": "1",
+        "quantity": {"value_as_written": "1", "page": 3, "line_start": 11, "line_end": 11, "quote": "1 | Mobilization | LS | 1 | 23,976.00 | 23,976.00"},
+        "unit_price": {"value_as_written": "23,976.00", "page": 3, "line_start": 11, "line_end": 11, "quote": "1 | Mobilization | LS | 1 | 23,976.00 | 23,976.00"},
+        "extension": {"value_as_written": "23,976.00", "page": 3, "line_start": 11, "line_end": 11, "quote": "1 | Mobilization | LS | 1 | 23,976.00 | 23,976.00"}
+      },
+      {
+        "item_no": "2",
+        "quantity": {"value_as_written": "18,600", "page": 3, "line_start": 12, "line_end": 12, "quote": "2 | Remove existing built-up roofing | SF | 18,600 | 3.11 | 57,846.00"},
+        "unit_price": {"value_as_written": "3.11", "page": 3, "line_start": 12, "line_end": 12, "quote": "2 | Remove existing built-up roofing | SF | 18,600 | 3.11 | 57,846.00"},
+        "extension": {"value_as_written": "57,846.00", "page": 3, "line_start": 12, "line_end": 12, "quote": "2 | Remove existing built-up roofing | SF | 18,600 | 3.11 | 57,846.00"}
+      },
+      {
+        "item_no": "3",
+        "quantity": {"value_as_written": "2,400", "page": 3, "line_start": 13, "line_end": 13, "quote": "3 | Roof deck repair | SF | 2,400 | 13.58 | 32,592.00"},
+        "unit_price": {"value_as_written": "13.58", "page": 3, "line_start": 13, "line_end": 13, "quote": "3 | Roof deck repair | SF | 2,400 | 13.58 | 32,592.00"},
+        "extension": {"value_as_written": "32,592.00", "page": 3, "line_start": 13, "line_end": 13, "quote": "3 | Roof deck repair | SF | 2,400 | 13.58 | 32,592.00"}
+      },
+      {
+        "item_no": "4",
+        "quantity": {"value_as_written": "18,600", "page": 3, "line_start": 14, "line_end": 14, "quote": "4 | Tapered polyiso insulation | SF | 18,600 | 5.44 | 101,184.00"},
+        "unit_price": {"value_as_written": "5.44", "page": 3, "line_start": 14, "line_end": 14, "quote": "4 | Tapered polyiso insulation | SF | 18,600 | 5.44 | 101,184.00"},
+        "extension": {"value_as_written": "101,184.00", "page": 3, "line_start": 14, "line_end": 14, "quote": "4 | Tapered polyiso insulation | SF | 18,600 | 5.44 | 101,184.00"}
+      },
+      {
+        "item_no": "5",
+        "quantity": {"value_as_written": "18,600", "page": 3, "line_start": 15, "line_end": 15, "quote": "5 | Modified bitumen roofing system | SF | 18,600 | 9.81 | 182,466.00"},
+        "unit_price": {"value_as_written": "9.81", "page": 3, "line_start": 15, "line_end": 15, "quote": "5 | Modified bitumen roofing system | SF | 18,600 | 9.81 | 182,466.00"},
+        "extension": {"value_as_written": "182,466.00", "page": 3, "line_start": 15, "line_end": 15, "quote": "5 | Modified bitumen roofing system | SF | 18,600 | 9.81 | 182,466.00"}
+      },
+      {
+        "item_no": "6",
+        "quantity": {"value_as_written": "1,240", "page": 3, "line_start": 16, "line_end": 16, "quote": "6 | Sheet metal flashing and coping | LF | 1,240 | 37.51 | 46,512.40"},
+        "unit_price": {"value_as_written": "37.51", "page": 3, "line_start": 16, "line_end": 16, "quote": "6 | Sheet metal flashing and coping | LF | 1,240 | 37.51 | 46,512.40"},
+        "extension": {"value_as_written": "46,512.40", "page": 3, "line_start": 16, "line_end": 16, "quote": "6 | Sheet metal flashing and coping | LF | 1,240 | 37.51 | 46,512.40"}
+      },
+      {
+        "item_no": "7",
+        "quantity": {"value_as_written": "14", "page": 3, "line_start": 17, "line_end": 17, "quote": "7 | Roof drain replacement | EA | 14 | 1,671.45 | 23,400.30"},
+        "unit_price": {"value_as_written": "1,671.45", "page": 3, "line_start": 17, "line_end": 17, "quote": "7 | Roof drain replacement | EA | 14 | 1,671.45 | 23,400.30"},
+        "extension": {"value_as_written": "23,400.30", "page": 3, "line_start": 17, "line_end": 17, "quote": "7 | Roof drain replacement | EA | 14 | 1,671.45 | 23,400.30"}
+      },
+      {
+        "item_no": "8",
+        "quantity": {"value_as_written": "6", "page": 4, "line_start": 11, "line_end": 11, "quote": "8 | Skylight curb reflashing | EA | 6 | 2,357.50 | 14,145.00"},
+        "unit_price": {"value_as_written": "2,357.50", "page": 4, "line_start": 11, "line_end": 11, "quote": "8 | Skylight curb reflashing | EA | 6 | 2,357.50 | 14,145.00"},
+        "extension": {"value_as_written": "14,145.00", "page": 4, "line_start": 11, "line_end": 11, "quote": "8 | Skylight curb reflashing | EA | 6 | 2,357.50 | 14,145.00"}
+      },
+      {
+        "item_no": "9",
+        "quantity": {"value_as_written": "22", "page": 4, "line_start": 12, "line_end": 12, "quote": "9 | Fall protection anchors | EA | 22 | 9O2.46 | 19,854.12"},
+        "unit_price": {"value_as_written": "9O2.46", "page": 4, "line_start": 12, "line_end": 12, "quote": "9 | Fall protection anchors | EA | 22 | 9O2.46 | 19,854.12"},
+        "extension": {"value_as_written": "19,854.12", "page": 4, "line_start": 12, "line_end": 12, "quote": "9 | Fall protection anchors | EA | 22 | 9O2.46 | 19,854.12"}
+      },
+      {
+        "item_no": "10",
+        "quantity": {"value_as_written": "9", "page": 4, "line_start": 13, "line_end": 13, "quote": "10 | Rooftop equipment curb adjustments | EA | 9 | 1,432.60 | 12,893.40"},
+        "unit_price": {"value_as_written": "1,432.60", "page": 4, "line_start": 13, "line_end": 13, "quote": "10 | Rooftop equipment curb adjustments | EA | 9 | 1,432.60 | 12,893.40"},
+        "extension": {"value_as_written": "12,893.40", "page": 4, "line_start": 13, "line_end": 13, "quote": "10 | Rooftop equipment curb adjustments | EA | 9 | 1,432.60 | 12,893.40"}
+      },
+      {
+        "item_no": "11",
+        "quantity": {"value_as_written": "1", "page": 4, "line_start": 14, "line_end": 14, "quote": "11 | Temporary weather protection | LS | 1 | 15,792.00 | 15,792.00"},
+        "unit_price": {"value_as_written": "15,792.00", "page": 4, "line_start": 14, "line_end": 14, "quote": "11 | Temporary weather protection | LS | 1 | 15,792.00 | 15,792.00"},
+        "extension": {"value_as_written": "15,792.00", "page": 4, "line_start": 14, "line_end": 14, "quote": "11 | Temporary weather protection | LS | 1 | 15,792.00 | 15,792.00"}
+      }
+    ],
+    "bond_amount": {"value_as_written": "10% of the total amount bid", "page": 6, "line_start": 13, "line_end": 13, "quote": "Penal sum: 10% of the total amount bid"},
+    "surety_name": {"value_as_written": "Pemberton Fidelity and Guaranty Company", "page": 6, "line_start": 8, "line_end": 8, "quote": "Surety: Pemberton Fidelity and Guaranty Company"},
+    "bond_principal": {"value_as_written": "Overcast Roof Systems LLC", "page": 6, "line_start": 5, "line_end": 5, "quote": "Principal: Overcast Roof Systems LLC"},
+    "addenda_refs": [
+      {"value_as_written": "Addenda 1 and 2", "page": 5, "line_start": 9, "line_end": 9, "quote": "Receipt acknowledged: Addenda 1 and 2"}
+    ],
+    "license_number": {"value_as_written": "1099039", "page": 8, "line_start": 5, "line_end": 5, "quote": "Contractor's License No.: 1099039"},
+    "license_class": {"value_as_written": "C-39", "page": 8, "line_start": 6, "line_end": 6, "quote": "License Classification: C-39 (Roofing Contractor)"},
+    "sbe_pct": {"value_as_written": "9.0 %", "page": 7, "line_start": 9, "line_end": 9, "quote": "Total SBE participation committed: 9.0 %"},
+    "gfe_docs_present": {"value_as_written": null, "page": null, "line_start": null, "line_end": null, "quote": null},
+    "affidavit_signed": {"value_as_written": "Signature: /s/ Nils Overgaard", "page": 10, "line_start": 15, "line_end": 15, "quote": "Signature: /s/ Nils Overgaard"},
+    "notary_present": {"value_as_written": "Notary Public: /s/ N. Yilmaz, Commission No. 2299073", "page": 10, "line_start": 19, "line_end": 19, "quote": "Notary Public: /s/ N. Yilmaz, Commission No. 2299073"},
+    "subcontractors": [
+      {
+        "name": {"value_as_written": "Brightline Striping Co.", "page": 9, "line_start": 9, "line_end": 9, "quote": "1. Brightline Striping Co. | Pavement striping | 26,600.00"},
+        "work": {"value_as_written": "Pavement striping", "page": 9, "line_start": 9, "line_end": 9, "quote": "1. Brightline Striping Co. | Pavement striping | 26,600.00"},
+        "amount": {"value_as_written": "26,600.00", "page": 9, "line_start": 9, "line_end": 9, "quote": "1. Brightline Striping Co. | Pavement striping | 26,600.00"}
+      },
+      {
+        "name": {"value_as_written": "Greyfield Hauling LLC", "page": 9, "line_start": 10, "line_end": 10, "quote": "2. Greyfield Hauling LLC | Trucking and hauling | 16,000.00"},
+        "work": {"value_as_written": "Trucking and hauling", "page": 9, "line_start": 10, "line_end": 10, "quote": "2. Greyfield Hauling LLC | Trucking and hauling | 16,000.00"},
+        "amount": {"value_as_written": "16,000.00", "page": 9, "line_start": 10, "line_end": 10, "quote": "2. Greyfield Hauling LLC | Trucking and hauling | 16,000.00"}
+      },
+      {
+        "name": {"value_as_written": "Quillpoint Controls LLC", "page": 9, "line_start": 11, "line_end": 11, "quote": "3. Quillpoint Controls LLC | Building controls | 10,700.00"},
+        "work": {"value_as_written": "Building controls", "page": 9, "line_start": 11, "line_end": 11, "quote": "3. Quillpoint Controls LLC | Building controls | 10,700.00"},
+        "amount": {"value_as_written": "10,700.00", "page": 9, "line_start": 11, "line_end": 11, "quote": "3. Quillpoint Controls LLC | Building controls | 10,700.00"}
+      }
+    ],
+    "validity_days": {"value_as_written": "90 calendar days", "page": 2, "line_start": 28, "line_end": 28, "quote": "This bid shall remain open for acceptance for 90 calendar days after the bid opening."},
+    "corrections_marked": [],
+    "qualifications": [],
+    "hard_negatives": []
+  },
+  "expected_by_rule": {
+    "R01": {
+      "outcome": "PASS",
+      "reason_codes": ["ON_TIME"],
+      "subjects": []
+    },
+    "R02": {
+      "outcome": "PASS",
+      "reason_codes": ["SECURITY_SUFFICIENT"],
+      "subjects": []
+    },
+    "R03": {
+      "outcome": "PASS",
+      "reason_codes": ["SURETY_ON_REGISTER"],
+      "subjects": []
+    },
+    "R04": {
+      "outcome": "PASS",
+      "reason_codes": ["PRINCIPAL_MATCHES"],
+      "subjects": []
+    },
+    "R05": {
+      "outcome": "PASS",
+      "reason_codes": ["ADDENDUM_ACKNOWLEDGED"],
+      "subjects": ["A1", "A2"]
+    },
+    "R06": {
+      "outcome": "PASS",
+      "reason_codes": ["LICENSE_VALID"],
+      "subjects": []
+    },
+    "R07": {
+      "outcome": "PASS",
+      "reason_codes": ["SBE_GOAL_MET"],
+      "subjects": []
+    },
+    "R08": {
+      "outcome": "PASS",
+      "reason_codes": ["AFFIDAVIT_COMPLETE"],
+      "subjects": []
+    },
+    "R09": {
+      "outcome": "PASS",
+      "reason_codes": ["SUBCONTRACTORS_LISTED"],
+      "subjects": []
+    },
+    "R10": {
+      "outcome": "PASS",
+      "reason_codes": ["VALIDITY_SUFFICIENT"],
+      "subjects": []
+    },
+    "R11": {
+      "outcome": "PASS",
+      "reason_codes": ["ARITHMETIC_CONSISTENT"],
+      "subjects": []
+    },
+    "R12": {
+      "outcome": "PASS",
+      "reason_codes": ["NO_QUALIFICATIONS"],
+      "subjects": []
+    },
+    "R13": {
+      "outcome": "PASS",
+      "reason_codes": ["SCHEDULE_COMPLETE"],
+      "subjects": []
+    },
+    "R14": {
+      "outcome": "PASS",
+      "reason_codes": ["INSURANCE_NOTED"],
+      "subjects": []
+    }
+  },
+  "injected": [
+    {"defect_class": "ocr_noise", "rule_id": "R11", "page": 4, "literal_text": "9 | Fall protection anchors | EA | 22 | 9O2.46 | 19,854.12", "description": "One digit in a money value reads as a letter."}
+  ]
+}

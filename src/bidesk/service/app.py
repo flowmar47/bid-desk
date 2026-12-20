@@ -1,0 +1,218 @@
+"""FastAPI service for the solicitation review workflow. Deploy-ready, not deployed.
+
+Mock auth only: the officer identity is read from a configured request header (default X-Bidesk-Officer) and
+trusted as sent. A real deployment would sit behind the city's identity-aware proxy, which authenticates the user,
+sets that header and strips any copy a client sends. Nothing here authenticates anyone.
+
+Persistence is SQLite: worksheets (WorksheetStore) and the ERP outbox (Outbox) share one database file, and
+decision logs are the core's per-solicitation JSONL files. shortcut: one SQLite file serves a single instance;
+to run several, move the three stores to Postgres with the same tables and one transaction per operation.
+
+Endpoints are plain `def` so FastAPI runs them in worker threads: the review pipeline and the outbox drain block
+on HTTP, and the in-process mock transport must not run inside an event loop.
+"""
+
+from collections.abc import Callable
+from dataclasses import dataclass
+from datetime import datetime
+from typing import Protocol
+
+import httpx
+from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.responses import HTMLResponse
+from pydantic import JsonValue
+
+from bidesk.contracts.base import GENESIS_HASH, Contract
+from bidesk.contracts.results import (
+    Decision,
+    DecisionAction,
+    DecisionInput,
+    GuardBlocked,
+    GuardResult,
+    PacketStatus,
+    StaleWorksheet,
+    Worksheet,
+)
+from bidesk.service.outbox import Outbox, OutboxConflict, OutboxState, idempotency_key
+from bidesk.service.proposals import OFFICER_PREFIX
+from bidesk.service.store import WorksheetStore
+
+WORKSHEET_PROPOSER = "system:worksheet"
+AWARD_STATUS_CODES: dict[OutboxState, int] = {
+    "SENT": 200,
+    "PENDING": 202,
+    "PENDING_RETRY": 202,
+    "FAILED_NEEDS_HUMAN": 502,
+}
+
+
+class DecisionLogLike(Protocol):
+    def append(self, worksheet: Worksheet, decision_input: DecisionInput, ts: datetime | None = None) -> Decision: ...
+
+    def entries(self) -> list[Decision]: ...
+
+    def verify_chain(self) -> bool: ...
+
+
+@dataclass(frozen=True)
+class ServiceDependencies:
+    """Everything the service does beyond HTTP plumbing is injected. draft_memo takes (worksheet, current
+    decisions, signoff) with the rulebook already bound, and must give the same text for the same inputs.
+    rejected_decision_errors are answered with 422 (core: InvalidDecision); conflicting_decision_errors with 409
+    (core: StaleWorksheet, DecisionLogCorrupt)."""
+
+    review: Callable[[str], Worksheet]
+    decision_log: Callable[[str], DecisionLogLike]
+    current_decisions: Callable[[Worksheet, list[Decision]], dict[str, Decision]]
+    guard: Callable[[Worksheet, list[Decision]], GuardResult]
+    draft_memo: Callable[[Worksheet, list[Decision], str], str]
+    worksheets: WorksheetStore
+    outbox: Outbox
+    erp_client: httpx.Client
+    render_worksheet_html: Callable[[Worksheet, list[Decision], GuardResult], str] | None = None
+    officer_header: str = "X-Bidesk-Officer"
+    rejected_decision_errors: tuple[type[Exception], ...] = (ValueError,)
+    conflicting_decision_errors: tuple[type[Exception], ...] = (StaleWorksheet,)
+
+
+class ReviewSummary(Contract):
+    solicitation_id: str
+    worksheet_hash: str
+    previous_worksheet_hash: str | None
+    rulebook_revision: str
+    packet_status: dict[str, PacketStatus]
+    finding_count: int
+
+
+class DecisionRequest(Contract):
+    """worksheet_hash is the worksheet the officer was looking at; a decision made from a superseded one is refused."""
+
+    worksheet_hash: str
+    finding_id: str
+    action: DecisionAction
+    clause_id: str | None = None
+    reason: str | None = None
+    distinguishing_reason: str | None = None
+
+
+class AwardRecommendation(Contract):
+    solicitation_id: str
+    worksheet_hash: str
+    rulebook_revision: str
+    decision_log_head: str
+    signoff_officer_id: str
+    memo_markdown: str
+
+
+class AwardResponse(Contract):
+    idempotency_key: str
+    state: OutboxState
+    attempts: int
+    erp_record: dict[str, JsonValue] | None
+
+
+def create_app(dependencies: ServiceDependencies) -> FastAPI:
+    app = FastAPI(title="bid-desk review service (FICTIONAL reference engagement)")
+
+    def officer_identity(request: Request) -> str:
+        officer_id = request.headers.get(dependencies.officer_header)
+        if not officer_id:
+            raise HTTPException(401, f"missing {dependencies.officer_header} header (mock auth)")
+        if not officer_id.startswith(OFFICER_PREFIX):
+            raise HTTPException(403, f"{dependencies.officer_header} must name an '{OFFICER_PREFIX}' identity")
+        return officer_id
+
+    def stored_worksheet(solicitation_id: str) -> Worksheet:
+        worksheet = dependencies.worksheets.get(solicitation_id)
+        if worksheet is None:
+            raise HTTPException(404, f"solicitation {solicitation_id} has not been reviewed")
+        return worksheet
+
+    def guard_state(worksheet: Worksheet, log: DecisionLogLike) -> tuple[list[Decision], list[Decision], GuardResult]:
+        entries = log.entries()
+        current = list(dependencies.current_decisions(worksheet, entries).values())
+        return entries, current, dependencies.guard(worksheet, current)
+
+    @app.get("/healthz")
+    def healthz() -> dict[str, str]:
+        return {"status": "ok"}
+
+    @app.post("/solicitations/{solicitation_id}/review")
+    def review(solicitation_id: str) -> ReviewSummary:
+        previous = dependencies.worksheets.get(solicitation_id)
+        worksheet = dependencies.review(solicitation_id)
+        dependencies.worksheets.save(worksheet)
+        return ReviewSummary(
+            solicitation_id=worksheet.solicitation_id,
+            worksheet_hash=worksheet.worksheet_hash,
+            previous_worksheet_hash=previous.worksheet_hash if previous else None,
+            rulebook_revision=worksheet.rulebook_revision,
+            packet_status=worksheet.packet_status,
+            finding_count=len(worksheet.findings),
+        )
+
+    @app.get("/solicitations/{solicitation_id}/worksheet")
+    def get_worksheet(solicitation_id: str, request: Request) -> Response:
+        worksheet = stored_worksheet(solicitation_id)
+        renderer = dependencies.render_worksheet_html
+        if renderer is not None and "text/html" in request.headers.get("accept", ""):
+            _, current, guard_result = guard_state(worksheet, dependencies.decision_log(solicitation_id))
+            return HTMLResponse(renderer(worksheet, current, guard_result))
+        return Response(worksheet.model_dump_json(), media_type="application/json")
+
+    @app.post("/solicitations/{solicitation_id}/decisions", status_code=201)
+    def post_decision(solicitation_id: str, decision: DecisionRequest, request: Request) -> Decision:
+        officer_id = officer_identity(request)
+        worksheet = stored_worksheet(solicitation_id)
+        if decision.worksheet_hash != worksheet.worksheet_hash:
+            raise HTTPException(
+                409, f"worksheet {decision.worksheet_hash} is stale; the current one is {worksheet.worksheet_hash}"
+            )
+        if decision.finding_id not in {finding.finding_id for finding in worksheet.findings}:
+            raise HTTPException(404, f"no finding {decision.finding_id!r} in worksheet {worksheet.worksheet_hash}")
+        decision_input = DecisionInput(**decision.model_dump(), officer_id=officer_id, proposer_id=WORKSHEET_PROPOSER)
+        try:
+            return dependencies.decision_log(solicitation_id).append(worksheet, decision_input)
+        except dependencies.conflicting_decision_errors as error:
+            raise HTTPException(409, str(error)) from error
+        except dependencies.rejected_decision_errors as error:
+            raise HTTPException(422, str(error)) from error
+
+    @app.post("/solicitations/{solicitation_id}/award")
+    def post_award(solicitation_id: str, request: Request, response: Response) -> AwardResponse:
+        officer_id = officer_identity(request)
+        worksheet = stored_worksheet(solicitation_id)
+        log = dependencies.decision_log(solicitation_id)
+        if not log.verify_chain():
+            raise HTTPException(409, "decision log hash chain does not verify; award refused")
+        entries, current, guard_result = guard_state(worksheet, log)
+        if not guard_result.clear:
+            raise HTTPException(
+                409, {"message": "equal-treatment guard is open", "guard": guard_result.model_dump(mode="json")}
+            )
+        head = entries[-1].hash if entries else GENESIS_HASH
+        key = idempotency_key(solicitation_id, head)
+        if dependencies.outbox.get(key) is None:
+            try:
+                memo = dependencies.draft_memo(worksheet, current, officer_id)
+                recommendation = AwardRecommendation(
+                    solicitation_id=solicitation_id,
+                    worksheet_hash=worksheet.worksheet_hash,
+                    rulebook_revision=worksheet.rulebook_revision,
+                    decision_log_head=head,
+                    signoff_officer_id=officer_id,
+                    memo_markdown=memo,
+                )
+                dependencies.outbox.enqueue(solicitation_id, head, recommendation.model_dump(mode="json"))
+            except GuardBlocked as error:
+                raise HTTPException(
+                    409, {"message": str(error), "guard": error.result.model_dump(mode="json")}
+                ) from error
+            except OutboxConflict as error:
+                raise HTTPException(409, str(error)) from error
+        dependencies.outbox.drain(dependencies.erp_client)
+        entry = dependencies.outbox.require(key)
+        response.status_code = AWARD_STATUS_CODES[entry.state]
+        return AwardResponse(idempotency_key=key, state=entry.state, attempts=entry.attempts, erp_record=entry.response)
+
+    return app

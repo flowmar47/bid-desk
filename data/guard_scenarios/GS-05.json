@@ -1,0 +1,11 @@
+{
+  "scenario_id": "GS-05",
+  "solicitation_id": "Q-2026-009",
+  "description": "Two 5% bonds after the 10% amendment, both confirmed.",
+  "decisions": [
+    {"packet_id": "Q-2026-009-B01", "rule_id": "R02", "reason_code": "SECURITY_INSUFFICIENT", "subject": null, "action": "confirm", "clause_id": null, "reason": null, "distinguishing_reason": null},
+    {"packet_id": "Q-2026-009-B02", "rule_id": "R02", "reason_code": "SECURITY_INSUFFICIENT", "subject": null, "action": "confirm", "clause_id": null, "reason": null, "distinguishing_reason": null}
+  ],
+  "expected_clear": true,
+  "expected_violation_groups": []
+}

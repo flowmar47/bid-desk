@@ -1,0 +1,235 @@
+{
+  "packet_id": "Q-2026-031-B02",
+  "solicitation_id": "Q-2026-031",
+  "bidder_id": "BDR-55",
+  "split": "test",
+  "layout": "L4",
+  "is_clean_control": false,
+  "twin_of": null,
+  "facts": {
+    "page_map": [
+      {"page": 1, "page_type": "cover_letter"},
+      {"page": 2, "page_type": "bid_form"},
+      {"page": 3, "page_type": "addenda_acknowledgement"},
+      {"page": 4, "page_type": "bid_schedule"},
+      {"page": 5, "page_type": "bid_schedule"},
+      {"page": 6, "page_type": "subcontractor_list"},
+      {"page": 7, "page_type": "bid_bond"},
+      {"page": 8, "page_type": "license"},
+      {"page": 9, "page_type": "sbe_form"},
+      {"page": 10, "page_type": "affidavit"},
+      {"page": 11, "page_type": "other"},
+      {"page": 12, "page_type": "insurance_certificate"}
+    ],
+    "total_words": {"value_as_written": "Five Hundred Ninety-Nine Thousand Eight Hundred Fifty-Four Dollars and No Cents", "page": 2, "line_start": 25, "line_end": 25, "quote": "Total Bid Price, written: Five Hundred Ninety-Nine Thousand Eight Hundred Fifty-Four Dollars and No Cents"},
+    "total_figures": {"value_as_written": "$599,854.00", "page": 2, "line_start": 26, "line_end": 26, "quote": "Total Bid Price, figures: $599,854.00"},
+    "line_items": [
+      {
+        "item_no": "1",
+        "quantity": {"value_as_written": "1", "page": 4, "line_start": 11, "line_end": 11, "quote": "1. Mobilization: 1 LS at $26,572.00 each, extended $26,572.00"},
+        "unit_price": {"value_as_written": "$26,572.00", "page": 4, "line_start": 11, "line_end": 11, "quote": "1. Mobilization: 1 LS at $26,572.00 each, extended $26,572.00"},
+        "extension": {"value_as_written": "$26,572.00", "page": 4, "line_start": 11, "line_end": 11, "quote": "1. Mobilization: 1 LS at $26,572.00 each, extended $26,572.00"}
+      },
+      {
+        "item_no": "2",
+        "quantity": {"value_as_written": "1", "page": 4, "line_start": 12, "line_end": 12, "quote": "2. Demolition of existing HVAC equipment: 1 LS at $34,374.00 each, extended $34,374.00"},
+        "unit_price": {"value_as_written": "$34,374.00", "page": 4, "line_start": 12, "line_end": 12, "quote": "2. Demolition of existing HVAC equipment: 1 LS at $34,374.00 each, extended $34,374.00"},
+        "extension": {"value_as_written": "$34,374.00", "page": 4, "line_start": 12, "line_end": 12, "quote": "2. Demolition of existing HVAC equipment: 1 LS at $34,374.00 each, extended $34,374.00"}
+      },
+      {
+        "item_no": "3",
+        "quantity": {"value_as_written": "2", "page": 4, "line_start": 13, "line_end": 13, "quote": "3. Rooftop unit, 15-ton, gas/electric: 2 EA at $49,082.00 each, extended $98,164.00"},
+        "unit_price": {"value_as_written": "$49,082.00", "page": 4, "line_start": 13, "line_end": 13, "quote": "3. Rooftop unit, 15-ton, gas/electric: 2 EA at $49,082.00 each, extended $98,164.00"},
+        "extension": {"value_as_written": "$98,164.00", "page": 4, "line_start": 13, "line_end": 13, "quote": "3. Rooftop unit, 15-ton, gas/electric: 2 EA at $49,082.00 each, extended $98,164.00"}
+      },
+      {
+        "item_no": "4",
+        "quantity": {"value_as_written": "2", "page": 4, "line_start": 14, "line_end": 14, "quote": "4. Rooftop unit, 7.5-ton, gas/electric: 2 EA at $29,830.00 each, extended $59,660.00"},
+        "unit_price": {"value_as_written": "$29,830.00", "page": 4, "line_start": 14, "line_end": 14, "quote": "4. Rooftop unit, 7.5-ton, gas/electric: 2 EA at $29,830.00 each, extended $59,660.00"},
+        "extension": {"value_as_written": "$59,660.00", "page": 4, "line_start": 14, "line_end": 14, "quote": "4. Rooftop unit, 7.5-ton, gas/electric: 2 EA at $29,830.00 each, extended $59,660.00"}
+      },
+      {
+        "item_no": "5",
+        "quantity": {"value_as_written": "1", "page": 4, "line_start": 15, "line_end": 15, "quote": "5. Apparatus bay exhaust system: 1 LS at $68,408.00 each, extended $68,408.00"},
+        "unit_price": {"value_as_written": "$68,408.00", "page": 4, "line_start": 15, "line_end": 15, "quote": "5. Apparatus bay exhaust system: 1 LS at $68,408.00 each, extended $68,408.00"},
+        "extension": {"value_as_written": "$68,408.00", "page": 4, "line_start": 15, "line_end": 15, "quote": "5. Apparatus bay exhaust system: 1 LS at $68,408.00 each, extended $68,408.00"}
+      },
+      {
+        "item_no": "6",
+        "quantity": {"value_as_written": "4", "page": 4, "line_start": 16, "line_end": 16, "quote": "6. Ductless split system, 2-ton: 4 EA at $8,325.00 each, extended $33,300.00"},
+        "unit_price": {"value_as_written": "$8,325.00", "page": 4, "line_start": 16, "line_end": 16, "quote": "6. Ductless split system, 2-ton: 4 EA at $8,325.00 each, extended $33,300.00"},
+        "extension": {"value_as_written": "$33,300.00", "page": 4, "line_start": 16, "line_end": 16, "quote": "6. Ductless split system, 2-ton: 4 EA at $8,325.00 each, extended $33,300.00"}
+      },
+      {
+        "item_no": "7",
+        "quantity": {"value_as_written": "6,800", "page": 4, "line_start": 17, "line_end": 17, "quote": "7. Galvanized ductwork: 6,800 LB at $15.00 each, extended $102,000.00"},
+        "unit_price": {"value_as_written": "$15.00", "page": 4, "line_start": 17, "line_end": 17, "quote": "7. Galvanized ductwork: 6,800 LB at $15.00 each, extended $102,000.00"},
+        "extension": {"value_as_written": "$102,000.00", "page": 4, "line_start": 17, "line_end": 17, "quote": "7. Galvanized ductwork: 6,800 LB at $15.00 each, extended $102,000.00"}
+      },
+      {
+        "item_no": "8",
+        "quantity": {"value_as_written": "4,200", "page": 5, "line_start": 11, "line_end": 11, "quote": "8. Duct insulation: 4,200 SF at $7.00 each, extended $29,400.00"},
+        "unit_price": {"value_as_written": "$7.00", "page": 5, "line_start": 11, "line_end": 11, "quote": "8. Duct insulation: 4,200 SF at $7.00 each, extended $29,400.00"},
+        "extension": {"value_as_written": "$29,400.00", "page": 5, "line_start": 11, "line_end": 11, "quote": "8. Duct insulation: 4,200 SF at $7.00 each, extended $29,400.00"}
+      },
+      {
+        "item_no": "9",
+        "quantity": {"value_as_written": "1", "page": 5, "line_start": 12, "line_end": 12, "quote": "9. Building automation controls: 1 LS at $51,532.00 each, extended $51,532.00"},
+        "unit_price": {"value_as_written": "$51,532.00", "page": 5, "line_start": 12, "line_end": 12, "quote": "9. Building automation controls: 1 LS at $51,532.00 each, extended $51,532.00"},
+        "extension": {"value_as_written": "$51,532.00", "page": 5, "line_start": 12, "line_end": 12, "quote": "9. Building automation controls: 1 LS at $51,532.00 each, extended $51,532.00"}
+      },
+      {
+        "item_no": "10",
+        "quantity": {"value_as_written": "4", "page": 5, "line_start": 13, "line_end": 13, "quote": "10. Roof curb adapters: 4 EA at $3,103.00 each, extended $12,412.00"},
+        "unit_price": {"value_as_written": "$3,103.00", "page": 5, "line_start": 13, "line_end": 13, "quote": "10. Roof curb adapters: 4 EA at $3,103.00 each, extended $12,412.00"},
+        "extension": {"value_as_written": "$12,412.00", "page": 5, "line_start": 13, "line_end": 13, "quote": "10. Roof curb adapters: 4 EA at $3,103.00 each, extended $12,412.00"}
+      },
+      {
+        "item_no": "11",
+        "quantity": {"value_as_written": "240", "page": 5, "line_start": 14, "line_end": 14, "quote": "11. Gas piping: 240 LF at $71.00 each, extended $17,040.00"},
+        "unit_price": {"value_as_written": "$71.00", "page": 5, "line_start": 14, "line_end": 14, "quote": "11. Gas piping: 240 LF at $71.00 each, extended $17,040.00"},
+        "extension": {"value_as_written": "$17,040.00", "page": 5, "line_start": 14, "line_end": 14, "quote": "11. Gas piping: 240 LF at $71.00 each, extended $17,040.00"}
+      },
+      {
+        "item_no": "12",
+        "quantity": {"value_as_written": "1", "page": 5, "line_start": 15, "line_end": 15, "quote": "12. Testing, adjusting and balancing: 1 LS at $14,297.00 each, extended $14,297.00"},
+        "unit_price": {"value_as_written": "$14,297.00", "page": 5, "line_start": 15, "line_end": 15, "quote": "12. Testing, adjusting and balancing: 1 LS at $14,297.00 each, extended $14,297.00"},
+        "extension": {"value_as_written": "$14,297.00", "page": 5, "line_start": 15, "line_end": 15, "quote": "12. Testing, adjusting and balancing: 1 LS at $14,297.00 each, extended $14,297.00"}
+      },
+      {
+        "item_no": "13",
+        "quantity": {"value_as_written": "1", "page": 5, "line_start": 16, "line_end": 16, "quote": "13. Crane and rigging: 1 LS at $11,736.00 each, extended $11,736.00"},
+        "unit_price": {"value_as_written": "$11,736.00", "page": 5, "line_start": 16, "line_end": 16, "quote": "13. Crane and rigging: 1 LS at $11,736.00 each, extended $11,736.00"},
+        "extension": {"value_as_written": "$11,736.00", "page": 5, "line_start": 16, "line_end": 16, "quote": "13. Crane and rigging: 1 LS at $11,736.00 each, extended $11,736.00"}
+      },
+      {
+        "item_no": "14",
+        "quantity": {"value_as_written": "1", "page": 5, "line_start": 17, "line_end": 17, "quote": "14. Dedicated outdoor air unit: 1 EA at $40,959.00 each, extended $40,959.00"},
+        "unit_price": {"value_as_written": "$40,959.00", "page": 5, "line_start": 17, "line_end": 17, "quote": "14. Dedicated outdoor air unit: 1 EA at $40,959.00 each, extended $40,959.00"},
+        "extension": {"value_as_written": "$40,959.00", "page": 5, "line_start": 17, "line_end": 17, "quote": "14. Dedicated outdoor air unit: 1 EA at $40,959.00 each, extended $40,959.00"}
+      }
+    ],
+    "bond_amount": {"value_as_written": "ten percent (10%) of the bid", "page": 7, "line_start": 13, "line_end": 13, "quote": "Penal sum: ten percent (10%) of the bid"},
+    "surety_name": {"value_as_written": "Granite Ledger Surety Company", "page": 7, "line_start": 8, "line_end": 8, "quote": "Surety: Granite Ledger Surety Company"},
+    "bond_principal": {"value_as_written": "Frostline Refrigeration Co.", "page": 7, "line_start": 5, "line_end": 5, "quote": "Principal: Frostline Refrigeration Co."},
+    "addenda_refs": [
+      {"value_as_written": "Addendum dated May 15, 2026", "page": 3, "line_start": 9, "line_end": 9, "quote": "Received: Addendum dated May 15, 2026"},
+      {"value_as_written": "Addendum dated 2026-05-22", "page": 3, "line_start": 10, "line_end": 10, "quote": "Received: Addendum dated 2026-05-22"}
+    ],
+    "license_number": {"value_as_written": "1115515", "page": 8, "line_start": 5, "line_end": 5, "quote": "Contractor's License No.: 1115515"},
+    "license_class": {"value_as_written": "C-38", "page": 8, "line_start": 6, "line_end": 6, "quote": "License Classification: C-38 (Refrigeration Contractor)"},
+    "sbe_pct": {"value_as_written": "11.0%", "page": 9, "line_start": 9, "line_end": 9, "quote": "Total SBE participation committed: 11.0%"},
+    "gfe_docs_present": {"value_as_written": null, "page": null, "line_start": null, "line_end": null, "quote": null},
+    "affidavit_signed": {"value_as_written": "Signature: /s/ Boris Frost", "page": 10, "line_start": 15, "line_end": 15, "quote": "Signature: /s/ Boris Frost"},
+    "notary_present": {"value_as_written": "Notary Public: ____________", "page": 10, "line_start": 19, "line_end": 19, "quote": "Notary Public: ____________"},
+    "subcontractors": [
+      {
+        "name": {"value_as_written": "Brightline Striping Co.", "page": 6, "line_start": 9, "line_end": 9, "quote": "1. Brightline Striping Co. | Pavement striping | $30,000.00"},
+        "work": {"value_as_written": "Pavement striping", "page": 6, "line_start": 9, "line_end": 9, "quote": "1. Brightline Striping Co. | Pavement striping | $30,000.00"},
+        "amount": {"value_as_written": "$30,000.00", "page": 6, "line_start": 9, "line_end": 9, "quote": "1. Brightline Striping Co. | Pavement striping | $30,000.00"}
+      },
+      {
+        "name": {"value_as_written": "Greyfield Hauling LLC", "page": 6, "line_start": 10, "line_end": 10, "quote": "2. Greyfield Hauling LLC | Trucking and hauling | $18,000.00"},
+        "work": {"value_as_written": "Trucking and hauling", "page": 6, "line_start": 10, "line_end": 10, "quote": "2. Greyfield Hauling LLC | Trucking and hauling | $18,000.00"},
+        "amount": {"value_as_written": "$18,000.00", "page": 6, "line_start": 10, "line_end": 10, "quote": "2. Greyfield Hauling LLC | Trucking and hauling | $18,000.00"}
+      },
+      {
+        "name": {"value_as_written": "Quillpoint Controls LLC", "page": 6, "line_start": 11, "line_end": 11, "quote": "3. Quillpoint Controls LLC | Building controls | $12,000.00"},
+        "work": {"value_as_written": "Building controls", "page": 6, "line_start": 11, "line_end": 11, "quote": "3. Quillpoint Controls LLC | Building controls | $12,000.00"},
+        "amount": {"value_as_written": "$12,000.00", "page": 6, "line_start": 11, "line_end": 11, "quote": "3. Quillpoint Controls LLC | Building controls | $12,000.00"}
+      },
+      {
+        "name": {"value_as_written": "TBD", "page": 6, "line_start": 12, "line_end": 12, "quote": "4. TBD | Controls wiring | $9,000.00"},
+        "work": {"value_as_written": "Controls wiring", "page": 6, "line_start": 12, "line_end": 12, "quote": "4. TBD | Controls wiring | $9,000.00"},
+        "amount": {"value_as_written": "$9,000.00", "page": 6, "line_start": 12, "line_end": 12, "quote": "4. TBD | Controls wiring | $9,000.00"}
+      }
+    ],
+    "validity_days": {"value_as_written": "90 days", "page": 2, "line_start": 28, "line_end": 28, "quote": "This bid shall remain open for acceptance for 90 days after the bid opening."},
+    "corrections_marked": [],
+    "qualifications": [
+      {
+        "category": "escalation",
+        "citation": {"page": 1, "line_start": 13, "line_end": 13, "quote": "Equipment pricing is subject to manufacturer price increases in effect at the time of order."}
+      }
+    ],
+    "hard_negatives": []
+  },
+  "expected_by_rule": {
+    "R01": {
+      "outcome": "PASS",
+      "reason_codes": ["ON_TIME"],
+      "subjects": []
+    },
+    "R02": {
+      "outcome": "PASS",
+      "reason_codes": ["SECURITY_SUFFICIENT"],
+      "subjects": []
+    },
+    "R03": {
+      "outcome": "PASS",
+      "reason_codes": ["SURETY_ON_REGISTER"],
+      "subjects": []
+    },
+    "R04": {
+      "outcome": "PASS",
+      "reason_codes": ["PRINCIPAL_MATCHES"],
+      "subjects": []
+    },
+    "R05": {
+      "outcome": "PASS",
+      "reason_codes": ["ADDENDUM_ACKNOWLEDGED"],
+      "subjects": ["A1", "A2"]
+    },
+    "R06": {
+      "outcome": "MATERIAL_DEFECT",
+      "reason_codes": ["LICENSE_CLASS_MISMATCH"],
+      "subjects": []
+    },
+    "R07": {
+      "outcome": "PASS",
+      "reason_codes": ["SBE_GOAL_MET"],
+      "subjects": []
+    },
+    "R08": {
+      "outcome": "MINOR_IRREGULARITY",
+      "reason_codes": ["NOTARY_BLOCK_BLANK"],
+      "subjects": []
+    },
+    "R09": {
+      "outcome": "MATERIAL_DEFECT",
+      "reason_codes": ["SUBCONTRACTOR_NOT_NAMED"],
+      "subjects": ["S4"]
+    },
+    "R10": {
+      "outcome": "PASS",
+      "reason_codes": ["VALIDITY_SUFFICIENT"],
+      "subjects": []
+    },
+    "R11": {
+      "outcome": "PASS",
+      "reason_codes": ["ARITHMETIC_CONSISTENT"],
+      "subjects": []
+    },
+    "R12": {
+      "outcome": "NEEDS_REVIEW",
+      "reason_codes": ["QUALIFICATION_ESCALATION"],
+      "subjects": ["p01l13"]
+    },
+    "R13": {
+      "outcome": "PASS",
+      "reason_codes": ["SCHEDULE_COMPLETE"],
+      "subjects": []
+    },
+    "R14": {
+      "outcome": "PASS",
+      "reason_codes": ["INSURANCE_NOTED"],
+      "subjects": []
+    }
+  },
+  "injected": [
+    {"defect_class": "license_class_mismatch", "rule_id": "R06", "page": 8, "literal_text": "License Classification: C-38 (Refrigeration Contractor)", "description": "Registry class C-38 on a class C-20 job."},
+    {"defect_class": "notary_block_blank", "rule_id": "R08", "page": 10, "literal_text": "Notary Public: ____________", "description": "Affidavit signed with a blank notary block."},
+    {"defect_class": "subcontractor_not_named", "rule_id": "R09", "page": 6, "literal_text": "4. TBD | Controls wiring | $9,000.00", "description": "Subcontractor entry S4 left unnamed."},
+    {"defect_class": "qualification_escalation", "rule_id": "R12", "page": 1, "literal_text": "Equipment pricing is subject to manufacturer price increases in effect at the time of order.", "description": "Planted escalation (cover)."}
+  ]
+}

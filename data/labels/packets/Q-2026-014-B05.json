@@ -1,0 +1,258 @@
+{
+  "packet_id": "Q-2026-014-B05",
+  "solicitation_id": "Q-2026-014",
+  "bidder_id": "BDR-03",
+  "split": "test",
+  "layout": "L1",
+  "is_clean_control": false,
+  "twin_of": null,
+  "facts": {
+    "page_map": [
+      {"page": 1, "page_type": "bid_form"},
+      {"page": 2, "page_type": "bid_schedule"},
+      {"page": 3, "page_type": "bid_schedule"},
+      {"page": 4, "page_type": "bid_schedule"},
+      {"page": 5, "page_type": "bid_bond"},
+      {"page": 6, "page_type": "addenda_acknowledgement"},
+      {"page": 7, "page_type": "license"},
+      {"page": 8, "page_type": "sbe_form"},
+      {"page": 9, "page_type": "affidavit"},
+      {"page": 10, "page_type": "subcontractor_list"},
+      {"page": 11, "page_type": "other"},
+      {"page": 12, "page_type": "insurance_certificate"}
+    ],
+    "total_words": {"value_as_written": "Two Million One Hundred Seventy-Nine Thousand Four Hundred Eighty-Two Dollars and 03/100", "page": 1, "line_start": 26, "line_end": 26, "quote": "TOTAL BASE BID (in words): Two Million One Hundred Seventy-Nine Thousand Four Hundred Eighty-Two Dollars and 03/100"},
+    "total_figures": {"value_as_written": "$2,179,482.03", "page": 1, "line_start": 27, "line_end": 27, "quote": "TOTAL BASE BID (in figures): $2,179,482.03"},
+    "line_items": [
+      {
+        "item_no": "1",
+        "quantity": {"value_as_written": "1", "page": 2, "line_start": 12, "line_end": 12, "quote": "  1  Mobilization                                   LS           1     $113,659.70       $113,659.70"},
+        "unit_price": {"value_as_written": "$113,659.70", "page": 2, "line_start": 12, "line_end": 12, "quote": "  1  Mobilization                                   LS           1     $113,659.70       $113,659.70"},
+        "extension": {"value_as_written": "$113,659.70", "page": 2, "line_start": 12, "line_end": 12, "quote": "  1  Mobilization                                   LS           1     $113,659.70       $113,659.70"}
+      },
+      {
+        "item_no": "2",
+        "quantity": {"value_as_written": "1", "page": 2, "line_start": 13, "line_end": 13, "quote": "  2  Traffic control                                LS           1      $83,554.80        $83,554.80"},
+        "unit_price": {"value_as_written": "$83,554.80", "page": 2, "line_start": 13, "line_end": 13, "quote": "  2  Traffic control                                LS           1      $83,554.80        $83,554.80"},
+        "extension": {"value_as_written": "$83,554.80", "page": 2, "line_start": 13, "line_end": 13, "quote": "  2  Traffic control                                LS           1      $83,554.80        $83,554.80"}
+      },
+      {
+        "item_no": "3",
+        "quantity": {"value_as_written": "1", "page": 2, "line_start": 14, "line_end": 14, "quote": "  3  Bypass pumping                                 LS           1      $71,983.80        $71,983.80"},
+        "unit_price": {"value_as_written": "$71,983.80", "page": 2, "line_start": 14, "line_end": 14, "quote": "  3  Bypass pumping                                 LS           1      $71,983.80        $71,983.80"},
+        "extension": {"value_as_written": "$71,983.80", "page": 2, "line_start": 14, "line_end": 14, "quote": "  3  Bypass pumping                                 LS           1      $71,983.80        $71,983.80"}
+      },
+      {
+        "item_no": "4",
+        "quantity": {"value_as_written": "9,800", "page": 2, "line_start": 15, "line_end": 15, "quote": "  4  CCTV inspection, pre- and post-construction    LF       9,800           $3.44        $33,712.00"},
+        "unit_price": {"value_as_written": "$3.44", "page": 2, "line_start": 15, "line_end": 15, "quote": "  4  CCTV inspection, pre- and post-construction    LF       9,800           $3.44        $33,712.00"},
+        "extension": {"value_as_written": "$33,712.00", "page": 2, "line_start": 15, "line_end": 15, "quote": "  4  CCTV inspection, pre- and post-construction    LF       9,800           $3.44        $33,712.00"}
+      },
+      {
+        "item_no": "5",
+        "quantity": {"value_as_written": "3,600", "page": 2, "line_start": 16, "line_end": 16, "quote": "  5  Cured-in-place pipe lining, 12-inch            LF       3,600         $122.29       $380,244.00"},
+        "unit_price": {"value_as_written": "$122.29", "page": 2, "line_start": 16, "line_end": 16, "quote": "  5  Cured-in-place pipe lining, 12-inch            LF       3,600         $122.29       $380,244.00"},
+        "extension": {"value_as_written": "$380,244.00", "page": 2, "line_start": 16, "line_end": 16, "quote": "  5  Cured-in-place pipe lining, 12-inch            LF       3,600         $122.29       $380,244.00"}
+      },
+      {
+        "item_no": "6",
+        "quantity": {"value_as_written": "2,450", "page": 2, "line_start": 17, "line_end": 17, "quote": "  6  Cured-in-place pipe lining, 18-inch            LF       2,450         $170.46       $417,627.00"},
+        "unit_price": {"value_as_written": "$170.46", "page": 2, "line_start": 17, "line_end": 17, "quote": "  6  Cured-in-place pipe lining, 18-inch            LF       2,450         $170.46       $417,627.00"},
+        "extension": {"value_as_written": "$417,627.00", "page": 2, "line_start": 17, "line_end": 17, "quote": "  6  Cured-in-place pipe lining, 18-inch            LF       2,450         $170.46       $417,627.00"}
+      },
+      {
+        "item_no": "7",
+        "quantity": {"value_as_written": "1,250", "page": 2, "line_start": 18, "line_end": 18, "quote": "  7  Cured-in-place pipe lining, 24-inch            LF       1,250         $208.94       $261,175.00"},
+        "unit_price": {"value_as_written": "$208.94", "page": 2, "line_start": 18, "line_end": 18, "quote": "  7  Cured-in-place pipe lining, 24-inch            LF       1,250         $208.94       $261,175.00"},
+        "extension": {"value_as_written": "$261,175.00", "page": 2, "line_start": 18, "line_end": 18, "quote": "  7  Cured-in-place pipe lining, 24-inch            LF       1,250         $208.94       $261,175.00"}
+      },
+      {
+        "item_no": "8",
+        "quantity": {"value_as_written": "64", "page": 3, "line_start": 12, "line_end": 12, "quote": "  8  Reinstate lateral connection                   EA          64         $659.34        $42,197.76"},
+        "unit_price": {"value_as_written": "$659.34", "page": 3, "line_start": 12, "line_end": 12, "quote": "  8  Reinstate lateral connection                   EA          64         $659.34        $42,197.76"},
+        "extension": {"value_as_written": "$42,197.76", "page": 3, "line_start": 12, "line_end": 12, "quote": "  8  Reinstate lateral connection                   EA          64         $659.34        $42,197.76"}
+      },
+      {
+        "item_no": "9",
+        "quantity": {"value_as_written": "380", "page": 3, "line_start": 13, "line_end": 13, "quote": "  9  Remove and replace 18-inch RCP, Class III      LF         380         $404.53       $153,721.40"},
+        "unit_price": {"value_as_written": "$404.53", "page": 3, "line_start": 13, "line_end": 13, "quote": "  9  Remove and replace 18-inch RCP, Class III      LF         380         $404.53       $153,721.40"},
+        "extension": {"value_as_written": "$153,721.40", "page": 3, "line_start": 13, "line_end": 13, "quote": "  9  Remove and replace 18-inch RCP, Class III      LF         380         $404.53       $153,721.40"}
+      },
+      {
+        "item_no": "10",
+        "quantity": {"value_as_written": "210", "page": 3, "line_start": 14, "line_end": 14, "quote": " 10  Remove and replace 24-inch RCP, Class III      LF         210         $463.01        $97,232.10"},
+        "unit_price": {"value_as_written": "$463.01", "page": 3, "line_start": 14, "line_end": 14, "quote": " 10  Remove and replace 24-inch RCP, Class III      LF         210         $463.01        $97,232.10"},
+        "extension": {"value_as_written": "$97,232.10", "page": 3, "line_start": 14, "line_end": 14, "quote": " 10  Remove and replace 24-inch RCP, Class III      LF         210         $463.01        $97,232.10"}
+      },
+      {
+        "item_no": "11",
+        "quantity": {"value_as_written": "420", "page": 3, "line_start": 15, "line_end": 15, "quote": " 11  Manhole rehabilitation, cementitious lining    VF         420         $310.56       $130,435.20"},
+        "unit_price": {"value_as_written": "$310.56", "page": 3, "line_start": 15, "line_end": 15, "quote": " 11  Manhole rehabilitation, cementitious lining    VF         420         $310.56       $130,435.20"},
+        "extension": {"value_as_written": "$130,435.20", "page": 3, "line_start": 15, "line_end": 15, "quote": " 11  Manhole rehabilitation, cementitious lining    VF         420         $310.56       $130,435.20"}
+      },
+      {
+        "item_no": "12",
+        "quantity": {"value_as_written": "12", "page": 3, "line_start": 16, "line_end": 16, "quote": " 12  Replace catch basin, Type C                    EA          12       $7,046.94        $84,563.28"},
+        "unit_price": {"value_as_written": "$7,046.94", "page": 3, "line_start": 16, "line_end": 16, "quote": " 12  Replace catch basin, Type C                    EA          12       $7,046.94        $84,563.28"},
+        "extension": {"value_as_written": "$84,563.28", "page": 3, "line_start": 16, "line_end": 16, "quote": " 12  Replace catch basin, Type C                    EA          12       $7,046.94        $84,563.28"}
+      },
+      {
+        "item_no": "13",
+        "quantity": {"value_as_written": "18", "page": 3, "line_start": 17, "line_end": 17, "quote": " 13  Point repair, open cut                         EA          18       $4,943.66        $88,985.88"},
+        "unit_price": {"value_as_written": "$4,943.66", "page": 3, "line_start": 17, "line_end": 17, "quote": " 13  Point repair, open cut                         EA          18       $4,943.66        $88,985.88"},
+        "extension": {"value_as_written": "$88,985.88", "page": 3, "line_start": 17, "line_end": 17, "quote": " 13  Point repair, open cut                         EA          18       $4,943.66        $88,985.88"}
+      },
+      {
+        "item_no": "14",
+        "quantity": {"value_as_written": "4,200", "page": 3, "line_start": 18, "line_end": 18, "quote": " 14  Root and grease removal                        LF       4,200           $4.94        $20,748.00"},
+        "unit_price": {"value_as_written": "$4.94", "page": 3, "line_start": 18, "line_end": 18, "quote": " 14  Root and grease removal                        LF       4,200           $4.94        $20,748.00"},
+        "extension": {"value_as_written": "$20,748.00", "page": 3, "line_start": 18, "line_end": 18, "quote": " 14  Root and grease removal                        LF       4,200           $4.94        $20,748.00"}
+      },
+      {
+        "item_no": "15",
+        "quantity": {"value_as_written": "1,150", "page": 4, "line_start": 12, "line_end": 12, "quote": " 15  Trench resurfacing                             SY       1,150          $71.76        $82,524.00"},
+        "unit_price": {"value_as_written": "$71.76", "page": 4, "line_start": 12, "line_end": 12, "quote": " 15  Trench resurfacing                             SY       1,150          $71.76        $82,524.00"},
+        "extension": {"value_as_written": "$82,524.00", "page": 4, "line_start": 12, "line_end": 12, "quote": " 15  Trench resurfacing                             SY       1,150          $71.76        $82,524.00"}
+      },
+      {
+        "item_no": "16",
+        "quantity": {"value_as_written": "1", "page": 4, "line_start": 13, "line_end": 13, "quote": " 16  Erosion and sediment control                   LS           1      $18,289.29        $18,289.29"},
+        "unit_price": {"value_as_written": "$18,289.29", "page": 4, "line_start": 13, "line_end": 13, "quote": " 16  Erosion and sediment control                   LS           1      $18,289.29        $18,289.29"},
+        "extension": {"value_as_written": "$18,289.29", "page": 4, "line_start": 13, "line_end": 13, "quote": " 16  Erosion and sediment control                   LS           1      $18,289.29        $18,289.29"}
+      },
+      {
+        "item_no": "17",
+        "quantity": {"value_as_written": "2,600", "page": 4, "line_start": 14, "line_end": 14, "quote": " 17  Storm drain cleaning, heavy                    LF       2,600           $6.47        $16,822.00"},
+        "unit_price": {"value_as_written": "$6.47", "page": 4, "line_start": 14, "line_end": 14, "quote": " 17  Storm drain cleaning, heavy                    LF       2,600           $6.47        $16,822.00"},
+        "extension": {"value_as_written": "$16,822.00", "page": 4, "line_start": 14, "line_end": 14, "quote": " 17  Storm drain cleaning, heavy                    LF       2,600           $6.47        $16,822.00"}
+      },
+      {
+        "item_no": "18",
+        "quantity": {"value_as_written": "1", "page": 4, "line_start": 15, "line_end": 15, "quote": " 18  Construction surveying                         LS           1      $21,704.76        $21,704.76"},
+        "unit_price": {"value_as_written": "$21,704.76", "page": 4, "line_start": 15, "line_end": 15, "quote": " 18  Construction surveying                         LS           1      $21,704.76        $21,704.76"},
+        "extension": {"value_as_written": "$21,704.76", "page": 4, "line_start": 15, "line_end": 15, "quote": " 18  Construction surveying                         LS           1      $21,704.76        $21,704.76"}
+      },
+      {
+        "item_no": "19",
+        "quantity": {"value_as_written": "2", "page": 4, "line_start": 16, "line_end": 16, "quote": " 19  Outfall headwall repair                        EA           2      $18,251.73        $36,503.46"},
+        "unit_price": {"value_as_written": "$18,251.73", "page": 4, "line_start": 16, "line_end": 16, "quote": " 19  Outfall headwall repair                        EA           2      $18,251.73        $36,503.46"},
+        "extension": {"value_as_written": "$36,503.46", "page": 4, "line_start": 16, "line_end": 16, "quote": " 19  Outfall headwall repair                        EA           2      $18,251.73        $36,503.46"}
+      },
+      {
+        "item_no": "20",
+        "quantity": {"value_as_written": "140", "page": 4, "line_start": 17, "line_end": 17, "quote": " 20  Riprap outlet protection                       TON        140         $169.99        $23,798.60"},
+        "unit_price": {"value_as_written": "$169.99", "page": 4, "line_start": 17, "line_end": 17, "quote": " 20  Riprap outlet protection                       TON        140         $169.99        $23,798.60"},
+        "extension": {"value_as_written": "$23,798.60", "page": 4, "line_start": 17, "line_end": 17, "quote": " 20  Riprap outlet protection                       TON        140         $169.99        $23,798.60"}
+      }
+    ],
+    "bond_amount": {"value_as_written": "Ten percent (10%) of the total amount bid", "page": 5, "line_start": 14, "line_end": 14, "quote": "Penal sum: Ten percent (10%) of the total amount bid"},
+    "surety_name": {"value_as_written": "Stonecrop National Surety Inc.", "page": 5, "line_start": 9, "line_end": 9, "quote": "Surety: Stonecrop National Surety Inc."},
+    "bond_principal": {"value_as_written": "Harlan and Voss Paving Co", "page": 5, "line_start": 6, "line_end": 6, "quote": "Principal: Harlan and Voss Paving Co"},
+    "addenda_refs": [
+      {"value_as_written": "[X] Addendum No. 1", "page": 6, "line_start": 10, "line_end": 10, "quote": "[X] Addendum No. 1"},
+      {"value_as_written": "[X] Addendum No. 2", "page": 6, "line_start": 11, "line_end": 11, "quote": "[X] Addendum No. 2"},
+      {"value_as_written": "[X] Addendum No. 3", "page": 6, "line_start": 12, "line_end": 12, "quote": "[X] Addendum No. 3"}
+    ],
+    "license_number": {"value_as_written": "1044119", "page": 7, "line_start": 6, "line_end": 6, "quote": "Contractor's License No.: 1044119"},
+    "license_class": {"value_as_written": "A", "page": 7, "line_start": 7, "line_end": 7, "quote": "License Classification: A (General Engineering Contractor)"},
+    "sbe_pct": {"value_as_written": "13.0%", "page": 8, "line_start": 10, "line_end": 10, "quote": "Total SBE participation committed: 13.0%"},
+    "gfe_docs_present": {"value_as_written": null, "page": null, "line_start": null, "line_end": null, "quote": null},
+    "affidavit_signed": {"value_as_written": "Signature: /s/ Lena Voss", "page": 9, "line_start": 16, "line_end": 16, "quote": "Signature: /s/ Lena Voss"},
+    "notary_present": {"value_as_written": "Notary Public: /s/ T. Albrecht, Commission No. 2290633", "page": 9, "line_start": 20, "line_end": 20, "quote": "Notary Public: /s/ T. Albrecht, Commission No. 2290633"},
+    "subcontractors": [
+      {
+        "name": {"value_as_written": "Harrowell Crane Service", "page": 10, "line_start": 10, "line_end": 10, "quote": "1. Harrowell Crane Service | Crane and rigging | $44,800.00"},
+        "work": {"value_as_written": "Crane and rigging", "page": 10, "line_start": 10, "line_end": 10, "quote": "1. Harrowell Crane Service | Crane and rigging | $44,800.00"},
+        "amount": {"value_as_written": "$44,800.00", "page": 10, "line_start": 10, "line_end": 10, "quote": "1. Harrowell Crane Service | Crane and rigging | $44,800.00"}
+      },
+      {
+        "name": {"value_as_written": "Kettle Creek Concrete Inc.", "page": 10, "line_start": 11, "line_end": 11, "quote": "2. Kettle Creek Concrete Inc. | Concrete flatwork | $89,600.00"},
+        "work": {"value_as_written": "Concrete flatwork", "page": 10, "line_start": 11, "line_end": 11, "quote": "2. Kettle Creek Concrete Inc. | Concrete flatwork | $89,600.00"},
+        "amount": {"value_as_written": "$89,600.00", "page": 10, "line_start": 11, "line_end": 11, "quote": "2. Kettle Creek Concrete Inc. | Concrete flatwork | $89,600.00"}
+      }
+    ],
+    "validity_days": {"value_as_written": "ninety (90) calendar days", "page": 1, "line_start": 29, "line_end": 29, "quote": "This bid shall remain open for acceptance for ninety (90) calendar days after the bid opening."},
+    "corrections_marked": [],
+    "qualifications": [],
+    "hard_negatives": [
+      {"page": 1, "line": 34, "text": "- Pricing per the City's plans and specifications."}
+    ]
+  },
+  "expected_by_rule": {
+    "R01": {
+      "outcome": "PASS",
+      "reason_codes": ["ON_TIME"],
+      "subjects": []
+    },
+    "R02": {
+      "outcome": "PASS",
+      "reason_codes": ["SECURITY_SUFFICIENT"],
+      "subjects": []
+    },
+    "R03": {
+      "outcome": "PASS",
+      "reason_codes": ["SURETY_ON_REGISTER"],
+      "subjects": []
+    },
+    "R04": {
+      "outcome": "PASS",
+      "reason_codes": ["PRINCIPAL_MATCHES"],
+      "subjects": []
+    },
+    "R05": {
+      "outcome": "PASS",
+      "reason_codes": ["ADDENDUM_ACKNOWLEDGED"],
+      "subjects": ["A1", "A2", "A3"]
+    },
+    "R06": {
+      "outcome": "PASS",
+      "reason_codes": ["LICENSE_VALID"],
+      "subjects": []
+    },
+    "R07": {
+      "outcome": "PASS",
+      "reason_codes": ["SBE_GOAL_MET"],
+      "subjects": []
+    },
+    "R08": {
+      "outcome": "PASS",
+      "reason_codes": ["AFFIDAVIT_COMPLETE"],
+      "subjects": []
+    },
+    "R09": {
+      "outcome": "PASS",
+      "reason_codes": ["SUBCONTRACTORS_LISTED"],
+      "subjects": []
+    },
+    "R10": {
+      "outcome": "PASS",
+      "reason_codes": ["VALIDITY_SUFFICIENT"],
+      "subjects": []
+    },
+    "R11": {
+      "outcome": "MINOR_IRREGULARITY",
+      "reason_codes": ["EXTENSION_CORRECTED", "TOTAL_CORRECTED"],
+      "subjects": ["5"]
+    },
+    "R12": {
+      "outcome": "PASS",
+      "reason_codes": ["NO_QUALIFICATIONS"],
+      "subjects": []
+    },
+    "R13": {
+      "outcome": "PASS",
+      "reason_codes": ["SCHEDULE_COMPLETE"],
+      "subjects": []
+    },
+    "R14": {
+      "outcome": "PASS",
+      "reason_codes": ["INSURANCE_NOTED"],
+      "subjects": []
+    }
+  },
+  "injected": [
+    {"defect_class": "principal_name_variant", "rule_id": "R04", "page": 5, "literal_text": "Principal: Harlan and Voss Paving Co", "description": "Bond principal printed as 'Harlan and Voss Paving Co'."},
+    {"defect_class": "extension_error", "rule_id": "R11", "page": 2, "literal_text": "  5  Cured-in-place pipe lining, 12-inch            LF       3,600         $122.29       $380,244.00", "description": "Item 5 extension off by -6000000 cents."},
+    {"defect_class": "hard_negative", "rule_id": "R12", "page": 1, "literal_text": "- Pricing per the City's plans and specifications.", "description": "Benign look-alike (bid_form_note)."}
+  ]
+}

@@ -93,6 +93,12 @@ class RunConfig(Contract):
     verifier_enabled: bool = True
     escalation: EscalationConfig | None = None
     max_budget_usd_per_call: float = 0.75
+    recording_config_id: str | None = None
+    repeat: int = 0
+
+    def recordings_config_id(self) -> str:
+        """Simulated configs (routing, ablations) replay another config's recordings under their own report label."""
+        return self.recording_config_id or self.config_id
 
 
 class Recording(Contract):

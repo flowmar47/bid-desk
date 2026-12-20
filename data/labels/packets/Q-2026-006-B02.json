@@ -1,0 +1,232 @@
+{
+  "packet_id": "Q-2026-006-B02",
+  "solicitation_id": "Q-2026-006",
+  "bidder_id": "BDR-22",
+  "split": "test",
+  "layout": "L2",
+  "is_clean_control": false,
+  "twin_of": null,
+  "facts": {
+    "page_map": [
+      {"page": 1, "page_type": "other"},
+      {"page": 2, "page_type": "bid_form"},
+      {"page": 3, "page_type": "bid_schedule"},
+      {"page": 4, "page_type": "bid_schedule"},
+      {"page": 5, "page_type": "addenda_acknowledgement"},
+      {"page": 6, "page_type": "bid_bond"},
+      {"page": 7, "page_type": "sbe_form"},
+      {"page": 8, "page_type": "sbe_form"},
+      {"page": 9, "page_type": "license"},
+      {"page": 10, "page_type": "subcontractor_list"},
+      {"page": 11, "page_type": "affidavit"},
+      {"page": 12, "page_type": "other"},
+      {"page": 13, "page_type": "insurance_certificate"}
+    ],
+    "total_words": {"value_as_written": "ONE MILLION ONE HUNDRED TWENTY-EIGHT THOUSAND FIVE HUNDRED SIXTY DOLLARS AND 67/100", "page": 2, "line_start": 25, "line_end": 25, "quote": "TOTAL BID IN WORDS: ONE MILLION ONE HUNDRED TWENTY-EIGHT THOUSAND FIVE HUNDRED SIXTY DOLLARS AND 67/100"},
+    "total_figures": {"value_as_written": "1,128,560.67", "page": 2, "line_start": 26, "line_end": 26, "quote": "TOTAL BID IN FIGURES: 1,128,560.67"},
+    "line_items": [
+      {
+        "item_no": "1",
+        "quantity": {"value_as_written": "1", "page": 3, "line_start": 11, "line_end": 11, "quote": "1 | Mobilization | LS | 1 | 49,110.24 | 49,110.24"},
+        "unit_price": {"value_as_written": "49,110.24", "page": 3, "line_start": 11, "line_end": 11, "quote": "1 | Mobilization | LS | 1 | 49,110.24 | 49,110.24"},
+        "extension": {"value_as_written": "49,110.24", "page": 3, "line_start": 11, "line_end": 11, "quote": "1 | Mobilization | LS | 1 | 49,110.24 | 49,110.24"}
+      },
+      {
+        "item_no": "2",
+        "quantity": {"value_as_written": "1", "page": 3, "line_start": 12, "line_end": 12, "quote": "2 | Traffic control | LS | 1 | 54,050.15 | 54,050.15"},
+        "unit_price": {"value_as_written": "54,050.15", "page": 3, "line_start": 12, "line_end": 12, "quote": "2 | Traffic control | LS | 1 | 54,050.15 | 54,050.15"},
+        "extension": {"value_as_written": "54,050.15", "page": 3, "line_start": 12, "line_end": 12, "quote": "2 | Traffic control | LS | 1 | 54,050.15 | 54,050.15"}
+      },
+      {
+        "item_no": "3",
+        "quantity": {"value_as_written": "1", "page": 3, "line_start": 13, "line_end": 13, "quote": "3 | Remove existing signal equipment | LS | 1 | 35,341.92 | 35,341.92"},
+        "unit_price": {"value_as_written": "35,341.92", "page": 3, "line_start": 13, "line_end": 13, "quote": "3 | Remove existing signal equipment | LS | 1 | 35,341.92 | 35,341.92"},
+        "extension": {"value_as_written": "35,341.92", "page": 3, "line_start": 13, "line_end": 13, "quote": "3 | Remove existing signal equipment | LS | 1 | 35,341.92 | 35,341.92"}
+      },
+      {
+        "item_no": "4",
+        "quantity": {"value_as_written": "12", "page": 3, "line_start": 14, "line_end": 14, "quote": "4 | Signal pole with mast arm, 40-foot | EA | 12 | 24,448.06 | 293,376.72"},
+        "unit_price": {"value_as_written": "24,448.06", "page": 3, "line_start": 14, "line_end": 14, "quote": "4 | Signal pole with mast arm, 40-foot | EA | 12 | 24,448.06 | 293,376.72"},
+        "extension": {"value_as_written": "293,376.72", "page": 3, "line_start": 14, "line_end": 14, "quote": "4 | Signal pole with mast arm, 40-foot | EA | 12 | 24,448.06 | 293,376.72"}
+      },
+      {
+        "item_no": "5",
+        "quantity": {"value_as_written": "16", "page": 3, "line_start": 15, "line_end": 15, "quote": "5 | Pedestrian push-button pole | EA | 16 | 2,964.86 | 47,437.76"},
+        "unit_price": {"value_as_written": "2,964.86", "page": 3, "line_start": 15, "line_end": 15, "quote": "5 | Pedestrian push-button pole | EA | 16 | 2,964.86 | 47,437.76"},
+        "extension": {"value_as_written": "47,437.76", "page": 3, "line_start": 15, "line_end": 15, "quote": "5 | Pedestrian push-button pole | EA | 16 | 2,964.86 | 47,437.76"}
+      },
+      {
+        "item_no": "6",
+        "quantity": {"value_as_written": "4", "page": 3, "line_start": 16, "line_end": 16, "quote": "6 | Traffic signal controller cabinet, Type 332 | EA | 4 | 37,796.22 | 151,184.88"},
+        "unit_price": {"value_as_written": "37,796.22", "page": 3, "line_start": 16, "line_end": 16, "quote": "6 | Traffic signal controller cabinet, Type 332 | EA | 4 | 37,796.22 | 151,184.88"},
+        "extension": {"value_as_written": "151,184.88", "page": 3, "line_start": 16, "line_end": 16, "quote": "6 | Traffic signal controller cabinet, Type 332 | EA | 4 | 37,796.22 | 151,184.88"}
+      },
+      {
+        "item_no": "7",
+        "quantity": {"value_as_written": "4", "page": 3, "line_start": 17, "line_end": 17, "quote": "7 | Video detection system | EA | 4 | 21,052.04 | 84,208.16"},
+        "unit_price": {"value_as_written": "21,052.04", "page": 3, "line_start": 17, "line_end": 17, "quote": "7 | Video detection system | EA | 4 | 21,052.04 | 84,208.16"},
+        "extension": {"value_as_written": "84,208.16", "page": 3, "line_start": 17, "line_end": 17, "quote": "7 | Video detection system | EA | 4 | 21,052.04 | 84,208.16"}
+      },
+      {
+        "item_no": "8",
+        "quantity": {"value_as_written": "2,800", "page": 4, "line_start": 11, "line_end": 11, "quote": "8 | Conduit, 3-inch PVC, trenched | LF | 2,800 | 42.00 | 117,600.00"},
+        "unit_price": {"value_as_written": "42.00", "page": 4, "line_start": 11, "line_end": 11, "quote": "8 | Conduit, 3-inch PVC, trenched | LF | 2,800 | 42.00 | 117,600.00"},
+        "extension": {"value_as_written": "117,600.00", "page": 4, "line_start": 11, "line_end": 11, "quote": "8 | Conduit, 3-inch PVC, trenched | LF | 2,800 | 42.00 | 117,600.00"}
+      },
+      {
+        "item_no": "9",
+        "quantity": {"value_as_written": "36", "page": 4, "line_start": 12, "line_end": 12, "quote": "9 | Pull box, No. 6 | EA | 36 | 1,147.56 | 41,312.16"},
+        "unit_price": {"value_as_written": "1,147.56", "page": 4, "line_start": 12, "line_end": 12, "quote": "9 | Pull box, No. 6 | EA | 36 | 1,147.56 | 41,312.16"},
+        "extension": {"value_as_written": "41,312.16", "page": 4, "line_start": 12, "line_end": 12, "quote": "9 | Pull box, No. 6 | EA | 36 | 1,147.56 | 41,312.16"}
+      },
+      {
+        "item_no": "10",
+        "quantity": {"value_as_written": "6,400", "page": 4, "line_start": 13, "line_end": 13, "quote": "10 | Signal cable, 12-conductor | LF | 6,400 | 6.85 | 43,840.00"},
+        "unit_price": {"value_as_written": "6.85", "page": 4, "line_start": 13, "line_end": 13, "quote": "10 | Signal cable, 12-conductor | LF | 6,400 | 6.85 | 43,840.00"},
+        "extension": {"value_as_written": "43,840.00", "page": 4, "line_start": 13, "line_end": 13, "quote": "10 | Signal cable, 12-conductor | LF | 6,400 | 6.85 | 43,840.00"}
+      },
+      {
+        "item_no": "11",
+        "quantity": {"value_as_written": "44", "page": 4, "line_start": 14, "line_end": 14, "quote": "11 | LED signal head, 3-section | EA | 44 | 1,524.70 | 79,086.80"},
+        "unit_price": {"value_as_written": "1,524.70", "page": 4, "line_start": 14, "line_end": 14, "quote": "11 | LED signal head, 3-section | EA | 44 | 1,524.70 | 79,086.80"},
+        "extension": {"value_as_written": "79,086.80", "page": 4, "line_start": 14, "line_end": 14, "quote": "11 | LED signal head, 3-section | EA | 44 | 1,524.70 | 79,086.80"}
+      },
+      {
+        "item_no": "12",
+        "quantity": {"value_as_written": "16", "page": 4, "line_start": 15, "line_end": 15, "quote": "12 | Accessible pedestrian signal | EA | 16 | 1,983.80 | 31,740.80"},
+        "unit_price": {"value_as_written": "1,983.80", "page": 4, "line_start": 15, "line_end": 15, "quote": "12 | Accessible pedestrian signal | EA | 16 | 1,983.80 | 31,740.80"},
+        "extension": {"value_as_written": "31,740.80", "page": 4, "line_start": 15, "line_end": 15, "quote": "12 | Accessible pedestrian signal | EA | 16 | 1,983.80 | 31,740.80"}
+      },
+      {
+        "item_no": "13",
+        "quantity": {"value_as_written": "4", "page": 4, "line_start": 16, "line_end": 16, "quote": "13 | Emergency vehicle preemption system | EA | 4 | 9,571.77 | 38,287.08"},
+        "unit_price": {"value_as_written": "9,571.77", "page": 4, "line_start": 16, "line_end": 16, "quote": "13 | Emergency vehicle preemption system | EA | 4 | 9,571.77 | 38,287.08"},
+        "extension": {"value_as_written": "38,287.08", "page": 4, "line_start": 16, "line_end": 16, "quote": "13 | Emergency vehicle preemption system | EA | 4 | 9,571.77 | 38,287.08"}
+      },
+      {
+        "item_no": "14",
+        "quantity": {"value_as_written": "5,200", "page": 4, "line_start": 17, "line_end": 17, "quote": "14 | Fiber optic interconnect cable | LF | 5,200 | 11.92 | 61,984.00"},
+        "unit_price": {"value_as_written": "11.92", "page": 4, "line_start": 17, "line_end": 17, "quote": "14 | Fiber optic interconnect cable | LF | 5,200 | 11.92 | 61,984.00"},
+        "extension": {"value_as_written": "61,984.00", "page": 4, "line_start": 17, "line_end": 17, "quote": "14 | Fiber optic interconnect cable | LF | 5,200 | 11.92 | 61,984.00"}
+      }
+    ],
+    "bond_amount": {"value_as_written": "5% of the total amount bid", "page": 6, "line_start": 13, "line_end": 13, "quote": "Penal sum: 5% of the total amount bid"},
+    "surety_name": {"value_as_written": "Merriwether Surety Corporation", "page": 6, "line_start": 8, "line_end": 8, "quote": "Surety: Merriwether Surety Corporation"},
+    "bond_principal": {"value_as_written": "Voltaic Signal & Lighting Inc.", "page": 6, "line_start": 5, "line_end": 5, "quote": "Principal: Voltaic Signal & Lighting Inc."},
+    "addenda_refs": [
+      {"value_as_written": "Addenda 1 and 2", "page": 5, "line_start": 9, "line_end": 9, "quote": "Receipt acknowledged: Addenda 1 and 2"}
+    ],
+    "license_number": {"value_as_written": "1070206", "page": 9, "line_start": 5, "line_end": 5, "quote": "Contractor's License No.: 1070206"},
+    "license_class": {"value_as_written": "C-10", "page": 9, "line_start": 6, "line_end": 6, "quote": "License Classification: C-10 (Electrical Contractor)"},
+    "sbe_pct": {"value_as_written": "9.8%", "page": 7, "line_start": 9, "line_end": 9, "quote": "Total SBE participation committed: 9.8%"},
+    "gfe_docs_present": {"value_as_written": "GOOD FAITH EFFORT DOCUMENTATION", "page": 8, "line_start": 3, "line_end": 3, "quote": "GOOD FAITH EFFORT DOCUMENTATION"},
+    "affidavit_signed": {"value_as_written": "Signature: /s/ Ravi Mehta", "page": 11, "line_start": 15, "line_end": 15, "quote": "Signature: /s/ Ravi Mehta"},
+    "notary_present": {"value_as_written": "Notary Public: ____________", "page": 11, "line_start": 19, "line_end": 19, "quote": "Notary Public: ____________"},
+    "subcontractors": [
+      {
+        "name": {"value_as_written": "Brightline Striping Co.", "page": 10, "line_start": 9, "line_end": 9, "quote": "1. Brightline Striping Co. | Pavement striping | 55,900.00"},
+        "work": {"value_as_written": "Pavement striping", "page": 10, "line_start": 9, "line_end": 9, "quote": "1. Brightline Striping Co. | Pavement striping | 55,900.00"},
+        "amount": {"value_as_written": "55,900.00", "page": 10, "line_start": 9, "line_end": 9, "quote": "1. Brightline Striping Co. | Pavement striping | 55,900.00"}
+      },
+      {
+        "name": {"value_as_written": "Greyfield Hauling LLC", "page": 10, "line_start": 10, "line_end": 10, "quote": "2. Greyfield Hauling LLC | Trucking and hauling | 55,900.00"},
+        "work": {"value_as_written": "Trucking and hauling", "page": 10, "line_start": 10, "line_end": 10, "quote": "2. Greyfield Hauling LLC | Trucking and hauling | 55,900.00"},
+        "amount": {"value_as_written": "55,900.00", "page": 10, "line_start": 10, "line_end": 10, "quote": "2. Greyfield Hauling LLC | Trucking and hauling | 55,900.00"}
+      },
+      {
+        "name": {"value_as_written": "Quillpoint Controls LLC", "page": 10, "line_start": 11, "line_end": 11, "quote": "3. Quillpoint Controls LLC | Building controls | 55,900.00"},
+        "work": {"value_as_written": "Building controls", "page": 10, "line_start": 11, "line_end": 11, "quote": "3. Quillpoint Controls LLC | Building controls | 55,900.00"},
+        "amount": {"value_as_written": "55,900.00", "page": 10, "line_start": 11, "line_end": 11, "quote": "3. Quillpoint Controls LLC | Building controls | 55,900.00"}
+      }
+    ],
+    "validity_days": {"value_as_written": "90 calendar days", "page": 2, "line_start": 28, "line_end": 28, "quote": "This bid shall remain open for acceptance for 90 calendar days after the bid opening."},
+    "corrections_marked": [],
+    "qualifications": [
+      {
+        "category": "condition",
+        "citation": {"page": 4, "line_start": 22, "line_end": 22, "quote": "NOTE: Price assumes City-furnished traffic control."}
+      }
+    ],
+    "hard_negatives": []
+  },
+  "expected_by_rule": {
+    "R01": {
+      "outcome": "PASS",
+      "reason_codes": ["ON_TIME"],
+      "subjects": []
+    },
+    "R02": {
+      "outcome": "PASS",
+      "reason_codes": ["SECURITY_SUFFICIENT"],
+      "subjects": []
+    },
+    "R03": {
+      "outcome": "MATERIAL_DEFECT",
+      "reason_codes": ["SURETY_NOT_ON_REGISTER"],
+      "subjects": []
+    },
+    "R04": {
+      "outcome": "PASS",
+      "reason_codes": ["PRINCIPAL_MATCHES"],
+      "subjects": []
+    },
+    "R05": {
+      "outcome": "PASS",
+      "reason_codes": ["ADDENDUM_ACKNOWLEDGED"],
+      "subjects": ["A1", "A2"]
+    },
+    "R06": {
+      "outcome": "PASS",
+      "reason_codes": ["LICENSE_VALID"],
+      "subjects": []
+    },
+    "R07": {
+      "outcome": "NEEDS_REVIEW",
+      "reason_codes": ["SBE_GFE_SUBMITTED"],
+      "subjects": []
+    },
+    "R08": {
+      "outcome": "MINOR_IRREGULARITY",
+      "reason_codes": ["NOTARY_BLOCK_BLANK"],
+      "subjects": []
+    },
+    "R09": {
+      "outcome": "PASS",
+      "reason_codes": ["SUBCONTRACTORS_LISTED"],
+      "subjects": []
+    },
+    "R10": {
+      "outcome": "PASS",
+      "reason_codes": ["VALIDITY_SUFFICIENT"],
+      "subjects": []
+    },
+    "R11": {
+      "outcome": "MINOR_IRREGULARITY",
+      "reason_codes": ["EXTENSION_CORRECTED", "TOTAL_CORRECTED"],
+      "subjects": ["11"]
+    },
+    "R12": {
+      "outcome": "NEEDS_REVIEW",
+      "reason_codes": ["QUALIFICATION_CONDITION"],
+      "subjects": ["p04l22"]
+    },
+    "R13": {
+      "outcome": "PASS",
+      "reason_codes": ["SCHEDULE_COMPLETE"],
+      "subjects": []
+    },
+    "R14": {
+      "outcome": "PASS",
+      "reason_codes": ["INSURANCE_NOTED"],
+      "subjects": []
+    }
+  },
+  "injected": [
+    {"defect_class": "surety_name_variant", "rule_id": "R03", "page": 6, "literal_text": "Surety: Merriwether Surety Corporation", "description": "Surety printed as 'Merriwether Surety Corporation'."},
+    {"defect_class": "sbe_below_goal", "rule_id": "R07", "page": 7, "literal_text": "Total SBE participation committed: 9.8%", "description": "SBE 9.8% against a 10% goal."},
+    {"defect_class": "gfe_documentation", "rule_id": "R07", "page": 8, "literal_text": "GOOD FAITH EFFORT DOCUMENTATION", "description": "Good faith effort documentation page included."},
+    {"defect_class": "notary_block_blank", "rule_id": "R08", "page": 11, "literal_text": "Notary Public: ____________", "description": "Affidavit signed with a blank notary block."},
+    {"defect_class": "extension_error", "rule_id": "R11", "page": 4, "literal_text": "11 | LED signal head, 3-section | EA | 44 | 1,524.70 | 79,086.80", "description": "Item 11 extension off by 1200000 cents."},
+    {"defect_class": "qualification_condition", "rule_id": "R12", "page": 4, "literal_text": "Price assumes City-furnished traffic control.", "description": "Planted condition (footnote)."}
+  ]
+}

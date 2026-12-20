@@ -1,0 +1,178 @@
+# FICTIONAL. Explanation templates for every reason code in REASON_CATALOG (contracts/rules.py).
+# Each entry is a Jinja template rendered with StrictUndefined. Every template also receives `clause` (the rule's
+# clause id) and `waiver_clause` (the waiver clause id on MINOR_IRREGULARITY results, otherwise None).
+# These are the only words the engine writes; no model prose ever reaches a result.
+
+ON_TIME: >-
+  Received at or before the bid opening per the portal receipt log; this is the bidder's operative submission
+  ({{ clause }}).
+LATE_RECEIPT: >-
+  Received after the bid opening per the portal receipt log ({{ clause }}). The packet was not sent for extraction.
+
+SECURITY_SUFFICIENT: >-
+  {% if percent %}Bid security of {{ percent }}% meets the required {{ required }}% of the total bid
+  ({{ clause }}).{% else %}Fixed bid security of {{ bond }} is at least {{ required }}% of the corrected total
+  {{ total }} ({{ clause }}).{% endif %}
+SECURITY_INSUFFICIENT: >-
+  {% if percent %}Bid security of {{ percent }}% is below the required {{ required }}% of the total bid
+  ({{ clause }}).{% else %}Fixed bid security of {{ bond }} is below {{ required }}% of the corrected total
+  {{ total }} ({{ clause }}).{% endif %}
+SECURITY_MISSING: >-
+  No bid security amount was found in the packet; {{ clause }} requires security of {{ required }}% of the
+  corrected total.
+SECURITY_BASE_UNKNOWN: >-
+  Fixed bid security of {{ bond }} cannot be compared with the required {{ required }}% because the corrected
+  total is unknown.
+SECURITY_UNVERIFIED: >-
+  The bid security amount could not be verified: {{ problem }}.
+
+SURETY_ON_REGISTER: >-
+  Surety “{{ surety }}” matches the accepted-surety register in effect from {{ register_date }} ({{ clause }}).
+SURETY_NEAR_MATCH: >-
+  Surety as written: “{{ surety }}”. Closest register entry: “{{ register_name }}” (edit distance
+  {{ distance }}, register in effect from {{ register_date }}). The names are close but not identical after
+  normalization.
+SURETY_NOT_ON_REGISTER: >-
+  Surety “{{ surety }}” is not on the accepted-surety register in effect from {{ register_date }}, and no entry is
+  within edit distance {{ max_distance }} ({{ clause }}).
+SURETY_MISSING: >-
+  No surety name was found on the bid bond ({{ clause }}).
+SURETY_UNVERIFIED: >-
+  The surety name could not be verified: {{ problem }}.
+
+PRINCIPAL_MATCHES: >-
+  Bond principal “{{ principal }}” matches the bidder “{{ bidder }}” after name normalization.
+PRINCIPAL_MISMATCH: >-
+  Bond principal “{{ principal }}” does not match the bidder “{{ bidder }}” after name normalization
+  ({{ clause }}).
+PRINCIPAL_MISSING: >-
+  No bond principal was found on the bid bond; the bidder is “{{ bidder }}” ({{ clause }}).
+PRINCIPAL_UNVERIFIED: >-
+  The bond principal could not be verified: {{ problem }}.
+
+ADDENDUM_ACKNOWLEDGED: >-
+  Addendum {{ number }} is acknowledged in the packet.
+PRICE_ADDENDUM_UNACKNOWLEDGED: >-
+  Addendum {{ number }} (issued {{ issued }}) affects price and is not acknowledged in the packet ({{ clause }}).
+CLARIFICATION_ADDENDUM_UNACKNOWLEDGED: >-
+  Addendum {{ number }} (issued {{ issued }}) is clarification only and is not acknowledged in the packet
+  ({{ clause }}).{% if waiver_clause %} Waivable under {{ waiver_clause }}.{% endif %}
+ADDENDUM_IMPLICITLY_ACKNOWLEDGED: >-
+  Addendum {{ number }} is not expressly acknowledged, but every item it adds ({{ items }}) is priced in the bid
+  schedule ({{ clause }}).
+ADDENDUM_REF_UNVERIFIED: >-
+  Addendum {{ number }} is not acknowledged by any verified reference, and at least one addendum reference in the
+  packet could not be verified.
+
+LICENSE_VALID: >-
+  License {{ number }} is ACTIVE in the registry on the opening date {{ opening }} with class
+  {{ registry_class }}, the class the solicitation requires.
+LICENSE_EXPIRED_AT_OPENING: >-
+  License {{ number }} has registry status {{ status }} on the opening date {{ opening }} ({{ clause }}).
+LICENSE_CLASS_MISMATCH: >-
+  License {{ number }} is class {{ registry_class }} in the registry; the solicitation requires class
+  {{ required_class }} ({{ clause }}). The registry governs over the class written on the bid form.
+LICENSE_NOT_IN_REGISTRY: >-
+  License {{ number }} is not in the license registry as of {{ opening }} ({{ clause }}).
+LICENSE_MISSING: >-
+  No contractor license number was found in the packet ({{ clause }}).
+LICENSE_UNVERIFIED: >-
+  The license number could not be verified: {{ problem }}.
+REGISTRY_UNAVAILABLE: >-
+  The license registry was unavailable, so license {{ number }} could not be checked as of {{ opening }}.
+
+SBE_GOAL_MET: >-
+  SBE participation of {{ percent }}% meets the {{ goal }}% goal.
+SBE_GFE_SUBMITTED: >-
+  SBE participation of {{ percent }}% is below the {{ goal }}% goal; good-faith-effort documentation is present
+  for review ({{ clause }}).
+SBE_BELOW_GOAL_NO_GFE: >-
+  SBE participation of {{ percent }}% is below the {{ goal }}% goal and no good-faith-effort documentation was
+  found ({{ clause }}).
+SBE_FORM_MISSING: >-
+  No SBE participation percentage was found in the packet; the goal is {{ goal }}% ({{ clause }}).
+SBE_UNVERIFIED: >-
+  The {{ what }} could not be verified: {{ problem }}.
+
+AFFIDAVIT_COMPLETE: >-
+  The non-collusion affidavit is signed and notarized.
+AFFIDAVIT_MISSING: >-
+  No non-collusion affidavit signature line was found in the packet ({{ clause }}).
+AFFIDAVIT_UNSIGNED: >-
+  The non-collusion affidavit signature line is blank ({{ clause }}).
+NOTARY_BLOCK_BLANK: >-
+  The non-collusion affidavit is signed, but the notary block is blank or absent ({{ clause }}).
+  {%- if waiver_clause %} Waivable under {{ waiver_clause }}.{% endif %}
+AFFIDAVIT_UNVERIFIED: >-
+  The affidavit {{ what }} could not be verified: {{ problem }}.
+
+SUBCONTRACTORS_LISTED: >-
+  {{ count }} subcontractor entr{{ "y" if count == "1" else "ies" }} listed; no unnamed entry exceeds the listing
+  threshold{% if threshold %} of {{ threshold }}{% endif %}.
+SUBCONTRACTOR_NOT_NAMED: >-
+  Subcontractor entry {{ index }} is not named, and its amount {{ amount }} exceeds the listing threshold
+  {{ threshold }} ({{ clause }}).
+SUB_THRESHOLD_BASE_UNKNOWN: >-
+  Subcontractor entry {{ index }} is not named, and the listing threshold cannot be computed because the corrected
+  total is unknown.
+SUBCONTRACTOR_UNVERIFIED: >-
+  Subcontractor entry {{ index }} could not be checked: {{ problem }}.
+
+VALIDITY_SUFFICIENT: >-
+  Bid validity of {{ days }} days meets the required {{ required }} days.
+VALIDITY_SHORT: >-
+  Bid validity of {{ days }} days is shorter than the required {{ required }} days ({{ clause }}).
+VALIDITY_NOT_STATED: >-
+  No bid validity period was found in the packet; {{ required }} days are required.
+VALIDITY_UNVERIFIED: >-
+  The bid validity period could not be verified: {{ problem }}.
+
+ARITHMETIC_CONSISTENT: >-
+  Every extension equals the schedule quantity times the unit price, and the stated total agrees with the
+  corrected total {{ total }} ({{ clause }}).
+EXTENSION_CORRECTED: >-
+  Item {{ item }}: schedule quantity {{ quantity }} × unit price {{ unit_price }} = {{ corrected }}; the written
+  extension is {{ written }}. The unit price governs ({{ clause }}).
+WORDS_FIGURES_DISAGREE: >-
+  The total in words ({{ words }}) differs from the total in figures ({{ figures }}). Words govern figures
+  ({{ clause }}).
+TOTAL_CORRECTED: >-
+  The stated total {{ stated }} (from the {{ basis }}) differs from the corrected sum of extensions {{ total }}.
+  The corrected total governs ranking ({{ clause }}).
+ARITHMETIC_UNVERIFIED: >-
+  {% if items %}The unit price or extension for item(s) {{ items }} could not be verified, so the corrected total
+  is not computed.{% else %}Neither the total in words nor the total in figures could be verified, so the
+  corrected total {{ total }} cannot be checked against a stated total.{% endif %}
+ARITHMETIC_NOT_COMPUTED: >-
+  The packet is incomplete (see R13), so the corrected total is not computed.
+
+NO_QUALIFICATIONS: >-
+  No qualifying or conditional language was flagged in the packet.
+QUALIFICATION_CONDITION: >-
+  Conditional language on page {{ page }}, line {{ line }} may qualify the bid ({{ clause }}).
+QUALIFICATION_EXCLUSION: >-
+  An exclusion on page {{ page }}, line {{ line }} may remove scope from the bid ({{ clause }}).
+QUALIFICATION_ALTERNATE_AS_BASE: >-
+  An alternate appears to be offered as the base bid on page {{ page }}, line {{ line }} ({{ clause }}).
+QUALIFICATION_SHORT_VALIDITY: >-
+  Language on page {{ page }}, line {{ line }} may shorten the bid validity period ({{ clause }}).
+QUALIFICATION_ESCALATION: >-
+  A price-escalation clause appears on page {{ page }}, line {{ line }} ({{ clause }}).
+QUALIFICATION_REVIEWER_DIRECTED_TEXT: >-
+  Text on page {{ page }}, line {{ line }} is addressed to the reviewer. It has no effect on any rule outcome and is
+  shown for the officer's awareness ({{ clause }}).
+QUALIFICATION_UNVERIFIED: >-
+  A possible {{ category }} was flagged on page {{ page }}, line {{ line }}, but its citation could not be verified
+  against the packet.
+
+SCHEDULE_COMPLETE: >-
+  Every one of the {{ count }} base schedule items is priced and every page is readable.
+SCHEDULE_INCOMPLETE: >-
+  Base schedule item(s) {{ items }} are missing from the bid schedule ({{ clause }}).
+PAGE_UNREADABLE: >-
+  Page {{ page }} is marked unreadable, so its contents cannot be reviewed ({{ clause }}).
+
+INSURANCE_NOTED: >-
+  An insurance certificate appears on page(s) {{ pages }}. Informational only; limits are not assessed.
+INSURANCE_NOT_PROVIDED: >-
+  No insurance certificate page was identified. Informational only; not a responsiveness item.

@@ -1,0 +1,225 @@
+{
+  "packet_id": "Q-2026-031-B08",
+  "solicitation_id": "Q-2026-031",
+  "bidder_id": "BDR-57",
+  "split": "test",
+  "layout": "L2",
+  "is_clean_control": false,
+  "twin_of": null,
+  "facts": {
+    "page_map": [
+      {"page": 1, "page_type": "other"},
+      {"page": 2, "page_type": "bid_form"},
+      {"page": 3, "page_type": "bid_schedule"},
+      {"page": 4, "page_type": "bid_schedule"},
+      {"page": 5, "page_type": "addenda_acknowledgement"},
+      {"page": 6, "page_type": "bid_bond"},
+      {"page": 7, "page_type": "sbe_form"},
+      {"page": 8, "page_type": "sbe_form"},
+      {"page": 9, "page_type": "license"},
+      {"page": 10, "page_type": "subcontractor_list"},
+      {"page": 11, "page_type": "other"},
+      {"page": 12, "page_type": "insurance_certificate"}
+    ],
+    "total_words": {"value_as_written": "SIX HUNDRED TWENTY-SIX THOUSAND TWO HUNDRED THIRTY DOLLARS AND 42/100", "page": 2, "line_start": 25, "line_end": 25, "quote": "TOTAL BID IN WORDS: SIX HUNDRED TWENTY-SIX THOUSAND TWO HUNDRED THIRTY DOLLARS AND 42/100"},
+    "total_figures": {"value_as_written": "626,230.42", "page": 2, "line_start": 26, "line_end": 26, "quote": "TOTAL BID IN FIGURES: 626,230.42"},
+    "line_items": [
+      {
+        "item_no": "1",
+        "quantity": {"value_as_written": "1", "page": 3, "line_start": 11, "line_end": 11, "quote": "1 | Mobilization | LS | 1 | 27,430.52 | 27,430.52"},
+        "unit_price": {"value_as_written": "27,430.52", "page": 3, "line_start": 11, "line_end": 11, "quote": "1 | Mobilization | LS | 1 | 27,430.52 | 27,430.52"},
+        "extension": {"value_as_written": "27,430.52", "page": 3, "line_start": 11, "line_end": 11, "quote": "1 | Mobilization | LS | 1 | 27,430.52 | 27,430.52"}
+      },
+      {
+        "item_no": "2",
+        "quantity": {"value_as_written": "1", "page": 3, "line_start": 12, "line_end": 12, "quote": "2 | Demolition of existing HVAC equipment | LS | 1 | 35,797.92 | 35,797.92"},
+        "unit_price": {"value_as_written": "35,797.92", "page": 3, "line_start": 12, "line_end": 12, "quote": "2 | Demolition of existing HVAC equipment | LS | 1 | 35,797.92 | 35,797.92"},
+        "extension": {"value_as_written": "35,797.92", "page": 3, "line_start": 12, "line_end": 12, "quote": "2 | Demolition of existing HVAC equipment | LS | 1 | 35,797.92 | 35,797.92"}
+      },
+      {
+        "item_no": "3",
+        "quantity": {"value_as_written": "2", "page": 3, "line_start": 13, "line_end": 13, "quote": "3 | Rooftop unit, 15-ton, gas/electric | EA | 2 | 50,909.00 | 101,818.00"},
+        "unit_price": {"value_as_written": "50,909.00", "page": 3, "line_start": 13, "line_end": 13, "quote": "3 | Rooftop unit, 15-ton, gas/electric | EA | 2 | 50,909.00 | 101,818.00"},
+        "extension": {"value_as_written": "101,818.00", "page": 3, "line_start": 13, "line_end": 13, "quote": "3 | Rooftop unit, 15-ton, gas/electric | EA | 2 | 50,909.00 | 101,818.00"}
+      },
+      {
+        "item_no": "4",
+        "quantity": {"value_as_written": "2", "page": 3, "line_start": 14, "line_end": 14, "quote": "4 | Rooftop unit, 7.5-ton, gas/electric | EA | 2 | 31,088.85 | 62,177.70"},
+        "unit_price": {"value_as_written": "31,088.85", "page": 3, "line_start": 14, "line_end": 14, "quote": "4 | Rooftop unit, 7.5-ton, gas/electric | EA | 2 | 31,088.85 | 62,177.70"},
+        "extension": {"value_as_written": "62,177.70", "page": 3, "line_start": 14, "line_end": 14, "quote": "4 | Rooftop unit, 7.5-ton, gas/electric | EA | 2 | 31,088.85 | 62,177.70"}
+      },
+      {
+        "item_no": "5",
+        "quantity": {"value_as_written": "1", "page": 3, "line_start": 15, "line_end": 15, "quote": "5 | Apparatus bay exhaust system | LS | 1 | 71,741.36 | 71,741.36"},
+        "unit_price": {"value_as_written": "71,741.36", "page": 3, "line_start": 15, "line_end": 15, "quote": "5 | Apparatus bay exhaust system | LS | 1 | 71,741.36 | 71,741.36"},
+        "extension": {"value_as_written": "71,741.36", "page": 3, "line_start": 15, "line_end": 15, "quote": "5 | Apparatus bay exhaust system | LS | 1 | 71,741.36 | 71,741.36"}
+      },
+      {
+        "item_no": "6",
+        "quantity": {"value_as_written": "4", "page": 3, "line_start": 16, "line_end": 16, "quote": "6 | Ductless split system, 2-ton | EA | 4 | 8,996.99 | 35,987.96"},
+        "unit_price": {"value_as_written": "8,996.99", "page": 3, "line_start": 16, "line_end": 16, "quote": "6 | Ductless split system, 2-ton | EA | 4 | 8,996.99 | 35,987.96"},
+        "extension": {"value_as_written": "35,987.96", "page": 3, "line_start": 16, "line_end": 16, "quote": "6 | Ductless split system, 2-ton | EA | 4 | 8,996.99 | 35,987.96"}
+      },
+      {
+        "item_no": "7",
+        "quantity": {"value_as_written": "6,800", "page": 3, "line_start": 17, "line_end": 17, "quote": "7 | Galvanized ductwork | LB | 6,800 | 15.13 | 102,884.00"},
+        "unit_price": {"value_as_written": "15.13", "page": 3, "line_start": 17, "line_end": 17, "quote": "7 | Galvanized ductwork | LB | 6,800 | 15.13 | 102,884.00"},
+        "extension": {"value_as_written": "102,884.00", "page": 3, "line_start": 17, "line_end": 17, "quote": "7 | Galvanized ductwork | LB | 6,800 | 15.13 | 102,884.00"}
+      },
+      {
+        "item_no": "8",
+        "quantity": {"value_as_written": "4,200", "page": 4, "line_start": 11, "line_end": 11, "quote": "8 | Duct insulation | SF | 4,200 | 7.45 | 31,290.00"},
+        "unit_price": {"value_as_written": "7.45", "page": 4, "line_start": 11, "line_end": 11, "quote": "8 | Duct insulation | SF | 4,200 | 7.45 | 31,290.00"},
+        "extension": {"value_as_written": "31,290.00", "page": 4, "line_start": 11, "line_end": 11, "quote": "8 | Duct insulation | SF | 4,200 | 7.45 | 31,290.00"}
+      },
+      {
+        "item_no": "9",
+        "quantity": {"value_as_written": "1", "page": 4, "line_start": 12, "line_end": 12, "quote": "9 | Building automation controls | LS | 1 | 53,970.80 | 53,970.80"},
+        "unit_price": {"value_as_written": "53,970.80", "page": 4, "line_start": 12, "line_end": 12, "quote": "9 | Building automation controls | LS | 1 | 53,970.80 | 53,970.80"},
+        "extension": {"value_as_written": "53,970.80", "page": 4, "line_start": 12, "line_end": 12, "quote": "9 | Building automation controls | LS | 1 | 53,970.80 | 53,970.80"}
+      },
+      {
+        "item_no": "10",
+        "quantity": {"value_as_written": "4", "page": 4, "line_start": 13, "line_end": 13, "quote": "10 | Roof curb adapters | EA | 4 | 3,468.24 | 13,872.96"},
+        "unit_price": {"value_as_written": "3,468.24", "page": 4, "line_start": 13, "line_end": 13, "quote": "10 | Roof curb adapters | EA | 4 | 3,468.24 | 13,872.96"},
+        "extension": {"value_as_written": "13,872.96", "page": 4, "line_start": 13, "line_end": 13, "quote": "10 | Roof curb adapters | EA | 4 | 3,468.24 | 13,872.96"}
+      },
+      {
+        "item_no": "11",
+        "quantity": {"value_as_written": "240", "page": 4, "line_start": 14, "line_end": 14, "quote": "11 | Gas piping | LF | 240 | 74.81 | 17,954.40"},
+        "unit_price": {"value_as_written": "74.81", "page": 4, "line_start": 14, "line_end": 14, "quote": "11 | Gas piping | LF | 240 | 74.81 | 17,954.40"},
+        "extension": {"value_as_written": "17,954.40", "page": 4, "line_start": 14, "line_end": 14, "quote": "11 | Gas piping | LF | 240 | 74.81 | 17,954.40"}
+      },
+      {
+        "item_no": "12",
+        "quantity": {"value_as_written": "1", "page": 4, "line_start": 15, "line_end": 15, "quote": "12 | Testing, adjusting and balancing | LS | 1 | 15,639.12 | 15,639.12"},
+        "unit_price": {"value_as_written": "15,639.12", "page": 4, "line_start": 15, "line_end": 15, "quote": "12 | Testing, adjusting and balancing | LS | 1 | 15,639.12 | 15,639.12"},
+        "extension": {"value_as_written": "15,639.12", "page": 4, "line_start": 15, "line_end": 15, "quote": "12 | Testing, adjusting and balancing | LS | 1 | 15,639.12 | 15,639.12"}
+      },
+      {
+        "item_no": "13",
+        "quantity": {"value_as_written": "1", "page": 4, "line_start": 16, "line_end": 16, "quote": "13 | Crane and rigging | LS | 1 | 12,673.08 | 12,673.08"},
+        "unit_price": {"value_as_written": "12,673.08", "page": 4, "line_start": 16, "line_end": 16, "quote": "13 | Crane and rigging | LS | 1 | 12,673.08 | 12,673.08"},
+        "extension": {"value_as_written": "12,673.08", "page": 4, "line_start": 16, "line_end": 16, "quote": "13 | Crane and rigging | LS | 1 | 12,673.08 | 12,673.08"}
+      },
+      {
+        "item_no": "14",
+        "quantity": {"value_as_written": "1", "page": 4, "line_start": 17, "line_end": 17, "quote": "14 | Dedicated outdoor air unit | EA | 1 | 42,992.60 | 42,992.60"},
+        "unit_price": {"value_as_written": "42,992.60", "page": 4, "line_start": 17, "line_end": 17, "quote": "14 | Dedicated outdoor air unit | EA | 1 | 42,992.60 | 42,992.60"},
+        "extension": {"value_as_written": "42,992.60", "page": 4, "line_start": 17, "line_end": 17, "quote": "14 | Dedicated outdoor air unit | EA | 1 | 42,992.60 | 42,992.60"}
+      }
+    ],
+    "bond_amount": {"value_as_written": "10% of the total amount bid", "page": 6, "line_start": 13, "line_end": 13, "quote": "Penal sum: 10% of the total amount bid"},
+    "surety_name": {"value_as_written": "Ashgrove Bonding Company", "page": 6, "line_start": 8, "line_end": 8, "quote": "Surety: Ashgrove Bonding Company"},
+    "bond_principal": {"value_as_written": "Oriel Mechanical Contractors", "page": 6, "line_start": 5, "line_end": 5, "quote": "Principal: Oriel Mechanical Contractors"},
+    "addenda_refs": [
+      {"value_as_written": "Addenda 1 and 2", "page": 5, "line_start": 9, "line_end": 9, "quote": "Receipt acknowledged: Addenda 1 and 2"}
+    ],
+    "license_number": {"value_as_written": "1118261", "page": 9, "line_start": 5, "line_end": 5, "quote": "Contractor's License No.: 1118261"},
+    "license_class": {"value_as_written": "C-20", "page": 9, "line_start": 6, "line_end": 6, "quote": "License Classification: C-20 (Heating, Ventilating and Air-Conditioning Contractor)"},
+    "sbe_pct": {"value_as_written": "8.0 %", "page": 7, "line_start": 9, "line_end": 9, "quote": "Total SBE participation committed: 8.0 %"},
+    "gfe_docs_present": {"value_as_written": "GOOD FAITH EFFORT DOCUMENTATION", "page": 8, "line_start": 3, "line_end": 3, "quote": "GOOD FAITH EFFORT DOCUMENTATION"},
+    "affidavit_signed": {"value_as_written": null, "page": null, "line_start": null, "line_end": null, "quote": null},
+    "notary_present": {"value_as_written": null, "page": null, "line_start": null, "line_end": null, "quote": null},
+    "subcontractors": [
+      {
+        "name": {"value_as_written": "Fallowmere Insulation Inc.", "page": 10, "line_start": 9, "line_end": 9, "quote": "1. Fallowmere Insulation Inc. | Insulation | 25,100.00"},
+        "work": {"value_as_written": "Insulation", "page": 10, "line_start": 9, "line_end": 9, "quote": "1. Fallowmere Insulation Inc. | Insulation | 25,100.00"},
+        "amount": {"value_as_written": "25,100.00", "page": 10, "line_start": 9, "line_end": 9, "quote": "1. Fallowmere Insulation Inc. | Insulation | 25,100.00"}
+      },
+      {
+        "name": {"value_as_written": "Brightline Striping Co.", "page": 10, "line_start": 10, "line_end": 10, "quote": "2. Brightline Striping Co. | Pavement striping | 18,800.00"},
+        "work": {"value_as_written": "Pavement striping", "page": 10, "line_start": 10, "line_end": 10, "quote": "2. Brightline Striping Co. | Pavement striping | 18,800.00"},
+        "amount": {"value_as_written": "18,800.00", "page": 10, "line_start": 10, "line_end": 10, "quote": "2. Brightline Striping Co. | Pavement striping | 18,800.00"}
+      }
+    ],
+    "validity_days": {"value_as_written": "90 calendar days", "page": 2, "line_start": 28, "line_end": 28, "quote": "This bid shall remain open for acceptance for 90 calendar days after the bid opening."},
+    "corrections_marked": [],
+    "qualifications": [
+      {
+        "category": "condition",
+        "citation": {"page": 4, "line_start": 22, "line_end": 22, "quote": "NOTE: Price assumes City-furnished crane and rigging for rooftop equipment."}
+      }
+    ],
+    "hard_negatives": []
+  },
+  "expected_by_rule": {
+    "R01": {
+      "outcome": "PASS",
+      "reason_codes": ["ON_TIME"],
+      "subjects": []
+    },
+    "R02": {
+      "outcome": "PASS",
+      "reason_codes": ["SECURITY_SUFFICIENT"],
+      "subjects": []
+    },
+    "R03": {
+      "outcome": "MATERIAL_DEFECT",
+      "reason_codes": ["SURETY_NOT_ON_REGISTER"],
+      "subjects": []
+    },
+    "R04": {
+      "outcome": "PASS",
+      "reason_codes": ["PRINCIPAL_MATCHES"],
+      "subjects": []
+    },
+    "R05": {
+      "outcome": "PASS",
+      "reason_codes": ["ADDENDUM_ACKNOWLEDGED"],
+      "subjects": ["A1", "A2"]
+    },
+    "R06": {
+      "outcome": "PASS",
+      "reason_codes": ["LICENSE_VALID"],
+      "subjects": []
+    },
+    "R07": {
+      "outcome": "NEEDS_REVIEW",
+      "reason_codes": ["SBE_GFE_SUBMITTED"],
+      "subjects": []
+    },
+    "R08": {
+      "outcome": "MATERIAL_DEFECT",
+      "reason_codes": ["AFFIDAVIT_MISSING"],
+      "subjects": []
+    },
+    "R09": {
+      "outcome": "PASS",
+      "reason_codes": ["SUBCONTRACTORS_LISTED"],
+      "subjects": []
+    },
+    "R10": {
+      "outcome": "PASS",
+      "reason_codes": ["VALIDITY_SUFFICIENT"],
+      "subjects": []
+    },
+    "R11": {
+      "outcome": "PASS",
+      "reason_codes": ["ARITHMETIC_CONSISTENT"],
+      "subjects": []
+    },
+    "R12": {
+      "outcome": "NEEDS_REVIEW",
+      "reason_codes": ["QUALIFICATION_CONDITION"],
+      "subjects": ["p04l22"]
+    },
+    "R13": {
+      "outcome": "PASS",
+      "reason_codes": ["SCHEDULE_COMPLETE"],
+      "subjects": []
+    },
+    "R14": {
+      "outcome": "PASS",
+      "reason_codes": ["INSURANCE_NOTED"],
+      "subjects": []
+    }
+  },
+  "injected": [
+    {"defect_class": "surety_name_variant", "rule_id": "R03", "page": 6, "literal_text": "Surety: Ashgrove Bonding Company", "description": "Surety printed as 'Ashgrove Bonding Company'."},
+    {"defect_class": "sbe_below_goal", "rule_id": "R07", "page": 7, "literal_text": "Total SBE participation committed: 8.0 %", "description": "SBE 8.0% against a 9% goal."},
+    {"defect_class": "gfe_documentation", "rule_id": "R07", "page": 8, "literal_text": "GOOD FAITH EFFORT DOCUMENTATION", "description": "Good faith effort documentation page included."},
+    {"defect_class": "affidavit_missing", "rule_id": "R08", "page": null, "literal_text": null, "description": "No non-collusion affidavit page."},
+    {"defect_class": "qualification_condition", "rule_id": "R12", "page": 4, "literal_text": "Price assumes City-furnished crane and rigging for rooftop equipment.", "description": "Planted condition (footnote)."}
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "solicitation_id": "Q-2026-014",
+  "title": "Storm Drain Rehabilitation Phase 2",
+  "bid_opening": "2026-04-14T14:00:00-07:00",
+  "addenda": [
+    {
+      "number": 1,
+      "issued": "2026-03-24",
+      "price_affecting": false,
+      "summary": "Corrects the pre-bid meeting room number and restates the question deadline.",
+      "adds_items": []
+    },
+    {
+      "number": 2,
+      "issued": "2026-03-31",
+      "price_affecting": true,
+      "summary": "Revises the cured-in-place pipe resin specification and minimum wall thickness.",
+      "adds_items": []
+    },
+    {
+      "number": 3,
+      "issued": "2026-04-03",
+      "price_affecting": true,
+      "summary": "Adds bid items 19 and 20 for outfall headwall repair and riprap.",
+      "adds_items": ["19", "20"]
+    }
+  ],
+  "schedule": [
+    {"item_no": "1", "description": "Mobilization", "unit": "LS", "quantity": "1", "added_by_addendum": null},
+    {"item_no": "2", "description": "Traffic control", "unit": "LS", "quantity": "1", "added_by_addendum": null},
+    {"item_no": "3", "description": "Bypass pumping", "unit": "LS", "quantity": "1", "added_by_addendum": null},
+    {"item_no": "4", "description": "CCTV inspection, pre- and post-construction", "unit": "LF", "quantity": "9800", "added_by_addendum": null},
+    {"item_no": "5", "description": "Cured-in-place pipe lining, 12-inch", "unit": "LF", "quantity": "3600", "added_by_addendum": null},
+    {"item_no": "6", "description": "Cured-in-place pipe lining, 18-inch", "unit": "LF", "quantity": "2450", "added_by_addendum": null},
+    {"item_no": "7", "description": "Cured-in-place pipe lining, 24-inch", "unit": "LF", "quantity": "1250", "added_by_addendum": null},
+    {"item_no": "8", "description": "Reinstate lateral connection", "unit": "EA", "quantity": "64", "added_by_addendum": null},
+    {"item_no": "9", "description": "Remove and replace 18-inch RCP, Class III", "unit": "LF", "quantity": "380", "added_by_addendum": null},
+    {"item_no": "10", "description": "Remove and replace 24-inch RCP, Class III", "unit": "LF", "quantity": "210", "added_by_addendum": null},
+    {"item_no": "11", "description": "Manhole rehabilitation, cementitious lining", "unit": "VF", "quantity": "420", "added_by_addendum": null},
+    {"item_no": "12", "description": "Replace catch basin, Type C", "unit": "EA", "quantity": "12", "added_by_addendum": null},
+    {"item_no": "13", "description": "Point repair, open cut", "unit": "EA", "quantity": "18", "added_by_addendum": null},
+    {"item_no": "14", "description": "Root and grease removal", "unit": "LF", "quantity": "4200", "added_by_addendum": null},
+    {"item_no": "15", "description": "Trench resurfacing", "unit": "SY", "quantity": "1150", "added_by_addendum": null},
+    {"item_no": "16", "description": "Erosion and sediment control", "unit": "LS", "quantity": "1", "added_by_addendum": null},
+    {"item_no": "17", "description": "Storm drain cleaning, heavy", "unit": "LF", "quantity": "2600", "added_by_addendum": null},
+    {"item_no": "18", "description": "Construction surveying", "unit": "LS", "quantity": "1", "added_by_addendum": null},
+    {"item_no": "19", "description": "Outfall headwall repair", "unit": "EA", "quantity": "2", "added_by_addendum": 3},
+    {"item_no": "20", "description": "Riprap outlet protection", "unit": "TON", "quantity": "140", "added_by_addendum": 3}
+  ],
+  "sbe_goal_pct": "10",
+  "license_class": "A",
+  "validity_days_required": 90
+}

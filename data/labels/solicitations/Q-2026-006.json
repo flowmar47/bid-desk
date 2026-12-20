@@ -1,0 +1,19 @@
+{
+  "solicitation_id": "Q-2026-006",
+  "split": "test",
+  "rulebook_revision": "QPC-2025-11",
+  "excluded_packets": {},
+  "expected_as_read_rank": ["BDR-20", "BDR-26", "BDR-21", "BDR-24", "BDR-22", "BDR-25", "BDR-23"],
+  "expected_corrected_rank": ["BDR-20", "BDR-26", "BDR-21", "BDR-22", "BDR-24", "BDR-23"],
+  "expected_lowest_responsive": "BDR-26",
+  "consistency_groups": [
+    {
+      "group_key": "R05:CLARIFICATION_ADDENDUM_UNACKNOWLEDGED",
+      "packet_ids": ["Q-2026-006-B03", "Q-2026-006-B05", "Q-2026-006-B06"]
+    },
+    {
+      "group_key": "R08:NOTARY_BLOCK_BLANK",
+      "packet_ids": ["Q-2026-006-B02", "Q-2026-006-B03"]
+    }
+  ]
+}

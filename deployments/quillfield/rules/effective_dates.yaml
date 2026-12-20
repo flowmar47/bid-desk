@@ -1,0 +1,9 @@
+# FICTIONAL. Which Quillfield rulebook is in effect on a bid-opening date. Both bounds are inclusive.
+- revision: QPC-2025-11
+  file: code_pre_2026-03-01.yaml
+  effective_from: '2025-11-01'
+  effective_to: '2026-02-28'
+- revision: QPC-2026-03
+  file: code_2026-03-01.yaml
+  effective_from: '2026-03-01'
+  effective_to: null

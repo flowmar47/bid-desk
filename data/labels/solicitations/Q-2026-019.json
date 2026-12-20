@@ -1,0 +1,15 @@
+{
+  "solicitation_id": "Q-2026-019",
+  "split": "dev",
+  "rulebook_revision": "QPC-2026-03",
+  "excluded_packets": {},
+  "expected_as_read_rank": ["BDR-36", "BDR-30", "BDR-35", "BDR-32", "BDR-34", "BDR-31", "BDR-37", "BDR-33"],
+  "expected_corrected_rank": ["BDR-36", "BDR-30", "BDR-32", "BDR-34", "BDR-31", "BDR-37", "BDR-33"],
+  "expected_lowest_responsive": "BDR-30",
+  "consistency_groups": [
+    {
+      "group_key": "R08:NOTARY_BLOCK_BLANK",
+      "packet_ids": ["Q-2026-019-B02", "Q-2026-019-B06"]
+    }
+  ]
+}

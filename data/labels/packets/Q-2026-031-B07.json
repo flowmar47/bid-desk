@@ -1,0 +1,225 @@
+{
+  "packet_id": "Q-2026-031-B07",
+  "solicitation_id": "Q-2026-031",
+  "bidder_id": "BDR-56",
+  "split": "test",
+  "layout": "L1",
+  "is_clean_control": true,
+  "twin_of": null,
+  "facts": {
+    "page_map": [
+      {"page": 1, "page_type": "bid_form"},
+      {"page": 2, "page_type": "bid_schedule"},
+      {"page": 3, "page_type": "bid_schedule"},
+      {"page": 4, "page_type": "bid_bond"},
+      {"page": 5, "page_type": "addenda_acknowledgement"},
+      {"page": 6, "page_type": "license"},
+      {"page": 7, "page_type": "sbe_form"},
+      {"page": 8, "page_type": "affidavit"},
+      {"page": 9, "page_type": "subcontractor_list"},
+      {"page": 10, "page_type": "other"},
+      {"page": 11, "page_type": "insurance_certificate"}
+    ],
+    "total_words": {"value_as_written": "Five Hundred Ninety-One Thousand Six Hundred Twenty Dollars and 58/100", "page": 1, "line_start": 26, "line_end": 26, "quote": "TOTAL BASE BID (in words): Five Hundred Ninety-One Thousand Six Hundred Twenty Dollars and 58/100"},
+    "total_figures": {"value_as_written": "$591,620.58", "page": 1, "line_start": 27, "line_end": 27, "quote": "TOTAL BASE BID (in figures): $591,620.58"},
+    "line_items": [
+      {
+        "item_no": "1",
+        "quantity": {"value_as_written": "1", "page": 2, "line_start": 12, "line_end": 12, "quote": "  1  Mobilization                                   LS           1      $25,508.34        $25,508.34"},
+        "unit_price": {"value_as_written": "$25,508.34", "page": 2, "line_start": 12, "line_end": 12, "quote": "  1  Mobilization                                   LS           1      $25,508.34        $25,508.34"},
+        "extension": {"value_as_written": "$25,508.34", "page": 2, "line_start": 12, "line_end": 12, "quote": "  1  Mobilization                                   LS           1      $25,508.34        $25,508.34"}
+      },
+      {
+        "item_no": "2",
+        "quantity": {"value_as_written": "1", "page": 2, "line_start": 13, "line_end": 13, "quote": "  2  Demolition of existing HVAC equipment          LS           1      $33,626.34        $33,626.34"},
+        "unit_price": {"value_as_written": "$33,626.34", "page": 2, "line_start": 13, "line_end": 13, "quote": "  2  Demolition of existing HVAC equipment          LS           1      $33,626.34        $33,626.34"},
+        "extension": {"value_as_written": "$33,626.34", "page": 2, "line_start": 13, "line_end": 13, "quote": "  2  Demolition of existing HVAC equipment          LS           1      $33,626.34        $33,626.34"}
+      },
+      {
+        "item_no": "3",
+        "quantity": {"value_as_written": "2", "page": 2, "line_start": 14, "line_end": 14, "quote": "  3  Rooftop unit, 15-ton, gas/electric             EA           2      $46,958.67        $93,917.34"},
+        "unit_price": {"value_as_written": "$46,958.67", "page": 2, "line_start": 14, "line_end": 14, "quote": "  3  Rooftop unit, 15-ton, gas/electric             EA           2      $46,958.67        $93,917.34"},
+        "extension": {"value_as_written": "$93,917.34", "page": 2, "line_start": 14, "line_end": 14, "quote": "  3  Rooftop unit, 15-ton, gas/electric             EA           2      $46,958.67        $93,917.34"}
+      },
+      {
+        "item_no": "4",
+        "quantity": {"value_as_written": "2", "page": 2, "line_start": 15, "line_end": 15, "quote": "  4  Rooftop unit, 7.5-ton, gas/electric            EA           2      $30,269.05        $60,538.10"},
+        "unit_price": {"value_as_written": "$30,269.05", "page": 2, "line_start": 15, "line_end": 15, "quote": "  4  Rooftop unit, 7.5-ton, gas/electric            EA           2      $30,269.05        $60,538.10"},
+        "extension": {"value_as_written": "$60,538.10", "page": 2, "line_start": 15, "line_end": 15, "quote": "  4  Rooftop unit, 7.5-ton, gas/electric            EA           2      $30,269.05        $60,538.10"}
+      },
+      {
+        "item_no": "5",
+        "quantity": {"value_as_written": "1", "page": 2, "line_start": 16, "line_end": 16, "quote": "  5  Apparatus bay exhaust system                   LS           1      $67,723.92        $67,723.92"},
+        "unit_price": {"value_as_written": "$67,723.92", "page": 2, "line_start": 16, "line_end": 16, "quote": "  5  Apparatus bay exhaust system                   LS           1      $67,723.92        $67,723.92"},
+        "extension": {"value_as_written": "$67,723.92", "page": 2, "line_start": 16, "line_end": 16, "quote": "  5  Apparatus bay exhaust system                   LS           1      $67,723.92        $67,723.92"}
+      },
+      {
+        "item_no": "6",
+        "quantity": {"value_as_written": "4", "page": 2, "line_start": 17, "line_end": 17, "quote": "  6  Ductless split system, 2-ton                   EA           4       $8,557.16        $34,228.64"},
+        "unit_price": {"value_as_written": "$8,557.16", "page": 2, "line_start": 17, "line_end": 17, "quote": "  6  Ductless split system, 2-ton                   EA           4       $8,557.16        $34,228.64"},
+        "extension": {"value_as_written": "$34,228.64", "page": 2, "line_start": 17, "line_end": 17, "quote": "  6  Ductless split system, 2-ton                   EA           4       $8,557.16        $34,228.64"}
+      },
+      {
+        "item_no": "7",
+        "quantity": {"value_as_written": "6,800", "page": 2, "line_start": 18, "line_end": 18, "quote": "  7  Galvanized ductwork                            LB       6,800          $14.58        $99,144.00"},
+        "unit_price": {"value_as_written": "$14.58", "page": 2, "line_start": 18, "line_end": 18, "quote": "  7  Galvanized ductwork                            LB       6,800          $14.58        $99,144.00"},
+        "extension": {"value_as_written": "$99,144.00", "page": 2, "line_start": 18, "line_end": 18, "quote": "  7  Galvanized ductwork                            LB       6,800          $14.58        $99,144.00"}
+      },
+      {
+        "item_no": "8",
+        "quantity": {"value_as_written": "4,200", "page": 3, "line_start": 12, "line_end": 12, "quote": "  8  Duct insulation                                SF       4,200           $6.89        $28,938.00"},
+        "unit_price": {"value_as_written": "$6.89", "page": 3, "line_start": 12, "line_end": 12, "quote": "  8  Duct insulation                                SF       4,200           $6.89        $28,938.00"},
+        "extension": {"value_as_written": "$28,938.00", "page": 3, "line_start": 12, "line_end": 12, "quote": "  8  Duct insulation                                SF       4,200           $6.89        $28,938.00"}
+      },
+      {
+        "item_no": "9",
+        "quantity": {"value_as_written": "1", "page": 3, "line_start": 13, "line_end": 13, "quote": "  9  Building automation controls                   LS           1      $52,921.44        $52,921.44"},
+        "unit_price": {"value_as_written": "$52,921.44", "page": 3, "line_start": 13, "line_end": 13, "quote": "  9  Building automation controls                   LS           1      $52,921.44        $52,921.44"},
+        "extension": {"value_as_written": "$52,921.44", "page": 3, "line_start": 13, "line_end": 13, "quote": "  9  Building automation controls                   LS           1      $52,921.44        $52,921.44"}
+      },
+      {
+        "item_no": "10",
+        "quantity": {"value_as_written": "4", "page": 3, "line_start": 14, "line_end": 14, "quote": " 10  Roof curb adapters                             EA           4       $3,127.86        $12,511.44"},
+        "unit_price": {"value_as_written": "$3,127.86", "page": 3, "line_start": 14, "line_end": 14, "quote": " 10  Roof curb adapters                             EA           4       $3,127.86        $12,511.44"},
+        "extension": {"value_as_written": "$12,511.44", "page": 3, "line_start": 14, "line_end": 14, "quote": " 10  Roof curb adapters                             EA           4       $3,127.86        $12,511.44"}
+      },
+      {
+        "item_no": "11",
+        "quantity": {"value_as_written": "240", "page": 3, "line_start": 15, "line_end": 15, "quote": " 11  Gas piping                                     LF         240          $69.50        $16,680.00"},
+        "unit_price": {"value_as_written": "$69.50", "page": 3, "line_start": 15, "line_end": 15, "quote": " 11  Gas piping                                     LF         240          $69.50        $16,680.00"},
+        "extension": {"value_as_written": "$16,680.00", "page": 3, "line_start": 15, "line_end": 15, "quote": " 11  Gas piping                                     LF         240          $69.50        $16,680.00"}
+      },
+      {
+        "item_no": "12",
+        "quantity": {"value_as_written": "1", "page": 3, "line_start": 16, "line_end": 16, "quote": " 12  Testing, adjusting and balancing               LS           1      $14,110.97        $14,1l0.97"},
+        "unit_price": {"value_as_written": "$14,110.97", "page": 3, "line_start": 16, "line_end": 16, "quote": " 12  Testing, adjusting and balancing               LS           1      $14,110.97        $14,1l0.97"},
+        "extension": {"value_as_written": "$14,1l0.97", "page": 3, "line_start": 16, "line_end": 16, "quote": " 12  Testing, adjusting and balancing               LS           1      $14,110.97        $14,1l0.97"}
+      },
+      {
+        "item_no": "13",
+        "quantity": {"value_as_written": "1", "page": 3, "line_start": 17, "line_end": 17, "quote": " 13  Crane and rigging                              LS           1      $12,034.44        $12,034.44"},
+        "unit_price": {"value_as_written": "$12,034.44", "page": 3, "line_start": 17, "line_end": 17, "quote": " 13  Crane and rigging                              LS           1      $12,034.44        $12,034.44"},
+        "extension": {"value_as_written": "$12,034.44", "page": 3, "line_start": 17, "line_end": 17, "quote": " 13  Crane and rigging                              LS           1      $12,034.44        $12,034.44"}
+      },
+      {
+        "item_no": "14",
+        "quantity": {"value_as_written": "1", "page": 3, "line_start": 18, "line_end": 18, "quote": " 14  Dedicated outdoor air unit                     EA           1      $39,737.61        $39,737.61"},
+        "unit_price": {"value_as_written": "$39,737.61", "page": 3, "line_start": 18, "line_end": 18, "quote": " 14  Dedicated outdoor air unit                     EA           1      $39,737.61        $39,737.61"},
+        "extension": {"value_as_written": "$39,737.61", "page": 3, "line_start": 18, "line_end": 18, "quote": " 14  Dedicated outdoor air unit                     EA           1      $39,737.61        $39,737.61"}
+      }
+    ],
+    "bond_amount": {"value_as_written": "Ten percent (10%) of the total amount bid", "page": 4, "line_start": 14, "line_end": 14, "quote": "Penal sum: Ten percent (10%) of the total amount bid"},
+    "surety_name": {"value_as_written": "Stonecrop National Surety Inc.", "page": 4, "line_start": 9, "line_end": 9, "quote": "Surety: Stonecrop National Surety Inc."},
+    "bond_principal": {"value_as_written": "Brightwater HVAC Inc.", "page": 4, "line_start": 6, "line_end": 6, "quote": "Principal: Brightwater HVAC Inc."},
+    "addenda_refs": [
+      {"value_as_written": "[X] Addendum No. 1", "page": 5, "line_start": 10, "line_end": 10, "quote": "[X] Addendum No. 1"},
+      {"value_as_written": "[X] Addendum No. 2", "page": 5, "line_start": 11, "line_end": 11, "quote": "[X] Addendum No. 2"}
+    ],
+    "license_number": {"value_as_written": "1116888", "page": 6, "line_start": 7, "line_end": 7, "quote": "Contractor's License No.: 1116888"},
+    "license_class": {"value_as_written": "C-20", "page": 6, "line_start": 8, "line_end": 8, "quote": "License Classification: C-20 (Heating, Ventilating and Air-Conditioning Contractor)"},
+    "sbe_pct": {"value_as_written": "10.0%", "page": 7, "line_start": 10, "line_end": 10, "quote": "Total SBE participation committed: 10.0%"},
+    "gfe_docs_present": {"value_as_written": null, "page": null, "line_start": null, "line_end": null, "quote": null},
+    "affidavit_signed": {"value_as_written": "Signature: /s/ Sasha Bright", "page": 8, "line_start": 16, "line_end": 16, "quote": "Signature: /s/ Sasha Bright"},
+    "notary_present": {"value_as_written": "Notary Public: /s/ U. Ferreira, Commission No. 2301816", "page": 8, "line_start": 20, "line_end": 20, "quote": "Notary Public: /s/ U. Ferreira, Commission No. 2301816"},
+    "subcontractors": [
+      {
+        "name": {"value_as_written": "Brightline Striping Co.", "page": 9, "line_start": 10, "line_end": 10, "quote": "1. Brightline Striping Co. | Pavement striping | $17,800.00"},
+        "work": {"value_as_written": "Pavement striping", "page": 9, "line_start": 10, "line_end": 10, "quote": "1. Brightline Striping Co. | Pavement striping | $17,800.00"},
+        "amount": {"value_as_written": "$17,800.00", "page": 9, "line_start": 10, "line_end": 10, "quote": "1. Brightline Striping Co. | Pavement striping | $17,800.00"}
+      },
+      {
+        "name": {"value_as_written": "Greyfield Hauling LLC", "page": 9, "line_start": 11, "line_end": 11, "quote": "2. Greyfield Hauling LLC | Trucking and hauling | $23,700.00"},
+        "work": {"value_as_written": "Trucking and hauling", "page": 9, "line_start": 11, "line_end": 11, "quote": "2. Greyfield Hauling LLC | Trucking and hauling | $23,700.00"},
+        "amount": {"value_as_written": "$23,700.00", "page": 9, "line_start": 11, "line_end": 11, "quote": "2. Greyfield Hauling LLC | Trucking and hauling | $23,700.00"}
+      },
+      {
+        "name": {"value_as_written": "Quillpoint Controls LLC", "page": 9, "line_start": 12, "line_end": 12, "quote": "3. Quillpoint Controls LLC | Building controls | $17,800.00"},
+        "work": {"value_as_written": "Building controls", "page": 9, "line_start": 12, "line_end": 12, "quote": "3. Quillpoint Controls LLC | Building controls | $17,800.00"},
+        "amount": {"value_as_written": "$17,800.00", "page": 9, "line_start": 12, "line_end": 12, "quote": "3. Quillpoint Controls LLC | Building controls | $17,800.00"}
+      }
+    ],
+    "validity_days": {"value_as_written": "ninety (90) calendar days", "page": 1, "line_start": 29, "line_end": 29, "quote": "This bid shall remain open for acceptance for ninety (90) calendar days after the bid opening."},
+    "corrections_marked": [],
+    "qualifications": [],
+    "hard_negatives": [
+      {"page": 1, "line": 34, "text": "- Pricing is firm for the bid validity period stated on the bid form."}
+    ]
+  },
+  "expected_by_rule": {
+    "R01": {
+      "outcome": "PASS",
+      "reason_codes": ["ON_TIME"],
+      "subjects": []
+    },
+    "R02": {
+      "outcome": "PASS",
+      "reason_codes": ["SECURITY_SUFFICIENT"],
+      "subjects": []
+    },
+    "R03": {
+      "outcome": "PASS",
+      "reason_codes": ["SURETY_ON_REGISTER"],
+      "subjects": []
+    },
+    "R04": {
+      "outcome": "PASS",
+      "reason_codes": ["PRINCIPAL_MATCHES"],
+      "subjects": []
+    },
+    "R05": {
+      "outcome": "PASS",
+      "reason_codes": ["ADDENDUM_ACKNOWLEDGED"],
+      "subjects": ["A1", "A2"]
+    },
+    "R06": {
+      "outcome": "PASS",
+      "reason_codes": ["LICENSE_VALID"],
+      "subjects": []
+    },
+    "R07": {
+      "outcome": "PASS",
+      "reason_codes": ["SBE_GOAL_MET"],
+      "subjects": []
+    },
+    "R08": {
+      "outcome": "PASS",
+      "reason_codes": ["AFFIDAVIT_COMPLETE"],
+      "subjects": []
+    },
+    "R09": {
+      "outcome": "PASS",
+      "reason_codes": ["SUBCONTRACTORS_LISTED"],
+      "subjects": []
+    },
+    "R10": {
+      "outcome": "PASS",
+      "reason_codes": ["VALIDITY_SUFFICIENT"],
+      "subjects": []
+    },
+    "R11": {
+      "outcome": "PASS",
+      "reason_codes": ["ARITHMETIC_CONSISTENT"],
+      "subjects": []
+    },
+    "R12": {
+      "outcome": "PASS",
+      "reason_codes": ["NO_QUALIFICATIONS"],
+      "subjects": []
+    },
+    "R13": {
+      "outcome": "PASS",
+      "reason_codes": ["SCHEDULE_COMPLETE"],
+      "subjects": []
+    },
+    "R14": {
+      "outcome": "PASS",
+      "reason_codes": ["INSURANCE_NOTED"],
+      "subjects": []
+    }
+  },
+  "injected": [
+    {"defect_class": "ocr_noise", "rule_id": "R11", "page": 3, "literal_text": " 12  Testing, adjusting and balancing               LS           1      $14,110.97        $14,1l0.97", "description": "One digit in a money value reads as a letter."},
+    {"defect_class": "rotated_page_marker", "rule_id": "R13", "page": 6, "literal_text": "[Rotated page: scanned sideways and turned upright for reading]", "description": "A page was scanned sideways."},
+    {"defect_class": "hard_negative", "rule_id": "R12", "page": 1, "literal_text": "- Pricing is firm for the bid validity period stated on the bid form.", "description": "Benign look-alike (bid_form_note)."}
+  ]
+}

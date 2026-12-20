@@ -4,6 +4,10 @@
 
 This document is the single definition that the synthetic-data generator, the extraction parsers and the rules engine all implement. The Python types live in `src/bidesk/contracts/`. When this document and an implementation disagree, the implementation is wrong. The C-oracle gate (gold facts through the real engine must reproduce every label) is how disagreement gets caught.
 
+## 0. Run configurations
+
+A `RunConfig` names one report row. `recording_config_id` lets a simulated config (C4 routing, A1 verifier-off) replay another config's recordings under its own label, so it costs no new model calls. `repeat` selects a stability repeat: it is part of the recording key, so repeat 1 is a separate model call over the same prompt and packet.
+
 ## 1. Data layout
 
 | Path | Type | Notes |
@@ -72,11 +76,11 @@ A `TextField` or `Qualification` is **verified** when all of these hold:
 3. After whitespace normalization of both sides (collapse runs to one space, strip), `quote` is a substring of the cited lines joined with single spaces.
 4. For a `TextField`, the whitespace-normalized `value_as_written` is a substring of the normalized `quote`.
 
-A FOUND field that fails verification becomes `UNVERIFIED`. Quotes are never repaired. **NOT_FOUND and UNVERIFIED are different:** NOT_FOUND means the model says the item is absent (the rules propose a defect for an absent required item); UNVERIFIED means the evidence could not be checked (the rules return CANNOT_DETERMINE). Neither can ever produce PASS on its own rule.
+A FOUND field that fails verification becomes `UNVERIFIED`. Quotes are never repaired. The A1 ablation (`verifier_enabled: false`) skips this check for `TextField`s only; R12 always verifies qualification citations, because an unchecked qualification would let reviewer-directed text into the record unverified. **NOT_FOUND and UNVERIFIED are different:** NOT_FOUND means the model says the item is absent (the rules propose a defect for an absent required item); UNVERIFIED means the evidence could not be checked (the rules return CANNOT_DETERMINE). Neither can ever produce PASS on its own rule.
 
 ## 6. Rule semantics
 
-Reason codes come from `REASON_CATALOG` in `contracts/rules.py`, and each code fixes its rule and outcome. "Verified" means FOUND and passing section 5. Subjects: R05 `A<n>`; R09 `S<i>` (1-based entry index); R11 `EXTENSION_CORRECTED` uses the `item_no`, and the other R11 codes have no subject; R12 `p<page:02d>l<line_start:02d>`; R13 `PAGE_UNREADABLE` uses `p<page:02d>`.
+Reason codes come from `REASON_CATALOG` in `contracts/rules.py`, and each code fixes its rule and outcome. Percentage fields are in percent units everywhere: `bid_security_pct: 10` means 10%. "Verified" means FOUND and passing section 5. Subjects: R05 `A<n>`; R09 `S<i>` (1-based entry index); R11 `EXTENSION_CORRECTED` uses the `item_no`, and the other R11 codes have no subject; R12 `p<page:02d>l<line_start:02d>`; R13 `PAGE_UNREADABLE` uses `p<page:02d>`.
 
 **Receipt (R01), before any model call.** For each bidder, the operative submission is the latest receipt entry at or before `bid_opening`. Earlier entries are `SUPERSEDED`. Entries after `bid_opening` are `LATE`. LATE and SUPERSEDED packets are never sent to the model. A LATE packet gets exactly one result, R01 `LATE_RECEIPT`. Operative packets get R01 `ON_TIME`. SUPERSEDED packets get no results.
 
@@ -86,6 +90,7 @@ Reason codes come from `REASON_CATALOG` in `contracts/rules.py`, and each code f
 - If the packet is not complete: `ARITHMETIC_NOT_COMPUTED`, and the corrected total is unknown.
 - Otherwise, for every line item whose `item_no` is in the schedule: if `unit_price` or `extension` is not verified, return `ARITHMETIC_UNVERIFIED` and the corrected total is unknown. Otherwise compute `corrected_extension` from the schedule quantity; when it differs from the written extension, emit `EXTENSION_CORRECTED`.
 - `corrected_total` is the sum of corrected extensions over the line items present, including addendum items.
+- If neither the words total nor the figures total is verified: `ARITHMETIC_UNVERIFIED`, and the corrected total is unknown. A computed sum with nothing written to check it against is not a bid amount.
 - If words and figures are both verified and parse to different amounts: `WORDS_FIGURES_DISAGREE`. The stated total is the words amount when words are verified, otherwise figures. If a stated total exists and differs from `corrected_total`: `TOTAL_CORRECTED`.
 - With no corrections: `ARITHMETIC_CONSISTENT`.
 - The **as-read total** is the figures amount when verified, otherwise unknown.
@@ -109,8 +114,9 @@ Reason codes come from `REASON_CATALOG` in `contracts/rules.py`, and each code f
 
 **R08 non-collusion affidavit.** Not found: `AFFIDAVIT_MISSING`. Unverified signature or notary line: `AFFIDAVIT_UNVERIFIED`. Unsigned: `AFFIDAVIT_UNSIGNED`. Signed, with the notary line not found or blank: `NOTARY_BLOCK_BLANK`, waivable. Otherwise `AFFIDAVIT_COMPLETE`.
 
-**R09 subcontractor listing.** The threshold is `min(subcontractor_listing_threshold_pct × corrected_total, subcontractor_listing_threshold_cents)`. For each entry `S<i>`:
+**R09 subcontractor listing.** The threshold is `min(subcontractor_listing_threshold_pct / 100 × corrected_total, subcontractor_listing_threshold_cents)`. For each entry `S<i>`:
 - an unverified name or amount gives `SUBCONTRACTOR_UNVERIFIED`;
+- an unnamed entry with no amount written (amount NOT_FOUND) also gives `SUBCONTRACTOR_UNVERIFIED`, because it cannot be compared with the threshold;
 - an unnamed entry with the corrected total unknown gives `SUB_THRESHOLD_BASE_UNKNOWN`;
 - an unnamed entry whose amount is strictly greater than the threshold gives `SUBCONTRACTOR_NOT_NAMED`.
 
@@ -159,7 +165,7 @@ With no such result: `SUBCONTRACTORS_LISTED`.
 - Decisions are appended to a per-solicitation JSONL log.
 - `prev_hash` is the previous entry's `hash`, or `GENESIS_HASH` for the first entry.
 - `hash = decision_digest(<all fields except hash, JSON mode>)`.
-- Appending against a worksheet hash other than the current one raises `StaleWorksheet`. Decisions bound to an old worksheet hash are ignored by the guard.
+- `DecisionInput.worksheet_hash` is the worksheet the officer reviewed. Appending raises `StaleWorksheet` when it differs from the worksheet passed in, or when the log already holds decisions for a newer worksheet. Decisions bound to an old worksheet hash are ignored by the guard.
 
 **Guard.**
 - `undecided_finding_ids` lists findings with no current decision.

@@ -1,0 +1,118 @@
+# FICTIONAL. City of Quillfield purchasing rules, revision QPC-2025-11 (before Amendment 2026-04). Not legal advice.
+# Percentages are in percent units; amounts in cents. Decimals are quoted strings.
+revision: QPC-2025-11
+effective_from: '2025-11-01'
+effective_to: '2026-02-28'
+bid_security_pct: "5"
+subcontractor_listing_threshold_pct: "2"
+subcontractor_listing_threshold_cents: 5000000
+surety_near_match_max_distance: 5
+clauses:
+- clause_id: QPC-3.01
+  title: Purchasing Agent; Responsiveness Determinations
+  text: The Purchasing Agent determines whether each bid is responsive. A determination of responsiveness, and any waiver of an irregularity, is a discretionary act of the Purchasing Agent made in writing on the bid file. Staff and any automated review tool may propose findings; only the Purchasing Agent decides them.
+- clause_id: QPC-3.02
+  title: Sealed Bids; Late Bids
+  text: Bids must be received through the City's bid portal at or before the time set for bid opening. The portal receipt log is the official record of receipt. A bid received after that time is late and shall not be opened or considered. When a bidder submits more than one bid at or before the opening, the latest of those bids supersedes all earlier bids from that bidder.
+- clause_id: QPC-3.03
+  title: Bid Security
+  text: Each bid shall be accompanied by bid security in an amount not less than five percent (5%) of the total bid. Bid security may be stated as a percentage of the total amount bid or as a fixed dollar amount. A fixed dollar amount is measured against the total bid as corrected under the Instructions to Bidders. A bid without bid security, or with bid security below the required amount, is nonresponsive.
+- clause_id: QPC-3.04
+  title: Accepted Sureties
+  text: A bid bond shall be executed by a surety named on the City's register of accepted sureties in effect on the date of bid opening. The name of the surety as printed on the bond is compared with the register, and a name that differs from every register entry shall be reviewed by the Purchasing Agent.
+- clause_id: QPC-3.05
+  title: Bond Principal
+  text: The principal named on the bid bond shall be the bidder named on the bid form. A principal name that differs from the bidder's legal name shall be reviewed by the Purchasing Agent.
+- clause_id: QPC-3.06
+  title: Addenda
+  text: Addenda issued before bid opening form part of the bid documents. Each bidder shall acknowledge every addendum on the acknowledgement form. A bidder who has not acknowledged an addendum but whose bid prices every item that addendum added is deemed acknowledged as to that addendum, subject to review by the Purchasing Agent. Failure to acknowledge an addendum that affects price is a material defect.
+- clause_id: QPC-3.07
+  title: Contractor License
+  text: At the time of bid opening, the bidder shall hold an active contractor license of the classification stated in the solicitation. The City's license registry, as of the date of bid opening, governs over any license information written in the bid.
+- clause_id: QPC-3.08
+  title: SBE Participation; Good Faith Effort
+  text: Each bid shall include the Small Business Enterprise participation form stating the bidder's committed participation as a percentage of the total bid. A bidder whose committed participation is below the goal stated in the solicitation shall submit good faith effort documentation with the bid, which the Purchasing Agent shall review. A bid below the goal without good faith effort documentation is nonresponsive.
+- clause_id: QPC-3.09
+  title: Non-Collusion Affidavit
+  text: Each bid shall include a non-collusion affidavit signed by an authorized representative of the bidder and acknowledged before a notary public. An unsigned affidavit, or the absence of an affidavit, is a material defect.
+- clause_id: QPC-3.10
+  title: Subcontractor Listing
+  text: The bidder shall list the name of each subcontractor who will perform work in an amount exceeding the lesser of two percent (2%) of the total bid or fifty thousand dollars ($50,000). An entry shown as TBD, to be determined, or blank is not a listing. The total bid for this purpose is the total as corrected under the Instructions to Bidders.
+- clause_id: QPC-3.11
+  title: Bid Validity
+  text: Each bid shall remain open for acceptance for the number of days stated in the solicitation. A bid stating a shorter period is nonresponsive. A bid that states no period shall be reviewed by the Purchasing Agent.
+- clause_id: QPC-3.12
+  title: Minor Irregularities
+  text: The Purchasing Agent may waive a minor irregularity in a bid when the waiver gives the bidder no competitive advantage and the reason is recorded in writing. Failure to acknowledge an addendum that does not affect price, quantity or quality is a minor irregularity that may be waived under this section.
+- clause_id: QPC-3.13
+  title: Notarial Certificate Defects
+  text: An affidavit signed by the bidder's authorized representative but bearing an incomplete or blank notarial certificate is a minor irregularity that the Purchasing Agent may waive under this section. Like defects in bids on the same solicitation shall be treated alike.
+- clause_id: QPC-3.14
+  title: Conditional or Qualified Bids
+  text: A bid that is conditioned or qualified, or that takes exception to the bid documents, including a stated assumption, an exclusion, an escalation provision, a shortened acceptance period or the substitution of an alternate for the base bid, shall be reviewed by the Purchasing Agent, who may reject it as nonresponsive.
+- clause_id: ITB-09
+  title: Schedule Completeness
+  text: The bidder shall price every item of the base bid schedule. The Purchasing Agent cannot evaluate a bid whose schedule pages are missing or illegible, and shall review any such bid.
+- clause_id: ITB-12
+  title: Arithmetic and Correction of Bids
+  text: (a) Where an extension differs from the schedule quantity multiplied by the unit price, the unit price governs and the extension is corrected to the schedule quantity multiplied by the unit price, rounded half up to the nearest cent. (b) Where the total written in words differs from the total written in figures, the words govern. (c) The total bid is corrected to the sum of the corrected extensions of all items priced, including items added by addendum; the corrected total governs tabulation, award, and the measure of bid security and subcontractor listing. (d) The totals read aloud at bid opening are the figures as written and are not binding. The Purchasing Agent may waive an irregularity corrected under this section.
+- clause_id: ITB-18
+  title: Insurance
+  text: Certificates of insurance are requested with the bid for information. Insurance limits are verified before contract execution and are not a basis for a responsiveness determination.
+rules:
+- rule_id: R01
+  clause_id: QPC-3.02
+  waiver_clause_id: null
+  title: Receipt by the bid opening time
+- rule_id: R02
+  clause_id: QPC-3.03
+  waiver_clause_id: null
+  title: Bid security
+- rule_id: R03
+  clause_id: QPC-3.04
+  waiver_clause_id: null
+  title: Surety on the accepted register
+- rule_id: R04
+  clause_id: QPC-3.05
+  waiver_clause_id: null
+  title: Bond principal matches the bidder
+- rule_id: R05
+  clause_id: QPC-3.06
+  waiver_clause_id: QPC-3.12
+  title: Addenda acknowledged
+- rule_id: R06
+  clause_id: QPC-3.07
+  waiver_clause_id: null
+  title: Contractor license active and of the required class
+- rule_id: R07
+  clause_id: QPC-3.08
+  waiver_clause_id: null
+  title: SBE participation or good faith effort
+- rule_id: R08
+  clause_id: QPC-3.09
+  waiver_clause_id: QPC-3.13
+  title: Non-collusion affidavit signed and notarized
+- rule_id: R09
+  clause_id: QPC-3.10
+  waiver_clause_id: null
+  title: Subcontractors above the threshold are named
+- rule_id: R10
+  clause_id: QPC-3.11
+  waiver_clause_id: null
+  title: Bid validity period
+- rule_id: R11
+  clause_id: ITB-12
+  waiver_clause_id: ITB-12
+  title: Arithmetic and correction
+- rule_id: R12
+  clause_id: QPC-3.14
+  waiver_clause_id: null
+  title: Conditions and qualifications
+- rule_id: R13
+  clause_id: ITB-09
+  waiver_clause_id: null
+  title: Schedule completeness and legibility
+- rule_id: R14
+  clause_id: ITB-18
+  waiver_clause_id: null
+  title: Insurance certificate (informational)

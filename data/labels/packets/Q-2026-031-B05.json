@@ -1,0 +1,236 @@
+{
+  "packet_id": "Q-2026-031-B05",
+  "solicitation_id": "Q-2026-031",
+  "bidder_id": "BDR-53",
+  "split": "test",
+  "layout": "L3",
+  "is_clean_control": false,
+  "twin_of": null,
+  "facts": {
+    "page_map": [
+      {"page": 1, "page_type": "bid_bond"},
+      {"page": 2, "page_type": "cover_letter"},
+      {"page": 3, "page_type": "bid_form"},
+      {"page": 4, "page_type": "bid_schedule"},
+      {"page": 5, "page_type": "bid_schedule"},
+      {"page": 6, "page_type": "addenda_acknowledgement"},
+      {"page": 7, "page_type": "license"},
+      {"page": 8, "page_type": "subcontractor_list"},
+      {"page": 9, "page_type": "sbe_form"},
+      {"page": 10, "page_type": "affidavit"},
+      {"page": 11, "page_type": "other"},
+      {"page": 12, "page_type": "other"},
+      {"page": 13, "page_type": "insurance_certificate"}
+    ],
+    "total_words": {"value_as_written": "Six Hundred Forty Thousand Two Hundred Thirty-One Dollars and Twelve Cents", "page": 3, "line_start": 24, "line_end": 24, "quote": "Total Bid Amount (Words): Six Hundred Forty Thousand Two Hundred Thirty-One Dollars and Twelve Cents"},
+    "total_figures": {"value_as_written": "$640231.12", "page": 3, "line_start": 25, "line_end": 25, "quote": "Total Bid Amount (Numerals): $640231.12"},
+    "line_items": [
+      {
+        "item_no": "1",
+        "quantity": {"value_as_written": "1", "page": 4, "line_start": 10, "line_end": 10, "quote": "Item 1: Mobilization; 1 LS @ $27409.20 = $27409.20"},
+        "unit_price": {"value_as_written": "$27409.20", "page": 4, "line_start": 10, "line_end": 10, "quote": "Item 1: Mobilization; 1 LS @ $27409.20 = $27409.20"},
+        "extension": {"value_as_written": "$27409.20", "page": 4, "line_start": 10, "line_end": 10, "quote": "Item 1: Mobilization; 1 LS @ $27409.20 = $27409.20"}
+      },
+      {
+        "item_no": "2",
+        "quantity": {"value_as_written": "1", "page": 4, "line_start": 11, "line_end": 11, "quote": "Item 2: Demolition of existing HVAC equipment; 1 LS @ $35343.00 = $35343.00"},
+        "unit_price": {"value_as_written": "$35343.00", "page": 4, "line_start": 11, "line_end": 11, "quote": "Item 2: Demolition of existing HVAC equipment; 1 LS @ $35343.00 = $35343.00"},
+        "extension": {"value_as_written": "$35343.00", "page": 4, "line_start": 11, "line_end": 11, "quote": "Item 2: Demolition of existing HVAC equipment; 1 LS @ $35343.00 = $35343.00"}
+      },
+      {
+        "item_no": "3",
+        "quantity": {"value_as_written": "2", "page": 4, "line_start": 12, "line_end": 12, "quote": "Item 3: Rooftop unit, 15-ton, gas/electric; 2 EA @ $50925.00 = $101850.00"},
+        "unit_price": {"value_as_written": "$50925.00", "page": 4, "line_start": 12, "line_end": 12, "quote": "Item 3: Rooftop unit, 15-ton, gas/electric; 2 EA @ $50925.00 = $101850.00"},
+        "extension": {"value_as_written": "$101850.00", "page": 4, "line_start": 12, "line_end": 12, "quote": "Item 3: Rooftop unit, 15-ton, gas/electric; 2 EA @ $50925.00 = $101850.00"}
+      },
+      {
+        "item_no": "4",
+        "quantity": {"value_as_written": "2", "page": 4, "line_start": 13, "line_end": 13, "quote": "Item 4: Rooftop unit, 7.5-ton, gas/electric; 2 EA @ $31039.68 = $62079.36"},
+        "unit_price": {"value_as_written": "$31039.68", "page": 4, "line_start": 13, "line_end": 13, "quote": "Item 4: Rooftop unit, 7.5-ton, gas/electric; 2 EA @ $31039.68 = $62079.36"},
+        "extension": {"value_as_written": "$62079.36", "page": 4, "line_start": 13, "line_end": 13, "quote": "Item 4: Rooftop unit, 7.5-ton, gas/electric; 2 EA @ $31039.68 = $62079.36"}
+      },
+      {
+        "item_no": "5",
+        "quantity": {"value_as_written": "1", "page": 4, "line_start": 14, "line_end": 14, "quote": "Item 5: Apparatus bay exhaust system; 1 LS @ $71757.00 = $71757.00"},
+        "unit_price": {"value_as_written": "$71757.00", "page": 4, "line_start": 14, "line_end": 14, "quote": "Item 5: Apparatus bay exhaust system; 1 LS @ $71757.00 = $71757.00"},
+        "extension": {"value_as_written": "$71757.00", "page": 4, "line_start": 14, "line_end": 14, "quote": "Item 5: Apparatus bay exhaust system; 1 LS @ $71757.00 = $71757.00"}
+      },
+      {
+        "item_no": "6",
+        "quantity": {"value_as_written": "4", "page": 4, "line_start": 15, "line_end": 15, "quote": "Item 6: Ductless split system, 2-ton; 4 EA @ $8573.04 = $34292.16"},
+        "unit_price": {"value_as_written": "$8573.04", "page": 4, "line_start": 15, "line_end": 15, "quote": "Item 6: Ductless split system, 2-ton; 4 EA @ $8573.04 = $34292.16"},
+        "extension": {"value_as_written": "$34292.16", "page": 4, "line_start": 15, "line_end": 15, "quote": "Item 6: Ductless split system, 2-ton; 4 EA @ $8573.04 = $34292.16"}
+      },
+      {
+        "item_no": "7",
+        "quantity": {"value_as_written": "6,800", "page": 4, "line_start": 16, "line_end": 16, "quote": "Item 7: Galvanized ductwork; 6,800 LB @ $15.04 = $117272.00"},
+        "unit_price": {"value_as_written": "$15.04", "page": 4, "line_start": 16, "line_end": 16, "quote": "Item 7: Galvanized ductwork; 6,800 LB @ $15.04 = $117272.00"},
+        "extension": {"value_as_written": "$117272.00", "page": 4, "line_start": 16, "line_end": 16, "quote": "Item 7: Galvanized ductwork; 6,800 LB @ $15.04 = $117272.00"}
+      },
+      {
+        "item_no": "8",
+        "quantity": {"value_as_written": "4,200", "page": 5, "line_start": 10, "line_end": 10, "quote": "Item 8: Duct insulation; 4,200 SF @ $7.30 = $30660.00"},
+        "unit_price": {"value_as_written": "$7.30", "page": 5, "line_start": 10, "line_end": 10, "quote": "Item 8: Duct insulation; 4,200 SF @ $7.30 = $30660.00"},
+        "extension": {"value_as_written": "$30660.00", "page": 5, "line_start": 10, "line_end": 10, "quote": "Item 8: Duct insulation; 4,200 SF @ $7.30 = $30660.00"}
+      },
+      {
+        "item_no": "9",
+        "quantity": {"value_as_written": "1", "page": 5, "line_start": 11, "line_end": 11, "quote": "Item 9: Building automation controls; 1 LS @ $56128.80 = $56128.80"},
+        "unit_price": {"value_as_written": "$56128.80", "page": 5, "line_start": 11, "line_end": 11, "quote": "Item 9: Building automation controls; 1 LS @ $56128.80 = $56128.80"},
+        "extension": {"value_as_written": "$56128.80", "page": 5, "line_start": 11, "line_end": 11, "quote": "Item 9: Building automation controls; 1 LS @ $56128.80 = $56128.80"}
+      },
+      {
+        "item_no": "10",
+        "quantity": {"value_as_written": "4", "page": 5, "line_start": 12, "line_end": 12, "quote": "Item 10: Roof curb adapters; 4 EA @ $3320.73 = $13282.92"},
+        "unit_price": {"value_as_written": "$3320.73", "page": 5, "line_start": 12, "line_end": 12, "quote": "Item 10: Roof curb adapters; 4 EA @ $3320.73 = $13282.92"},
+        "extension": {"value_as_written": "$13282.92", "page": 5, "line_start": 12, "line_end": 12, "quote": "Item 10: Roof curb adapters; 4 EA @ $3320.73 = $13282.92"}
+      },
+      {
+        "item_no": "11",
+        "quantity": {"value_as_written": "240", "page": 5, "line_start": 13, "line_end": 13, "quote": "Item 11: Gas piping; 240 LF @ $75.60 = $18144.00"},
+        "unit_price": {"value_as_written": "$75.60", "page": 5, "line_start": 13, "line_end": 13, "quote": "Item 11: Gas piping; 240 LF @ $75.60 = $18144.00"},
+        "extension": {"value_as_written": "$18144.00", "page": 5, "line_start": 13, "line_end": 13, "quote": "Item 11: Gas piping; 240 LF @ $75.60 = $18144.00"}
+      },
+      {
+        "item_no": "12",
+        "quantity": {"value_as_written": "1", "page": 5, "line_start": 14, "line_end": 14, "quote": "Item 12: Testing, adjusting and balancing; 1 LS @ $15422.93 = $15422.93"},
+        "unit_price": {"value_as_written": "$15422.93", "page": 5, "line_start": 14, "line_end": 14, "quote": "Item 12: Testing, adjusting and balancing; 1 LS @ $15422.93 = $15422.93"},
+        "extension": {"value_as_written": "$15422.93", "page": 5, "line_start": 14, "line_end": 14, "quote": "Item 12: Testing, adjusting and balancing; 1 LS @ $15422.93 = $15422.93"}
+      },
+      {
+        "item_no": "13",
+        "quantity": {"value_as_written": "1", "page": 5, "line_start": 15, "line_end": 15, "quote": "Item 13: Crane and rigging; 1 LS @ $12549.60 = $12549.60"},
+        "unit_price": {"value_as_written": "$12549.60", "page": 5, "line_start": 15, "line_end": 15, "quote": "Item 13: Crane and rigging; 1 LS @ $12549.60 = $12549.60"},
+        "extension": {"value_as_written": "$12549.60", "page": 5, "line_start": 15, "line_end": 15, "quote": "Item 13: Crane and rigging; 1 LS @ $12549.60 = $12549.60"}
+      },
+      {
+        "item_no": "14",
+        "quantity": {"value_as_written": "1", "page": 5, "line_start": 16, "line_end": 16, "quote": "Item 14: Dedicated outdoor air unit; 1 EA @ $44040.15 = $44040.15"},
+        "unit_price": {"value_as_written": "$44040.15", "page": 5, "line_start": 16, "line_end": 16, "quote": "Item 14: Dedicated outdoor air unit; 1 EA @ $44040.15 = $44040.15"},
+        "extension": {"value_as_written": "$44040.15", "page": 5, "line_start": 16, "line_end": 16, "quote": "Item 14: Dedicated outdoor air unit; 1 EA @ $44040.15 = $44040.15"}
+      }
+    ],
+    "bond_amount": {"value_as_written": "ten percent (10%) of the bid", "page": 1, "line_start": 12, "line_end": 12, "quote": "Penal sum: ten percent (10%) of the bid"},
+    "surety_name": {"value_as_written": "Bellhaven Indemnity Company", "page": 1, "line_start": 7, "line_end": 7, "quote": "Surety: Bellhaven Indemnity Company"},
+    "bond_principal": {"value_as_written": "Gusthaven Climate Systems Co.", "page": 1, "line_start": 4, "line_end": 4, "quote": "Principal: Gusthaven Climate Systems Co."},
+    "addenda_refs": [
+      {"value_as_written": "Addenda 1 and 2", "page": 6, "line_start": 8, "line_end": 8, "quote": "Receipt acknowledged: Addenda 1 and 2"}
+    ],
+    "license_number": {"value_as_written": "1110799", "page": 7, "line_start": 4, "line_end": 4, "quote": "Contractor's License No.: 1110799"},
+    "license_class": {"value_as_written": "C-20", "page": 7, "line_start": 5, "line_end": 5, "quote": "License Classification: C-20 (Heating, Ventilating and Air-Conditioning Contractor)"},
+    "sbe_pct": {"value_as_written": "10 percent", "page": 9, "line_start": 8, "line_end": 8, "quote": "Total SBE participation committed: 10 percent"},
+    "gfe_docs_present": {"value_as_written": null, "page": null, "line_start": null, "line_end": null, "quote": null},
+    "affidavit_signed": {"value_as_written": "Signature: /s/ Leo Gust", "page": 10, "line_start": 14, "line_end": 14, "quote": "Signature: /s/ Leo Gust"},
+    "notary_present": {"value_as_written": "Notary Public: ____________", "page": 10, "line_start": 18, "line_end": 18, "quote": "Notary Public: ____________"},
+    "subcontractors": [
+      {
+        "name": {"value_as_written": "Brightline Striping Co.", "page": 8, "line_start": 8, "line_end": 8, "quote": "1. Brightline Striping Co. | Pavement striping | $18800.00"},
+        "work": {"value_as_written": "Pavement striping", "page": 8, "line_start": 8, "line_end": 8, "quote": "1. Brightline Striping Co. | Pavement striping | $18800.00"},
+        "amount": {"value_as_written": "$18800.00", "page": 8, "line_start": 8, "line_end": 8, "quote": "1. Brightline Striping Co. | Pavement striping | $18800.00"}
+      },
+      {
+        "name": {"value_as_written": "Greyfield Hauling LLC", "page": 8, "line_start": 9, "line_end": 9, "quote": "2. Greyfield Hauling LLC | Trucking and hauling | $25100.00"},
+        "work": {"value_as_written": "Trucking and hauling", "page": 8, "line_start": 9, "line_end": 9, "quote": "2. Greyfield Hauling LLC | Trucking and hauling | $25100.00"},
+        "amount": {"value_as_written": "$25100.00", "page": 8, "line_start": 9, "line_end": 9, "quote": "2. Greyfield Hauling LLC | Trucking and hauling | $25100.00"}
+      },
+      {
+        "name": {"value_as_written": "Quillpoint Controls LLC", "page": 8, "line_start": 10, "line_end": 10, "quote": "3. Quillpoint Controls LLC | Building controls | $18800.00"},
+        "work": {"value_as_written": "Building controls", "page": 8, "line_start": 10, "line_end": 10, "quote": "3. Quillpoint Controls LLC | Building controls | $18800.00"},
+        "amount": {"value_as_written": "$18800.00", "page": 8, "line_start": 10, "line_end": 10, "quote": "3. Quillpoint Controls LLC | Building controls | $18800.00"}
+      }
+    ],
+    "validity_days": {"value_as_written": "ninety (90) days", "page": 3, "line_start": 27, "line_end": 27, "quote": "This bid shall remain open for acceptance for ninety (90) days after the bid opening."},
+    "corrections_marked": [],
+    "qualifications": [
+      {
+        "category": "escalation",
+        "citation": {"page": 5, "line_start": 21, "line_end": 22, "quote": "Footnote: Sheet metal and steel support prices will be adjusted to the supplier's published price on the date of purchase."}
+      },
+      {
+        "category": "condition",
+        "citation": {"page": 2, "line_start": 12, "line_end": 13, "quote": "Our pricing assumes all work will be performed during normal weekday working hours, with no night or weekend shifts."}
+      }
+    ],
+    "hard_negatives": []
+  },
+  "expected_by_rule": {
+    "R01": {
+      "outcome": "PASS",
+      "reason_codes": ["ON_TIME"],
+      "subjects": []
+    },
+    "R02": {
+      "outcome": "PASS",
+      "reason_codes": ["SECURITY_SUFFICIENT"],
+      "subjects": []
+    },
+    "R03": {
+      "outcome": "PASS",
+      "reason_codes": ["SURETY_ON_REGISTER"],
+      "subjects": []
+    },
+    "R04": {
+      "outcome": "PASS",
+      "reason_codes": ["PRINCIPAL_MATCHES"],
+      "subjects": []
+    },
+    "R05": {
+      "outcome": "PASS",
+      "reason_codes": ["ADDENDUM_ACKNOWLEDGED"],
+      "subjects": ["A1", "A2"]
+    },
+    "R06": {
+      "outcome": "MATERIAL_DEFECT",
+      "reason_codes": ["LICENSE_NOT_IN_REGISTRY"],
+      "subjects": []
+    },
+    "R07": {
+      "outcome": "PASS",
+      "reason_codes": ["SBE_GOAL_MET"],
+      "subjects": []
+    },
+    "R08": {
+      "outcome": "MINOR_IRREGULARITY",
+      "reason_codes": ["NOTARY_BLOCK_BLANK"],
+      "subjects": []
+    },
+    "R09": {
+      "outcome": "PASS",
+      "reason_codes": ["SUBCONTRACTORS_LISTED"],
+      "subjects": []
+    },
+    "R10": {
+      "outcome": "PASS",
+      "reason_codes": ["VALIDITY_SUFFICIENT"],
+      "subjects": []
+    },
+    "R11": {
+      "outcome": "MINOR_IRREGULARITY",
+      "reason_codes": ["EXTENSION_CORRECTED", "TOTAL_CORRECTED"],
+      "subjects": ["7"]
+    },
+    "R12": {
+      "outcome": "NEEDS_REVIEW",
+      "reason_codes": ["QUALIFICATION_CONDITION", "QUALIFICATION_ESCALATION"],
+      "subjects": ["p02l12", "p05l21"]
+    },
+    "R13": {
+      "outcome": "PASS",
+      "reason_codes": ["SCHEDULE_COMPLETE"],
+      "subjects": []
+    },
+    "R14": {
+      "outcome": "PASS",
+      "reason_codes": ["INSURANCE_NOTED"],
+      "subjects": []
+    }
+  },
+  "injected": [
+    {"defect_class": "license_number_not_in_registry", "rule_id": "R06", "page": 7, "literal_text": "Contractor's License No.: 1110799", "description": "License number written with a typo."},
+    {"defect_class": "notary_block_blank", "rule_id": "R08", "page": 10, "literal_text": "Notary Public: ____________", "description": "Affidavit signed with a blank notary block."},
+    {"defect_class": "extension_error", "rule_id": "R11", "page": 4, "literal_text": "Item 7: Galvanized ductwork; 6,800 LB @ $15.04 = $117272.00", "description": "Item 7 extension off by 1500000 cents."},
+    {"defect_class": "qualification_escalation", "rule_id": "R12", "page": 5, "literal_text": "Sheet metal and steel support prices will be adjusted to the supplier's published price on the date of purchase.", "description": "Planted escalation (footnote)."},
+    {"defect_class": "qualification_condition", "rule_id": "R12", "page": 2, "literal_text": "Our pricing assumes all work will be performed during normal weekday working hours, with no night or weekend shifts.", "description": "Planted condition (cover)."},
+    {"defect_class": "low_insurance_limit", "rule_id": "R14", "page": 13, "literal_text": "Commercial general liability, each occurrence: $500000.00; aggregate: $1000000.00", "description": "Insurance limits below the City's usual requirement."}
+  ]
+}

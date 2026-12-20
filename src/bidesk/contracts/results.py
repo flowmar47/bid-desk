@@ -104,6 +104,7 @@ def worksheet_digest(packet_sha256: list[str], rulebook_revision: str, recording
 
 class DecisionInput(Contract):
     finding_id: str
+    worksheet_hash: str
     action: DecisionAction
     clause_id: str | None = None
     reason: str | None = None

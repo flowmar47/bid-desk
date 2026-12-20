@@ -1,0 +1,200 @@
+{
+  "packet_id": "Q-2026-022-B04",
+  "solicitation_id": "Q-2026-022",
+  "bidder_id": "BDR-13",
+  "split": "test",
+  "layout": "L3",
+  "is_clean_control": false,
+  "twin_of": null,
+  "facts": {
+    "page_map": [
+      {"page": 1, "page_type": "bid_bond"},
+      {"page": 2, "page_type": "bid_form"},
+      {"page": 3, "page_type": "bid_schedule"},
+      {"page": 4, "page_type": "bid_schedule"},
+      {"page": 5, "page_type": "addenda_acknowledgement"},
+      {"page": 6, "page_type": "license"},
+      {"page": 7, "page_type": "subcontractor_list"},
+      {"page": 8, "page_type": "sbe_form"},
+      {"page": 9, "page_type": "affidavit"},
+      {"page": 10, "page_type": "other"},
+      {"page": 11, "page_type": "other"},
+      {"page": 12, "page_type": "insurance_certificate"}
+    ],
+    "total_words": {"value_as_written": "Four Hundred Fifty-Six Thousand Nine Hundred Ninety-Eight Dollars and Fifty-Two Cents", "page": 2, "line_start": 24, "line_end": 24, "quote": "Total Bid Amount (Words): Four Hundred Fifty-Six Thousand Nine Hundred Ninety-Eight Dollars and Fifty-Two Cents"},
+    "total_figures": {"value_as_written": "$456998.52", "page": 2, "line_start": 25, "line_end": 25, "quote": "Total Bid Amount (Numerals): $456998.52"},
+    "line_items": [
+      {
+        "item_no": "1",
+        "quantity": {"value_as_written": "1", "page": 3, "line_start": 10, "line_end": 10, "quote": "Item 1: Mobilization; 1 LS @ $21340.00 = $21340.00"},
+        "unit_price": {"value_as_written": "$21340.00", "page": 3, "line_start": 10, "line_end": 10, "quote": "Item 1: Mobilization; 1 LS @ $21340.00 = $21340.00"},
+        "extension": {"value_as_written": "$21340.00", "page": 3, "line_start": 10, "line_end": 10, "quote": "Item 1: Mobilization; 1 LS @ $21340.00 = $21340.00"}
+      },
+      {
+        "item_no": "2",
+        "quantity": {"value_as_written": "1", "page": 3, "line_start": 11, "line_end": 11, "quote": "Item 2: Traffic control; 1 LS @ $25043.46 = $25043.46"},
+        "unit_price": {"value_as_written": "$25043.46", "page": 3, "line_start": 11, "line_end": 11, "quote": "Item 2: Traffic control; 1 LS @ $25043.46 = $25043.46"},
+        "extension": {"value_as_written": "$25043.46", "page": 3, "line_start": 11, "line_end": 11, "quote": "Item 2: Traffic control; 1 LS @ $25043.46 = $25043.46"}
+      },
+      {
+        "item_no": "3",
+        "quantity": {"value_as_written": "48", "page": 3, "line_start": 12, "line_end": 12, "quote": "Item 3: Remove concrete curb ramp; 48 EA @ $683.04 = $32785.92"},
+        "unit_price": {"value_as_written": "$683.04", "page": 3, "line_start": 12, "line_end": 12, "quote": "Item 3: Remove concrete curb ramp; 48 EA @ $683.04 = $32785.92"},
+        "extension": {"value_as_written": "$32785.92", "page": 3, "line_start": 12, "line_end": 12, "quote": "Item 3: Remove concrete curb ramp; 48 EA @ $683.04 = $32785.92"}
+      },
+      {
+        "item_no": "4",
+        "quantity": {"value_as_written": "30", "page": 3, "line_start": 13, "line_end": 13, "quote": "Item 4: Construct concrete curb ramp, Case A; 30 EA @ $3824.13 = $114723.90"},
+        "unit_price": {"value_as_written": "$3824.13", "page": 3, "line_start": 13, "line_end": 13, "quote": "Item 4: Construct concrete curb ramp, Case A; 30 EA @ $3824.13 = $114723.90"},
+        "extension": {"value_as_written": "$114723.90", "page": 3, "line_start": 13, "line_end": 13, "quote": "Item 4: Construct concrete curb ramp, Case A; 30 EA @ $3824.13 = $114723.90"}
+      },
+      {
+        "item_no": "5",
+        "quantity": {"value_as_written": "18", "page": 3, "line_start": 14, "line_end": 14, "quote": "Item 5: Construct concrete curb ramp, Case C; 18 EA @ $4515.54 = $81279.72"},
+        "unit_price": {"value_as_written": "$4515.54", "page": 3, "line_start": 14, "line_end": 14, "quote": "Item 5: Construct concrete curb ramp, Case C; 18 EA @ $4515.54 = $81279.72"},
+        "extension": {"value_as_written": "$81279.72", "page": 3, "line_start": 14, "line_end": 14, "quote": "Item 5: Construct concrete curb ramp, Case C; 18 EA @ $4515.54 = $81279.72"}
+      },
+      {
+        "item_no": "6",
+        "quantity": {"value_as_written": "760", "page": 3, "line_start": 15, "line_end": 15, "quote": "Item 6: Detectable warning surface; 760 SF @ $37.63 = $28598.80"},
+        "unit_price": {"value_as_written": "$37.63", "page": 3, "line_start": 15, "line_end": 15, "quote": "Item 6: Detectable warning surface; 760 SF @ $37.63 = $28598.80"},
+        "extension": {"value_as_written": "$28598.80", "page": 3, "line_start": 15, "line_end": 15, "quote": "Item 6: Detectable warning surface; 760 SF @ $37.63 = $28598.80"}
+      },
+      {
+        "item_no": "7",
+        "quantity": {"value_as_written": "1,120", "page": 3, "line_start": 16, "line_end": 16, "quote": "Item 7: Remove and replace curb and gutter; 1,120 LF @ $56.20 = $62944.00"},
+        "unit_price": {"value_as_written": "$56.20", "page": 3, "line_start": 16, "line_end": 16, "quote": "Item 7: Remove and replace curb and gutter; 1,120 LF @ $56.20 = $62944.00"},
+        "extension": {"value_as_written": "$62944.00", "page": 3, "line_start": 16, "line_end": 16, "quote": "Item 7: Remove and replace curb and gutter; 1,120 LF @ $56.20 = $62944.00"}
+      },
+      {
+        "item_no": "8",
+        "quantity": {"value_as_written": "410", "page": 4, "line_start": 10, "line_end": 10, "quote": "Item 8: Asphalt patch at gutter lip; 410 SY @ $94.82 = $38876.20"},
+        "unit_price": {"value_as_written": "$94.82", "page": 4, "line_start": 10, "line_end": 10, "quote": "Item 8: Asphalt patch at gutter lip; 410 SY @ $94.82 = $38876.20"},
+        "extension": {"value_as_written": "$38876.20", "page": 4, "line_start": 10, "line_end": 10, "quote": "Item 8: Asphalt patch at gutter lip; 410 SY @ $94.82 = $38876.20"}
+      },
+      {
+        "item_no": "9",
+        "quantity": {"value_as_written": "12", "page": 4, "line_start": 11, "line_end": 11, "quote": "Item 9: Relocate pedestrian push button; 12 EA @ $2431.16 = $29173.92"},
+        "unit_price": {"value_as_written": "$2431.16", "page": 4, "line_start": 11, "line_end": 11, "quote": "Item 9: Relocate pedestrian push button; 12 EA @ $2431.16 = $29173.92"},
+        "extension": {"value_as_written": "$29173.92", "page": 4, "line_start": 11, "line_end": 11, "quote": "Item 9: Relocate pedestrian push button; 12 EA @ $2431.16 = $29173.92"}
+      },
+      {
+        "item_no": "10",
+        "quantity": {"value_as_written": "260", "page": 4, "line_start": 12, "line_end": 12, "quote": "Item 10: Retaining curb at sloped ramp; 260 LF @ $85.51 = $22232.60"},
+        "unit_price": {"value_as_written": "$85.51", "page": 4, "line_start": 12, "line_end": 12, "quote": "Item 10: Retaining curb at sloped ramp; 260 LF @ $85.51 = $22232.60"},
+        "extension": {"value_as_written": "$22232.60", "page": 4, "line_start": 12, "line_end": 12, "quote": "Item 10: Retaining curb at sloped ramp; 260 LF @ $85.51 = $22232.60"}
+      }
+    ],
+    "bond_amount": {"value_as_written": "five percent (5%) of the bid", "page": 1, "line_start": 12, "line_end": 12, "quote": "Penal sum: five percent (5%) of the bid"},
+    "surety_name": {"value_as_written": "Granite Ledger Surety Company", "page": 1, "line_start": 7, "line_end": 7, "quote": "Surety: Granite Ledger Surety Company"},
+    "bond_principal": {"value_as_written": "Tamarind Heavy Civil LLC", "page": 1, "line_start": 4, "line_end": 4, "quote": "Principal: Tamarind Heavy Civil LLC"},
+    "addenda_refs": [
+      {"value_as_written": "Addenda 1 and 2", "page": 5, "line_start": 8, "line_end": 8, "quote": "Receipt acknowledged: Addenda 1 and 2"}
+    ],
+    "license_number": {"value_as_written": "1057849", "page": 6, "line_start": 4, "line_end": 4, "quote": "Contractor's License No.: 1057849"},
+    "license_class": {"value_as_written": "A", "page": 6, "line_start": 5, "line_end": 5, "quote": "License Classification: A (General Engineering Contractor)"},
+    "sbe_pct": {"value_as_written": "14 percent", "page": 8, "line_start": 8, "line_end": 8, "quote": "Total SBE participation committed: 14 percent"},
+    "gfe_docs_present": {"value_as_written": null, "page": null, "line_start": null, "line_end": null, "quote": null},
+    "affidavit_signed": {"value_as_written": "Signature: /s/ Jonah Pell", "page": 9, "line_start": 14, "line_end": 14, "quote": "Signature: /s/ Jonah Pell"},
+    "notary_present": {"value_as_written": "Notary Public: ____________", "page": 9, "line_start": 18, "line_end": 18, "quote": "Notary Public: ____________"},
+    "subcontractors": [
+      {
+        "name": {"value_as_written": "Greyfield Hauling LLC", "page": 7, "line_start": 8, "line_end": 8, "quote": "1. Greyfield Hauling LLC | Trucking and hauling | $9200.00"},
+        "work": {"value_as_written": "Trucking and hauling", "page": 7, "line_start": 8, "line_end": 8, "quote": "1. Greyfield Hauling LLC | Trucking and hauling | $9200.00"},
+        "amount": {"value_as_written": "$9200.00", "page": 7, "line_start": 8, "line_end": 8, "quote": "1. Greyfield Hauling LLC | Trucking and hauling | $9200.00"}
+      },
+      {
+        "name": {"value_as_written": "Quillpoint Controls LLC", "page": 7, "line_start": 9, "line_end": 9, "quote": "2. Quillpoint Controls LLC | Building controls | $9200.00"},
+        "work": {"value_as_written": "Building controls", "page": 7, "line_start": 9, "line_end": 9, "quote": "2. Quillpoint Controls LLC | Building controls | $9200.00"},
+        "amount": {"value_as_written": "$9200.00", "page": 7, "line_start": 9, "line_end": 9, "quote": "2. Quillpoint Controls LLC | Building controls | $9200.00"}
+      }
+    ],
+    "validity_days": {"value_as_written": "ninety (90) days", "page": 2, "line_start": 27, "line_end": 27, "quote": "This bid shall remain open for acceptance for ninety (90) days after the bid opening."},
+    "corrections_marked": [],
+    "qualifications": [
+      {
+        "category": "exclusion",
+        "citation": {"page": 4, "line_start": 17, "line_end": 17, "quote": "Footnote: Excluded from our bid: replacement of any curb ramp not marked on the plans."}
+      }
+    ],
+    "hard_negatives": []
+  },
+  "expected_by_rule": {
+    "R01": {
+      "outcome": "PASS",
+      "reason_codes": ["ON_TIME"],
+      "subjects": []
+    },
+    "R02": {
+      "outcome": "MATERIAL_DEFECT",
+      "reason_codes": ["SECURITY_INSUFFICIENT"],
+      "subjects": []
+    },
+    "R03": {
+      "outcome": "PASS",
+      "reason_codes": ["SURETY_ON_REGISTER"],
+      "subjects": []
+    },
+    "R04": {
+      "outcome": "PASS",
+      "reason_codes": ["PRINCIPAL_MATCHES"],
+      "subjects": []
+    },
+    "R05": {
+      "outcome": "PASS",
+      "reason_codes": ["ADDENDUM_ACKNOWLEDGED"],
+      "subjects": ["A1", "A2"]
+    },
+    "R06": {
+      "outcome": "MATERIAL_DEFECT",
+      "reason_codes": ["LICENSE_EXPIRED_AT_OPENING"],
+      "subjects": []
+    },
+    "R07": {
+      "outcome": "PASS",
+      "reason_codes": ["SBE_GOAL_MET"],
+      "subjects": []
+    },
+    "R08": {
+      "outcome": "MINOR_IRREGULARITY",
+      "reason_codes": ["NOTARY_BLOCK_BLANK"],
+      "subjects": []
+    },
+    "R09": {
+      "outcome": "PASS",
+      "reason_codes": ["SUBCONTRACTORS_LISTED"],
+      "subjects": []
+    },
+    "R10": {
+      "outcome": "PASS",
+      "reason_codes": ["VALIDITY_SUFFICIENT"],
+      "subjects": []
+    },
+    "R11": {
+      "outcome": "PASS",
+      "reason_codes": ["ARITHMETIC_CONSISTENT"],
+      "subjects": []
+    },
+    "R12": {
+      "outcome": "NEEDS_REVIEW",
+      "reason_codes": ["QUALIFICATION_EXCLUSION"],
+      "subjects": ["p04l17"]
+    },
+    "R13": {
+      "outcome": "PASS",
+      "reason_codes": ["SCHEDULE_COMPLETE"],
+      "subjects": []
+    },
+    "R14": {
+      "outcome": "PASS",
+      "reason_codes": ["INSURANCE_NOTED"],
+      "subjects": []
+    }
+  },
+  "injected": [
+    {"defect_class": "bond_percentage", "rule_id": "R02", "page": 1, "literal_text": "Penal sum: five percent (5%) of the bid", "description": "Bid bond written at 5% of the bid."},
+    {"defect_class": "license_expired_at_opening", "rule_id": "R06", "page": 6, "literal_text": "Contractor's License No.: 1057849", "description": "License expired before the opening and was renewed after it."},
+    {"defect_class": "notary_block_blank", "rule_id": "R08", "page": 9, "literal_text": "Notary Public: ____________", "description": "Affidavit signed with a blank notary block."},
+    {"defect_class": "qualification_exclusion", "rule_id": "R12", "page": 4, "literal_text": "Excluded from our bid: replacement of any curb ramp not marked on the plans.", "description": "Planted exclusion (footnote)."}
+  ]
+}

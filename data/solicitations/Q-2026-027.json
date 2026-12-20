@@ -1,0 +1,37 @@
+{
+  "solicitation_id": "Q-2026-027",
+  "title": "Library Roof Replacement, Central Library",
+  "bid_opening": "2026-05-12T14:00:00-07:00",
+  "addenda": [
+    {
+      "number": 1,
+      "issued": "2026-04-28",
+      "price_affecting": true,
+      "summary": "Increases the required insulation R-value and revises the tapered layout.",
+      "adds_items": []
+    },
+    {
+      "number": 2,
+      "issued": "2026-05-01",
+      "price_affecting": false,
+      "summary": "Clarifies the library's operating hours during construction.",
+      "adds_items": []
+    }
+  ],
+  "schedule": [
+    {"item_no": "1", "description": "Mobilization", "unit": "LS", "quantity": "1", "added_by_addendum": null},
+    {"item_no": "2", "description": "Remove existing built-up roofing", "unit": "SF", "quantity": "18600", "added_by_addendum": null},
+    {"item_no": "3", "description": "Roof deck repair", "unit": "SF", "quantity": "2400", "added_by_addendum": null},
+    {"item_no": "4", "description": "Tapered polyiso insulation", "unit": "SF", "quantity": "18600", "added_by_addendum": null},
+    {"item_no": "5", "description": "Modified bitumen roofing system", "unit": "SF", "quantity": "18600", "added_by_addendum": null},
+    {"item_no": "6", "description": "Sheet metal flashing and coping", "unit": "LF", "quantity": "1240", "added_by_addendum": null},
+    {"item_no": "7", "description": "Roof drain replacement", "unit": "EA", "quantity": "14", "added_by_addendum": null},
+    {"item_no": "8", "description": "Skylight curb reflashing", "unit": "EA", "quantity": "6", "added_by_addendum": null},
+    {"item_no": "9", "description": "Fall protection anchors", "unit": "EA", "quantity": "22", "added_by_addendum": null},
+    {"item_no": "10", "description": "Rooftop equipment curb adjustments", "unit": "EA", "quantity": "9", "added_by_addendum": null},
+    {"item_no": "11", "description": "Temporary weather protection", "unit": "LS", "quantity": "1", "added_by_addendum": null}
+  ],
+  "sbe_goal_pct": "8",
+  "license_class": "C-39",
+  "validity_days_required": 90
+}
