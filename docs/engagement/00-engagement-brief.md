@@ -4,7 +4,7 @@
 
 ## Customer and problem
 
-The City of Quillfield's procurement division reviews about 840 construction bid packets a year, at about 2.2 staff-hours per first pass, mostly spent finding pages. Opening to award takes a median of 18 business days against a 10-day target. The one sustained protest in 24 months came from a rule applied two ways. All figures are customer-reported ([01-discovery-notes.md](01-discovery-notes.md)).
+The City of Quillfield's procurement division reviews about 840 construction bid packets a year, at about 2.2 staff-hours per first pass, most of it spent finding pages and copying figures. Opening to award takes a median of 18 business days against a 10-day target. The one sustained protest in 24 months came from a rule applied two ways. All figures are customer-reported ([01-discovery-notes.md](01-discovery-notes.md)).
 
 ## Re-scope
 
@@ -27,7 +27,7 @@ The ask was to auto-reject non-responsive bids. Under the purchasing code every 
 
 Limits that go with the table:
 
-- **0 / 42 comes from the rules, not the model.** A missing or unverifiable fact cannot produce PASS, so the no-model baseline scores 0 too. It bounds the true rate below 7.1% at 95% confidence if the 42 labels are treated as independent trials; some share a packet, so the true uncertainty is wider. It still leans on the model: a verbatim quote from the wrong line verifies.
+- **0 / 42 comes from the rules, not the model.** A missing or unverifiable fact cannot produce PASS, so the no-model baseline scores 0 too. It bounds the true rate below 7.1% at 95% confidence if the 42 labels are treated as independent trials; 34 of them share a packet with another, so the true uncertainty is wider. It still leans on the model: a verbatim quote from the wrong line verifies.
 - **Routing and the verifier measured nothing.** C4, C2 plus escalation to C3 when evidence fails to verify, escalated 0 packets on dev and test, so every C4 number is a C2 number. With the verifier off (A1) results equal C2's, because no recorded prompt-v2 citation failed.
 - **C2's one error** is a false R12 review item on a clean control, Q-2026-006-B01: a plain sentence about traffic control recorded as a condition, in 4 of 4 calls containing it. The quote verifies, so no check catches it. It moves several published figures, review items per packet among them. C3 gets it right at about 13 times the cost per packet.
 - **Field exact match** fell from 1,180 of 1,182 on dev to 2,141 of 2,391. All 250 misses are spans, none a wrong number: 246 units kept after a correct quantity, all on two layouts dev never contained, and 4 printed labels on addenda lines, a pattern dev showed twice. No rule reads the extracted quantity.

@@ -13,6 +13,7 @@ from bidesk.evals.posttest import (
     FIELD_EXACT_ROWS,
     MISMATCH_ROWS,
     Replays,
+    material_pairs_by_packet,
     mismatch_class,
     mismatches,
     packet_field_pairs,
@@ -85,6 +86,21 @@ def test_c2_test_mismatches_are_units_and_printed_labels(replays: Replays) -> No
         "clause after value": 0,
         "anything else": 0,
     }
+
+
+@pytest.mark.parametrize("config_id", ["C0", "C1", "C2", "C3"])
+def test_material_pairs_by_packet_tie_to_the_published_recall_denominator(replays: Replays, config_id: str) -> None:
+    material = material_pairs_by_packet(replays.graded(config_id, "test"))
+    assert sum(material.values()) == replays.published(config_id, "test").metrics["material_recall"].den
+
+
+def test_recall_section_states_how_the_material_pairs_cluster(replays: Replays) -> None:
+    material = material_pairs_by_packet(replays.graded("C0", "test"))
+    sharing = sum(count for count in material.values() if count > 1)
+    section = "\n".join(posttest.recall_section(replays))
+    assert f"The {sum(material.values())} labeled material pairs sit on {len(material)} of the 36 reviewed" in section
+    assert f"and {sharing} of them share a packet with another material pair" in section
+    assert 1 < len(material) < sum(material.values())
 
 
 def test_c1_hard_negative_rows_tie_to_published_count(replays: Replays) -> None:

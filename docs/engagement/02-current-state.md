@@ -86,7 +86,7 @@ Each row maps a current step to the component that replaces or supports it. The 
 
 | Current step | Problem observed | Re-scoped design |
 |---|---|---|
-| Finding pages | Most of first-pass time; page order varies by bidder | One model call per packet transcribes each field with page, line range and verbatim quote; the citation verifier marks a field UNVERIFIED when its quote is not at the cited lines, and an unverified field never produces PASS ([src/bidesk/core/citations.py](../../src/bidesk/core/citations.py)) |
+| Finding pages | The largest share of first-pass time (45% in the customer's time study); page order varies by bidder | One model call per packet transcribes each field with page, line range and verbatim quote; the citation verifier marks a field UNVERIFIED when its quote is not at the cited lines, and an unverified field never produces PASS ([src/bidesk/core/citations.py](../../src/bidesk/core/citations.py)) |
 | Copying figures | Retyping; corrections in the spreadsheet | Values are transcribed as written; deterministic parsers convert them and R11 applies ITB-12 corrections ([src/bidesk/core/parsers.py](../../src/bidesk/core/parsers.py), [src/bidesk/core/rules/engine.py](../../src/bidesk/core/rules/engine.py)) |
 | Surety by eye | Suffix differences judged on the spot | R03: exact normalized match against the snapshot in effect at opening; a near match is NEEDS_REVIEW with both names shown |
 | License as of the review day | The opening date is the date that counts | R06 queries the registry as of the opening date; a registry outage gives CANNOT_DETERMINE |

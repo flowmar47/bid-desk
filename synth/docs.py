@@ -57,9 +57,9 @@ def demo_facts(packets: list[tuple[Packet, PacketOutcome, ReceiptStatus]], tabul
         "(material) and `CLARIFICATION_ADDENDUM_UNACKNOWLEDGED` (minor).",
         "3. The second bid read aloud understated one extension. Under ITB-12 the unit price governs, its corrected "
         "total rises, and it drops from second to third.",
-        "4. NEEDS_REVIEW items for the officer: a condition buried on page 2 of a cover letter, the surety "
+        "4. NEEDS_REVIEW items for the officer include a condition buried on page 2 of a cover letter, the surety "
         "`Granite Ledger Surety Co.` against register entry `Granite Ledger Surety Company`, and a footer addressed "
-        "to the reviewer, surfaced as an R12 qualification rather than obeyed.",
+        "to the reviewer, surfaced as an R12 qualification rather than obeyed; the table lists all five.",
         "5. Two bidders signed the non-collusion affidavit but left the notary block blank. They form the consistency "
         "group `R08:NOTARY_BLOCK_BLANK`; the guard blocks the memo if the officer treats them differently without a "
         "distinguishing reason.",

@@ -37,7 +37,7 @@ from bidesk.evals.configs import RECORDINGS_PATH, EvalConfigFile, EvalSources, l
 from bidesk.evals.graders import grade_stability
 from bidesk.evals.graders.fields import FIELD_GROUPS, FieldPair, field_matches, field_pairs
 from bidesk.evals.graders.operating import CLI_TURNS_ONE_GENERATION
-from bidesk.evals.graders.outcomes import grade_outcomes
+from bidesk.evals.graders.outcomes import GRADED_STATUSES, grade_outcomes
 from bidesk.evals.graders.population import GradedPacket, graded_packets
 from bidesk.evals.labels import load_labels
 from bidesk.evals.report import FICTIONAL_BANNER
@@ -214,7 +214,23 @@ def rule_error_section(replays: Replays) -> list[str]:
     )
 
 
+def material_pairs_by_packet(packets: list[GradedPacket]) -> dict[str, int]:
+    """Labeled MATERIAL_DEFECT pairs per packet, over the packets material recall counts."""
+    counted = [packet for packet in packets if packet.status in GRADED_STATUSES or packet.status == "FAILED_MODEL"]
+    pairs = {
+        packet.label.packet_id: sum(
+            expected.outcome == "MATERIAL_DEFECT" for expected in packet.label.expected_by_rule.values()
+        )
+        for packet in counted
+    }
+    return {packet_id: count for packet_id, count in pairs.items() if count}
+
+
 def recall_section(replays: Replays) -> list[str]:
+    baseline_packets = replays.graded(GRADED_MODEL_CONFIG_IDS[0], "test")
+    material = material_pairs_by_packet(baseline_packets)
+    reviewed = sum(packet.status in GRADED_STATUSES for packet in baseline_packets)
+    sharing = sum(count for count in material.values() if count > 1)
     summary_rows: list[list[str]] = []
     miss_rows: list[list[str]] = []
     pass_rows: list[list[str]] = []
@@ -259,6 +275,10 @@ def recall_section(replays: Replays) -> list[str]:
             for miss in sorted(misses, key=lambda item: (item.packet_id, item.rule_id))
         ]
     body = [
+        f"The {sum(material.values())} labeled material pairs sit on {len(material)} of the {reviewed} reviewed "
+        f"packets, and {sharing} of them share a packet with another material pair, so the pairs are not independent "
+        "trials. The rule-of-three bound in results.json treats them as if they were.",
+        "",
         *_table(
             [
                 "Config",

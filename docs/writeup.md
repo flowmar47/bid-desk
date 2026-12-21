@@ -25,7 +25,7 @@ Sources: `<config>.test.metrics` keys `false_pass_material`, `material_recall`, 
 
 ## Zero false PASS belongs to the rules
 
-No configuration passed a labeled material defect. The regex baseline with no model scores the same 0 of 42 as the Sonnet tier (`<config>.test.metrics.false_pass_material`). The rule of three bounds the true rate below 7.1% at 95% confidence (`targets` T1 `detail`) if the 42 labels are treated as independent trials. They are 42 (packet, rule) pairs on 36 reviewed packets, so some share a packet and the true uncertainty is wider. The bound covers this synthetic corpus and nothing wider.
+No configuration passed a labeled material defect. The regex baseline with no model scores the same 0 of 42 as the Sonnet tier (`<config>.test.metrics.false_pass_material`). The rule of three bounds the true rate below 7.1% at 95% confidence (`targets` T1 `detail`) if the 42 labels are treated as independent trials. They are 42 (packet, rule) pairs on 24 of the 36 reviewed packets, and 34 of them share a packet with another material label (post-test analysis, section 4), so they are not independent trials and the true uncertainty is wider. The bound covers this synthetic corpus and nothing wider.
 
 The zero comes from fail-closed rules (`src/bidesk/core/rules/`). A PASS needs a verified value that meets the criterion. A field that fails its citation check yields CANNOT_DETERMINE and a qualification that fails it yields NEEDS_REVIEW, and a missing fact yields a MISSING reason, NEEDS_REVIEW or MATERIAL_DEFECT by rule. Every recall miss in the test split is a CANNOT_DETERMINE, not a PASS: 4 for C0 and 7 for C1 (post-test analysis, section 4).
 
@@ -71,7 +71,7 @@ C1 against C2 is not a clean prompt comparison. Prompt v1 differs from v2 in the
 
 ## What is wrong with this eval
 
-- The v2 prompt's condition example, "price assumes City-furnished traffic control", is a phrase-bank entry and a gold qualification in test packet Q-2026-006-B02 (post-test analysis, section 8). The prompt, phrase bank and packets were written together.
+- The v2 prompt's condition example, "price assumes City-furnished traffic control", is word for word a phrase-bank entry and appears inside a gold qualification in test packet Q-2026-006-B02 (post-test analysis, section 8). The prompt, phrase bank and packets were written together.
 - C0 and the gold-facts oracle row were computed on the test split during development, so those rows were never blind. `evals/results/results.json` at commit `3fa26dc`, before any test call, already holds C0's test row.
 - The corpus, rules and labels are synthetic and labelled by the generator. No human has audited them (`data/LABEL_AUDIT.md`). They were written with AI assistance from the same model family this eval measures.
 - n is small: 5 solicitations, 36 reviewed packets, 42 material labels. One error moves several figures.

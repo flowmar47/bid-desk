@@ -132,6 +132,8 @@ One example per non-empty class, the first by packet id and field order (label /
 
 Every labeled MATERIAL_DEFECT pair a config did not mark MATERIAL_DEFECT, with what it produced instead. The denominator is the labeled material pairs on the reviewed packets.
 
+The 42 labeled material pairs sit on 24 of the 36 reviewed packets, and 34 of them share a packet with another material pair, so the pairs are not independent trials. The rule-of-three bound in results.json treats them as if they were.
+
 | Config | Material recall | Misses | Misses produced as PASS | Misses by produced outcome | PASS on a pair with any other non-PASS label |
 |---|---|---|---|---|---|
 | C0 | 38/42 | 4 | 0 | CANNOT_DETERMINE 4 | 4 |

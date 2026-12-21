@@ -47,7 +47,7 @@ Customer-reported, not measured by this repo. [02-current-state.md](02-current-s
 
 **Contract Specialists**
 - Work each packet against the 2014 word-processor checklist. The checklist records yes or no per item. It has no field for the page where the evidence sits or for the clause that permits a waiver.
-- Most of their time goes to finding pages. Bidders order pages differently, and the bond, acknowledgement form, SBE form and affidavit can sit anywhere in a packet.
+- Finding pages takes more of their time than any other step. Bidders order pages differently, and the bond, acknowledgement form, SBE form and affidavit can sit anywhere in a packet.
 - The two newer specialists were unsure which irregularities are waivable, for example a signed affidavit with a blank notary block. They escalate those to the Senior Buyer, and the answer is not written down.
 
 **Deputy City Attorney**
@@ -84,7 +84,7 @@ For notarial defects the fictional code is explicit: "Like defects in bids on th
 
 1. **The sustained protest came from inconsistent treatment, not a missed document.** Speed without consistency would repeat it.
 2. **Automation would itself be protestable.** Responsiveness and waivers are discretionary acts of the purchasing agent (QPC-3.01). An automated rejection creates a protest ground of its own.
-3. **Finding pages, not judging them, takes most of the review time.** In the customer's own time study, locating pages and copying figures outweigh judging (see [02-current-state.md](02-current-state.md)).
+3. **Finding pages and copying figures, not judging them, takes most of the review time.** In the customer's own time study, locating pages and copying figures outweigh judging (see [02-current-state.md](02-current-state.md)).
 
 ## Re-scope
 
@@ -113,6 +113,6 @@ To three measures:
 | Constraint | Consequence |
 |---|---|
 | Bids are confidential until opening and public records after award | Data handling is covered in [06-security-and-data-handling.md](06-security-and-data-handling.md) |
-| Determinations and waivers are discretionary and protestable | Each finding carries its rule, clause and evidence citations, and the worksheet records the rulebook revision and each packet's recording key. Each decision carries the officer's identity; a waiver or override also requires a reason. |
+| Determinations and waivers are discretionary and protestable | Each finding carries its rule and clause, and evidence citations wherever a fact was found (a finding about something absent says what was not found), and the worksheet records the rulebook revision and each packet's recording key. Each decision carries the officer's identity; a waiver or override also requires a reason. |
 | IT conditions for a hosted model API | Customer action items in [03-scope-and-success-criteria.md](03-scope-and-success-criteria.md); the repo does not assume them done |
 | No new headcount; bid season carries most of the volume | The pilot runs in one bid season beside the current process ([08-pilot-plan.md](08-pilot-plan.md)) |

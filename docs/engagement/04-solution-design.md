@@ -6,7 +6,7 @@ This page covers how the system is put together, where trust changes hands, how 
 
 ## Architecture
 
-The model transcribes and nothing else. Deterministic code decides receipt status, verifies citations, does the arithmetic and proposes rule outcomes. A procurement officer makes every decision.
+The model transcribes cited facts and sorts qualification text into categories; it decides no outcome. Deterministic code decides receipt status, verifies citations, does the arithmetic and proposes rule outcomes. A procurement officer makes every decision.
 
 ```mermaid
 flowchart LR
@@ -22,7 +22,7 @@ flowchart LR
         RULES["Parsers and rules R01-R14"]
         WS["Worksheet and worksheet_hash"]
     end
-    PROVIDER["Provider: replay (review, serve, eval) or CLI (record only)"]
+    PROVIDER["Provider: replay (review, serve, eval) or CLI (record and probe only)"]
     RULEBOOK["Rulebook in effect on the opening date: deployments/quillfield/"]
     OFFICER["Procurement officer"]
     MCP["MCP server: read tools and propose_decision"]
@@ -67,6 +67,7 @@ The eval harness sits outside this path. It replays recorded model runs through 
 | `bidesk decide` | the stored worksheet | none | `out/<id>/decisions.jsonl` |
 | `bidesk demo` | in-process mock portal and license registry through [PortalSources](../../src/bidesk/service/portal_client.py) | replay of the recommended config. With the committed recordings that is C4, which on Q-2026-014 replays C2's calls. The scenario falls back to C-oracle only when those recordings are missing or do not cover the solicitation, and says so in its output. | `out/demo/` |
 | `bidesk record --config <c>` | `data/` | [ClaudeCLIProvider](../../src/bidesk/core/providers/claude_cli.py), the only live model path wired to a command | `evals/recordings/<c>/<key>.json` |
+| `bidesk probe` | none (a fixed null prompt) | ClaudeCLIProvider, one call on the recommended config's tier | `evals/recordings/null-probe/`, and only when the call succeeds and its CLI version and resolved model match that config's recordings |
 | `bidesk eval` | `data/` and `data/labels/` | per config: replay, oracle or regex baseline | `evals/results/results.json`, which `bidesk report` renders into `evals/results/results.md` and the generated docs |
 
 The SDK provider in [src/bidesk/core/providers/anthropic_sdk.py](../../src/bidesk/core/providers/anthropic_sdk.py) is contract-tested against stub transports and has never run live. No command builds it. See [07-deployment-runbook.md](07-deployment-runbook.md).
@@ -113,7 +114,7 @@ Findings about something absent, such as `PRICE_ADDENDUM_UNACKNOWLEDGED`, carry 
 | No rulebook, or more than one, covers the opening date | [rulebook.py](../../src/bidesk/core/rulebook.py) | `NoRulebookInEffect`. No fallback. | Nothing |
 | Loaded solicitation id differs from the one asked for | [pipeline.py](../../src/bidesk/core/pipeline.py) | `SolicitationMismatch`: CLI exit 1, service 409 | Nothing |
 | Decision or proposal made against a superseded worksheet hash | [decisions.py](../../src/bidesk/core/decisions.py), proposals.py | `StaleWorksheet`: CLI exit 1, service 409 | Nothing appended |
-| Malformed decision: waive on a non-MINOR finding, wrong waiver clause, missing reason, bad officer id, officer equal to proposer | decisions.py | `InvalidDecision`: CLI exit 1, service 422. The service answers 404 for an unknown finding. | Nothing appended |
+| Malformed decision: waive on a non-MINOR finding, wrong waiver clause, missing reason, bad officer id, officer equal to proposer | decisions.py | `InvalidDecision`: CLI exit 1, service 422. The service answers 404 for an unknown finding, and 401 or 403 for a missing or malformed officer header before the decision is validated. | Nothing appended |
 | Chain fails re-verification at append | decisions.py | `DecisionLogCorrupt`: CLI exit 1, service 409 | Nothing appended |
 | Award while the chain does not verify, or while the log no longer holds a head an earlier award recorded | [service/app.py](../../src/bidesk/service/app.py) | 409, checked before the guard | Nothing sent |
 | Undecided findings, FAILED_MODEL packets, or like findings with unlike decisions and no distinguishing reason on every decision | [guard.py](../../src/bidesk/core/guard.py), [memo.py](../../src/bidesk/core/memo.py) | `GuardBlocked`. No memo. Award 409 with the guard result. | Nothing sent |
@@ -130,7 +131,7 @@ stateDiagram-v2
     PENDING_RETRY --> SENT: ERP 200 or 201
     PENDING_RETRY --> PENDING_RETRY: 429, 503 or timeout
     PENDING --> FAILED_NEEDS_HUMAN: any other status, 409 included, or a transport error
-    PENDING_RETRY --> FAILED_NEEDS_HUMAN: fifth attempt fails, or any other status
+    PENDING_RETRY --> FAILED_NEEDS_HUMAN: fifth attempt fails, any other status, or a transport error
     SENT --> [*]
     FAILED_NEEDS_HUMAN --> [*]
 ```
