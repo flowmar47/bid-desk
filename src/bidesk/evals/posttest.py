@@ -195,7 +195,7 @@ def rule_error_section(replays: Replays) -> list[str]:
     quiet = [config_id for config_id in config_ids if not errors[config_id]]
     body = [
         *_table(["Rule", *config_ids], count_rows),
-        f"Each disagreement of a config with at most {ITEMIZED_ERROR_LIMIT}, with the label's subjects and the "
+        f"Every disagreement, for each config with {ITEMIZED_ERROR_LIMIT} or fewer, with the label's subjects and the "
         "subjects the rules produced:",
         "",
         *_table(
@@ -559,8 +559,9 @@ def escalation_section(replays: Replays) -> list[str]:
             ["Split", "Packets sent to the model", "Trigger true", "Escalated", "Failed packets", "Schema repairs"],
             rows,
         ),
-        "The trigger is the one run_extraction applies: the primary call failed, or its extraction has an "
-        "UNVERIFIED field or an unverified qualification. It reads whether evidence verifies, not whether a "
+        "The trigger is recomputed here from C2's primary call with the condition run_extraction applies to a "
+        "config whose verifier is on: the call failed, or its extraction has an UNVERIFIED field or an unverified "
+        "qualification. It reads whether evidence verifies, not whether a "
         "classification is right. C2's one rule error (section 1) comes from a qualification whose quote verifies, so "
         "the trigger stayed false on that packet.",
         "",
@@ -859,7 +860,7 @@ def overlap_section(replays: Replays) -> list[str]:
         "outside this check.",
         "",
         "The prompt, the phrase bank and the packets were written together, so this overlap was not a held-out "
-        "condition. One gold test qualification contains the condition example verbatim.",
+        "condition.",
         "",
     ]
     return _section(

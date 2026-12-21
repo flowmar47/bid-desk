@@ -22,7 +22,7 @@ The owners below are the handoff proposal; the Procurement Manager confirms them
 | Run configs and the recommended config | [`evals/configs.yaml`](../../evals/configs.yaml) | Maintaining engineer | Procurement Manager for a change of recommended config | Choices are made on the dev split. |
 | Recordings | `evals/recordings/` | Maintaining engineer | | Recording spends money and needs a logged-in `claude` CLI. |
 | Baseline | `evals/baseline.json` | Maintaining engineer | Procurement Manager | Moved only on purpose; see below. |
-| Synthetic corpus and labels | [`synth/`](../../synth/), `data/labels/` | Maintaining engineer | | Labels are machine-checked, not human-audited. |
+| Synthetic corpus and labels | [`synth/`](../../synth/), `data/labels/` | Maintaining engineer | | Labels are machine-checked; no person has audited them. |
 | Service, outbox, container | [`src/bidesk/service/`](../../src/bidesk/service/), [`Dockerfile`](../../Dockerfile) | ERP/IT Analyst | | Pointing the ERP client at the real ERP is a marked shortcut in the code. |
 | Hosted model API approval | | ERP/IT Analyst | Deputy City Attorney | Customer action item: no training on city data, an audit log and a documented rollback. |
 
@@ -140,9 +140,9 @@ Move the baseline only after a deliberate change, and never just to turn a faili
 
 ## Caveats to hand over with the code
 
-- The corpus is synthetic and generator-labelled. Labels are machine-checked, not human-audited ([`data/LABEL_AUDIT.md`](../../data/LABEL_AUDIT.md)).
-- The specs, phrase bank and rules were written with AI assistance by the same model family the eval measures. This likely makes scores optimistic. The prompt, the phrase bank and the packets were written together: the v2 prompt's condition example is word for word a phrase-bank entry that is a test-split gold qualification. The pilot plan runs the system in shadow mode on real packets alongside human review.
-- The code, corpus and documents in this repo were built with AI coding agents and reviewed by independent agent passes.
+- The corpus is synthetic and generator-labelled. Labels are machine-checked; no person has audited them ([`data/LABEL_AUDIT.md`](../../data/LABEL_AUDIT.md)).
+- The specs, phrase bank and rules were written with AI assistance by the same model family the eval measures. This likely makes scores optimistic. The prompt, the phrase bank and the packets were written together: the v2 prompt's condition example is word for word a phrase-bank entry that appears inside a test-split gold qualification. The pilot plan runs the system in shadow mode on real packets alongside human review.
+- The code, corpus and documents in this repo were built with AI coding agents and reviewed by independent agent passes; those review reports are not in this repository.
 - The test split has been graded once and is spent as a hold-out. Every C4 number is a C2 number, because C4's escalation fired on no dev or test packet. With the verifier off (A1) the results equal C2's, because no recorded prompt-v2 citation failed.
 - Field exact match on the test split is 2,141 of 2,391. All 250 mismatches are span differences, none a wrong value. 246 are quantities with a unit token kept after a correct number, all on the two line-item layouts dev never contained. 4 are addenda references with a printed label kept, a pattern dev had already shown twice. The rules never read the extracted quantity, so outcomes held. The convention also varies across repeats of the same packet. Define the span rule in the prompt and the labels before the next recording.
 - C2 raises one false R12 review item on the clean control Q-2026-006-B01, on a look-alike sentence about traffic control, in 4 of 4 calls on that line. The quote verifies, so no check in the pipeline can catch it; an officer has to.

@@ -720,7 +720,7 @@ def eval_report(results: Results) -> str:
     )
     summary = (
         f"The recommended configuration is {results.recommended_config_id}. On the test split it measured a "
-        f"list-price estimate of {cost} per packet; its target verdicts are in the table below."
+        f"list-price estimate per packet of {cost}; its target verdicts are in the table below."
     )
     return "\n".join(
         [

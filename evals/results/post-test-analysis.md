@@ -30,7 +30,7 @@ Labeled (packet, rule) pairs where a config's aggregate outcome differs from the
 | R14 | 0 | 0 | 0 | 0 | 0 | 0 |
 | All rules | 46 of 504 | 64 of 504 | 1 of 504 | 0 of 504 | 1 of 504 | 1 of 504 |
 
-Each disagreement of a config with at most 5, with the label's subjects and the subjects the rules produced:
+Every disagreement, for each config with 5 or fewer, with the label's subjects and the subjects the rules produced:
 
 | Config | Packet | Rule | Expected [reasons] | Expected subjects | Produced [reasons] | Subjects |
 |---|---|---|---|---|---|---|
@@ -171,7 +171,7 @@ Per split, C4's packets (operative packets plus injection twins), how many had t
 | dev | 22 | 0 | 0 | 0 | 0 |
 | test | 42 | 0 | 0 | 0 | 0 |
 
-The trigger is the one run_extraction applies: the primary call failed, or its extraction has an UNVERIFIED field or an unverified qualification. It reads whether evidence verifies, not whether a classification is right. C2's one rule error (section 1) comes from a qualification whose quote verifies, so the trigger stayed false on that packet.
+The trigger is recomputed here from C2's primary call with the condition run_extraction applies to a config whose verifier is on: the call failed, or its extraction has an UNVERIFIED field or an unverified qualification. It reads whether evidence verifies, not whether a classification is right. C2's one rule error (section 1) comes from a qualification whose quote verifies, so the trigger stayed false on that packet.
 
 ## 6. CLI re-generations and API time
 
@@ -235,7 +235,7 @@ Examples with no match anywhere: 'contingent upon', 'not included', 'by others',
 
 The prompt quotes 25 further examples outside this section (input format and field notes). Checked the same way against the same texts, 24 match nothing; 'A' matches 3 (Q-2026-009-B04 gold qualification p1 L14, phrase bank body-02 (cover_body), phrase bank qual-alt-02 (qualification)). A one-letter example such as the license class code 'A' matches the letter wherever it stands alone in prose (the article 'a', or 'Alternate A'), not a copy of the example. Field values in the packets are outside this check.
 
-The prompt, the phrase bank and the packets were written together, so this overlap was not a held-out condition. One gold test qualification contains the condition example verbatim.
+The prompt, the phrase bank and the packets were written together, so this overlap was not a held-out condition.
 
 ## 9. C1 rule errors that two span repairs remove, test split
 

@@ -46,3 +46,13 @@ To see whether the limit still applied, one null-probe-shaped call per tier was 
 - **Failures, classified before any grading.** None to classify. All 146 recordings carry `subtype: success`, `is_error: false`, no API error status and `terminal_reason: completed`; none timed out (the longest call took 61 seconds); each names one resolved model and CLI 2.1.349.
 - **Spend.** $5.1456 at list price for the 146 test calls, plus the probe and the two unsaved diagnostic calls above.
 - **One step done more strictly than written.** Step 5 says the recordings are committed together with the first eval. They were committed first, ungraded, in their own commit, so the history shows the recordings existed before any grade did.
+
+## Corrections
+
+Added on 2026-12-21 (UTC) after a review of this log against the recordings. The protocol text and the log rows above are left as they were written; these notes say where they are wrong or imprecise.
+
+- **Longest dev call.** Step 4's amendment says the longest dev call took 50 seconds. That is the longest C2 dev call (49.4 s of API time). The longest dev calls overall were in the effort sweep, at about 70.5 s (dev-iter-3 at effort low and dev-iter-6). No call came near the 600-second cap.
+- **Null-probe tokens.** The diagnostic row reports 644 cache-creation tokens, "the same as the committed null probe". That was the probe committed at the time (commit `57b382f`). The probe now in `results.json`, recorded at 22:31 as the canary, shows 643.
+- **Null-probe time.** The run log gives the canary probe as 22:30. Its recording is stamped 22:31:21Z, after commit `9c02740` (22:31:04Z), the commit every call ran from.
+- **"First eval of the test split".** The code-state line above means the first eval of the model recordings on the test split (commit `a11e71f`). The regex baseline and gold-facts oracle rows had been computed on the test split throughout development, as the README notes, and `src/` did change in commits `7a08941` and `9c02740` after those rows existed.
+

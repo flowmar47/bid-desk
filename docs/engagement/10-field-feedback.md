@@ -6,7 +6,7 @@ To the platform team, from the bid-desk engagement. Sources: [contracts.md](../d
 
 ## What should become a platform primitive
 
-**Fail-closed three-valued outcomes. Earned.** Rules separate absent (NOT_FOUND), unchecked (UNVERIFIED) and PASS, and only a verified value reaches PASS. False PASS on material defects was 0 of 42 for all four graded configurations, the regex baseline with no model included. Limits: an omission still reads as PASS in three places (an omitted qualification, an absent insurance note, an unnamed subcontractor left out entirely), and a verbatim quote from the wrong line verifies.
+**Fail-closed three-valued outcomes. Earned.** Rules separate absent (NOT_FOUND), unchecked (UNVERIFIED) and PASS, and only a verified value reaches PASS. False PASS on material defects was 0 of 42 for every graded configuration, the regex baseline with no model and the gold-facts oracle included. Limits: an omission still reads as PASS in three places (an omitted qualification, an absent insurance note, an unnamed subcontractor left out entirely), and a verbatim quote from the wrong line verifies.
 
 **Exact-substring citation checks. Not yet earned by measurement.** It is deterministic and cheap. But no recorded prompt-v2 citation failed: 2,356 of 2,356 verify, and switching the verifier off left every C2 outcome unchanged. Only unit tests with forged quotes show it changing an outcome. It also passes over-wide spans: 250 test values carrying a unit or a printed label all verified.
 
@@ -20,12 +20,12 @@ To the platform team, from the bid-desk engagement. Sources: [contracts.md](../d
 
 **1. Structured output re-generates inside one call.**
 Observation: a schema call can be generated more than once inside a single CLI invocation. The result shows only a turn count.
-Evidence: 7 of 42 graded Haiku-tier calls on prompt v2 did this. Their median API time was 56.6 s against 30.2 s for the other 35, with 19,110 output tokens against 9,797, and they set the p95 at 56.7 s. The Sonnet tier did it on none.
+Evidence: 7 of 42 graded Haiku-tier calls on prompt v2 did this. Their median API time was 56.6 s against 30.2 s for the other 35 (post-test analysis, section 6), and they set the p95 at 56.7 s. The Sonnet tier did it on none.
 Request: report each generation, why it re-generated, and its tokens and time, or offer a mode that fails instead of retrying silently.
 
 **2. Effort inherited from the host environment.**
 Observation: the first dev recordings passed the parent environment to the CLI, and effort was neither pinned nor recorded.
-Evidence: commit 4657791 introduced an allowlisted environment and keyed effort. Commit 57b382f dropped a probe "recorded under the inherited environment". The early recordings carry no effort field. Effort matters: the dev sweep runs at 28.2 s p50 at low effort and 50.0 s at the highest.
+Evidence: commit 4657791 introduced an allowlisted environment and keyed effort. Commit 57b382f dropped a probe "recorded under the inherited environment". Before commit 4657791, effort was not part of the recording key, and no recording, then or now, echoes the effective effort in its result object. Effort matters: the dev sweep runs at 28.2 s p50 at low effort and 50.0 s at the highest.
 Request: echo the effective effort, and every other setting that changes generation, in the result object. Make environment-driven defaults opt-in for headless runs.
 
 **3. No documented headless shape for a usage-limit rejection.**
@@ -40,7 +40,7 @@ Request: a way to pin the binary for a session, and the version in every result 
 
 **5. "As written" is ambiguous about spans.**
 Observation: the prompt asks for values as written and is silent on units and printed labels. Dev never forced the unit question.
-Evidence: on two test layouts dev lacked, the model kept a unit after 246 correct quantities. It kept a printed label on 4 addenda lines, as it had twice on dev. In one stability repeat, 32 quantity strings on two packets came back bare. Outcomes held only because no rule reads that quantity.
+Evidence: on two test layouts dev lacked, the model kept a unit after 246 correct quantities. It kept a printed label on 4 addenda lines, as it had twice on dev. In one stability repeat, 32 quantity strings on two packets differed from the first run (post-test analysis, section 7). Outcomes held only because no rule reads that quantity.
 Request: schema-level span conventions per field (value only, unit excluded, label excluded) that the model follows consistently.
 
 **6. One stable misclassification that verification cannot catch.**
