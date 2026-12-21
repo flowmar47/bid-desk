@@ -25,7 +25,7 @@ Request: report each generation, why it re-generated, and its tokens and time, o
 
 **2. Effort inherited from the host environment.**
 Observation: the first dev recordings passed the parent environment to the CLI, and effort was neither pinned nor recorded.
-Evidence: commit fdeb548 added effort to the recording key, and commit 3b5c705, later in the same fix wave, introduced an allowlisted environment and passed effort to the CLI. Commit 1771977 dropped a probe "recorded under the inherited environment". No recording made before the fix wave was keyed by effort, and no recording, then or now, echoes the effective effort in its result object. Effort matters: the dev sweep runs at 28.2 s p50 at low effort and 50.0 s at the highest.
+Evidence: commit fdeb548 added effort to the recording key, and commit 3b5c705, later in the same round of fixes, introduced an allowlisted environment and passed effort to the CLI. Commit 1771977 dropped a probe "recorded under the inherited environment". No recording made before that round of fixes was keyed by effort, and no recording, then or now, echoes the effective effort in its result object. Effort matters: the dev sweep runs at 28.2 s p50 at low effort and 50.0 s at the highest.
 Request: echo the effective effort, and every other setting that changes generation, in the result object. Make environment-driven defaults opt-in for headless runs.
 
 **3. No documented headless shape for a usage-limit rejection.**

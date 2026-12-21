@@ -1,7 +1,7 @@
 """Citation verification (contracts.md section 5). Quotes are checked against the packet and never repaired.
 
-One deliberate tightening of section 5: an empty quote, or a FOUND field with an empty or missing value or a
-missing citation, cites nothing and so fails verification instead of passing as a trivial substring.
+Section 5's condition 6: an empty quote, or a FOUND field with an empty or missing value or a missing citation,
+cites nothing and so fails verification.
 """
 
 from bidesk.contracts.extraction import Citation, Extraction, Qualification, SubcontractorEntry, TextField

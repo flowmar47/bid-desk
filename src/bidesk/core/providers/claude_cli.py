@@ -31,14 +31,14 @@ from bidesk.core.providers.json_objects import JSON_OBJECT
 DEFAULT_TIMEOUT_SECONDS = 600.0
 INHERITED_VARIABLES = ("PATH", "HOME", "USER", "LOGNAME", "SHELL", "LANG", "LC_ALL", "LC_CTYPE", "TMPDIR", "TERM")
 # shortcut: remote feature flags and the CLI's other nonessential traffic are not pinned, so a flag can change CLI
-# behaviour between runs on one version without the identity check seeing it; the committed dev recordings were made
-# under this allowlist and the test split must be recorded under the same one. Pin them only together with
-# re-recording every config.
+# behaviour between runs on one version without the identity check seeing it; the committed dev and test recordings were
+# all made under this allowlist. Pin them only together with re-recording every config.
 PINNED_VARIABLES = {"DO_NOT_TRACK": "1", "DISABLE_TELEMETRY": "1", "DISABLE_AUTOUPDATER": "1"}
 RATE_LIMITED_STATUS = 429
 # shortcut: this subtype for the CLI giving up on structured output is unverified (no live run produced one); if
 # the CLI names it otherwise, a schema give-up raises ProviderUnavailable and stops the run with exit 3 instead of
-# being recorded as a model failure. Confirm it from one live give-up before recording the test split.
+# being recorded as a model failure. No recorded call, the test split included, has produced one; confirm it from
+# the first live give-up and update this constant and its test if it differs.
 SCHEMA_GIVE_UP_SUBTYPE = "error_max_structured_output_retries"
 # Nested objects are allowlisted too: unknown account or routing fields would otherwise be stored whole.
 RECORDED_USAGE_KEYS = ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")

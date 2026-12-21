@@ -20,7 +20,7 @@ The renderer gives the model line-anchored text, one `p03 L17 | text` line per p
 4. For a field, the normalized `value_as_written` is a substring of the normalized quote.
 5. For `affidavit_signed` and `notary_present`, the citation is one line and the value is a signature line inside the section 3 grammar.
 
-Whitespace is the only normalization. There is no case folding, character substitution or edit-distance tolerance. The code is one step tighter than [contracts.md](../design/contracts.md) section 5: an empty quote, or a FOUND field with no value or no citation, fails instead of passing as a trivial substring. Where the two differ, the code governs.
+Whitespace is the only normalization. There is no case folding, character substitution or edit-distance tolerance. The code implements [contracts.md](../design/contracts.md) section 5, including its rule that an empty quote, or a FOUND field with no value or no citation, fails verification.
 
 A FOUND field that fails becomes UNVERIFIED. The quote is left as the model wrote it. Rules read UNVERIFIED as "the evidence could not be checked" and return an `*_UNVERIFIED` reason code: CANNOT_DETERMINE for a field, NEEDS_REVIEW for a qualification. Never PASS. One more check lives where the rules read fields ([`src/bidesk/core/rules/evidence.py`](../../src/bidesk/core/rules/evidence.py)): a value that does not parse is unverified for the rule that reads it.
 
