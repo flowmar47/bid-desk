@@ -82,8 +82,9 @@ The model transcribes and never judges: a citation that is not a verbatim substr
 
 - The corpus, rules, labels and phrase bank are synthetic and labelled by the generator; no human has audited them ([label audit](data/LABEL_AUDIT.md)).
 - The prompt, phrase bank and packets were written together, so the test split was not blind to the prompt.
-- The regex baseline and the oracle rows were computed on the test split throughout development, so those rows were never blind (`evals/results/results.json` at commit `f6fd6d5` already holds them).
+- The regex baseline and the oracle rows were computed on the test split throughout development, so those rows were never blind (`evals/results/results.json` at commit `3fa26dc` already holds them).
 - Field exact match normalises whitespace only, and neither the prompt nor the schema says whether a quantity includes its unit.
+- The commits were made locally and published together, so their dates are self-reported, and the history was rewritten once before publication to replace vendor model id strings in earlier source and document files ([recording log](evals/recording-log.md), Repository history).
 - Deploy-ready, not deployed: identity, the portal and the ERP are mocks.
 - The code, corpus and documents were built with AI coding agents and reviewed by independent agent passes; those review reports are not in this repository.
 

@@ -107,7 +107,7 @@ A recorded model failure (timeout or structured-output give-up) is a result, not
 
 ## Moving the baseline
 
-`evals/baseline.json` holds the recommended config's test-split metrics and three digests of the inputs they came from ([`src/bidesk/evals/baseline.py`](../../src/bidesk/evals/baseline.py)). It was frozen from the graded C4 test run in commit a11e71f. `make check` runs `bidesk eval --check --gate` against it.
+`evals/baseline.json` holds the recommended config's test-split metrics and three digests of the inputs they came from ([`src/bidesk/evals/baseline.py`](../../src/bidesk/evals/baseline.py)). It was frozen from the graded C4 test run in commit 370f615. `make check` runs `bidesk eval --check --gate` against it.
 
 | Gate | Kind | Fails when |
 |---|---|---|

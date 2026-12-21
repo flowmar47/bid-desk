@@ -12,7 +12,7 @@ To the platform team, from the bid-desk engagement. Sources: [contracts.md](../d
 
 **The equal-treatment guard. Earned on scripted cases only.** It blocks the award memo while like findings, keyed by rule and reason code, carry unlike decisions without a reason. It is correct on 10 of 10 scripted scenarios. It checks that a reason exists, not that it is good, and has met no real officer's decisions.
 
-**Keyed replay with a recording identity. Earned.** The key covers config, prompt, schema, packet, repeat and effort. Each recordings directory holds one resolved model and one CLI version. CI rebuilds every published number offline and fails on drift. When effort became part of the key, recordings made under an unknown effort could no longer replay as low-effort ones; dev was re-recorded instead (commit f6fd6d5).
+**Keyed replay with a recording identity. Earned.** The key covers config, prompt, schema, packet, repeat and effort. Each recordings directory holds one resolved model and one CLI version. CI rebuilds every published number offline and fails on drift. When effort became part of the key, recordings made under an unknown effort could no longer replay as low-effort ones; dev was re-recorded instead (commit 3fa26dc).
 
 **A recording run that stops on infrastructure failures. Earned by design, not yet exercised.** A rate limit, an unreadable CLI version, or a success that names no model stops the run unsaved, with exit 3. Timeouts and schema give-ups are recorded as final model results. All 146 test-split calls succeeded, so no stop fired during the graded recording.
 
@@ -25,7 +25,7 @@ Request: report each generation, why it re-generated, and its tokens and time, o
 
 **2. Effort inherited from the host environment.**
 Observation: the first dev recordings passed the parent environment to the CLI, and effort was neither pinned nor recorded.
-Evidence: commit 4657791 introduced an allowlisted environment and keyed effort. Commit 57b382f dropped a probe "recorded under the inherited environment". Before commit 4657791, effort was not part of the recording key, and no recording, then or now, echoes the effective effort in its result object. Effort matters: the dev sweep runs at 28.2 s p50 at low effort and 50.0 s at the highest.
+Evidence: commit 3b5c705 introduced an allowlisted environment and keyed effort. Commit 1771977 dropped a probe "recorded under the inherited environment". Before commit 3b5c705, effort was not part of the recording key, and no recording, then or now, echoes the effective effort in its result object. Effort matters: the dev sweep runs at 28.2 s p50 at low effort and 50.0 s at the highest.
 Request: echo the effective effort, and every other setting that changes generation, in the result object. Make environment-driven defaults opt-in for headless runs.
 
 **3. No documented headless shape for a usage-limit rejection.**

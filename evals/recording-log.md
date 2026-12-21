@@ -40,7 +40,7 @@ To see whether the limit still applied, one null-probe-shaped call per tier was 
 
 ## Result of the protocol
 
-- **Code state.** Every test call was made from commit `9c02740`, the last commit before recording. No file under `src/` changed between that commit and the first eval of the test split.
+- **Code state.** Every test call was made from commit `d06a6d1`, the last commit before recording. No file under `src/` changed between that commit and the first eval of the test split.
 - **Order and settings.** As written: the probe, then C2, C3, C1 and the two stability repeats, at concurrency 3, with no other agent work on the account.
 - **Stops and unsaved calls.** None. Every run exited 0 on its first attempt, so nothing was resumed, deleted or recorded twice.
 - **Failures, classified before any grading.** None to classify. All 146 recordings carry `subtype: success`, `is_error: false`, no API error status and `terminal_reason: completed`; none timed out (the longest call took 61 seconds); each names one resolved model and CLI 2.1.349.
@@ -52,7 +52,13 @@ To see whether the limit still applied, one null-probe-shaped call per tier was 
 Added on 2026-12-21 (UTC) after a review of this log against the recordings. The protocol text and the log rows above are left as they were written; these notes say where they are wrong or imprecise.
 
 - **Longest dev call.** Step 4's amendment says the longest dev call took 50 seconds. That is the longest C2 dev call (49.4 s of API time). The longest dev calls overall were in the effort sweep, at about 70.5 s (dev-iter-3 at effort low and dev-iter-6). No call came near the 600-second cap.
-- **Null-probe tokens.** The diagnostic row reports 644 cache-creation tokens, "the same as the committed null probe". That was the probe committed at the time (commit `57b382f`). The probe now in `results.json`, recorded at 22:31 as the canary, shows 643.
-- **Null-probe time.** The run log gives the canary probe as 22:30. Its recording is stamped 22:31:21Z, after commit `9c02740` (22:31:04Z), the commit every call ran from.
-- **"First eval of the test split".** The code-state line above means the first eval of the model recordings on the test split (commit `a11e71f`). The regex baseline and gold-facts oracle rows had been computed on the test split throughout development, as the README notes, and `src/` did change in commits `7a08941` and `9c02740` after those rows existed.
+- **Null-probe tokens.** The diagnostic row reports 644 cache-creation tokens, "the same as the committed null probe". That was the probe committed at the time (commit `1771977`). The probe now in `results.json`, recorded at 22:31 as the canary, shows 643.
+- **Null-probe time.** The run log gives the canary probe as 22:30. Its recording is stamped 22:31:21Z, after commit `d06a6d1` (22:31:04Z), the commit every call ran from.
+- **"First eval of the test split".** The code-state line above means the first eval of the model recordings on the test split (commit `370f615`). The regex baseline and gold-facts oracle rows had been computed on the test split throughout development, as the README notes, and `src/` did change in commits `4b7dc61` and `d06a6d1` after those rows existed.
+
+## Repository history
+
+- **Local commits.** Every commit here was made on one machine and published in one push. The commit dates are the author's own record; nothing outside this repository attests to them.
+- **One rewrite before publication.** On 2026-12-21 (UTC) the history was rewritten once. The rewrite replaced vendor model id strings, and two comments naming a vendor tool, in 8 source, test and generated-document files across 13 earlier commits, and it changed the commit email. At every commit it left `evals/recordings/`, `evals/results/results.json`, `evals/baseline.json`, `evals/configs.yaml`, `data/`, `deployments/` and `synth/` byte-identical, and it kept each commit's order, date and message. The commit hashes cited in this repository are the rewritten ones.
+- **What the rewrite cost.** A rewritten intermediate commit may not pass its own checks. For example, the generated documents in commit `370f615` printed resolved model ids; with those replaced, they no longer match what that commit's code renders.
 
