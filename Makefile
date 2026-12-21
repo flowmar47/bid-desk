@@ -1,4 +1,4 @@
-.PHONY: sync demo test eval record lint typecheck check report
+.PHONY: sync demo test eval record lint typecheck check report analysis
 
 sync:
 	uv sync --frozen
@@ -17,6 +17,8 @@ record:
 
 report:
 	uv run bidesk report
+analysis:
+	uv run python -m bidesk.evals.posttest
 
 lint:
 	uv run ruff check src tests synth evals
@@ -28,3 +30,4 @@ typecheck:
 check: lint typecheck test
 	uv run bidesk eval --check --gate
 	uv run bidesk report --check
+	uv run python -m bidesk.evals.posttest --check

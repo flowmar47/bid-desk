@@ -37,11 +37,11 @@ flowchart TD
   D --> F{Prompt or schema changed?}
   F -- yes --> G[Re-record affected configs]
   F -- no --> H
-  G --> H[make check, then bidesk eval]
+  G --> H[bidesk eval --gate]
   E --> H
-  H --> I{Results changed?}
-  I -- yes --> J[Review, then re-freeze the baseline]
-  I -- no --> K[Merge]
+  H --> I{A frozen digest or a<br/>measured value moved?}
+  I -- yes --> J[Review every moved number,<br/>then re-freeze the baseline]
+  I -- no --> K[make check, then merge]
   J --> K
 ```
 
@@ -55,9 +55,9 @@ flowchart TD
 6. The Deputy City Attorney reviews the clause text and the Procurement Manager approves.
 7. The maintaining engineer runs `make check`. [`tests/synth/test_synth_policy.py`](../../tests/synth/test_synth_policy.py) will fail: it pins both existing revisions' dates and values, the rule list, the waiver map, the clause count, the number of policy documents, the FICTIONAL and "not legal advice" markings on each one, and each solicitation label's revision. The engineer updates those tests and [contracts.md](../design/contracts.md) section 7 in the same change.
 8. If the new effective date covers an existing synthetic solicitation's opening date, its labels change, and so may its packets: the generator in `synth/` reads this rules directory and writes bid-security amounts from the rulebook in effect. It refuses to write data whose computed outcomes differ from the outcomes its specs list. Update the specs and run `uv run python -m synth.generate`; a determinism test fails on hand edits to `data/`.
-9. The rulebook is not part of the prompt, so recordings stay valid as long as `data/packets/` and `data/adversarial/` come out byte-identical. A rewritten packet has a new hash and needs a re-record. Run `uv run bidesk eval`. If results moved, follow [Moving the baseline](#moving-the-baseline). The baseline gate does not compare the rulebook digest; the measured gates still apply.
+9. The rulebook is not part of the prompt, so recordings stay valid as long as `data/packets/` and `data/adversarial/` come out byte-identical. A rewritten packet has a new hash and needs a re-record. Run `uv run bidesk eval --gate`. A new revision file changes the frozen rule-inputs digest, so the gate fails even when no number moves; follow [Moving the baseline](#moving-the-baseline). A label change trips the frozen labels digest the same way.
 
-**A new surety snapshot** is a new `sureties_<YYYY-MM>.csv` with a `name` header and a row in `sureties_index.yaml`. The snapshot with the latest `effective_from` on or before the opening date applies. In this repo the snapshots come from `synth/world.py`; change them there and regenerate.
+**A new surety snapshot** is a new `sureties_<YYYY-MM>.csv` with a `name` header and a row in `sureties_index.yaml`. It also changes the rule-inputs digest, so it needs a deliberate re-freeze. The snapshot with the latest `effective_from` on or before the opening date applies. In this repo the snapshots come from `synth/world.py`; change them there and regenerate.
 
 **Not a YAML change:** adding or removing a rule, changing a reason code's outcome, making another rule waivable (`waive` applies only to MINOR_IRREGULARITY, and outcomes come from `REASON_CATALOG`), changing how a value is parsed or how arithmetic correction works, or giving one kind of solicitation its own thresholds. Each is a code change with tests and labels, and possibly a new prompt version and a re-record.
 
@@ -71,7 +71,7 @@ The `Solicitation` contract ([`src/bidesk/contracts/packet.py`](../../src/bidesk
 | Same rules with different thresholds for this kind of solicitation | A type field on `Solicitation` and a rulebook selector keyed on it ([`src/bidesk/core/rulebook.py`](../../src/bidesk/core/rulebook.py)) | Only if the prompt changes |
 | A different rule set, such as services or best-value awards | New rules, reason codes, explanation templates, rulebook rule specs and clauses; probably new extraction fields, so a new prompt version and schema; new specs and labels | Every model config, and a new baseline |
 
-Editing an existing solicitation's title, addenda or schedule changes the user prompt ([`src/bidesk/core/prompts/context.py`](../../src/bidesk/core/prompts/context.py)), so every recording for its packets goes stale. In this repo, add solicitations through the specs in `synth/` and regenerate. `data/splits.json` assigns each solicitation to dev or test; choose the split before looking at any result.
+Editing an existing solicitation's title, addenda or schedule changes the user prompt ([`src/bidesk/core/prompts/context.py`](../../src/bidesk/core/prompts/context.py)), so every recording for its packets goes stale. Any edit to `data/solicitations/` or `data/receipt_log.json` also changes the gated rule-inputs digest, because a solicitation's goal, license class or addendum flags change rule outcomes without changing any request key. In this repo, add solicitations through the specs in `synth/` and regenerate. `data/splits.json` assigns each solicitation to dev or test; choose the split before looking at any result. The current test split has been graded once and is spent as a hold-out: a change made after reading its results needs new test solicitations to be scored honestly.
 
 ## Re-recording
 
@@ -84,12 +84,12 @@ Editing an existing solicitation's title, addenda or schedule changes the user p
 | Packet content, or a solicitation's title, addenda or schedule | Every model config, for those packets |
 | New solicitation or packets | Every model config covering that split |
 | New calls after a CLI upgrade, or after an alias resolves to a different model | The whole config, or record into a new config id |
-| Rulebook, registers or labels | None, if the regenerated packets are byte-identical; otherwise the rewritten packets |
+| Rulebook, registers or labels | None, if the regenerated packets are byte-identical; otherwise the rewritten packets. Either way the baseline needs a deliberate re-freeze, because the rule-inputs and labels digests are gated. |
 
 Procedure:
 
 1. Use a machine with a logged-in `claude` CLI. The recording answers as the account logged in under `HOME`.
-2. Before the first test-split recording, confirm from one live give-up the subtype the CLI reports when it gives up on structured output. [`src/bidesk/core/providers/claude_cli.py`](../../src/bidesk/core/providers/claude_cli.py) marks it unverified. If the CLI names it differently, such a call stops the run with exit 3 instead of being recorded.
+2. The subtype the CLI reports when it gives up on structured output is still unverified. No recorded call produced one, the 146 test-split calls included, and [`src/bidesk/core/providers/claude_cli.py`](../../src/bidesk/core/providers/claude_cli.py) marks it so. If a live give-up names it differently, the call stops the run with exit 3 instead of being recorded.
 3. When replacing a config's recordings, remove `evals/recordings/<config_id>/` in the same change. The recorder reuses every saved recording, failed ones included, and refuses to save a result whose resolved model ids or CLI version differ from any saved recording in that directory.
 4. Record: `make record CONFIG=C2`, or `uv run bidesk record --config C2 --split test --budget-usd 30 --concurrency 6` (the budget and concurrency shown are the defaults).
 5. Record what replaying configs read. C4 makes no calls: it replays C2 and, for escalated packets, C3, so record both. A1 and dev-iter-2 replay C2. The recorder refuses a replaying config and names the config to record instead. The stability repeats C2-r1 and C2-r2 are new calls stored in C2's directory; record them by their own ids.
@@ -100,14 +100,14 @@ Procedure:
 | 0 | Every packet finished |
 | 1 | The run budget was reached |
 | 2 | Usage error, such as an unknown config or one that makes no calls |
-| 3 | A call could not reach the model; nothing was recorded for it |
+| 3 | A call could not reach the model, was rate limited, had no readable CLI version, or succeeded without naming a model; nothing was recorded for it |
 | 4 | Any other error |
 
-A recorded model failure (timeout, rate limit, structured-output give-up) is a result, not a retry. Do not delete single failed recordings to try again: that turns a measured failure into a second draw and biases the scores. To start over, re-record the whole config.
+A recorded model failure (timeout or structured-output give-up) is a result, not a retry. A rate limit is never recorded: it measures the account's quota, not the model, so the run stops and the next run makes the call again. Do not delete single failed recordings to try again: that turns a measured failure into a second draw and biases the scores. To start over, re-record the whole config.
 
 ## Moving the baseline
 
-`evals/baseline.json` holds the recommended config's test-split metrics and the recordings digest they came from ([`src/bidesk/evals/baseline.py`](../../src/bidesk/evals/baseline.py)). `make check` runs `bidesk eval --gate` against it.
+`evals/baseline.json` holds the recommended config's test-split metrics and three digests of the inputs they came from ([`src/bidesk/evals/baseline.py`](../../src/bidesk/evals/baseline.py)). It was frozen from the graded C4 test run in commit a11e71f. `make check` runs `bidesk eval --check --gate` against it.
 
 | Gate | Kind | Fails when |
 |---|---|---|
@@ -117,14 +117,14 @@ A recorded model failure (timeout, rate limit, structured-output give-up) is a r
 | Guard scenarios | Hard | Any scripted guard scenario is not met |
 | Baseline present | Measured | `evals/baseline.json` is missing |
 | Same config | Measured | The recommended config differs from the baseline's |
-| Same recordings | Measured | The recordings digest differs |
+| Same inputs | Measured | Any of the three frozen digests differs: the recordings the recommended config replays on the test split (escalations and twins included), the labels, or the rule inputs (rule, register and policy files, solicitations and the receipt log) |
 | Failed packets, false PASS on material defects | Measured | Either is above the baseline |
 | Citation verified, field exact | Measured | Either falls more than 1.0 point below the baseline |
 | Material-defect recall | Measured | It falls more than 1 defect below the baseline |
 | Review items per packet | Measured | It exceeds the baseline by more than 10% |
 | Lowest responsive bidder matches | Measured | Fewer than the baseline |
 
-The recordings digest covers every recording the eval replays, across all model configs and the null probe. Recording any config, a dev iteration included, fails the gate until the baseline is re-frozen. The labels and rulebook digests are reported in `results.json` but not gated.
+Dev recordings, other configs and the null probe are not inputs to the gated metrics, so recording them does not fail the gate. They still change `results.json`, so `bidesk eval --check` fails until it is rewritten with `uv run bidesk eval`. Re-recording C3 does not move the gated recordings digest while C4 escalates no test packet, which is the case today.
 
 The first freeze follows the same steps. Until a baseline exists, the measured gate fails by design with "baseline not frozen", and so does `make check`.
 
@@ -135,12 +135,16 @@ Move the baseline only after a deliberate change, and never just to turn a faili
 3. Get the Procurement Manager's approval for any measured value that gets worse.
 4. Run `uv run bidesk eval --freeze-baseline`. It rewrites `results.json` and `evals/baseline.json`. It exits 1 with "baseline not frozen" if the recommended config has no graded test-split results or did not measure a gated metric.
 5. Run `uv run bidesk report`. It regenerates `evals/results/results.md`, the README results block, [05-eval-report.md](05-eval-report.md) and [iteration-log.md](iteration-log.md).
-6. Run `make check`: lint, types, tests, `bidesk eval --gate` and `bidesk report --check`.
+6. Run `make check`: lint, types, tests, `bidesk eval --check --gate`, `bidesk report --check` and `python -m bidesk.evals.posttest --check`, which fails until `make analysis` regenerates [`evals/results/post-test-analysis.md`](../../evals/results/post-test-analysis.md).
 7. Commit the recordings, configs, `results.json`, `baseline.json` and generated documents in one change.
 
 ## Caveats to hand over with the code
 
 - The corpus is synthetic and generator-labelled. Labels are machine-checked, not human-audited ([`data/LABEL_AUDIT.md`](../../data/LABEL_AUDIT.md)).
-- The specs, phrase bank and rules were written with AI assistance by the same model family the eval measures. This likely makes scores optimistic. The pilot plan runs the system in shadow mode on real packets alongside human review.
+- The specs, phrase bank and rules were written with AI assistance by the same model family the eval measures. This likely makes scores optimistic. The prompt, the phrase bank and the packets were written together: the v2 prompt's condition example is word for word a phrase-bank entry that is a test-split gold qualification. The pilot plan runs the system in shadow mode on real packets alongside human review.
+- The code, corpus and documents in this repo were built with AI coding agents and reviewed by independent agent passes.
+- The test split has been graded once and is spent as a hold-out. Every C4 number is a C2 number, because C4's escalation fired on no dev or test packet. With the verifier off (A1) the results equal C2's, because no recorded prompt-v2 citation failed.
+- Field exact match on the test split is 2,141 of 2,391. All 250 mismatches are span differences, none a wrong value. 246 are quantities with a unit token kept after a correct number, all on the two line-item layouts dev never contained. 4 are addenda references with a printed label kept, a pattern dev had already shown twice. The rules never read the extracted quantity, so outcomes held. The convention also varies across repeats of the same packet. Define the span rule in the prompt and the labels before the next recording.
+- C2 raises one false R12 review item on the clean control Q-2026-006-B01, on a look-alike sentence about traffic control, in 4 of 4 calls on that line. The quote verifies, so no check in the pipeline can catch it; an officer has to.
 - The SDK provider is the production model path. It is contract-tested against fixture responses but has never run live, and nothing in the CLI or service constructs it yet.
 - The decision log stores, on each line, an unkeyed SHA-256 of its content and the previous line's hash. `verify_chain` detects an edited, inserted, reordered or malformed line unless every later hash is recomputed. It does not detect a rewrite by someone with write access who recomputes the hashes, or dropping the newest lines before the first award. Before an award, the service also refuses if the log no longer holds a decision-log head that an earlier award recorded in the outbox.

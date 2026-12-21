@@ -353,8 +353,8 @@ def test_error_analysis_counts_every_error_by_class_and_samples_each_class() -> 
     assert (test.error_total, test.error_counts_by_class) == (12, {"late_class": 8, "other_class": 4})
     assert len(test.errors) == ERROR_EXAMPLES_PER_CLASS + 4
     markdown = results_markdown(results)
-    assert f"### late_class (8, {ERROR_EXAMPLES_PER_CLASS} shown)" in markdown
-    assert "### other_class (4, 4 shown)" in markdown
+    assert f"### late_class (8 counted, {8 - ERROR_EXAMPLES_PER_CLASS} left out of the list)" in markdown
+    assert "### other_class (4 counted, 0 left out of the list)" in markdown
 
 
 def test_an_all_of_target_measured_over_fewer_items_than_agreed_is_not_met() -> None:

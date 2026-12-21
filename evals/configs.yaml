@@ -22,6 +22,10 @@
 # Pre-registered from dev results before any test-split recording; the dev numbers behind the choice are in
 # docs/engagement/iteration-log.md, generated from results.json. Re-affirmed on 2026-12-20 after the dev re-recording
 # at effort low: C2 and C4 tie at the dev ceiling, and C4 adds the Sonnet-tier fallback for unseen layouts at no dev cost.
+# Post-test note, 2026-12-20, added after the test split was graded; the lines above are kept as written. The fallback
+# did not act: the escalation trigger was true on 0 dev and 0 test packets, the two test-only layouts included, so
+# every C4 figure is a C2 figure (evals/results/post-test-analysis.md, section 5). C4 stays the recommended config
+# only because changing it after seeing the test split would be tuning on it.
 recommended_config_id: C4
 
 # Effort rule, committed before the effort sweep (dev-iter-3 to dev-iter-6) ran. Every model config (C1, C2, C3, the

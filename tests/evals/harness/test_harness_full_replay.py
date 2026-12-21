@@ -14,6 +14,7 @@ from bidesk.evals.report import (
     README_PATH,
     RESULTS_MARKDOWN_PATH,
     format_scorecard,
+    readme_block,
     render_report,
 )
 from bidesk.evals.results import RESULTS_PATH, Results, load_results
@@ -121,10 +122,45 @@ def test_report_renders_and_checks_clean_from_results_alone(replayed: ReplayedRe
 
     assert rendered[EVAL_REPORT_PATH].startswith("> **FICTIONAL.**")
     assert "## Operating metrics, test split" in rendered[RESULTS_MARKDOWN_PATH]
-    assert f"`{FIXTURE_MODEL_ID}`" in rendered[README_PATH]
     assert "| C2-r1 |" not in rendered[README_PATH]
+    assert "| C-oracle |" not in rendered[README_PATH]
     for text in rendered.values():
+        assert FIXTURE_MODEL_ID not in text
         assert not any(word in text.lower() for word in CLAIM_WORDS)
+
+
+def test_readme_notes_say_a_replaying_row_equals_its_source_only_when_every_figure_matches(
+    replayed: ReplayedRepo,
+) -> None:
+    """The fixture's C4 escalates every packet and its A1 differs from C2; copying C2's figures onto both, with
+    no escalation, is the case the notes must call equal."""
+    block = readme_block(replayed.results)
+
+    assert "C4 escalated packets to C3: 42 on test." in block
+    assert "every C4 figure" not in block
+    assert "A1 replays C2 with the citation verifier off and differs from it" in block
+
+    c2_test = replayed.results.split_result("C2", "test")
+    assert c2_test is not None and c2_test.operating is not None
+    not_escalated = c2_test.model_copy(
+        update={"operating": c2_test.operating.model_copy(update={"escalated_packets": 0})}
+    )
+    equal = replayed.results.model_copy(
+        update={
+            "configs": [
+                config.model_copy(update={"splits": [not_escalated]})
+                if config.config.config_id in ("C4", "A1")
+                else config
+                for config in replayed.results.configs
+            ]
+        }
+    )
+    equal_block = readme_block(equal)
+
+    assert "C4 escalated packets to C3: 0 on test, so every C4 figure is the C2 figure it replays." in equal_block
+    assert (
+        "A1 replays C2 with the citation verifier off and matches it on every metric and count on test" in equal_block
+    )
 
 
 def test_iteration_log_lists_dev_iterations_in_numeric_order(replayed: ReplayedRepo) -> None:

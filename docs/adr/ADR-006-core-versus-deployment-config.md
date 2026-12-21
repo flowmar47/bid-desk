@@ -25,13 +25,13 @@ Parameters and text live in [`deployments/quillfield/`](../../deployments/quillf
 
 **Per-solicitation parameters** live in `data/solicitations/<id>.json`, not in the rulebook: the schedule, addenda, SBE goal, license class and required validity days ([`src/bidesk/contracts/packet.py`](../../src/bidesk/contracts/packet.py)).
 
-**Traceability.** Each worksheet records its rulebook revision, and the memo refuses a rulebook with a different revision. `results.json` carries a digest of every file under `deployments/quillfield/`.
+**Traceability.** Each worksheet records its rulebook revision, and the memo refuses a rulebook with a different revision. `results.json` carries a rule-inputs digest over every file under `deployments/quillfield/`, the solicitations and the receipt log, and `evals/baseline.json` freezes it.
 
 ## Consequences
 
 - A threshold or clause-text change is a new rulebook revision and a new row in the effective-date table, with no change under `src/`. The procedure is in [09-handoff.md](../engagement/09-handoff.md).
 - [`tests/synth/test_synth_policy.py`](../../tests/synth/test_synth_policy.py) pins the Quillfield values: both revisions' dates and thresholds, the rule list, the waiver map, the clause count, the number of policy documents, and verbatim clause text in the policy prose. A YAML change fails `make check` until an engineer updates those tests and contracts.md section 7. This is the review gate.
-- The rulebook is not in the prompt, so a rulebook change by itself does not invalidate recordings. In this repo's synthetic corpus, though, the generator writes bid-security amounts from the rulebook in effect, so a change that covers an existing solicitation's opening date can rewrite its packets and make their recordings stale. A rulebook change can also change outcomes. The baseline gate does not compare the rulebook digest; the measured gates still run.
+- The rulebook is not in the prompt, so a rulebook change by itself does not invalidate recordings. In this repo's synthetic corpus, though, the generator writes bid-security amounts from the rulebook in effect, so a change that covers an existing solicitation's opening date can rewrite its packets and make their recordings stale. A rulebook change can also change outcomes. Either way it changes the frozen rule-inputs digest, so `bidesk eval --gate` fails until someone reviews the moved numbers and re-freezes the baseline on purpose.
 - This is not multi-tenant. The deployment name `quillfield` is hard-coded in [`src/bidesk/core/sources.py`](../../src/bidesk/core/sources.py). Reason codes, outcomes and explanation text are core. A second city with different rules needs code.
 - Making a rule waivable is not a YAML change in practice. `waive` applies only to MINOR_IRREGULARITY outcomes, and outcomes come from `REASON_CATALOG`.
 - In this repository the registers and `data/` are generator output from `synth/`. A determinism test fails on hand edits. In a real deployment the city would maintain the registers, and the license check would call the state board.
