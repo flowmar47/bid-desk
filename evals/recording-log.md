@@ -58,7 +58,7 @@ Added on 2026-12-21 (UTC) after a review of this log against the recordings. The
 
 ## Repository history
 
-- **Local commits.** Every commit here was made on one machine and published in one push. The commit dates are the author's own record; nothing outside this repository attests to them.
+- **Local commits.** Every commit up to the first push was made on one machine before any of it was published. Those commit dates are the author's own record; nothing outside this repository attests to them.
 - **One rewrite before publication.** On 2026-12-21 (UTC) the history was rewritten once. The rewrite replaced vendor model id strings, and two comments naming a vendor tool, in 8 source, test and generated-document files across 13 earlier commits, and it changed the commit email. At every commit it left `evals/recordings/`, `evals/results/results.json`, `evals/baseline.json`, `evals/configs.yaml`, `data/`, `deployments/` and `synth/` byte-identical, and it kept each commit's order, date and message. The commit hashes cited in the current documents are the rewritten ones; documents in four earlier commits (d9b541b, 370f615, 35ad8f1 and 4c9f746) still cite pre-rewrite hashes, which do not exist in this history.
 - **What the rewrite cost.** A rewritten intermediate commit may not pass its own checks. For example, the generated documents in commit `370f615` printed resolved model ids; with those replaced, they no longer match what that commit's code renders.
 
